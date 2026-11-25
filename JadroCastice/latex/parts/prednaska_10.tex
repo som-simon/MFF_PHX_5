@@ -125,6 +125,27 @@ Neutrální proudy byly objeveny v roce 1973 v bublinové komoře Gargamelle v C
 pro \(\sin^2\theta_W\approx0.23\). Měření těchto poměrů bylo historicky jedním z prvních způsobů, jak určit Weinbergův úhel.
 \end{vysvetleni}
 
+Jak citlivé jsou oba poměry na Weinbergův úhel, ukazuje následující graf Llewellyn-Smithových vztahů.
+
+\begin{grafmodelu}[Poměr NC/CC jako funkce \(\sin^2\theta_W\)]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, xlabel={\(\sin^2\theta_W\)}, ylabel={\(R=\sigma^{NC}/\sigma^{CC}\)},
+  xmin=0, xmax=0.5, ymin=0.2, ymax=0.72, legend pos=north west]
+  \addplot[domain=0:0.5, blue!70!black] {0.5 - x + 20/27*x^2};
+  \addlegendentry{\(R_\nu=\frac12-s+\frac{20}{27}s^2\)}
+  \addplot[domain=0:0.5, red!70!black, dashed] {0.5 - x + 20/9*x^2};
+  \addlegendentry{\(R_{\bar\nu}=\frac12-s+\frac{20}{9}s^2\)}
+  \draw[gray, densely dotted] (axis cs:0.23,0.2) -- (axis cs:0.23,0.45);
+  \addplot[only marks, mark=*, mark size=1.6pt, black] coordinates {(0.23,0.309) (0.23,0.388)};
+  \node[anchor=west, font=\scriptsize] at (axis cs:0.235,0.30) {\(0.31\)};
+  \node[anchor=west, font=\scriptsize] at (axis cs:0.235,0.40) {\(0.38\)};
+  \node[anchor=south, font=\scriptsize, gray] at (axis cs:0.23,0.45) {\(\sin^2\theta_W\approx0.23\)};
+\end{axis}
+\end{tikzpicture}
+
+\small Poměry počtu událostí „jen sprška“ a „sprška + lepton“ pro izoskalární terč (\(s\equiv\sin^2\theta_W\)). \(R_\nu\) klesá se \(s\) téměř lineárně, a proto je pro určení \(\theta_W\) citlivější; naměřené hodnoty \(\approx0.31\) a \(\approx0.38\) odpovídají \(\sin^2\theta_W\approx0.23\).
+\end{grafmodelu}
+
 \subsection{Oscilace neutrin}
 
 Zatím jsme mlčky předpokládali, že neutrino, které vzniklo jako \(\nu_e\) (tj. spolu s elektronem nebo pozitronem), zůstane \(\nu_e\) i ve chvíli, kdy po cestě interaguje v detektoru. Experimenty se slunečními a atmosférickými neutriny (viz dále) ale ukázaly, že tomu tak není: neutrino se během letu může „přeměnit“ na jinou vůni. Tento jev se nazývá \kw{oscilace neutrin} a je kvantově-mechanickým důsledkem dvou faktů -- neutrina mají nenulové (a navzájem různé) hmotnosti a stavy s určitou vůní nejsou stavy s určitou hmotností. Ukážeme si to nejprve na zjednodušeném modelu se dvěma vůněmi.
@@ -216,6 +237,37 @@ Zde \(x\) je uražená vzdálenost (často značená \(L\)), \(E\) energie neutr
 \end{veta}
 V praktických jednotkách: \(\dfrac{\Delta m^2 x}{4E\hbar c}\approx1.27\,\dfrac{\Delta m^2[\mathrm{eV^2}]\;x[\mathrm{km}]}{E[\mathrm{GeV}]}\). Oscilační délka \(L_{\mathrm{osc}}=4\pi E\hbar c/\Delta m^2\) tak pro \(\Delta m^2\sim10^{-3}\,\mathrm{eV^2}\) a \(E\sim1\,\mathrm{GeV}\) vychází řádově tisíce kilometrů -- proto jsou oscilace v laboratoři nepozorovatelné a k jejich objevu bylo třeba přírodních zdrojů na velké vzdálenosti (Slunce, atmosféra na druhé straně Země).
 
+Graf níže ukazuje pravděpodobnost přežití v závislosti na \(L/E\) pro obě naměřené hodnoty \(\Delta m^2\) (viz konec přednášky). Tenká křivka je přesný vzorec z věty, silná totéž po zprůměrování přes konečné energetické rozlišení -- to je to, co experiment skutečně vidí.
+
+\begin{grafmodelu}[Pravděpodobnost přežití \(P_{\nu_\alpha\to\nu_\alpha}\) vs.\ \(L/E\)]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, width=0.9\linewidth, height=6cm, xmode=log,
+  xlabel={\(L/E\) [km/GeV]}, ylabel={\(P_{\nu_\alpha\to\nu_\alpha}\)},
+  xmin=3, xmax=3e5, ymin=0, ymax=1.12, ytick={0,0.25,0.5,0.75,1}, clip mode=individual,
+  legend style={at={(0.5,-0.22)},anchor=north}, legend columns=2]
+  % atmosfericke: dm2 = 2.5e-3 eV^2, sin^2 2theta = 1, Phi = 1.267 dm2 L/E
+  \addplot[blue!60!black, thin, domain=0.5:3.6, samples=200]
+     ({10^x},{1-(sin(deg(0.0031675*10^x)))^2});
+  \addlegendentry{atm.: \(\Delta m^2=2.5\cdot10^{-3}\,\mathrm{eV^2}\), \(\sin^22\theta=1\)}
+  \addplot[blue!60!black, very thick, domain=0.5:5.5, samples=200]
+     ({10^x},{1-0.5*(1-cos(deg(2*0.0031675*10^x))*exp(-min(0.08*(0.0031675*10^x)^2,40)))});
+  \addlegendentry{atm., rozmazání \(L/E\) o \(20\,\%\)}
+  % slunecni (vakuum): dm2 = 7.5e-5 eV^2, sin^2 2theta12 = 0.86
+  \addplot[orange!80!black, thin, domain=1.5:5.0, samples=200]
+     ({10^x},{1-0.8597*(sin(deg(0.000095025*10^x)))^2});
+  \addlegendentry{sol.: \(\Delta m^2=7.5\cdot10^{-5}\,\mathrm{eV^2}\), \(\sin^22\theta=0.86\)}
+  \addplot[orange!80!black, very thick, dashed, domain=1.5:5.5, samples=200]
+     ({10^x},{1-0.8597*0.5*(1-cos(deg(2*0.000095025*10^x))*exp(-min(0.08*(0.000095025*10^x)^2,40)))});
+  \addlegendentry{sol., rozmazání \(L/E\) o \(20\,\%\)}
+  \draw[gray, densely dotted] (axis cs:496,0) -- (axis cs:496,1.08) node[above, font=\scriptsize, black] {\(496\)};
+  \draw[gray, densely dotted] (axis cs:16530,0) -- (axis cs:16530,1.08) node[above, font=\scriptsize, black] {\(1.65\cdot10^4\)};
+  \draw[gray, dashed] (axis cs:3,0.5) -- (axis cs:3e5,0.5);
+\end{axis}
+\end{tikzpicture}
+
+\small První minimum nastává pro \(1.27\,\Delta m^2L/E=\pi/2\), tj.\ \(L/E\approx500\,\mathrm{km/GeV}\) (atmosférická) a \(\approx1.7\cdot10^4\,\mathrm{km/GeV}\) (sluneční \(\Delta m^2\) ve vakuu). Pro \(L/E\) mnohem větší než poloha minima se rychlé oscilace zprůměrují na \(1-\frac12\sin^22\theta\) (šedá čárkovaná čára pro \(\sin^22\theta=1\)); pro malé \(L/E\) oscilace „ještě nezačaly“.
+\end{grafmodelu}
+
 \subsection{Sluneční neutrina \texorpdfstring{\(\nu_e\)}{nu\_e}}
 
 Ve Slunci probíhá termojaderná fúze (pp-cyklus), v níž se souhrnně čtyři protony mění na \(^4\)He; při přeměně \(p\to n\) vzniká vždy elektronové neutrino. Slunce je tedy intenzivním zdrojem čistých \(\nu_e\) a standardní sluneční model předpovídá jejich tok. Porovnání předpovědi s měřením bylo první indicií oscilací.
@@ -236,6 +288,42 @@ Ve Slunci probíhá termojaderná fúze (pp-cyklus), v níž se souhrnně čtyř
   Postup: argon (vzácný plyn) se každých několik týdnů z nádrže vyplachoval heliem, a jednotlivé atomy \(^{37}\)Ar se počítaly pomocí jejich rozpadů v malém proporcionálním počítači. Poločas o délce měsíce je ideální -- atomy se stihnou nahromadit, ale zároveň se rozpadnou v rozumné době při počítání.
   \item Očekávali \(1.7\) interakcí za den, naměřili \(0.48\) interakcí za den -- tedy jen asi třetinu předpovědi. To je tzv. \kw{problém slunečních neutrin}. Nebylo jasné, zda je chyba v experimentu, ve slunečním modelu, nebo v neutrinech samotných.
 \end{itemize}
+
+Význam prahové energie je dobře vidět na spektru slunečních neutrin: každý detektor „vidí“ jen tu část spektra, která leží napravo od jeho prahu.
+
+\begin{grafmodelu}[Spektrum slunečních neutrin a prahy detektorů]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, width=0.9\linewidth, height=6.8cm, xmode=log, ymode=log,
+  xlabel={\(E_\nu\) [MeV]}, ylabel={tok \([\mathrm{cm^{-2}\,s^{-1}\,MeV^{-1}}]\)},
+  xmin=0.1, xmax=20, ymin=1e2, ymax=1e13, clip mode=individual,
+  xtick={0.1,0.2,0.5,1,2,5,10,20}, xticklabels={0.1,0.2,0.5,1,2,5,10,20},
+  ytick={1e2,1e4,1e6,1e8,1e10,1e12}]
+  % pp: dovolene beta spektrum, Q = 0.420 MeV, celkovy tok 5.98e10 cm^-2 s^-1
+  \addplot[blue!70!black, very thick] coordinates {(0.1,6.317e+10) (0.1067,7.045e+10) (0.1139,7.843e+10) (0.1216,8.715e+10) (0.1298,9.662e+10) (0.1385,1.069e+11) (0.1479,1.179e+11) (0.1578,1.296e+11) (0.1685,1.421e+11) (0.1798,1.551e+11) (0.1919,1.686e+11) (0.2048,1.824e+11) (0.2186,1.961e+11) (0.2334,2.093e+11) (0.2491,2.216e+11) (0.2659,2.322e+11) (0.2838,2.402e+11) (0.3029,2.441e+11) (0.3233,2.424e+11) (0.3451,2.32e+11) (0.3565,2.224e+11) (0.3683,2.086e+11) (0.3805,1.893e+11) (0.3931,1.62e+11) (0.4061,1.204e+11) (0.4196,2.164e+10)};
+  \node[blue!70!black, font=\scriptsize, anchor=south] at (axis cs:0.2,4e11) {\(pp\)};
+  % 8B: aproximace dovolenym beta spektrem s Q = 16 MeV, tok 5.5e6 cm^-2 s^-1
+  \addplot[orange!80!black, very thick] coordinates {(0.1,361.1) (0.1259,570.9) (0.1586,901.9) (0.1998,1423) (0.2516,2243) (0.3168,3529) (0.399,5541) (0.5025,8676) (0.6329,1.354e+04) (0.7971,2.103e+04) (1.004,3.249e+04) (1.264,4.981e+04) (1.592,7.564e+04) (2.005,1.134e+05) (2.525,1.672e+05) (3.181,2.409e+05) (4.006,3.363e+05) (5.045,4.484e+05) (6.354,5.579e+05) (7.13,5.992e+05) (8.002,6.207e+05) (8.98,6.12e+05) (10.08,5.62e+05) (11.31,4.619e+05) (12.69,3.123e+05) (14.24,1.364e+05) (15.98,2327)};
+  \node[orange!80!black, font=\scriptsize, anchor=south] at (axis cs:8,1e6) {\(^8\)B};
+  % monoenergeticke cary (tok v cm^-2 s^-1)
+  \draw[ForestGreen, very thick] (axis cs:0.862,1e2) -- (axis cs:0.862,4.5e9);
+  \draw[ForestGreen, very thick] (axis cs:0.384,1e2) -- (axis cs:0.384,5.2e8);
+  \node[ForestGreen, font=\scriptsize, anchor=south west] at (axis cs:0.87,2e9) {\(^7\)Be};
+  \draw[violet, very thick] (axis cs:1.442,1e2) -- (axis cs:1.442,1.4e8);
+  \node[violet, font=\scriptsize, anchor=south] at (axis cs:1.442,1.4e8) {\(pep\)};
+  % prahy detektoru
+  \draw[gray, dashed] (axis cs:0.233,1e2) -- (axis cs:0.233,1e13);
+  \draw[gray, dashed] (axis cs:0.814,1e2) -- (axis cs:0.814,1e13);
+  \draw[gray, dashed] (axis cs:2.22,1e2) -- (axis cs:2.22,1e13);
+  \draw[gray, dashed] (axis cs:5,1e2) -- (axis cs:5,1e13);
+  \node[font=\scriptsize, anchor=south, gray!30!black] at (axis cs:0.233,1e13) {Ga};
+  \node[font=\scriptsize, anchor=south, gray!30!black] at (axis cs:0.814,1e13) {Cl (Homestake)};
+  \node[font=\scriptsize, anchor=south, gray!30!black] at (axis cs:2.22,1e13) {SNO NC};
+  \node[font=\scriptsize, anchor=south, gray!30!black] at (axis cs:5,1e13) {SNO CC, SK};
+\end{axis}
+\end{tikzpicture}
+
+\small Spojitá spektra \(pp\) a \(^8\)B jsou spočtena jako dovolená \(\beta\)-spektra \(\propto E_\nu^2\,p_eE_e\) (bez Coulombovy korekce) normovaná na tok podle standardního slunečního modelu; čáry \(^7\)Be (\(0.86\) a \(0.38\,\mathrm{MeV}\)) a \(pep\) (\(1.44\,\mathrm{MeV}\)) mají tok v \(\mathrm{cm^{-2}\,s^{-1}}\). Homestake (práh \(0.814\,\mathrm{MeV}\)) nevidí dominantní \(pp\) neutrina vůbec; SNO a Super-Kamiokande vidí jen vzácná, ale energetická \(^8\)B neutrina.
+\end{grafmodelu}
 
 \paragraph{2. SNO -- Sudbury Neutrino Observatory (Kanada)} (1999--2006)
 
@@ -322,6 +410,43 @@ Klíčová myšlenka: neutrina přilétající shora („Down“) urazí jen tlo
 \end{equation}
 tedy neutrin zdola (s dlouhou dráhou) je výrazně méně. Elektronová neutrina žádnou takovou asymetrii nevykazovala, proto se \(\nu_\mu\) mění převážně na \(\nu_\tau\) (které SK při těchto energiích nedetekuje). Šlo o první přesvědčivý důkaz oscilací neutrin (Nobelova cena 2015, T.~Kajita, spolu s A.~McDonaldem za SNO).
 
+Vzdálenost, kterou neutrino urazí, je jednoznačně dána zenitovým úhlem \(\theta_z\): pro detektor na povrchu Země o poloměru \(R_\oplus=6371\,\mathrm{km}\) a místo vzniku ve výšce \(h\approx15\,\mathrm{km}\) je
+\[
+  L(\theta_z)=\sqrt{(R_\oplus+h)^2-R_\oplus^2\sin^2\theta_z}-R_\oplus\cos\theta_z ,
+\]
+tj.\ od \(15\,\mathrm{km}\) (\(\cos\theta_z=1\), shora) po \(12\,760\,\mathrm{km}\) (\(\cos\theta_z=-1\), zdola). Dosazením do pravděpodobnosti přežití dostaneme očekávanou zenitovou závislost:
+
+\begin{grafmodelu}[Zenitová závislost přežití atmosférických \(\nu_\mu\)]
+\begin{tikzpicture}[declare function={Lz(\c)=sqrt(6386^2-6371^2*(1-\c^2))-6371*\c;
+   Pmm(\c,\E)=1-0.5*(1-cos(deg(2*0.0031675*Lz(\c)/\E))*exp(-min(0.08*(0.0031675*Lz(\c)/\E)^2,40)));}]
+\begin{axis}[jcgraf, width=0.56\linewidth, height=5.4cm,
+  xlabel={\(\cos\theta_z\)}, ylabel={\(\langle P_{\nu_\mu\to\nu_\mu}\rangle\)},
+  xmin=-1, xmax=1, ymin=0, ymax=1.08, samples=200,
+  legend style={at={(0.97,0.03)},anchor=south east}]
+  \addplot[blue!70!black, domain=-1:1] {Pmm(x,1)};  \addlegendentry{\(E=1\,\mathrm{GeV}\)}
+  \addplot[red!70!black, dashed, domain=-1:1] {Pmm(x,3)};  \addlegendentry{\(E=3\,\mathrm{GeV}\)}
+  \addplot[ForestGreen, densely dotted, very thick, domain=-1:1] {Pmm(x,10)};  \addlegendentry{\(E=10\,\mathrm{GeV}\)}
+  \node[font=\scriptsize] at (axis cs:-0.6,0.92) {Up (zdola)};
+  \node[font=\scriptsize] at (axis cs:0.6,0.85) {Down (shora)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[declare function={Lz(\c)=sqrt(6386^2-6371^2*(1-\c^2))-6371*\c;
+   Pmm(\c,\E)=1-0.5*(1-cos(deg(2*0.0031675*Lz(\c)/\E))*exp(-min(0.08*(0.0031675*Lz(\c)/\E)^2,40)));}]
+\begin{polaraxis}[width=0.4\linewidth, ymin=0, ymax=1.05, ytick={0.5,1}, yticklabels={},
+  xtick={0,90,180,270}, xticklabels={,shora,,zdola}, tick label style={font=\scriptsize},
+  samples=180, thick]
+  \addplot[gray, dashed, domain=0:360] {1};
+  \addplot[blue!70!black, domain=0:180] ({90-x},{Pmm(cos(x),1)});
+  \addplot[blue!70!black, domain=0:180] ({90+x},{Pmm(cos(x),1)});
+  \addplot[red!70!black, dashed, domain=0:180] ({90-x},{Pmm(cos(x),3)});
+  \addplot[red!70!black, dashed, domain=0:180] ({90+x},{Pmm(cos(x),3)});
+  \addplot[only marks, mark=square*, mark size=2pt, black] coordinates {(0,0)};
+\end{polaraxis}
+\end{tikzpicture}
+
+\small Vlevo: pravděpodobnost přežití \(\nu_\mu\) (\(\Delta m^2=2.5\cdot10^{-3}\,\mathrm{eV^2}\), \(\theta_{23}=45^\circ\), rozmazání \(L/E\) o \(20\,\%\)) jako funkce \(\cos\theta_z\). Vpravo: totéž „kolem detektoru“ (čtvereček) -- vzdálenost od středu ve směru příletu je \(\langle P\rangle\), čárkovaná kružnice odpovídá stavu bez oscilací. Shora přicházejí téměř všechna neutrina, zdola jen asi polovina, což je přesně měřená asymetrie \(A<0\). Pro vyšší energii je k oscilaci potřeba delší dráha, a úbytek proto začíná až u strměji „zespodu“ přilétajících neutrin.
+\end{grafmodelu}
+
 \paragraph{Určení \(\Delta m^2\).} SK měřil úbytek \(\nu_\mu\) v závislosti na zenitovém úhlu, tj. na vzdálenosti \(x\), a na energii -- tedy jako funkci \(x/E\). Pravděpodobnost přežití
 \[
   P_{\nu_\mu\to\nu_\mu}=1-\sin^22\theta\,\sin^2\!\left(\frac{x\,\Delta m^2}{4\hbar cE}\right)
@@ -391,6 +516,27 @@ Naměřené hodnoty:
   \item \textbf{úhel \(\theta_{13}\) je malý} (změřen až reaktorovými experimenty, Daya Bay 2012: \(\theta_{13}\approx8.5^\circ\)).
 \end{itemize}
 Znaménková konvence je zde \(\Delta m^2_{12}\equiv m_1^2-m_2^2\) (jako na Davídkových slajdech), záporná hodnota tedy znamená \(m_2>m_1\). Znaménko je známo díky MSW efektu ve Slunci, zatímco atmosférické oscilace ve vakuu jsou citlivé jen na \(|\Delta m^2_{23}|\).
+
+Dosadíme-li naměřené úhly do standardní parametrizace, můžeme si znázornit, „z čeho se skládá“ každý hmotový stav: podíl vůně \(\alpha\) ve stavu \(\nu_i\) je \(|U_{\alpha i}|^2\).
+
+\begin{grafmodelu}[Vůňové složení hmotových stavů \(|U_{\alpha i}|^2\)]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, width=0.8\linewidth, height=4.6cm, xbar stacked, bar width=11pt,
+  xmin=0, xmax=1, ymin=0.4, ymax=3.6, ytick={1,2,3},
+  yticklabels={\(\nu_1\),\(\nu_2\),\(\nu_3\)}, xlabel={podíl \(|U_{\alpha i}|^2\)},
+  axis lines=left, legend columns=3, legend style={at={(0.5,1.03)},anchor=south,draw=none},
+  legend image code/.code={\draw[#1] (0cm,-0.1cm) rectangle (0.35cm,0.12cm);}]
+  \addplot[fill=orange!70, draw=black, thin] coordinates {(0.672,1) (0.306,2) (0.022,3)};
+  \addlegendentry{\(\nu_e\)}
+  \addplot[fill=blue!40, draw=black, thin] coordinates {(0.232,1) (0.279,2) (0.489,3)};
+  \addlegendentry{\(\nu_\mu\)}
+  \addplot[fill=ForestGreen!45, draw=black, thin] coordinates {(0.095,1) (0.416,2) (0.489,3)};
+  \addlegendentry{\(\nu_\tau\)}
+\end{axis}
+\end{tikzpicture}
+
+\small Spočteno pro \(\theta_{12}=34^\circ\), \(\theta_{23}=45^\circ\), \(\theta_{13}=8.5^\circ\) a \(\delta=0\) (fáze \(\delta\) mění jen rozdělení mezi \(\nu_\mu\) a \(\nu_\tau\) v \(\nu_1,\nu_2\)). \(\nu_3\) neobsahuje téměř žádné \(\nu_e\) (\(\sin^2\theta_{13}\approx0.02\)) a je rovným dílem \(\nu_\mu\) a \(\nu_\tau\) (\(\theta_{23}=45^\circ\)); \(\nu_2\) má podíl \(\nu_e\) asi \(0.3\) -- to je ona „třetina“ ze SNO.
+\end{grafmodelu}
 
 \begin{vysvetleni}[Co zatím nevíme]
 \begin{itemize}[nosep,leftmargin=*]

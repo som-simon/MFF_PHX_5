@@ -9,9 +9,41 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.pathreplacing,patterns,positioning,babel}
 \usepackage{tikz-cd}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{polar,fillbetween}
+% jednotný vzhled grafů modelů
+\pgfplotsset{jcgraf/.style={width=0.62\linewidth,height=5.2cm,axis lines=left,
+  every axis label/.style={font=\small},tick label style={font=\scriptsize},
+  legend style={font=\scriptsize,draw=none,fill=none},legend cell align=left,
+  samples=120,thick}}
 \usepackage{enumitem}
 \usepackage[normalem]{ulem}
 \usepackage[skins,breakable,theorems]{tcolorbox}
+% barevné škály nuklidových map
+\pgfplotsset{colormap={jcdiv}{rgb255=(33,102,172) rgb255=(247,247,247) rgb255=(178,24,43)}}
+\pgfplotsset{colormap={jcvir}{rgb255=(68,1,84) rgb255=(59,82,139) rgb255=(33,145,140) rgb255=(94,201,98) rgb255=(253,231,37)}}
+% cesta k datovým tabulkám nuklidových map (data/make_charts.py)
+\providecommand{\jcdata}{data/}
+% společný styl nuklidové mapy N–Z
+% (jedna jednotka N i Z = 0,072 cm, čtverečky značek o hraně přesně 1 jednotka)
+\pgfplotsset{jcmapa/.style={x=0.072cm,y=0.072cm,axis lines=box,
+  xmin=0,xmax=180,ymin=0,ymax=120,xlabel={$N$},ylabel={$Z$},
+  mark size=1.05pt,
+  every axis label/.style={font=\small},tick label style={font=\scriptsize},
+  xtick={0,20,...,180},ytick={0,20,...,120},
+  legend style={font=\scriptsize,fill=white,fill opacity=0.85,text opacity=1,draw=black!30},
+  legend cell align=left}}
+% magická čísla jako tenké čáry
+\newcommand{\jcmagicka}{%
+  \foreach \m in {8,20,28,50,82,126} {\addplot[black!45,densely dotted,forget plot] coordinates {(\m,0) (\m,120)};}
+  \foreach \m in {8,20,28,50,82} {\addplot[black!45,densely dotted,forget plot] coordinates {(0,\m) (180,\m)};}}
+% Box pro doplněné grafy modelů (nejsou v původních poznámkách)
+\definecolor{grafbarva}{RGB}{40,110,120}
+\newtcolorbox{grafmodelu}[1][]{enhanced,breakable,colback=white,colframe=grafbarva,
+  boxrule=0.6pt,arc=2pt,left=4pt,right=4pt,top=3pt,bottom=3pt,halign=center,
+  fonttitle=\bfseries\small,coltitle=white,colbacktitle=grafbarva,
+  title={Graf\ifx&#1&\else: #1\fi}}
 \usepackage{titlesec}
 \usepackage[colorlinks=true,linkcolor=NavyBlue,urlcolor=NavyBlue]{hyperref}
 

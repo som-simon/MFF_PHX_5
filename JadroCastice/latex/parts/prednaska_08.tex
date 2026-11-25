@@ -59,6 +59,26 @@ Nerovnost vysvětluje malou šířku. Nejsnazší silný rozpad by byl takový, 
   $J/\psi$ má spin a paritu $J^{PC}=1^{--}$, stejně jako foton. Může tedy vzniknout přímo z~anihilace $e^+e^-$ přes virtuální foton, a naopak se s~nezanedbatelnou pravděpodobností rozpadá zpět na leptonový pár $e^+e^-$ nebo $\mu^+\mu^-$ (to využil Ting). Na Davídkových slajdech (kapitola o~kvarkovém modelu, měření $R=\sigma(e^+e^-\to\text{hadrony})/\sigma(e^+e^-\to\mu^+\mu^-)$) je vidět, že nad prahem produkce kvarku $c$ poměr $R$ vzroste -- přibyl další kvark, který lze v~anihilaci vytvořit.
 \end{vysvetleni}
 
+Pík je ve skutečnosti tak úzký, že jej žádný urychlovač nedokáže \uv{rozlišit}: energie částic ve svazcích $e^+e^-$ má rozptyl kolem $1\,\mathrm{MeV}$, tedy desetkrát víc než $\Gamma$. Naměřený pík má proto šířku danou svazkem, nikoli rezonancí; zachovává se ale jeho \emph{plocha}, a z~ní se $\Gamma$ určuje.
+\begin{grafmodelu}[$J/\psi$ v $e^+e^-\to$ hadrony: skutečný a naměřený tvar píku]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, ymode=log, xlabel={$\sqrt s - m_{J/\psi}$ [MeV]}, ylabel={$\sigma$ [nb]},
+  xmin=-4, xmax=4, ymin=8, ymax=3e5,
+  legend style={at={(0.5,-0.3)},anchor=north}, legend columns=2]
+  \addplot[blue,samples=201,domain=-0.6:0.6] {8.0e4*(0.093^2/4)/(x^2+0.093^2/4)+20};
+  \addlegendentry{Breit--Wigner, $\Gamma=93\,\mathrm{keV}$}
+  \addplot[blue,samples=40,domain=-4:-0.6,forget plot] {8.0e4*(0.093^2/4)/(x^2+0.093^2/4)+20};
+  \addplot[blue,samples=40,domain=0.6:4,forget plot] {8.0e4*(0.093^2/4)/(x^2+0.093^2/4)+20};
+  \addplot[red,dashed,samples=120,domain=-4:4] {4660*exp(-x^2/2)+20};
+  \addlegendentry{rozmazáno svazkem ($\sigma_E\approx1\,\mathrm{MeV}$)}
+  \addplot[gray,densely dotted,domain=-4:4,samples=2] {20};
+  \addlegendentry{kontinuum $q\bar q$ ($\approx20\,\mathrm{nb}$)}
+\end{axis}
+\end{tikzpicture}
+
+\small Vrchol Breitovy--Wignerovy křivky $\sigma_{\max}=\frac{12\pi}{m^2}\,\mathrm{BR}(ee)\,\mathrm{BR}(\text{had})\approx80\,\mu\mathrm{b}$ převyšuje kontinuum o~čtyři řády. Konvolucí s~rozptylem energie svazku (Gaussova křivka se stejnou plochou $\tfrac{\pi}{2}\Gamma\sigma_{\max}$) klesne vrchol asi na $5\,\mu\mathrm{b}$ a pík se rozšíří na několik MeV -- i tak je to nejvýraznější struktura v~celém spektru $e^+e^-$.
+\end{grafmodelu}
+
 \strana{P08-2}
 \subsection{Šest kvarků}
 
@@ -107,6 +127,32 @@ Kvarky nikdy nevidíme volné (\kw{uvěznění}, \emph{confinement}). Co se tedy
 \end{center}
 V~obrázku: $e^+e^-$ anihilují na virtuální foton, ten vytvoří pár $q\bar q$; zvlněné čáry mezi rozlétajícími se kvarky představují barevnou strunu, červené dvojčárky místa, kde se struna přetrhne a vznikne pár $\bar q' q'$, resp.\ $\bar q'' q''$. Zelené ovály ohraničují výsledné bezbarvé hadrony (zde tři mezony: $q\bar q'$, $q'\bar q''$, $q''\bar q$). V~detektoru pak místo kvarků pozorujeme úzké svazky hadronů letící zhruba ve směru původních kvarků -- \kw{jety}.
 
+Kvantitativně se potenciál mezi těžkým kvarkem a antikvarkem (např.\ v~$c\bar c$ nebo $b\bar b$) dobře popisuje tzv.\ \kw{Cornellským potenciálem} -- součtem coulombického členu z~výměny gluonu a lineárního členu struny,
+\begin{equation*}
+  V(r) = -\frac43\,\frac{\alpha_s\hbar c}{r} + \kappa r ,\qquad \kappa\approx0{,}9\,\mathrm{GeV/fm}.
+\end{equation*}
+\begin{grafmodelu}[Potenciál kvark--antikvark a přetržení struny]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, xlabel={$r$ [fm]}, ylabel={$V(r)$ [MeV]},
+  xmin=0, xmax=2, ymin=-800, ymax=1600, samples=150,
+  legend style={at={(0.5,-0.3)},anchor=north}, legend columns=2]
+  \addplot[blue,domain=0.05:1.25] {-4/3*0.3*197.3/x+900*x};
+  \addlegendentry{$-\frac43\alpha_s\hbar c/r+\kappa r$ ($\alpha_s=0{,}3$)}
+  \addplot[blue,densely dotted,domain=1.25:2,samples=20] {-4/3*0.3*197.3/x+900*x};
+  \addlegendentry{struna bez přetržení}
+  \addplot[red,thick,domain=1.25:2,samples=2] {-4/3*0.3*197.3/1.25+900*1.25};
+  \addlegendentry{po vzniku páru $q'\bar q'$ (dva mezony)}
+  \addplot[gray,dashed,domain=0.05:2] {-4/3*0.3*197.3/x};
+  \addlegendentry{jen coulombický člen}
+  \draw[densely dotted] (axis cs:1.25,-800) -- (axis cs:1.25,1061);
+  \node[font=\scriptsize,anchor=north west,align=left] at (axis cs:1.27,950)
+    {přetržení\\ $r\approx1{,}2\,\mathrm{fm}$};
+\end{axis}
+\end{tikzpicture}
+
+\small Na malých vzdálenostech převládá coulombický člen (podobný atomu), na velkých lineárně rostoucí energie struny -- síla $\kappa\approx0{,}9\,\mathrm{GeV/fm}\approx1{,}4\cdot10^5\,\mathrm{N}$ odpovídá tíze asi 14 tun. Kvarky by od sebe nikdy nebylo možné oddělit; jakmile energie struny přesáhne zhruba $1\,\mathrm{GeV}$, vyplatí se vytvořit pár $q'\bar q'$ a potenciál se \uv{zploští} (červeně) -- místo volných kvarků dostaneme dva hadrony.
+\end{grafmodelu}
+
 \subsection{Leptony}
 
 Druhou skupinou základních fermionů (spin $\tfrac12$) jsou \kw{leptony} -- částice, které necítí silnou interakci. Také je jich šest a také tvoří tři generace:
@@ -138,6 +184,27 @@ Známe tedy \uv{stavební kameny} hmoty. Jak spolu interagují? V~kvantové teor
 \begin{vysvetleni}[Proč výměna částice znamená sílu]
   Virtuální boson s~hmotností $M$ si podle relace neurčitosti může \uv{vypůjčit} energii $Mc^2$ na dobu $\Delta t\sim\hbar/(Mc^2)$, a uletí tak nejvýše vzdálenost $R\sim c\Delta t = \hbar/(Mc)$. Odtud dosah interakce: nehmotný foton $\Rightarrow$ nekonečný dosah ($1/r$ potenciál), pion $m_\pi\approx140\,\mathrm{MeV}$ $\Rightarrow$ $R\approx1{,}4\,\mathrm{fm}$ (jaderné síly), $W$, $Z$ s~$m\approx80$--$90\,\mathrm{GeV}$ $\Rightarrow$ $R\approx 2\cdot10^{-3}\,\mathrm{fm}$ (slabá interakce je \uv{bodová}). Tuto úvahu (Yukawa) jsme potkali už u jaderných sil.
 \end{vysvetleni}
+
+\begin{grafmodelu}[Dosah interakce $R=\hbar/(Mc)$ v závislosti na hmotnosti nositele]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, xmode=log, ymode=log, xlabel={$Mc^2$ [MeV]}, ylabel={$R$ [fm]},
+  xmin=10, xmax=3e5, ymin=5e-4, ymax=30, domain=10:3e5, samples=2]
+  \addplot[blue] {197.327/x};
+  \draw[gray,densely dotted] (axis cs:10,0.84) -- (axis cs:3e5,0.84)
+    node[pos=0.97,above,font=\scriptsize,anchor=south east] {poloměr protonu $0{,}84\,\mathrm{fm}$};
+  \addplot[only marks,mark=*,red,mark size=1.8pt] coordinates
+    {(139.6,1.414) (775,0.2546) (80379,0.002455) (91188,0.002164)};
+  \node[font=\scriptsize,anchor=south west] at (axis cs:139.6,1.414) {$\pi$: $1{,}4\,\mathrm{fm}$};
+  \node[font=\scriptsize,anchor=south west] at (axis cs:775,0.2546) {$\rho$: $0{,}25\,\mathrm{fm}$};
+  \node[font=\scriptsize,anchor=south east] at (axis cs:70000,0.0026) {$W$};
+  \node[font=\scriptsize,anchor=north west] at (axis cs:95000,0.0021) {$Z$};
+  \node[font=\scriptsize,anchor=west,align=left] at (axis cs:14,0.003)
+    {foton: $M=0\Rightarrow R=\infty$\\ (potenciál $1/r$)};
+\end{axis}
+\end{tikzpicture}
+
+\small Přímka $R=\hbar c/(Mc^2)=197{,}3\,\mathrm{MeV\,fm}/Mc^2$ v~logaritmických osách. Výměna pionu dává dosah srovnatelný s~velikostí nukleonu (jaderné síly), výměna $W$, $Z$ dosah o~tři řády menší -- slabá interakce je proto za nízkých energií prakticky kontaktní (Fermiho bodová interakce). Potenciál výměny má tvar $V(r)\propto e^{-r/R}/r$.
+\end{grafmodelu}
 
 \subsection{Elektromagnetická interakce}
 
@@ -241,6 +308,26 @@ Pion je však sám složený (ze dvojice $u\bar d$), takže tento obraz je jen e
 \end{tikzpicture}
 \end{center}
 Samointerakce gluonů je zodpovědná za to, že vazbová konstanta silné interakce $\alpha_s$ roste se vzdáleností (uvěznění kvarků, struna z~odstavce o~hadronizaci) a naopak klesá při velkých přenosech hybnosti (\kw{asymptotická volnost}).
+
+\begin{grafmodelu}[Běžící vazbové konstanty $\alpha_s(Q)$ a $\alpha(Q)$]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, xmode=log, ymode=log, xlabel={přenos hybnosti $Q$ [GeV]},
+  ylabel={vazbová konstanta}, xmin=1.5, xmax=2000, ymin=0.005, ymax=0.6,
+  domain=1.5:2000, samples=60, legend pos=north east,
+  ytick={0.005,0.01,0.02,0.05,0.1,0.2,0.5}, yticklabels={0{,}005,0{,}01,0{,}02,0{,}05,0{,}1,0{,}2,0{,}5}]
+  \addplot[red] {1/(1/0.118+23/(6*pi)*ln(x/91.19))};
+  \addlegendentry{$\alpha_s$ (QCD) -- klesá}
+  \addplot[blue] {1/(128-2*20/(9*pi)*ln(x/91.19))};
+  \addlegendentry{$\alpha$ (QED) -- roste}
+  \addplot[only marks,mark=*,mark size=1.6pt,red] coordinates {(91.19,0.118)};
+  \node[font=\scriptsize,anchor=north east] at (axis cs:91.19,0.112) {$\alpha_s(m_Z)=0{,}118$};
+  \node[font=\scriptsize,anchor=south west,blue] at (axis cs:2,0.0076) {$\approx\frac1{133}$};
+  \node[font=\scriptsize,anchor=south east,blue] at (axis cs:1800,0.0081) {$\approx\frac1{124}$};
+\end{axis}
+\end{tikzpicture}
+
+\small Vývoj v~nejnižším řádu, $1/\alpha_s(Q)=1/\alpha_s(m_Z)+\frac{33-2n_f}{6\pi}\ln\frac{Q}{m_Z}$ ($n_f=5$). Gluonové smyčky (samointerakce) způsobují, že $\alpha_s$ s~rostoucím $Q$ (tj.\ na menších vzdálenostech) \emph{klesá}; u~QED stíní vakuové páry náboj, takže $\alpha$ naopak pomalu roste (od $1/137$ při $Q\to0$ ke $1/128$ při $m_Z$). Pod $Q\sim1\,\mathrm{GeV}$ je $\alpha_s\sim1$ a poruchový popis selhává -- oblast uvěznění.
+\end{grafmodelu}
 
 \paragraph{Výměna pionu na úrovni kvarků.}
 Diagram $p+n\to n+p$ s~výměnou $\pi^+$ můžeme nyní \uv{rozložit} na kvarky. Proton je $uud$, neutron $udd$. Barvy čar v~obrázku odpovídají barvám (barevnému náboji) kvarků; vinuté čáry jsou gluony, které barvu přenášejí:
@@ -362,6 +449,37 @@ Jádro ${}^{60}\mathrm{Co}$ má spin a paritu $5^+$ a rozpadá se na excitovaný
 Vzorek se ochladí na teplotu kolem $0{,}01\,\mathrm{K}$ a vloží do silného magnetického pole, takže spiny jader se uspořádají (polarizují) v~jednom směru. Pak se měří, zda elektrony letí přednostně ve směru spinu jader, nebo proti němu.
 
 Klíčová úvaha je následující. Spin (moment hybnosti) je \emph{axiální} vektor -- při prostorové inverzi se nemění, zatímco hybnost (polární vektor) změní znaménko. Pokud by se parita zachovávala, musel by být zrcadlový obraz (elektrony letí opačně vůči spinu) stejně pravděpodobný jako originál, tedy elektrony by musely letět ve směru spinu i proti němu stejně často. Wu naměřila, že \pozor{elektrony letí přednostně proti směru spinu jader} -- parita se ve slabé interakci nezachovává, a to maximálně.
+
+Úhlové rozdělení elektronů vzhledem ke spinu jádra $\vec J$ má tvar
+\begin{equation*}
+  W(\theta) \propto 1 + A\,P\,\frac{v}{c}\cos\theta ,
+\end{equation*}
+kde $\theta$ je úhel mezi hybností elektronu a $\vec J$, $P$ je stupeň polarizace jader a $A$ koeficient asymetrie; pro ${}^{60}\mathrm{Co}$ (čistý Gamowův--Tellerův přechod $5^+\to4^+$) teorie dává $A=-1$. Člen $\cos\theta\propto\vec J\cdot\vec p_e$ je součin axiálního a polárního vektoru -- při zrcadlení mění znaménko, takže při zachování parity by musel být nulový.
+\begin{grafmodelu}[Úhlové rozdělení elektronů z polarizovaného ${}^{60}\mathrm{Co}$]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, width=0.5\linewidth, xlabel={$\theta$ [$^\circ$]}, ylabel={$W(\theta)$},
+  xmin=0, xmax=180, ymin=0, ymax=2.1, xtick={0,45,90,135,180}, domain=0:180, samples=90,
+  legend style={at={(0.02,0.98)},anchor=north west}]
+  \addplot[gray,dashed] {1};
+  \addlegendentry{parita zachována}
+  \addplot[blue] {1-0.4*cos(x)};
+  \addlegendentry{$AP\frac vc=-0{,}4$ (Wu)}
+  \addplot[red] {1-0.9*cos(x)};
+  \addlegendentry{$AP\frac vc=-0{,}9$}
+\end{axis}
+\begin{scope}[xshift=8.6cm,yshift=2.0cm]
+\begin{polaraxis}[width=4.8cm, at={(0,0)}, anchor=center, xtick={0,90,180,270},
+  xticklabels={,$\vec J$,,}, ytick=\empty, ymax=1.9, thick, samples=120, domain=0:360]
+  \addplot[gray,dashed] {1};
+  \addplot[blue] {1-0.4*cos(x-90)};
+  \addplot[red] {1-0.9*cos(x-90)};
+\end{polaraxis}
+\draw[->,>=Stealth,very thick,ForestGreen] (0,0) -- (0,1.0) node[right,font=\scriptsize] {spin};
+\end{scope}
+\end{tikzpicture}
+
+\small Vlevo $W(\theta)$, vpravo totéž jako polární diagram kolem vzorku (spin jader míří nahoru, vzdálenost křivky od středu je četnost elektronů v~daném směru). Při zachování parity by rozdělení bylo kulové (šedá kružnice); ve skutečnosti je rozdělení protažené dolů, proti spinu. Wuová naměřila efektivní asymetrii kolem $0{,}4$ (omezenou neúplnou polarizací jader a $v/c<1$); po korekcích odpovídá $A=-1$.
+\end{grafmodelu}
 
 \strana{P08-7}
 Výsledek se dá pochopit pomocí zachování momentu hybnosti a \kw{helicity} (průmětu spinu do směru pohybu):
@@ -558,6 +676,27 @@ Rozpad na dva piony má k~dispozici mnohem více energie (fázového prostoru) n
 \end{equation}
 (Přesněji $c\tau_S=2{,}68\,\mathrm{cm}$, $c\tau_L=15{,}3\,\mathrm{m}$, tj.\ $\tau_S\approx 0{,}9\cdot10^{-10}\,\mathrm{s}$ a $\tau_L\approx5\cdot10^{-8}\,\mathrm{s}$.) V~praxi to znamená, že ve svazku kaonů se po několika desítkách centimetrů všechny $K_S$ rozpadnou a zbude čistý svazek $K_L$.
 
+Spojením oscilace (rozdíl hmotností $\Delta m$) a rozpadu (šířky $\Gamma_S$, $\Gamma_L$) dostaneme pro kaon vzniklý v~čase $t=0$ jako čistý $K^0$ pravděpodobnosti
+\begin{equation*}
+  P_{K^0\to K^0/\bar K^0}(t)=\tfrac14\Big[e^{-\Gamma_S t}+e^{-\Gamma_L t}\pm2\,e^{-(\Gamma_S+\Gamma_L)t/2}\cos(\Delta m\,t)\Big]
+\end{equation*}
+(v~jednotkách $\hbar=c=1$). Naměřené hodnoty: $\tau_S=0{,}895\cdot10^{-10}\,\mathrm{s}$, $\tau_L/\tau_S\approx570$, $\Delta m\,\tau_S\approx0{,}47$.
+\begin{grafmodelu}[Oscilace $K^0\leftrightarrow\bar K^0$]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, xlabel={$t/\tau_S$}, ylabel={pravděpodobnost},
+  xmin=0, xmax=20, ymin=0, ymax=1.05, domain=0:20, samples=160, legend pos=north east]
+  \addplot[blue] {0.25*(exp(-x)+exp(-x/570)+2*exp(-x*(1+1/570)/2)*cos(deg(0.474*x)))};
+  \addlegendentry{$K^0$}
+  \addplot[red] {0.25*(exp(-x)+exp(-x/570)-2*exp(-x*(1+1/570)/2)*cos(deg(0.474*x)))};
+  \addlegendentry{$\bar K^0$}
+  \addplot[gray,dashed] {0.25*exp(-x/570)};
+  \addlegendentry{$\tfrac14e^{-\Gamma_L t}$ (zbylý $K_L$)}
+\end{axis}
+\end{tikzpicture}
+
+\small Na začátku je svazek čistý $K^0$ (podivnost $+1$); během několika $\tau_S$ se objeví složka $\bar K^0$ (prokazatelná např.\ tím, že $\bar K^0$ na terči vytváří hyperony $\Lambda$). Oscilace jsou silně tlumené, protože $K_S$ se rozpadne dřív, než proběhne celá perioda $2\pi/\Delta m\approx13\,\tau_S$. Po rozpadu $K_S$ zbude $K_L$, který obsahuje $K^0$ i $\bar K^0$ každý s~pravděpodobností $\tfrac12$ -- obě křivky se blíží k~$\tfrac14$ (zbylá pravděpodobnost připadá na již rozpadlé kaony).
+\end{grafmodelu}
+
 \paragraph{Nezachování CP.}
 V~roce 1964 Cronin a Fitch (Nobelova cena 1980) pozorovali v~takovém čistém svazku $K_L$ malý počet rozpadů
 \begin{equation}
@@ -568,6 +707,26 @@ V~roce 1964 Cronin a Fitch (Nobelova cena 1980) pozorovali v~takovém čistém s
   \vzorec{|K^0_L\rangle = \tfrac{1}{\sqrt2}\Big(|K^0\rangle - |\bar K^0\rangle + \varepsilon\big(|K^0\rangle + |\bar K^0\rangle\big)\Big)},
 \end{equation}
 kde $|\varepsilon|\approx2{,}2\cdot10^{-3}$ (stav je normalizován jen přibližně, přesně s~faktorem $1/\sqrt{2(1+|\varepsilon|^2)}$). Složka úměrná $\varepsilon$ je právě $K_S$-like stav, který se rozpadá na dva piony.
+
+Nejnázornější je časový průběh počtu rozpadů $K\to\pi^+\pi^-$ ve svazku, který vznikl jako čistý $K^0$. Amplitudy rozpadu přes $K_S$ a přes příměs v~$K_L$ (poměr amplitud $\eta_{+-}$, $|\eta_{+-}|\approx2{,}23\cdot10^{-3}$, fáze $\varphi\approx43{,}5^\circ$) spolu interferují:
+\begin{equation*}
+  \frac{\dd N_{\pi\pi}}{\dd t}\propto e^{-\Gamma_S t}+|\eta_{+-}|^2e^{-\Gamma_L t}+2|\eta_{+-}|\,e^{-(\Gamma_S+\Gamma_L)t/2}\cos(\Delta m\,t-\varphi).
+\end{equation*}
+\begin{grafmodelu}[Rozpady $K\to\pi\pi$ v čase: projev narušení CP]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, ymode=log, xlabel={$t/\tau_S$}, ylabel={$\dd N_{\pi\pi}/\dd t$ (rel.)},
+  xmin=0, xmax=25, ymin=1e-7, ymax=2, domain=0:25, samples=200, legend pos=north east]
+  \addplot[gray,dashed] {exp(-x)};
+  \addlegendentry{bez narušení CP (jen $K_S$)}
+  \addplot[blue] {exp(-x)+4.97e-6*exp(-x/570)+2*2.23e-3*exp(-x*(1+1/570)/2)*cos(deg(0.474*x)-43.5)};
+  \addlegendentry{s~$|\eta_{+-}|=2{,}2\cdot10^{-3}$}
+  \addplot[red,densely dotted] {4.97e-6*exp(-x/570)};
+  \addlegendentry{$|\eta_{+-}|^2e^{-\Gamma_L t}$ ($K_L\rightarrow\pi\pi$)}
+\end{axis}
+\end{tikzpicture}
+
+\small V~prvních $\sim8\,\tau_S$ dominují rozpady $K_S$ (exponenciála, v~logaritmické škále přímka). Kdyby se $CP$ zachovávalo, počet rozpadů na $\pi\pi$ by klesal dál; ve skutečnosti se ustálí na úrovni $|\eta_{+-}|^2\approx5\cdot10^{-6}$ -- to jsou rozpady $K_L\to\pi\pi$ (Cronin, Fitch). V~přechodové oblasti kolem $10$--$15\,\tau_S$ je vidět interferenční \uv{vlnka}, z~níž se měří fáze $\varphi$ i $\Delta m$.
+\end{grafmodelu}
 
 \begin{vysvetleni}[Proč je narušení CP důležité]
   Narušení $CP$ znamená, že se hmota a antihmota chovají (nepatrně) odlišně. To je jedna ze tří Sacharovových podmínek pro vznik převahy hmoty nad antihmotou ve vesmíru. Ve Standardním modelu narušení $CP$ pochází z~komplexní fáze v~matici míchání kvarků (CKM), a proto vyžaduje alespoň tři generace kvarků -- to byla motivace Kobayashiho a Maskawy k~předpovědi třetí generace ještě před objevem $b$ a $t$. Kromě kaonů se oscilace a narušení $CP$ pozorují také u mezonů $D^0$ a $B^0$ (viz Davídkovy slajdy, \uv{Neutrální kaony}). Zbývající pozorované narušení je ale pro vysvětlení baryonové asymetrie vesmíru příliš malé -- původ CP narušení zůstává otevřenou otázkou.
@@ -612,3 +771,21 @@ Ještě nám ale něco chybí. Teorie, v~níž interakce plynou z~kalibrační (
 \end{tikzpicture}
 \end{center}
 Stav s~$\varphi=0$ (černá tečka na vrcholu) je symetrický, ale nestabilní -- je to lokální maximum. Minimum energie, tedy vakuum, leží v~nenulové hodnotě pole $|\varphi| = v$ (\kw{vakuová střední hodnota}, $v\approx246\,\mathrm{GeV}$). Vakuum tak samo nemá symetrii, kterou má rovnice (\kw{spontánní narušení symetrie}). Interakcí s~tímto všudypřítomným nenulovým polem získávají hmotnost bosony $W$, $Z$ i fermiony (hmotnost je úměrná síle vazby na Higgsovo pole), zatímco foton a gluony zůstávají nehmotné. Kvantum fluktuací pole kolem minima je \kw{Higgsův boson} (spin 0, $m_H\approx125\,\mathrm{GeV}$), objevený na LHC v~roce 2012.
+
+Pole $\varphi$ je ve skutečnosti komplexní, takže potenciál, který závisí jen na $|\varphi|$, je rotačně symetrický v~rovině $(\operatorname{Re}\varphi,\operatorname{Im}\varphi)$ a minimum netvoří dva body, ale celou kružnici $|\varphi|=v$:
+\begin{grafmodelu}[Potenciál \uv{mexického klobouku} $V=-\mu^2|\varphi|^2+\lambda|\varphi|^4$]
+\begin{tikzpicture}
+\begin{axis}[width=0.56\linewidth, height=6.4cm, view={30}{58}, axis lines=none,
+  colormap/cool, samples=26, samples y=37, clip=false]
+  \addplot3[surf, z buffer=sort, faceted color=black!35, line width=0.2pt,
+    domain=0:1.42, y domain=0:360] ({x*cos(y)},{x*sin(y)},{x^4-2*x^2});
+  \addplot3[red,very thick,samples=73,samples y=0,domain=0:360] ({cos(x)},{sin(x)},{-1});
+  \addplot3[only marks,mark=*,mark size=2.2pt,black] coordinates {(0,0,0)};
+  \addplot3[only marks,mark=*,mark size=2.4pt,ForestGreen] coordinates {(1,0,-1)};
+  \node[font=\scriptsize,anchor=south] at (axis cs:0,0,0.12) {$\varphi=0$ (nestabilní)};
+  \node[font=\scriptsize,anchor=north,ForestGreen,fill=white,inner sep=1pt] at (axis cs:1.25,0,-1.1) {vakuum $|\varphi|=v$};
+\end{axis}
+\end{tikzpicture}
+
+\small Vypočteno pro $\mu^2=2$, $\lambda=1$ (bezrozměrně, $v=1$). Červená kružnice jsou všechna rovnocenná minima; příroda \uv{vybere} jedno z~nich (zelený bod) -- tím je symetrie spontánně narušena. Kmity \emph{napříč} žlábkem (v~radiálním směru, kde je potenciál zakřivený) odpovídají hmotnému Higgsovu bosonu, pohyb \emph{podél} žlábku nic nestojí (Goldstoneův mód; ve Standardním modelu jej \uv{spolknou} bosony $W$, $Z$ jako svou třetí, podélnou polarizaci).
+\end{grafmodelu}

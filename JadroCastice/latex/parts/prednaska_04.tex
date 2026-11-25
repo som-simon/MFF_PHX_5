@@ -48,6 +48,57 @@ tato symetrie vyřadí lichá \(J\). Charakteristickým znakem rotačního pásu
 (na rozdíl od vibračních): poměr energií \(E(4^+)/E(2^+) = \frac{4\cdot5}{2\cdot3} = 3{,}33\), zatímco pro
 harmonické vibrace by byl \(2\). Z naměřené energie \(E(2^+)\) navíc přímo určíme moment setrvačnosti \(I\),
 a tedy i míru deformace jádra (viz Davídkovy slajdy „Vibrační a rotační pásy“).
+Srovnání obou modelů s naměřeným rotačním pásem \({}^{238}\mathrm{U}\) ukazuje následující graf.
+
+\begin{grafmodelu}[rotační vs.\ vibrační pás]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, xlabel={\(J\)}, ylabel={\(E(J)/E(2^+)\)},
+    xmin=0, xmax=10.8, ymin=0, ymax=19.5, xtick={0,2,...,10},
+    legend pos=north west]
+  \addplot[thick,blue,domain=0:10.5] {x*(x+1)/6};
+  \addlegendentry{rotor \(J(J+1)/6\)}
+  \addplot[thick,orange!85!black,dashed,domain=0:10.5] {x/2};
+  \addlegendentry{harm.\ vibrátor \(J/2\)}
+  \addplot[only marks,mark=*,mark size=1.8pt,red] coordinates
+    {(0,0) (2,1) (4,3.304) (6,6.839) (8,11.54) (10,17.27)};
+  \addlegendentry{\({}^{238}\mathrm{U}\) (měření)}
+\end{axis}
+\end{tikzpicture}
+
+Energie hladin pásu \(0^+,2^+,4^+,\dots\) normované na \(E(2^+)\) (u \({}^{238}\mathrm{U}\) je \(E(2^+)=44{,}9\,\mathrm{keV}\)).
+Měřené body leží téměř přesně na parabole \(J(J+1)\); mírný pokles při vysokém \(J\) odpovídá „odstředivému protažení“
+(rostoucímu \(I\)). Vibrační pás by byl ekvidistantní.
+\end{grafmodelu}
+
+Poměr \(R_{4/2}=E(4^+)/E(2^+)\) je proto jednoduchý \uv{teploměr} kolektivity sudo-sudého jádra:
+\(R_{4/2}=2\) pro harmonický vibrátor, \(R_{4/2}=\tfrac{4\cdot5}{2\cdot3}=\tfrac{10}{3}\approx3{,}33\) pro tuhý rotor,
+a kolem \(R_{4/2}\lesssim2\) u jader s uzavřenými slupkami, kde nízké stavy nejsou kolektivní.
+Vyneseme-li ho do mapy nuklidů, uvidíme, kde jsou jádra deformovaná.
+
+\begin{grafmodelu}[kolektivní model v mapě nuklidů: \(R_{4/2}=E(4^+_1)/E(2^+_1)\)]
+\begin{tikzpicture}
+\begin{axis}[jcmapa,colormap name=jcvir,colorbar,
+    colorbar style={ylabel={\(R_{4/2}\)},font=\scriptsize,width=0.25cm,
+      ytick={2,2.5,3,3.33},yticklabels={2,2{,}5,3,3{,}33}},
+    point meta min=1.8,point meta max=3.34]
+  \addplot[only marks,mark=square*,mark size=0.55pt,black!12] table[x=N,y=Z]{\jcdata nuklidy.dat};
+  \addplot[scatter,only marks,mark=square*,scatter src=explicit]
+    table[x=N,y=Z,meta=R42]{\jcdata r42.dat};
+  \jcmagicka
+  \node[font=\scriptsize,align=center] at (axis cs:112,52) {vzácné\\zeminy};
+  \node[font=\scriptsize,align=center] at (axis cs:128,104) {aktinidy};
+  \draw[->,black!70] (axis cs:120,99) -- (axis cs:140,93);
+  \draw[->,black!70] (axis cs:108,57) -- (axis cs:98,64);
+\end{axis}
+\end{tikzpicture}
+
+Škála: \(R_{4/2}=2\) harmonický vibrátor, \(3{,}33\) tuhý rotor. \(R_{4/2}\) pro \(612\) sudo-sudých jader s naměřenými stavy \(2^+_1\) a \(4^+_1\) (šedě ostatní známá jádra).
+Žluté (rotační, \(R_{4/2}\approx3{,}3\)) jsou celé oblasti uprostřed mezi magickými čísly -- vzácné zeminy
+(\(N\approx90\)--\(115\)) a aktinidy (\(N\gtrsim140\), např.\ \({}^{238}\)U výše): tam je mnoho valenčních
+protonů i neutronů a vyplatí se jádru deformovat se (viz kolektivní stavy v P03). Fialová (\(R_{4/2}\le2\))
+jsou jádra na magických číslech a v jejich okolí -- sférická, s vibračními nebo jednočásticovými
+excitacemi. Přechod mezi oblastmi bývá ostrý (např.\ u \(N=88\to90\)). Data: ENSDF (IAEA LiveChart).
+\end{grafmodelu}
 
 \subsection{Jaderné síly -- popis}
 
@@ -111,6 +162,27 @@ Výměna hmotné částice vede na \kw{Yukawův potenciál} (v přirozených jed
 Oproti Coulombovu potenciálu je zde navíc exponenciální tlumení: pro \(r \ll r_0\) se potenciál chová jako \(1/r\),
 pro \(r \gg r_0\) rychle vymizí. Znaménko minus vyjadřuje přitažlivost.
 
+\begin{grafmodelu}[Yukawův vs.\ Coulombův potenciál]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, xlabel={\(r\) [fm]}, ylabel={\(|V(r)|\) [lib.\ jedn.\ \(g^2/\mathrm{fm}\)]},
+    width=0.5\linewidth, ymode=log, xmin=0, xmax=8, ymin=1e-4, ymax=12, legend pos=outer north east]
+  \addplot[thick,gray,dashed,domain=0.1:8] {1/x};
+  \addlegendentry{Coulomb \(1/r\) (\(m=0\))}
+  \addplot[thick,blue,domain=0.1:8] {exp(-x/1.41)/x};
+  \addlegendentry{Yukawa, \(r_0=1{,}41\,\mathrm{fm}\) (pion)}
+  \addplot[thick,red,dotted,domain=0.1:8] {exp(-x/0.256)/x};
+  \addlegendentry{Yukawa, \(r_0=0{,}26\,\mathrm{fm}\) (\(m=770\,\mathrm{MeV}\))}
+  \draw[densely dotted] (axis cs:1.41,1e-4) -- (axis cs:1.41,0.17);
+  \node[font=\scriptsize,anchor=south west] at (axis cs:1.41,1.2e-4) {\(r_0\)};
+\end{axis}
+\end{tikzpicture}
+
+Absolutní hodnota potenciálu \(\frac1r e^{-r/r_0}\) v logaritmické škále. Pro \(r\ll r_0\) splývá s Coulombovým,
+pro \(r\gtrsim r_0\) klesá exponenciálně: při \(r=5\,\mathrm{fm}\) je výměna pionu potlačena faktorem \(e^{-3{,}5}\approx 0{,}03\).
+Těžší vyměňovaná částice (např.\ mezony \(\rho,\omega\) s \(m\approx 770\)--\(780\,\mathrm{MeV}\)) dává dosah jen
+\(\approx0{,}25\,\mathrm{fm}\); takové výměny se uplatní až na nejkratších vzdálenostech.
+\end{grafmodelu}
+
 \textbf{Proč?} Odkud se tento tvar bere? Potenciál je Fourierovou transformací \kw{propagátoru} vyměňované částice:
 \[
   V(r) = \frac{-1}{(2\pi)^3}\int e^{i\vec{k}\cdot\vec{r}}\;
@@ -173,6 +245,28 @@ a na povrchu plynule klesá k nule (Fermiho rozdělení z experimentů s rozptyl
 Woodsův--Saxonův potenciál je tedy „zaoblená“ pravoúhlá jáma: uvnitř má konstantní hodnotu \(-V_0\), v okolí
 \(r=R\) na škále \(a\) přechází k nule. Spolu se spin-orbitální interakcí reprodukuje všechna magická čísla.
 
+\begin{grafmodelu}[Woodsův--Saxonův potenciál]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, xlabel={\(r\) [fm]}, ylabel={\(V(r)\) [MeV]},
+    width=0.5\linewidth, xmin=0, xmax=12, ymin=-55, ymax=8, legend pos=outer north east]
+  \addplot[thick,green!50!black,domain=0:12] {-50/(1+exp((x-3.02)/0.5))};
+  \addlegendentry{W--S, \(A=16\)}
+  \addplot[thick,orange!85!black,domain=0:12] {-50/(1+exp((x-4.10)/0.5))};
+  \addlegendentry{W--S, \(A=40\)}
+  \addplot[thick,blue,domain=0:12] {-50/(1+exp((x-7.11)/0.5))};
+  \addlegendentry{W--S, \(A=208\)}
+  \addplot[thin,black,dashed] coordinates {(0,-50) (7.11,-50) (7.11,0) (12,0)};
+  \addlegendentry{pravoúhlá jáma, \(A=208\)}
+  \addplot[thick,red,dotted,domain=0:9.9] {-50+0.579*x^2};
+  \addlegendentry{osc.\ \(\hbar\omega=41A^{-1/3}\), \(A=208\)}
+\end{axis}
+\end{tikzpicture}
+
+\(V_0=50\,\mathrm{MeV}\), \(a=0{,}5\,\mathrm{fm}\), \(R=1{,}2A^{1/3}\,\mathrm{fm}\). S rostoucím \(A\) se jáma rozšiřuje, ale
+hloubka i tloušťka povrchu (pokles z \(90\,\%\) na \(10\,\%\) hloubky na délce \(4{,}4\,a\approx 2{,}2\,\mathrm{fm}\)) zůstávají stejné.
+Oscilátor má rozumný tvar uvnitř, ale vně jádra roste nade všechny meze -- nemá spojité spektrum.
+\end{grafmodelu}
+
 \subsection{Radioaktivita}
 
 Teď přejdeme od statických vlastností jader k jejich \emph{přeměnám}. Nestabilní jádro se rozpadá náhodně; nelze
@@ -202,6 +296,61 @@ Z tohoto zákona odvodíme tři užitečné charakteristiky:
   \]
   jednotkou je \kw{becquerel} \(1\,\mathrm{Bq} = 1\,\text{rozpad/s}\) (starší jednotka \(1\,\mathrm{Ci}=3{,}7\cdot10^{10}\,\mathrm{Bq}\)).
 \end{itemize}
+
+\begin{grafmodelu}[zákon radioaktivního rozpadu]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, width=0.47\linewidth, xlabel={\(t/T_{1/2}\)}, ylabel={\(N(t)/N(0) = A(t)/A(0)\)},
+    xmin=0, xmax=5, ymin=0, ymax=1.05, xtick={0,1,...,5}, ytick={0,0.125,0.25,0.5,1},
+    yticklabels={0,\(\frac18\),\(\frac14\),\(\frac12\),1}]
+  \addplot[thick,blue,domain=0:5] {2^(-x)};
+  \addplot[densely dotted] coordinates {(1,0) (1,0.5) (0,0.5)};
+  \addplot[densely dotted] coordinates {(2,0) (2,0.25) (0,0.25)};
+  \addplot[densely dotted] coordinates {(3,0) (3,0.125) (0,0.125)};
+  \addplot[red,only marks,mark=*,mark size=1.5pt] coordinates {(1.4427,0.3679)};
+  \node[red,font=\scriptsize,anchor=south west] at (axis cs:1.47,0.37) {\(t=\tau\): \(1/e\)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[jcgraf, width=0.47\linewidth, xlabel={\(t\) [dny]}, ylabel={\(A(t)\) [MBq]},
+    ymode=log, xmin=0, xmax=60, ymin=0.005, ymax=150, legend pos=north east]
+  \addplot[thick,blue,domain=0:60] {100*2^(-x/8.02)};
+  \addlegendentry{\({}^{131}\mathrm{I}\), \(T_{1/2}=8{,}0\,\mathrm{d}\)}
+  \addplot[thick,red,dashed,domain=0:60] {100*2^(-x/2.75)};
+  \addlegendentry{\({}^{99}\mathrm{Mo}\), \(T_{1/2}=2{,}75\,\mathrm{d}\)}
+\end{axis}
+\end{tikzpicture}
+
+Vlevo univerzální rozpadová křivka: po každém poločasu zbude polovina, po \(\tau=T_{1/2}/\ln2\) zbude \(1/e\).
+Vpravo aktivita dvou zdrojů o počáteční aktivitě \(100\,\mathrm{MBq}\) v semilogaritmické škále -- přímky se sklonem \(-\lambda\);
+z této přímky se v praxi \(\lambda\) určuje.
+\end{grafmodelu}
+
+Jakým způsobem se jádro rozpadne, závisí hlavně na tom, na které straně údolí stability leží.
+Jádra s přebytkem neutronů (pod údolím) se rozpadají \(\beta^-\) (neutron \(\to\) proton), jádra
+s přebytkem protonů (nad údolím) \(\beta^+\) nebo záchytem elektronu. U těžkých jader se
+přidává \(\alpha\)-rozpad a spontánní štěpení, které uvolní coulombovskou energii. Na samých
+okrajích mapy, za hranicemi vazby, jádra prostě \uv{odkapávají} nukleony.
+
+\begin{grafmodelu}[mapa nuklidů podle hlavního rozpadového módu]
+\begin{tikzpicture}
+\begin{axis}[jcmapa,legend pos=north west,
+    scatter/classes={0={mark=square*,black},1={mark=square*,NavyBlue!70},2={mark=square*,Red!75},
+      3={mark=square*,Goldenrod},4={mark=square*,Orange},5={mark=square*,Violet},
+      6={mark=square*,OliveGreen},7={mark=square*,black!25}}]
+  \addplot[scatter,only marks,scatter src=explicit symbolic]
+    table[x=N,y=Z,meta=mode]{\jcdata nuklidy.dat};
+  \legend{stabilní,\(\beta^-\),\(\beta^+\)/EC,\(\alpha\),emise p,emise n,spont.\ štěpení,neurčeno}
+  \jcmagicka
+\end{axis}
+\end{tikzpicture}
+
+Hlavní (nejpravděpodobnější) rozpadový mód všech známých nuklidů. Údolí stability (černě) odděluje
+modrou oblast \(\beta^-\) od červené \(\beta^+\)/EC, přesně jak plyne z hmotnostních parabol níže.
+Nad \(Z\approx 83\) (a u neutronově deficitních jader od \(Z\approx 60\)) převládá \(\alpha\)-rozpad (žlutě),
+u nejtěžších jader spontánní štěpení (zeleně). Emise protonu (oranžově) se objevuje jen na protonové
+hranici vazby a emise neutronu (fialově) u nejlehčích neutronově bohatých jader -- tam, kde se kapkové
+hranice vazby z předchozí přednášky dotýkají známých jader. Data: NUBASE2020 (IAEA LiveChart).
+\end{grafmodelu}
 
 \begin{priklad}[odhad -- radioaktivita lidského těla (Davídkovy slajdy)]
 Dospělý člověk obsahuje asi \(200\,\mathrm{g}\) draslíku, z toho \(0{,}012\,\%\) je radioaktivní \({}^{40}\mathrm{K}\)
@@ -333,6 +482,67 @@ až Gamow (1928) právě tunelováním. Protože \(E_\alpha\) je pod odmocninou 
 poločas o mnoho řádů. Viz Davídkovy slajdy „Tunelový jev (1), (2)“.
 \end{vysvetleni}
 
+Jak velký je rozdíl mezi „pomalým“ a „rychlým“ \(\alpha\)-zářičem, je vidět na skutečné Coulombově bariéře:
+
+\begin{grafmodelu}[Coulombova bariéra pro \(\alpha\)-rozpad]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, width=0.8\linewidth, height=7cm, xlabel={\(r\) [fm]}, ylabel={\(V(r)\) [MeV]},
+    xmin=0, xmax=75, ymin=-40, ymax=34, legend pos=north east]
+  \addplot[thick,blue,domain=9.30:75] {259.2/x};
+  \addlegendentry{\({}^{238}\mathrm{U}\rightarrow{}^{234}\mathrm{Th}\): \(2\cdot90\cdot1{,}44/r\)}
+  \addplot[thick,red,dashed,domain=9.01:75] {236.2/x};
+  \addlegendentry{\({}^{212}\mathrm{Po}\rightarrow{}^{208}\mathrm{Pb}\): \(2\cdot82\cdot1{,}44/r\)}
+  \addplot[thick,blue] coordinates {(0,-35) (9.30,-35) (9.30,27.87)};
+  \addplot[thick,red,dashed] coordinates {(9.01,-35) (9.01,26.2)};
+  % energie
+  \addplot[blue,thick] coordinates {(0,4.27) (9.30,4.27)};
+  \addplot[blue,densely dotted] coordinates {(9.30,4.27) (60.7,4.27)};
+  \addplot[blue,thick,-{Stealth}] coordinates {(60.7,4.27) (74,4.27)};
+  \addplot[red,thick] coordinates {(0,8.95) (9.01,8.95)};
+  \addplot[red,densely dotted] coordinates {(9.01,8.95) (26.4,8.95)};
+  \addplot[red,thick,-{Stealth}] coordinates {(26.4,8.95) (36,8.95)};
+  \node[font=\scriptsize,blue,anchor=north] at (axis cs:35,4.0) {bariéra \(9{,}3\)--\(60{,}7\,\mathrm{fm}\), \(T_B\sim10^{-38}\)};
+  \node[font=\scriptsize,red,anchor=west] (pl) at (axis cs:40,16) {bariéra \(9{,}0\)--\(26{,}4\,\mathrm{fm}\), \(T_B\sim10^{-14}\)};
+  \draw[red,-{Stealth}] (pl.west) -- (axis cs:18,9.1);
+  \node[font=\scriptsize,anchor=center,align=center] at (axis cs:4.5,-27) {jaderná\\ jáma};
+  \node[font=\scriptsize,blue,anchor=east] at (axis cs:8.8,1.2) {\(4{,}27\)};
+  \node[font=\scriptsize,red,anchor=east] at (axis cs:8.8,11) {\(8{,}95\)};
+\end{axis}
+\end{tikzpicture}
+
+Coulombův potenciál mezi \(\alpha\) a dceřiným jádrem od poloměru \(R=1{,}2(A_Y^{1/3}+4^{1/3})\,\mathrm{fm}\) (vrchol
+\(\approx 27\,\mathrm{MeV}\)); hloubka jámy \(35\,\mathrm{MeV}\) je jen ilustrativní. Tečkovaně je klasicky zakázaná oblast
+\(a<r<b\), \(b=2Z_Ye^2/(4\pi\varepsilon_0E_\alpha)\). Numerický WKB integrál dává pro \({}^{238}\mathrm{U}\) \(T_B\approx 6\cdot10^{-39}\)
+a pro \({}^{212}\mathrm{Po}\) \(T_B\approx 9\cdot10^{-15}\) -- rozdíl 24 řádů, právě jako mezi poločasy \(4{,}5\cdot10^9\) let a \(0{,}3\,\mu\mathrm{s}\).
+\end{grafmodelu}
+
+\begin{grafmodelu}[Geigerovo--Nuttallovo pravidlo]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, width=0.8\linewidth, height=6cm,
+    xlabel={\(Z_Y/\sqrt{Q_\alpha/\mathrm{MeV}}\)}, ylabel={\(\log_{10}(T_{1/2}/\mathrm{s})\)},
+    xmin=26, xmax=45.5, ymin=-8, ymax=19.5, legend pos=north west]
+  \addplot[thick,gray,domain=26.5:45] {1.457*x-46.46};
+  \addlegendentry{lineární fit \(1{,}457\,x-46{,}5\)}
+  \addplot[only marks,mark=*,mark size=1.6pt,blue,
+    nodes near coords,point meta=explicit symbolic,
+    every node near coord/.style={font=\tiny,anchor=west,black}] coordinates {
+    (43.55,17.15)[\({}^{238}\)U] (40.83,12.89)[\({}^{234}\)U] (42.09,14.87)[\({}^{236}\)U]
+    (43.56,17.65)[] (40.29,12.38)[] (37.46,7.78)[\({}^{228}\)Th]
+    (38.97,10.70)[\({}^{226}\)Ra] (35.74,5.50)[] (35.53,5.52)[\({}^{222}\)Rn]
+    (33.19,1.75)[\({}^{220}\)Rn] (33.16,2.27)[] (31.20,-0.84)[\({}^{216}\)Po]
+    (29.30,-3.78)[\({}^{214}\)Po] (27.40,-6.52)[\({}^{212}\)Po]
+    (40.13,11.32)[] (38.90,9.44)[]};
+  \addlegendentry{sudo-sudé \(\alpha\)-zářiče}
+  \addplot[only marks,mark=square*,mark size=1.8pt,red] coordinates {(35.26,7.08)};
+  \addlegendentry{\({}^{210}\mathrm{Po}\) (\(N=126\))}
+\end{axis}
+\end{tikzpicture}
+
+Naměřené poločasy 17 sudo-sudých \(\alpha\)-zářičů (U, Th, Ra, Rn, Po, Pu) proti \(Z_Y/\sqrt{Q_\alpha}\): přes 24 řádů
+v \(T_{1/2}\) leží body s přesností \(\lesssim1\) řád na přímce, jak předpovídá Gamowův faktor \(e^{-\text{konst}\cdot Z/\sqrt{E}}\).
+Výrazně nad přímkou je \({}^{210}\mathrm{Po}\): \(\alpha\)-částice musí vzniknout z magického (pevněji vázaného) jádra s \(N=126\).
+\end{grafmodelu}
+
 \strana{P04-4}
 \subsubsection{Rozpad \texorpdfstring{\(\beta\)}{beta}}
 
@@ -382,6 +592,31 @@ elektron nemá pevnou energii, ale \emph{spojité spektrum} od nuly do maxima \(
 Právě spojité spektrum vedlo Pauliho (1930) k postulování neutrina -- při dvoučásticovém rozpadu by elektron měl ostrou energii.
 Nenulová hodnota spektra u \(E\to0\) pro \(\beta^-\) je důsledkem coulombovského přitahování elektronu ke kladnému jádru
 (u \(\beta^+\) je naopak spektrum u nízkých energií potlačeno).
+Tvar spektra pro povolené přechody je \(\frac{\dd N}{\dd T}\propto p\,E\,(Q-T)^2\,F(Z,E)\), kde \(p,E\) jsou hybnost a celková energie
+elektronu, \((Q-T)^2\) pochází z fázového prostoru neutrina a \(F\) je \kw{Fermiho funkce} popisující coulombovské působení jádra.
+
+\begin{grafmodelu}[spektrum \(\beta\) -- \({}^{64}\mathrm{Cu}\)]
+\begin{tikzpicture}[declare function={
+    pp(\t)=sqrt((\t+0.511)^2-0.261121);
+    ee(\t)=\t+0.511;
+    fm(\t)=2*pi*(30/137.036)*ee(\t)/pp(\t)/(1-exp(-2*pi*(30/137.036)*ee(\t)/pp(\t)));
+    fp(\t)=2*pi*(28/137.036)*ee(\t)/pp(\t)/(exp(2*pi*(28/137.036)*ee(\t)/pp(\t))-1);}]
+\begin{axis}[jcgraf, xlabel={kinetická energie \(T\) [MeV]}, ylabel={\(\dd N/\dd T\) [\(\mathrm{MeV}^{-1}\) na rozpad]},
+    xmin=0, xmax=0.7, ymin=0, ymax=1.35, legend pos=north east, scaled x ticks=false,
+    xticklabel style={/pgf/number format/fixed}]
+  \addplot[thick,blue,domain=0.001:0.579] {8.637*pp(x)*ee(x)*(0.579-x)^2*fm(x)};
+  \addlegendentry{\(\beta^-\) (\(Q=0{,}579\,\mathrm{MeV}\), \(38{,}5\,\%\))}
+  \addplot[thick,red,domain=0.001:0.653] {18.51*pp(x)*ee(x)*(0.653-x)^2*fp(x)};
+  \addlegendentry{\(\beta^+\) (\(Q=0{,}653\,\mathrm{MeV}\), \(17{,}5\,\%\))}
+  \addplot[thin,gray,dashed,domain=0.001:0.579] {21.90*pp(x)*ee(x)*(0.579-x)^2};
+  \addlegendentry{\(\beta^-\) bez Coulomba (\(F=1\))}
+\end{axis}
+\end{tikzpicture}
+
+Licho-liché \({}^{64}\mathrm{Cu}\) se rozpadá \(\beta^-\) i \(\beta^+\) (viz hmotnostní paraboly níže); plocha pod křivkou je
+podíl rozpadů daným kanálem. Coulombovo přitahování „zpomaluje“ elektrony (spektrum \(\beta^-\) je posunuté k nízkým
+energiím a u \(T\to0\) nenulové), odpuzování naopak pozitrony urychluje a u nízkých energií je potlačuje.
+\end{grafmodelu}
 
 \paragraph{Hmotnostní paraboly.} Které izobary (jádra se stejným \(A\)) jsou stabilní vůči rozpadu \(\beta\)? Ze semiempirické
 (Weizsäckerovy) formule plyne, že pro pevné \(A\) je hmotnost \(M(A,Z)\) \emph{kvadratickou funkcí} \(Z\) (Coulombův a asymetrický člen).
@@ -426,6 +661,43 @@ z pravé (přebytek protonů) rozpadem \(\beta^+\)/EC.
   sudo-sudá jádra se stejným \(A\) (mezi nimi je možný jen velmi vzácný dvojitý rozpad \(\beta\)). Stabilních licho-lichých jader je
   jen několik lehkých (\({}^2\mathrm{H}, {}^6\mathrm{Li}, {}^{10}\mathrm{B}, {}^{14}\mathrm{N}\)).
 \end{itemize}
+
+\begin{grafmodelu}[hmotnostní paraboly z Weizsäckerovy formule]
+\begin{tikzpicture}[declare function={
+    mm(\pA,\pZ,\pD)=-0.782*\pZ+0.71*\pZ^2/\pA^(1/3)+23.7*(\pA-2*\pZ)^2/\pA-\pD/\pA^(3/4);}]
+\begin{axis}[jcgraf, width=0.47\linewidth, height=5.6cm, title={\small \(A=101\) (liché)},
+    xlabel={\(Z\)}, ylabel={\(\Delta M\,c^2\) [MeV]}, xmin=39.5, xmax=48.5, ymin=-2.5, ymax=20,
+    xtick={40,...,48}]
+  \addplot[thin,gray,domain=39.7:48.3] {mm(101,x,0)-300.408};
+  \addplot[only marks,mark=*,mark size=1.6pt,blue,samples at={40,...,48}] {mm(101,x,0)-300.408};
+  \node[font=\tiny,anchor=north] at (axis cs:44,-0.3) {\({}^{101}\)Ru};
+  \node[font=\tiny,anchor=east] at (axis cs:41.85,3.5) {Mo};
+  \node[font=\tiny,anchor=west] at (axis cs:46.15,5.0) {Pd};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[declare function={
+    mm(\pA,\pZ,\pD)=-0.782*\pZ+0.71*\pZ^2/\pA^(1/3)+23.7*(\pA-2*\pZ)^2/\pA-\pD/\pA^(3/4);}]
+\begin{axis}[jcgraf, width=0.47\linewidth, height=5.6cm, title={\small \(A=64\) (sudé)},
+    xlabel={\(Z\)}, ylabel={\(\Delta M\,c^2\) [MeV]}, xmin=24.5, xmax=33.5, ymin=-1, ymax=20,
+    xtick={25,...,33}, legend style={at={(0.5,0.98)},anchor=north}]
+  \addplot[thin,red,domain=24.7:33.3,forget plot] {mm(64,x,-34)-139.461};
+  \addplot[thin,blue,domain=24.7:33.3,forget plot] {mm(64,x,34)-139.461};
+  \addplot[only marks,mark=square*,mark size=1.6pt,red,samples at={25,27,...,33}] {mm(64,x,-34)-139.461};
+  \addlegendentry{L--L}
+  \addplot[only marks,mark=*,mark size=1.6pt,blue,samples at={26,28,...,32}] {mm(64,x,34)-139.461};
+  \addlegendentry{S--S}
+  \draw[-{Stealth},thick] (axis cs:29,1.97) -- (axis cs:28.15,0.25);
+  \draw[-{Stealth},thick] (axis cs:29,1.97) -- (axis cs:29.85,1.35);
+  \node[font=\tiny,anchor=south] at (axis cs:29,2.2) {\({}^{64}\)Cu};
+  \node[font=\tiny,anchor=north] at (axis cs:28,-0.1) {Ni};
+  \node[font=\tiny,anchor=north west] at (axis cs:30.15,1.1) {Zn};
+\end{axis}
+\end{tikzpicture}
+
+Atomová hmotnost \(M(A,Z)c^2 = Zm_\mathrm{H}c^2+Nm_nc^2-B(A,Z)\) s koeficienty z minulé přednášky, vztažená k nejlehčímu izobaru.
+Pro \(A=101\) je stabilní jen \({}^{101}\mathrm{Ru}\). Pro \(A=64\) leží sudo-sudá jádra o \(2\delta/A^{3/4}\approx 3{,}9\,\mathrm{MeV}\) níže
+než licho-lichá; \({}^{64}\mathrm{Cu}\) je těžší než oba sousedé, \({}^{64}\mathrm{Ni}\) i \({}^{64}\mathrm{Zn}\) jsou stabilní -- přesně jako ve skutečnosti.
+\end{grafmodelu}
 
 \strana{P04-5}
 \subsubsection{Přechody \texorpdfstring{\(\gamma\)}{gama}}
@@ -544,6 +816,42 @@ struktury jader (rozptylové experimenty), tak k výrobě izotopů a k získáv�
 Rezonance odpovídají energiím, při nichž soustava \(a+X\) „trefí“ hladinu složeného jádra \(C\) -- pravděpodobnost jeho vytvoření
 je pak řádově vyšší. Tvar rezonance popisuje Breitova--Wignerova formule, šířka \(\Gamma\) souvisí s dobou života hladiny
 přes \(\Gamma\tau\approx\hbar\). Klesající pozadí u nízkých energií odpovídá zákonu \(\sigma\propto 1/v\) typickému pro pomalé neutrony.
+Pro izolovanou rezonanci v reakci \((n,\gamma)\) má Breitova--Wignerova formule tvar
+\[
+  \sigma_{n\gamma}(E) = \pi\bar\lambda^2\, g\,\frac{\Gamma_n\Gamma_\gamma}{(E-E_0)^2+\Gamma^2/4},
+  \qquad \bar\lambda=\frac{\hbar}{p},\ \ \bar\lambda^2\propto\frac1E,\quad \Gamma_n\propto\sqrt{E},
+\]
+takže daleko pod rezonancí \(\sigma\propto 1/\sqrt{E}\propto1/v\).
+
+\begin{grafmodelu}[Breitova--Wignerova rezonance -- záchyt neutronu na \({}^{238}\mathrm{U}\)]
+\begin{tikzpicture}[declare function={
+    sg(\E)=22200*sqrt(6.674/\E)*(0.02448^2/4)/((\E-6.674)^2+0.02448^2/4);}]
+\begin{axis}[jcgraf, width=0.47\linewidth, height=5.6cm, xmode=log, ymode=log,
+    xlabel={\(E_n\) [eV]}, ylabel={\(\sigma_{n\gamma}\) [b]}, xmin=0.01, xmax=100, ymin=1e-4, ymax=1e5]
+  \addplot[thick,blue,domain=-2:0.79,samples=100] ({10^x},{sg(10^x)});
+  \addplot[thick,blue,domain=6.17:7.2,samples=200] {sg(x)};
+  \addplot[thick,blue,domain=0.857:2,samples=80] ({10^x},{sg(10^x)});
+  \node[font=\scriptsize,anchor=south west] at (axis cs:0.015,2.5) {\(\propto1/v\)};
+  \node[font=\scriptsize,anchor=east] at (axis cs:5.5,2e4) {\(E_0=6{,}67\,\mathrm{eV}\)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[declare function={
+    sg(\E)=22200*sqrt(6.674/\E)*(0.02448^2/4)/((\E-6.674)^2+0.02448^2/4);}]
+\begin{axis}[jcgraf, width=0.47\linewidth, height=5.6cm,
+    xlabel={\(E_n\) [eV]}, ylabel={\(\sigma_{n\gamma}\) [\(10^3\) b]}, xmin=6.55, xmax=6.8, ymin=0, ymax=25,
+    xtick={6.6,6.65,...,6.8}, xticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2}]
+  \addplot[thick,blue,domain=6.55:6.8,samples=150] {sg(x)/1000};
+  \draw[{Stealth}-{Stealth}] (axis cs:6.6618,11.1) -- (axis cs:6.6862,11.1);
+  \node[font=\scriptsize,anchor=west] at (axis cs:6.69,11.1) {\(\Gamma=24{,}5\,\mathrm{meV}\)};
+  \node[font=\scriptsize,anchor=north west,align=left] at (axis cs:6.553,24) {\(\tau=\hbar/\Gamma\)\\ \(\approx 2{,}7\cdot10^{-14}\,\mathrm{s}\)};
+\end{axis}
+\end{tikzpicture}
+
+Jednohladinová formule s parametry první rezonance \({}^{238}\mathrm{U}\): \(E_0=6{,}67\,\mathrm{eV}\), \(\Gamma_n=1{,}5\,\mathrm{meV}\),
+\(\Gamma_\gamma=23\,\mathrm{meV}\), vrchol \(\approx2{,}2\cdot10^4\,\mathrm{b}\). Vlevo v log--log škále přes čtyři řády energie
+(pod rezonancí přímka \(1/v\)), vpravo detail: plná šířka v polovině výšky je \(\Gamma\), doba života složeného jádra
+\({}^{239}\mathrm{U}^*\) řádově odpovídá hodnotám uvedeným výše. (Skutečný \(\sigma\) má nad \(10\,\mathrm{eV}\) další rezonance.)
+\end{grafmodelu}
 
 \subsubsection{Štěpné reakce}
 
@@ -563,6 +871,37 @@ kde zhruba \(180\,\mathrm{MeV}\) se uvolní okamžitě (hlavně kinetická energ
 Hrubý odhad: \(236\times(8{,}5-7{,}6)\,\mathrm{MeV}\approx 210\,\mathrm{MeV}\), v souladu s uvedenou hodnotou. Pro srovnání,
 chemické reakce uvolní řádově \(\mathrm{eV}\) na atom -- tedy \(10^8\)krát méně.
 
+\begin{grafmodelu}[křivka vazebné energie -- odkud se bere energie štěpení a fúze]
+\begin{tikzpicture}[declare function={
+    zs(\pA)=\pA/(2+0.01498*\pA^(2/3));
+    ba(\pA)=15.75-17.8/\pA^(1/3)-0.71*zs(\pA)^2/\pA^(4/3)-23.7*(\pA-2*zs(\pA))^2/\pA^2;}]
+\begin{axis}[jcgraf, width=0.85\linewidth, height=6cm, xmode=log,
+    xlabel={\(A\)}, ylabel={\(B/A\) [MeV]}, xmin=1.5, xmax=300, ymin=0, ymax=10,
+    xtick={2,4,10,20,56,100,235}, xticklabels={2,4,10,20,56,100,235}, legend pos=south east]
+  \addplot[thick,gray,domain=1:2.4,samples=80] ({10^x},{ba(10^x)});
+  \addlegendentry{Weizsäcker (\(\delta=0\), \(Z\) v údolí stability)}
+  \addplot[only marks,mark=*,mark size=1.4pt,blue] coordinates {
+    (2,1.112) (3,2.827) (3,2.573) (4,7.074) (6,5.332) (7,5.606) (9,6.463) (12,7.680)
+    (16,7.976) (20,8.032) (24,8.261) (28,8.448) (32,8.493) (40,8.551) (56,8.790)
+    (62,8.795) (90,8.710) (120,8.505) (140,8.376) (197,7.916) (208,7.867) (235,7.591) (238,7.570)};
+  \addlegendentry{měření}
+  % stepeni
+  \draw[-{Stealth},thick,red] (axis cs:235,7.45) to[bend left=25] (axis cs:140,8.2);
+  \draw[-{Stealth},thick,red] (axis cs:235,7.45) to[bend left=30] (axis cs:95,8.5);
+  \node[red,font=\scriptsize,anchor=north east] at (axis cs:260,7.3) {štěpení: \(\approx0{,}9\,\mathrm{MeV}/\text{nukleon}\)};
+  % fuze
+  \draw[-{Stealth},thick,orange!85!black] (axis cs:2.5,2.1) to[bend left=20] (axis cs:3.9,6.8);
+  \node[orange!85!black,font=\scriptsize,anchor=west,align=left] at (axis cs:4.3,4.5)
+    {fúze D+T\(\rightarrow\)He: \(17{,}6/5\approx3{,}5\,\mathrm{MeV}/\text{nukleon}\)};
+  \node[font=\scriptsize,anchor=south] at (axis cs:58,8.85) {Fe, Ni};
+\end{axis}
+\end{tikzpicture}
+
+Naměřené \(B/A\) (body) a Weizsäckerova formule s koeficienty z minulé přednášky (pro \(A\lesssim 12\) nepoužitelná).
+Maximum \(\approx8{,}8\,\mathrm{MeV}\) leží u \(A\approx 56\)--\(62\); posun k němu zprava (štěpení) i zleva (fúze) uvolňuje energii.
+Křivka je vlevo mnohem strmější, proto fúze dává na nukleon několikrát víc energie než štěpení. Vybočuje \({}^4\mathrm{He}\) (dvojitě magické).
+\end{grafmodelu}
+
 \begin{priklad}[spotřeba paliva v JE Temelín (Davídkovy slajdy)]
 Tepelný výkon jednoho bloku \(3\,\mathrm{GW}\) za rok odpovídá
 \(\frac{3\cdot10^9\,\mathrm{J/s}\cdot3{,}15\cdot10^7\,\mathrm{s}}{200\cdot10^6\cdot1{,}6\cdot10^{-19}\,\mathrm{J}}\approx3\cdot10^{27}\) štěpení,
@@ -574,6 +913,31 @@ tj.\ \(\approx1{,}2\,\mathrm{t}\) \({}^{235}\mathrm{U}\), a při obohacení \(4{
 Na druhém konci křivky vazebné energie leží lehká jádra: jejich sloučením (\kw{fúzí}) do pevněji vázaného jádra se energie
 také uvolňuje, a to na nukleon dokonce více než při štěpení. Překážkou je Coulombova bariéra mezi kladnými jádry, kterou je třeba
 překonat (či protunelovat) -- proto fúze vyžaduje teploty \(10^7\)--\(10^8\,\mathrm{K}\).
+I tak je \(kT\) (\(1\,\mathrm{keV}\approx 1{,}16\cdot10^7\,\mathrm{K}\)) mnohem menší než výška bariéry: pro D--T je
+\(V_C = e^2/(4\pi\varepsilon_0 R)\approx 1{,}44\,\mathrm{MeV\,fm}/3{,}2\,\mathrm{fm}\approx0{,}45\,\mathrm{MeV}\). Reakce proto běží jen díky
+kombinaci dvou faktorů: Maxwellova rozdělení (málo rychlých jader, \(\propto e^{-E/kT}\)) a tunelování (pravděpodobnost
+\(\propto e^{-\sqrt{E_G/E}}\), \(E_G = 2m_rc^2(\pi\alpha Z_1Z_2)^2\) je \kw{Gamowova energie}). Jejich součin má ostré maximum -- \kw{Gamowův vrchol}.
+
+\begin{grafmodelu}[Gamowův vrchol pro D--T při \(kT=10\,\mathrm{keV}\)]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, width=0.55\linewidth, height=6cm, ymode=log,
+    xlabel={\(E\) [keV]}, ylabel={relativní pravděpodobnost}, xmin=0, xmax=150, ymin=1e-13, ymax=2,
+    legend pos=outer north east]
+  \addplot[thick,blue,domain=0:150] {exp(-x/10)};
+  \addlegendentry{Maxwell \(e^{-E/kT}\)}
+  \addplot[thick,red,domain=1:150] {exp(-sqrt(1183/x))};
+  \addlegendentry{tunelování \(e^{-\sqrt{E_G/E}}\), \(E_G=1{,}18\,\mathrm{MeV}\)}
+  \addplot[very thick,black,domain=1:150,samples=150] {exp(-x/10-sqrt(1183/x))};
+  \addlegendentry{součin}
+  \draw[densely dotted] (axis cs:30.9,1e-13) -- (axis cs:30.9,9.3e-5);
+  \node[font=\scriptsize,anchor=south west] at (axis cs:32,1e-9) {\(E_0=(E_GkT^2/4)^{1/3}\approx31\,\mathrm{keV}\)};
+\end{axis}
+\end{tikzpicture}
+
+Reagují hlavně jádra s energií kolem \(E_0\approx31\,\mathrm{keV}\), tedy třikrát nad \(kT\), ale stále \(15\)krát pod vrcholem bariéry.
+Ve Slunci (\(kT\approx1{,}3\,\mathrm{keV}\), reakce \(p+p\), \(E_G\approx0{,}49\,\mathrm{MeV}\)) leží Gamowův vrchol u \(\approx6\,\mathrm{keV}\)
+a pravděpodobnost je ještě o mnoho řádů menší -- proto Slunce „hoří“ tak pomalu.
+\end{grafmodelu}
 \begin{itemize}
   \item \kw{tokamak} \textbf{ITER} (budovaný mezinárodní experimentální reaktor ve Francii, plazma udržováno magnetickým polem):
   \[

@@ -275,6 +275,34 @@ hmotností (řady se liší zhruba o \(150\,\mathrm{MeV}\): \(1232,\ 1385,\
 s hmotností \(1672\,\mathrm{MeV}\) byl triumfem této klasifikace.
 \end{vysvetleni}
 
+\begin{grafmodelu}[Pravidlo stejných rozestupů v dekupletu]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, xlabel={podivnost \(S\)}, ylabel={\(m\) [MeV]},
+  xmin=-3.4, xmax=0.4, ymin=1150, ymax=1760, x dir=reverse,
+  xtick={0,-1,-2,-3}, legend pos=south east]
+  \addplot[gray,dashed,domain=0:-3.2,samples=2] {1233.5-150.5*x};
+  \addlegendentry{lineární proložení \(\Delta,\Sigma^*,\Xi^*\)}
+  \addplot[only marks,mark=*,ForestGreen,mark size=2.2pt] coordinates
+    {(0,1232) (-1,1385) (-2,1533)};
+  \addlegendentry{známé v r.~1962}
+  \addplot[only marks,mark=square*,red,mark size=2.4pt] coordinates {(-3,1672)};
+  \addlegendentry{\(\Omega^-\) naměřeno 1964}
+  \node[font=\scriptsize,anchor=west] at (axis cs:-0.05,1232) {\(\Delta\)};
+  \node[font=\scriptsize,anchor=west] at (axis cs:-1.05,1385) {\(\Sigma^*\)};
+  \node[font=\scriptsize,anchor=west] at (axis cs:-2.05,1533) {\(\Xi^*\)};
+  \node[font=\scriptsize,anchor=north] at (axis cs:-3,1660) {\(\Omega^-\)};
+  \node[font=\scriptsize,anchor=east,gray] at (axis cs:-2.85,1700)
+    {předpověď \(\approx1685\)};
+\end{axis}
+\end{tikzpicture}
+
+\small Hmotnosti řad dekupletu leží na přímce: každý další kvark \(s\)
+místo \(u/d\) přidá zhruba \(150\,\mathrm{MeV}\) (rozdíl efektivních hmotností
+kvarků \(s\) a \(u,d\) -- viz kvarkový model níže). Extrapolace na \(S=-3\) dala
+předpověď \(\Omega^-\), naměřená hodnota \(1672\,\mathrm{MeV}\) se od ní liší
+o méně než \(1\,\%\).
+\end{grafmodelu}
+
 \strana{P07-4}
 Že jsou \(\Delta\) skutečně krátce žijící částice, vidíme na účinném
 průřezu rozptylu pionů na protonech. Pro reakci
@@ -296,6 +324,35 @@ výrazný \kw{rezonanční pík}:
 Šířka píku \(\Gamma\) souvisí s dobou života vztahem \(\tau=\hbar/\Gamma\);
 pro \(\Delta\) je \(\Gamma\approx117\,\mathrm{MeV}\), tedy
 \(\tau\approx6\cdot10^{-24}\,\mathrm{s}\) -- typická silná interakce.
+
+Tvar píku popisuje Breitova--Wignerova formule
+\(\sigma(W)=\sigma_{\max}\,\frac{\Gamma^2/4}{(W-M)^2+\Gamma^2/4}\), kde
+\(W=\sqrt s\) je energie v těžišti \(\pi N\). Rezonance \(\Delta\) má izospin
+\(\tfrac32\); kanál \(\pi^+p\) je čistý stav \(I=\tfrac32\), kdežto \(\pi^-p\)
+obsahuje \(I=\tfrac32\) jen s pravděpodobností \(\tfrac13\) (Clebschovy--Gordanovy
+koeficienty), proto je pík v \(\pi^-p\) zhruba třikrát nižší.
+\begin{grafmodelu}[Rezonance \(\Delta(1232)\) -- Breitova--Wignerova křivka]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, xlabel={\(W=\sqrt s\) [MeV]}, ylabel={\(\sigma\) [mb]},
+  xmin=1080, xmax=1500, ymin=0, ymax=230, samples=160, domain=1080:1500,
+  legend pos=north east, legend style={at={(0.99,0.99)}}]
+  \addplot[blue] {200*(117^2/4)/((x-1232)^2+117^2/4)};
+  \addlegendentry{\(\pi^+p\) (\(I=\tfrac32\))}
+  \addplot[red,dashed] {200/3*(117^2/4)/((x-1232)^2+117^2/4)};
+  \addlegendentry{\(\pi^-p\) (\(\tfrac13\) příspěvku \(I=\tfrac32\))}
+  \draw[densely dotted] (axis cs:1232,0) -- (axis cs:1232,200);
+  \draw[<->,>=Stealth] (axis cs:1173.5,100) -- (axis cs:1290.5,100)
+    node[pos=0.78,below=2pt,font=\scriptsize,fill=white,inner sep=1pt] {\(\Gamma\approx117\,\mathrm{MeV}\)};
+  \node[font=\scriptsize,anchor=south east] at (axis cs:1228,195) {\(M=1232\,\mathrm{MeV}\)};
+\end{axis}
+\end{tikzpicture}
+
+\small Vrchol \(W=1232\,\mathrm{MeV}\) odpovídá kinetické energii pionu
+\(T_\pi\approx190\,\mathrm{MeV}\) v laboratoři (proton v klidu). Plná šířka
+v polovině výšky je přímo \(\Gamma\), a tedy \(\tau=\hbar/\Gamma\approx
+6\cdot10^{-24}\,\mathrm{s}\). (Pouze rezonanční člen; skutečná data mají navíc
+malé nerezonanční pozadí a energeticky závislou šířku.)
+\end{grafmodelu}
 
 \subsection{Kvarkový model}
 
@@ -505,3 +562,47 @@ skutečně vidět, i když je zakrývají ostré píky rezonancí
 (\(J/\psi,\ \Upsilon,\dots\)) a logaritmická škála (viz Davídkovy slajdy
 „Existence barvy“).
 \end{vysvetleni}
+
+\begin{grafmodelu}[Poměr \(R\) jako schodovitá funkce \(\sqrt s\)]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, width=0.8\linewidth, height=6cm, xmode=log,
+  xlabel={\(\sqrt s\) [GeV]}, ylabel={\(R\)}, xmin=1.5, xmax=40, ymin=0, ymax=5.4,
+  xtick={2,3,5,10,20,40}, xticklabels={2,3,5,10,20,40},
+  ytick={0,1,...,5},
+  legend style={at={(0.5,-0.22)},anchor=north},legend columns=2]
+  \addplot[blue,very thick,const plot] coordinates
+    {(1.5,2) (3.73,3.333) (10.56,3.667) (40,3.667)};
+  \addlegendentry{\(N_c=3\): \(3\sum Q_q^2\)}
+  \addplot[gray,thick,const plot] coordinates
+    {(1.5,0.667) (3.73,1.111) (10.56,1.222) (40,1.222)};
+  \addlegendentry{bez barvy (\(N_c=1\))}
+  \addplot[blue!60,dashed,domain=1.5:3.73,samples=30] {2*(1+12/(25*ln(x^2/0.04)))};
+  \addlegendentry{\(N_c=3\) s opravou QCD \((1+\alpha_s/\pi)\)}
+  \addplot[blue!60,dashed,domain=3.73:10.56,samples=30,forget plot] {3.333*(1+12/(25*ln(x^2/0.04)))};
+  \addplot[blue!60,dashed,domain=10.56:40,samples=30,forget plot] {3.667*(1+12/(25*ln(x^2/0.04)))};
+  \draw[red,->,>=Stealth] (axis cs:3.097,5.0) -- (axis cs:3.097,4.2);
+  \draw[red,->,>=Stealth] (axis cs:3.686,5.0) -- (axis cs:3.686,4.2);
+  \draw[red,->,>=Stealth] (axis cs:9.46,5.0) -- (axis cs:9.46,4.2);
+  \node[red,font=\scriptsize,anchor=south east] at (axis cs:3.3,4.95) {\(J/\psi,\psi'\)};
+  \node[red,font=\scriptsize,anchor=south] at (axis cs:9.46,4.95) {\(\Upsilon\)};
+  \node[font=\scriptsize,anchor=west,align=left] at (axis cs:3.8,2.7) {práh\\ \(c\bar c\)};
+  \node[font=\scriptsize,anchor=west,align=left] at (axis cs:10.8,2.7) {práh\\ \(b\bar b\)};
+  \node[blue,font=\scriptsize,anchor=north] at (axis cs:2.3,1.95) {\(2\)};
+  \node[blue,font=\scriptsize,anchor=north] at (axis cs:6.2,3.28) {\(\frac{10}{3}\)};
+  \node[blue,font=\scriptsize,anchor=north] at (axis cs:15,3.62) {\(\frac{11}{3}\)};
+  \node[gray,font=\scriptsize,anchor=south] at (axis cs:2.3,0.7) {\(\frac23\)};
+  \node[gray,font=\scriptsize,anchor=south] at (axis cs:6.2,1.14) {\(\frac{10}{9}\)};
+  \node[gray,font=\scriptsize,anchor=south] at (axis cs:15,1.25) {\(\frac{11}{9}\)};
+  \draw[densely dotted] (axis cs:3.73,0) -- (axis cs:3.73,3.333);
+  \draw[densely dotted] (axis cs:10.56,0) -- (axis cs:10.56,3.667);
+\end{axis}
+\end{tikzpicture}
+
+\small Vypočteno z \(R=N_c\sum_q Q_q^2\) se započtením kvarků, jejichž pár
+\(q\bar q\) se dá vytvořit (prahy otevřeného půvabu \(2m_D\approx3{,}73\,\mathrm{GeV}\)
+a krásy \(2m_B\approx10{,}56\,\mathrm{GeV}\)). Naměřené hodnoty leží na modrých
+schodech (s malou kladnou opravou QCD, čárkovaně, \(\alpha_s\) v nejnižším řádu
+s \(\Lambda=0{,}2\,\mathrm{GeV}\)), o faktor 3 nad šedými -- důkaz tří barev.
+Šipky ukazují úzké rezonance \(c\bar c\) a \(b\bar b\), které dalece přesahují
+měřítko grafu.
+\end{grafmodelu}

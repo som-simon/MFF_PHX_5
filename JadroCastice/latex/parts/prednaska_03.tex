@@ -138,6 +138,81 @@ v 50.~letech změřil \(R\approx1{,}2\,A^{1/3}\)\,fm.
 \end{center}
 \end{vysvetleni}
 
+V experimentu se ovšem neměří \(F\), ale \(\abs{F}^2\), a to přes mnoho řádů.
+V logaritmické škále jsou difrakční minima nejlépe vidět:
+
+\begin{grafmodelu}[\(\abs{F(q)}^2\) v logaritmické škále]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, width=0.8\linewidth, height=5.6cm, ymode=log,
+    xlabel={\(qR\)}, ylabel={\(\abs{F(q)}^2\)},
+    xmin=0, xmax=14, ymin=1e-7, ymax=2, samples=200,
+    xtick={0,3.1416,4.493,6.2832,7.725,9.4248,12.566},
+    xticklabels={0,\(\pi\),\(4{,}49\),\(2\pi\),\(7{,}73\),\(3\pi\),\(4\pi\)},
+    legend style={at={(0.5,-0.32)},anchor=north}, legend columns=3]
+  \addplot[blue,domain=0.02:14] {(sin(deg(x))/x)^2};
+  \addlegendentry{slupka \((\sin qR/qR)^2\)}
+  \addplot[red,domain=0.3:14] {(3*(sin(deg(x))-x*cos(deg(x)))/x^3)^2};
+  \addlegendentry{homogenní koule}
+  \addplot[green!50!black,dashed,domain=0.3:14] {(3*(sin(deg(x))-x*cos(deg(x)))/x^3)^2*exp(-(0.2*x)^2)};
+  \addlegendentry{koule s rozmazaným okrajem (\(s=0{,}2R\))}
+\end{axis}
+\end{tikzpicture}
+
+Kvadrát formfaktoru tenké slupky (modře) a homogenní koule (červeně) jako funkce
+bezrozměrného \(qR\). Nuly leží v \(qR=n\pi\), resp.\ v \(qR=4{,}49;\ 7{,}73;\dots\)
+(\(\tan qR=qR\)); ostrý okraj dává pomalý pokles obálky \(\propto (qR)^{-4}\).
+Rozmazání okraje (Helmův model: násobení \(e^{-q^2s^2/2}\)) potlačí vyšší maxima.
+\end{grafmodelu}
+
+Jak to vypadá v reálném experimentu, ukazuje následující graf pro elektrony
+o energii \(E=450\,\mathrm{MeV}\) rozptýlené na \({}^{40}\)Ca. Přenesená hybnost
+je \(q = 2k\sin(\theta/2)\) s \(k=E/\hbar c\approx2{,}28\,\mathrm{fm^{-1}}\);
+pro homogenní kouli s \(R=1{,}2\cdot40^{1/3}\,\mathrm{fm}\approx4{,}1\,\mathrm{fm}\)
+je tedy \(qR\approx18{,}7\sin(\theta/2)\). Za bodový průřez bereme Mottův
+(Rutherford s relativistickým faktorem \(\cos^2(\theta/2)\) pro elektron):
+\[
+  \frac{\dd\sigma}{\dd\Omega} = \Big(\frac{Z\alpha\hbar c}{2E}\Big)^2\frac{\cos^2(\theta/2)}{\sin^4(\theta/2)} .
+\]
+
+\begin{grafmodelu}[elektrony \(450\,\mathrm{MeV}\) na \({}^{40}\)Ca]
+\begin{tikzpicture}[declare function={%
+    jcpmott(\t)=0.0102*cos(\t/2)^2/sin(\t/2)^4;
+    jcpff(\t)=3*(sin(deg(18.7*sin(\t/2)))-18.7*sin(\t/2)*cos(deg(18.7*sin(\t/2))))/(18.7*sin(\t/2))^3;}]
+\begin{axis}[jcgraf, width=0.56\linewidth, height=6cm, ymode=log,
+    xlabel={\(\theta\) [\(^\circ\)]}, ylabel={\(\dd\sigma/\dd\Omega\) [mb/sr]},
+    xmin=0, xmax=140, ymin=1e-8, ymax=1e4, samples=200, xtick={0,30,...,140},
+    legend pos=north east]
+  \addplot[blue,domain=4:140] {jcpmott(x)};
+  \addlegendentry{bodový náboj}
+  \addplot[red,domain=4:140] {jcpmott(x)*jcpff(x)^2};
+  \addlegendentry{\(\times\abs{F(q)}^2\)}
+  \foreach \m in {27.8,48.8,71.3,97.6}
+    {\edef\jcGrafTriDraw{\noexpand\draw[gray,densely dotted] (axis cs:\m,1e-8) -- (axis cs:\m,1e-5);}\jcGrafTriDraw}
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[declare function={%
+    jcpmott(\t)=0.0102*cos(\t/2)^2/sin(\t/2)^4;
+    jcpff(\t)=3*(sin(deg(18.7*sin(\t/2)))-18.7*sin(\t/2)*cos(deg(18.7*sin(\t/2))))/(18.7*sin(\t/2))^3;}]
+\begin{polaraxis}[width=0.42\linewidth, ymin=0, ymax=12, ytick={4,8,12}, yticklabels={},
+    xtick={0,30,...,330}, tick label style={font=\tiny}, samples=180, thick]
+  \addplot[blue,domain=3:357] {max(log10(max(jcpmott(x),1e-12))+8,0)};
+  \addplot[red,domain=3:177] {max(log10(max(jcpmott(x)*jcpff(x)^2,1e-12))+8,0)};
+  \addplot[red,domain=183:357] {max(log10(max(jcpmott(x)*jcpff(x)^2,1e-12))+8,0)};
+  \draw[-latex,very thick,black] (axis cs:180,13.5) -- (axis cs:180,9) node[pos=0,above,font=\scriptsize] {\(e^-\)};
+  \fill[black] (axis cs:0,0) circle (1.5pt);
+\end{polaraxis}
+\end{tikzpicture}
+
+Vlevo: Mottův průřez na bodovém náboji \(Z=20\) (modře) a týž průřez vynásobený
+\(\abs{F}^2\) homogenní koule (červeně); tečkované čáry značí difrakční minima
+(\(\theta\approx28^\circ,\,49^\circ,\,71^\circ,\,98^\circ\)). Vpravo totéž jako
+\uv{obrázek kolem terče}: svazek přichází zleva, vzdálenost křivky od terče je
+\(\log_{10}\) průřezu (posunutý o 8 řádů: střed odpovídá
+\(10^{-8}\), kružnice \(10^{-4}\), \(1\) a \(10^{4}\,\mathrm{mb/sr}\)). Rozložený náboj \uv{ukusuje} z rozptylu do
+velkých úhlů celé řády a vytváří difrakční laloky; z polohy prvního minima
+plyne \(R\).
+\end{grafmodelu}
+
 \strana{P03-2}
 \subsection{Příklad účinných průřezů}
 
@@ -187,6 +262,39 @@ složeného jádra). Proto lehká jádra \({}^{2}\)H, \({}^{16}\)O neutrony tém
 nepohlcují (těžká voda a voda jsou dobré moderátory), zatímco
 \({}^{113}\)Cd (regulační tyče) a \({}^{135}\)Xe (\uv{xenonová otrava}
 reaktoru) jsou extrémní absorbátory.
+
+\begin{grafmodelu}[\(\pi\bar\lambda^2\) neutronu vs.\ geometrický průřez jádra]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, width=0.8\linewidth, height=6cm, xmode=log, ymode=log,
+    xlabel={kinetická energie neutronu \(E\) [eV]}, ylabel={\(\sigma\) [b]},
+    xmin=1e-3, xmax=1e7, ymin=1e-5, ymax=1e9,
+    xtick={1e-3,1e-1,1e1,1e3,1e5,1e7}, ytick={1e-4,1e-2,1,1e2,1e4,1e6,1e8},
+    legend pos=north east, legend style={fill=white,fill opacity=0.85,text opacity=1}]
+  \addplot[blue,domain=1e-3:1e7,samples=40] {6.51e5/x};
+  \addlegendentry{\(\pi\bar\lambda^2=\pi\hbar^2/2m_nE\)}
+  \addplot[red,dashed,domain=1e-3:1e7,samples=2] {1.19};
+  \addlegendentry{\(\pi R^2\), \({}^{135}\)Xe}
+  \addplot[orange!80!black,dashed,domain=1e-3:1e7,samples=2] {0.287};
+  \addlegendentry{\(\pi R^2\), \({}^{16}\)O}
+  \draw[gray,densely dotted] (axis cs:0.0253,1e-5) -- (axis cs:0.0253,1e9);
+  \node[gray,font=\scriptsize,rotate=90,anchor=south east] at (axis cs:0.0253,1e9) {tepelné \(kT\)};
+  \addplot[only marks,mark=*,mark size=1.8pt,black] coordinates
+    {(0.0253,5e-4) (0.0253,2e-4) (0.0253,2e4) (0.0253,3e6)};
+  \node[font=\scriptsize,anchor=west] at (axis cs:0.03,3e6) {\({}^{135}\)Xe};
+  \node[font=\scriptsize,anchor=west] at (axis cs:0.03,2e4) {\({}^{113}\)Cd};
+  \node[font=\scriptsize,anchor=west] at (axis cs:0.03,7e-4) {\({}^{2}\)H};
+  \node[font=\scriptsize,anchor=west] at (axis cs:0.03,1.3e-4) {\({}^{16}\)O};
+\end{axis}
+\end{tikzpicture}
+
+Horní mez absorpčního průřezu \(\pi\bar\lambda^2\propto 1/E\) (modře) a
+geometrický průřez \(\pi R^2\) s \(R=1{,}2A^{1/3}\,\mathrm{fm}\) (čárkovaně).
+Pro tepelné neutrony je \(\pi\bar\lambda^2\approx2{,}6\cdot10^{7}\,\mathrm{b}\);
+geometrie začne dominovat až nad \(E\sim0{,}5\,\mathrm{MeV}\). Body jsou
+naměřené záchytové průřezy z tabulky výše -- podle toho, zda je poblíž
+rezonance, leží hluboko pod geometrickým průřezem (\({}^{2}\)H, \({}^{16}\)O),
+nebo naopak skoro na horní mezi (\({}^{135}\)Xe).
+\end{grafmodelu}
 
 \subsection{Vlastnosti jader}
 
@@ -276,6 +384,69 @@ přibližně stejný objem, hustota jaderné hmoty je konstantní
 (\(\approx 0{,}14\) nukleonu/fm\(^3\)). Jaderná hmota je tedy
 \uv{nestlačitelná} -- přesně to motivuje kapkový model.
 
+Přesnější popis než \uv{ostrá koule} dává \kw{Fermiho (Woodsovo--Saxonovo)
+rozdělení} \(\rho(r)=\rho_0/\big(1+e^{(r-c)/a}\big)\) s poloměrem
+poloviční hustoty \(c\) a difuzností okraje \(a\approx0{,}54\,\mathrm{fm}\),
+které z měřených formfaktorů vychází pro všechna jádra kromě nejlehčích.
+
+\begin{grafmodelu}[Fermiho rozdělení hustoty nukleonů]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, width=0.8\linewidth, height=5.6cm,
+    xlabel={\(r\) [fm]}, ylabel={\(\rho(r)\) [nukleon/fm\(^3\)]},
+    xmin=0, xmax=10, ymin=0, ymax=0.2, samples=150, domain=0:10,
+    yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2},
+    legend pos=north east, legend style={fill=white,fill opacity=0.85,text opacity=1}]
+  \addplot[orange!80!black] {0.17/(1+exp((x-2.481)/0.54))};
+  \addlegendentry{\({}^{16}\)O}
+  \addplot[green!50!black] {0.17/(1+exp((x-3.579)/0.54))};
+  \addlegendentry{\({}^{40}\)Ca}
+  \addplot[blue] {0.17/(1+exp((x-4.827)/0.54))};
+  \addlegendentry{\({}^{90}\)Zr}
+  \addplot[red] {0.17/(1+exp((x-6.491)/0.54))};
+  \addlegendentry{\({}^{208}\)Pb}
+  \draw[gray,densely dotted] (axis cs:0,0.085) -- (axis cs:6.491,0.085);
+  \node[gray,font=\scriptsize,anchor=south west] at (axis cs:0.1,0.085) {\(\rho_0/2\)};
+  \draw[|<->|,red] (axis cs:5.305,0.03) -- (axis cs:7.677,0.03);
+  \node[red,font=\scriptsize,anchor=north] at (axis cs:6.491,0.028) {\(t\approx2{,}4\,\mathrm{fm}\)};
+\end{axis}
+\end{tikzpicture}
+
+Hustota nukleonů s \(c=1{,}12A^{1/3}-0{,}86A^{-1/3}\,\mathrm{fm}\),
+\(a=0{,}54\,\mathrm{fm}\) a \(\rho_0\approx0{,}17\,\mathrm{fm^{-3}}\) (normováno
+na \(A\)). Centrální hustota je pro všechna jádra stejná (saturace), roste
+jen poloměr \(\propto A^{1/3}\); tloušťka povrchové vrstvy \(t\) (pokles z 90\,\%
+na 10\,\% hustoty, \(t=4{,}4a\)) je také konstantní. U lehkých jader tvoří
+povrch velkou část objemu.
+\end{grafmodelu}
+
+Než začneme jádra popisovat modely, je dobré vidět, co vlastně chceme vysvětlit. Dnes známe
+přes \(3\,300\) nuklidů, ale stabilních je jen asi \(250\). V rovině \(N\)--\(Z\) (tzv.\ \kw{mapa nuklidů})
+leží stabilní jádra v úzkém pásu -- \kw{údolí stability} --, který zpočátku sleduje přímku \(N=Z\)
+a u těžších jader se stáčí k přebytku neutronů. Čím dál od údolí, tím je jádro nestabilnější
+a tím kratší má poločas. Každý z následujících modelů budeme poměřovat právě touto mapou.
+
+\begin{grafmodelu}[mapa nuklidů -- skutečné údolí stability (měřená data)]
+\begin{tikzpicture}
+\begin{axis}[jcmapa,colormap name=jcvir,colorbar,
+    colorbar style={ylabel={\(\log_{10}(T_{1/2}/\mathrm{s})\)},font=\scriptsize,width=0.25cm},
+    point meta min=-6,point meta max=16]
+  \addplot[scatter,only marks,mark=square*,scatter src=explicit,unbounded coords=discard]
+    table[x=N,y=Z,meta=logT]{\jcdata nuklidy.dat};
+  \addplot[only marks,mark=square*,mark size=0.75pt,black]
+    table[x=N,y=Z,restrict expr to domain={\thisrow{mode}}{0:0}]{\jcdata nuklidy.dat};
+  \jcmagicka
+  \addplot[black!60,dashed,domain=0:120] {x};
+  \node[font=\scriptsize,rotate=33,black!70] at (axis cs:95,101) {\(N=Z\)};
+\end{axis}
+\end{tikzpicture}
+
+Všech \(3\,386\) známých nuklidů, barva udává poločas (stabilní jádra černě, mimo škálu).
+Nejdéle žijící jádra tvoří úzký žlutý pás kolem stabilních -- to je údolí stability; směrem
+k okrajům poločasy klesají až pod milisekundy. Pás se od \(N=Z\) (čárkovaně) odklání k přebytku neutronů.
+Tečkované čáry jsou magická čísla \(8,20,28,50,82,126\). Na konci mapy (\(Z>83\)) už žádné stabilní
+jádro není. Data: IAEA LiveChart of Nuclides (NUBASE2020/ENSDF).
+\end{grafmodelu}
+
 \subsection{Kapkový model}
 
 Jádro modelujeme jako kapku \kw{nestlačitelné kapaliny}:
@@ -331,6 +502,134 @@ Kapkový model tedy průměrně funguje výborně; selhává ale u lehkých jade
 a nezachytí \uv{píky} v \(B/A\) u magických čísel -- k tomu potřebujeme
 slupkový model (viz Davídkovy slajdy \uv{Slupkový model (2)}).
 \end{vysvetleni}
+
+Pro každé \(A\) je nejvíce vázán ten izobar, pro který
+\(\partial B/\partial Z=0\) (párovací člen zanedbáme):
+\[
+  -\frac{2a_CZ}{A^{1/3}} + \frac{4a_A(A-2Z)}{A} = 0
+  \quad\Rightarrow\quad
+  Z_0(A) = \frac{A}{2 + \frac{a_C}{2a_A}A^{2/3}} \approx \frac{A}{2+0{,}015\,A^{2/3}} .
+\]
+Dosazením \(Z_0(A)\) do Weizsäckerovy formule dostaneme \uv{křivku
+vazbové energie} \(B/A\) podél údolí stability a vidíme, jak k ní
+přispívají jednotlivé členy:
+
+\begin{grafmodelu}[\(B/A\) z kapkového modelu -- příspěvky členů]
+\begin{tikzpicture}[declare function={jcpz(\a)=\a/(2+0.01498*\a^(2/3));}]
+\begin{axis}[jcgraf, width=0.85\linewidth, height=6.4cm,
+    xlabel={\(A\)}, ylabel={\(B/A\) [MeV]},
+    xmin=0, xmax=260, ymin=0, ymax=17, samples=120, domain=6:260,
+    ytick={0,2,...,16}]
+  \addplot[name path=jcpv,black,thick,domain=0:260,samples=2] {15.75};
+  \addplot[name path=jcps,black!60,thin] {15.75-17.8*x^(-1/3)};
+  \addplot[name path=jcpc,black!60,thin] {15.75-17.8*x^(-1/3)-0.71*jcpz(x)^2/x^(4/3)};
+  \addplot[name path=jcpb,red,very thick] {15.75-17.8*x^(-1/3)-0.71*jcpz(x)^2/x^(4/3)-23.7*(x-2*jcpz(x))^2/x^2};
+  \addplot[blue!25] fill between[of=jcpv and jcps, soft clip={domain=6:260}];
+  \addplot[orange!35] fill between[of=jcps and jcpc];
+  \addplot[green!30] fill between[of=jcpc and jcpb];
+  \addplot[only marks,mark=*,mark size=1.6pt,black] coordinates
+    {(2,1.112) (4,7.074) (6,5.332) (12,7.680) (16,7.976) (40,8.551) (56,8.790)
+     (62,8.795) (90,8.710) (120,8.505) (208,7.868) (238,7.570)};
+  \node[font=\scriptsize,anchor=south] at (axis cs:4,7.3) {\({}^{4}\)He};
+  \node[font=\scriptsize,anchor=south] at (axis cs:56,8.9) {\({}^{56}\)Fe};
+  \node[font=\scriptsize,anchor=north] at (axis cs:208,7.75) {\({}^{208}\)Pb};
+  \node[font=\scriptsize,anchor=north] at (axis cs:238,7.45) {\({}^{238}\)U};
+  \node[font=\scriptsize,anchor=west] at (axis cs:4,1.2) {\({}^{2}\)H};
+  \node[font=\scriptsize] at (axis cs:150,16.3) {objemový člen \(a_V=15{,}75\)};
+  \node[font=\scriptsize,blue!60!black] at (axis cs:150,13.3) {povrch \(-a_SA^{-1/3}\)};
+  \node[font=\scriptsize,orange!70!black] at (axis cs:200,10.6) {Coulomb};
+  \node[font=\scriptsize,green!40!black] at (axis cs:247,9.3) {asym.};
+  \node[font=\scriptsize,red,anchor=north] at (axis cs:120,8.2) {\(B/A\) (Weizsäcker)};
+\end{axis}
+\end{tikzpicture}
+
+Od objemového členu \(a_V\) (vodorovná čára) se postupně odečítá povrchový
+člen (modře, dominuje u lehkých jader), coulombovský (oranžově, roste
+\(\propto Z^2/A^{4/3}\sim A^{2/3}\)) a asymetrický (zeleně, důležitý u těžkých
+jader s přebytkem neutronů). Výsledná červená křivka má ploché maximum
+\(\approx8{,}8\,\mathrm{MeV}\) u \(A\approx 60\) -- odtud uvolňování energie
+při štěpení těžkých a slučování lehkých jader. Body jsou naměřené hodnoty;
+\({}^{4}\)He leží výrazně nad křivkou (magické jádro), u nejlehčích jader
+model selhává.
+\end{grafmodelu}
+
+\begin{grafmodelu}[údolí stability v rovině \(N\)--\(Z\)]
+\begin{tikzpicture}[declare function={jcpz(\a)=\a/(2+0.01498*\a^(2/3));}]
+\begin{axis}[jcgraf, width=0.7\linewidth, height=7cm,
+    xlabel={\(Z\)}, ylabel={\(N\)}, xmin=0, xmax=100, ymin=0, ymax=160,
+    xtick={0,20,...,100}, ytick={0,20,...,160},
+    legend pos=north west, legend style={fill=white,fill opacity=0.85,text opacity=1}]
+  \foreach \m in {8,20,28,50,82}
+    {\edef\jcGrafTriDraw{\noexpand\draw[gray!50,thin] (axis cs:\m,0) -- (axis cs:\m,160);}\jcGrafTriDraw}
+  \foreach \m in {8,20,28,50,82,126}
+    {\edef\jcGrafTriDraw{\noexpand\draw[gray!50,thin] (axis cs:0,\m) -- (axis cs:100,\m);}\jcGrafTriDraw}
+  \addplot[black,dashed,domain=0:100,samples=2] {x};
+  \addlegendentry{\(N=Z\)}
+  \addplot[red,very thick,domain=1:250,samples=120] ({jcpz(x)},{x-jcpz(x)});
+  \addlegendentry{\(Z_0(A)\) z Weizsäckerovy formule}
+  \addplot[only marks,mark=*,mark size=1.5pt,blue] coordinates
+    {(2,2) (6,6) (8,8) (20,20) (20,28) (26,30) (28,30) (40,50) (50,70)
+     (56,82) (60,82) (79,118) (82,126) (83,126)};
+  \addlegendentry{stabilní nuklidy}
+  \addplot[only marks,mark=o,mark size=1.8pt,blue] coordinates {(90,142) (92,146)};
+  \addlegendentry{\({}^{232}\)Th, \({}^{238}\)U (\(T_{1/2}\sim10^9\,\)r)}
+  \node[font=\scriptsize,anchor=south east] at (axis cs:82,126) {\({}^{208}\)Pb};
+  \node[font=\scriptsize,anchor=north west] at (axis cs:26,30) {\({}^{56}\)Fe};
+  \node[font=\tiny,gray,anchor=south east] at (axis cs:100,126) {126};
+  \node[font=\tiny,gray,anchor=south east] at (axis cs:100,82) {82};
+  \node[font=\tiny,gray,anchor=south east] at (axis cs:100,50) {50};
+\end{axis}
+\end{tikzpicture}
+
+Čára maximální vazby \(Z_0(A)\) (červeně) se s rostoucím \(A\) odklání od
+diagonály \(N=Z\): coulombovské odpuzování protonů roste rychleji než
+asymetrický člen, a těžká stabilní jádra proto mají přebytek neutronů
+(\({}^{208}\)Pb: \(N/Z\approx1{,}55\)). Šedé čáry jsou magická čísla; body
+vybrané stabilní nuklidy.
+\end{grafmodelu}
+
+Weizsäckerova formule ale umí víc než jen polohu údolí: pro libovolnou dvojici \((N,Z)\) dává vazebnou
+energii, a tedy i to, zda je jádro vůbec vázané. Jádro, kterému by šlo odebrat dva neutrony
+(resp.\ dva protony) se ziskem energie, \(S_{2n}<0\) (resp.\ \(S_{2p}<0\)), se okamžitě rozpadne -- tyto
+podmínky vymezují \kw{hranice vazby} (\emph{drip lines}). Proč dvojice nukleonů? Párovací člen způsobuje,
+že jednonukleonová separační energie skáče mezi sudými a lichými \(N\); dvounukleonová je hladká.
+
+\begin{grafmodelu}[údolí stability podle kapkového modelu vs.\ měření]
+\begin{tikzpicture}
+\begin{axis}[jcmapa,set layers,x=0.064cm,y=0.064cm,mark size=0.93pt,xmax=200,ymax=120,
+    xtick={0,20,...,200},colormap name=jcvir,colorbar,
+    colorbar style={ylabel={\(B/A\) [MeV] (kapkový model)},font=\scriptsize,width=0.25cm},
+    point meta min=5,point meta max=8.8,legend pos=north west]
+  \addplot[scatter,only marks,mark=square*,scatter src=explicit,forget plot]
+    table[x=N,y=Z,meta=BA]{\jcdata ldm_ba.dat};
+  \addplot[on layer=axis foreground,black,thick,densely dashed]
+    table[x=N,y=Z]{\jcdata znama_obrys.dat};
+  \addlegendentry{hranice dosud pozorovaných jader}
+  \addplot[on layer=axis foreground,only marks,mark=square*,mark size=0.8pt,black]
+    table[x=N,y=Z,restrict expr to domain={\thisrow{mode}}{0:0}]{\jcdata nuklidy.dat};
+  \addlegendentry{stabilní jádra (měření)}
+  \addplot[on layer=axis foreground,Red,very thick] table[x=N,y=Z]{\jcdata ldm_drip_n.dat};
+  \addlegendentry{model: hranice vazby neutronů (\(S_{2n}=0\))}
+  \addplot[on layer=axis foreground,NavyBlue,very thick] table[x=N,y=Z]{\jcdata ldm_drip_p.dat};
+  \addlegendentry{model: hranice vazby protonů (\(S_{2p}=0\))}
+  \addplot[on layer=axis foreground,white,line width=1.6pt,
+    legend image code/.code={\draw[black,line width=2.6pt] (0cm,0cm)--(0.6cm,0cm);
+      \draw[white,line width=1.6pt] (0cm,0cm)--(0.6cm,0cm);}]
+    table[x=N,y=Z]{\jcdata ldm_stabilni.dat};
+  \addlegendentry{model: čára \(\beta\)-stability \(Z_0(A)\)}
+\end{axis}
+\end{tikzpicture}
+
+Barevně \(B/A\) z Weizsäckerovy formule (koeficienty z textu) pro všechna jádra, která jsou podle modelu
+vázaná. Bílá čára \(Z_0(A)\) prochází stabilními jádry (černě) překvapivě přesně -- k tomu stačí
+jen pět parametrů. Maximum \(B/A\) (žlutě) leží u \(A\approx 60\), tj.\ v oblasti železa.
+Hranice vazby jsou silně nesymetrické: protonová (modře) leží blízko údolí, protože každý proton
+navíc zvětšuje coulombovské odpuzování, kdežto neutronová (červeně) je daleko. Čárkovaně je
+obrys jader, která už byla pozorována -- na neutronově bohaté straně zbývá podle modelu ještě
+několik tisíc nepozorovaných vázaných jader (oblast, kterou prochází astrofyzikální r-proces).
+Kapkový model nezná slupky, takže hranice jsou jen hrubé (\(\pm\)několik jednotek \(N\)).
+Data: IAEA LiveChart of Nuclides.
+\end{grafmodelu}
 
 \strana{P03-4}
 \subsection{Jednočásticové modely}
@@ -483,6 +782,39 @@ Deuteron nemá žádný vázaný excitovaný stav a neexistují vázané stavy
 (\(I=0\)), viz výše.
 \end{vysvetleni}
 
+\begin{grafmodelu}[radiální vlnová funkce deuteronu v pravoúhlé jámě]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, width=0.85\linewidth, height=6cm,
+    xlabel={\(r\) [fm]}, ylabel={\(u(r)\) [fm\(^{-1/2}\)],\ \ \(u^2\) [fm\(^{-1}\)]},
+    xmin=0, xmax=15, ymin=0, ymax=0.65, samples=100,
+    yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=1},
+    legend pos=north east, legend style={fill=white,fill opacity=0.85,text opacity=1}]
+  \fill[gray!20] (axis cs:0,0) rectangle (axis cs:2.1,0.65);
+  \node[font=\scriptsize,align=center] at (axis cs:1.05,0.6) {jáma\\[-2pt]\(-V_0\)};
+  \addplot[fill=red!15,draw=none,domain=2.1:15,forget plot] {(0.5378*exp(-0.2303*(x-2.1)))^2} \closedcycle;
+  \addplot[blue,domain=0:2.1,samples=40] {0.5578*sin(deg(0.8757*x))};
+  \addlegendentry{\(u(r)\)}
+  \addplot[blue,domain=2.1:15,forget plot] {0.5378*exp(-0.2303*(x-2.1))};
+  \addplot[red,domain=0:2.1,samples=40] {(0.5578*sin(deg(0.8757*x)))^2};
+  \addlegendentry{\(u^2(r)\) (hustota pravděpodobnosti v \(r\))}
+  \addplot[red,domain=2.1:15,forget plot] {(0.5378*exp(-0.2303*(x-2.1)))^2};
+  \addplot[blue,dotted,domain=2.1:3.6,samples=30,forget plot] {0.5578*sin(deg(0.8757*x))};
+  \draw[densely dashed,gray] (axis cs:6.44,0) -- (axis cs:6.44,0.198);
+  \node[font=\scriptsize,gray,anchor=south west] at (axis cs:6.44,0.198) {\(R_0+1/\varkappa\)};
+  \node[font=\scriptsize,red!70!black,anchor=west] (jcpP) at (axis cs:8,0.1) {\(P(r>R_0)\approx63\,\%\)};
+  \draw[->,red!70!black,thin] (jcpP.west) -- (axis cs:4,0.03);
+\end{axis}
+\end{tikzpicture}
+
+Řešení s \(R_0=2{,}1\,\mathrm{fm}\), \(V_0=34\,\mathrm{MeV}\),
+\(E_0=2{,}2\,\mathrm{MeV}\): uvnitř \(u=A\sin kr\) s \(k=0{,}876\,\mathrm{fm^{-1}}\),
+vně \(u\propto e^{-\varkappa r}\) s \(\varkappa=0{,}230\,\mathrm{fm^{-1}}\);
+\(\int_0^\infty u^2\dd r=1\). Sinus uvnitř jámy jen o kousek \uv{přetočí}
+maximum (\(kR_0>\pi/2\)) a navazuje na pomalu klesající exponenciálu. Plocha
+pod \(u^2\) vně jámy (vybarveno) je asi \(63\,\%\): deuteron je velký,
+řídký systém (\(\langle r\rangle\) několik fm).
+\end{grafmodelu}
+
 \subsection{Slupkový model}
 
 Kapkový model nevysvětluje, proč jsou jádra s jistými počty protonů či
@@ -566,6 +898,181 @@ Příklady (dvojnásobně magických) jader: \({}^{4}_{2}\mathrm{He}\),
 Např.\ číslo 28 vzniká tak, že hladina \(1f_{7/2}\) (\(l=3\), 8 nukleonů)
 se odštěpí od zbytku slupky \(n=3\) a uzavře se samostatně: \(20+8=28\).
 
+Celé schéma hladin je vidět na následujícím diagramu, spočteném z modelu
+oscilátoru s přidaným členem \(\propto l^2\) (zploštění dna potenciálu směrem
+k Woodsově--Saxonově tvaru) a se spin-orbitální vazbou.
+
+\begin{grafmodelu}[hladiny slupkového modelu a magická čísla]
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+\draw[very thick] (0,0.000) -- (1.3,0.000);
+\node[left] at (0,0.000) {\(N=0\)};
+\node[above,gray] at (0.65,0.000) {[2]};
+\draw[very thick] (0,1.750) -- (1.3,1.750);
+\node[left] at (0,1.750) {\(N=1\)};
+\node[above,gray] at (0.65,1.750) {[8]};
+\draw[very thick] (0,3.500) -- (1.3,3.500);
+\node[left] at (0,3.500) {\(N=2\)};
+\node[above,gray] at (0.65,3.500) {[20]};
+\draw[very thick] (0,5.250) -- (1.3,5.250);
+\node[left] at (0,5.250) {\(N=3\)};
+\node[above,gray] at (0.65,5.250) {[40]};
+\draw[very thick] (0,7.000) -- (1.3,7.000);
+\node[left] at (0,7.000) {\(N=4\)};
+\node[above,gray] at (0.65,7.000) {[70]};
+\draw[very thick] (0,8.750) -- (1.3,8.750);
+\node[left] at (0,8.750) {\(N=5\)};
+\node[above,gray] at (0.65,8.750) {[112]};
+\draw[very thick] (0,10.500) -- (1.3,10.500);
+\node[left] at (0,10.500) {\(N=6\)};
+\draw[thin,gray] (1.3,0.000) -- (2.1,0.000);
+\draw[thick,blue!70!black] (2.1,0.000) -- (3.4,0.000);
+\node[above,blue!70!black,inner sep=1pt] at (2.75,0.000) {\(1s\)};
+\draw[thin,gray] (1.3,1.750) -- (2.1,1.750);
+\draw[thick,blue!70!black] (2.1,1.750) -- (3.4,1.750);
+\node[above,blue!70!black,inner sep=1pt] at (2.75,1.750) {\(1p\)};
+\draw[thin,gray] (1.3,3.500) -- (2.1,3.500);
+\draw[thick,blue!70!black] (2.1,3.500) -- (3.4,3.500);
+\draw[thin,gray] (1.3,3.500) -- (2.1,3.500);
+\draw[thick,blue!70!black] (2.1,3.500) -- (3.4,3.500);
+\node[above,blue!70!black,inner sep=1pt] at (2.75,3.500) {\(1d,\,2s\)};
+\draw[thin,gray] (1.3,5.250) -- (2.1,5.593);
+\draw[thick,blue!70!black] (2.1,5.593) -- (3.4,5.593);
+\node[above,blue!70!black,inner sep=1pt] at (2.75,5.593) {\(2p\)};
+\draw[thin,gray] (1.3,5.250) -- (2.1,5.103);
+\draw[thick,blue!70!black] (2.1,5.103) -- (3.4,5.103);
+\node[above,blue!70!black,inner sep=1pt] at (2.75,5.103) {\(1f\)};
+\draw[thin,gray] (1.3,7.000) -- (2.1,7.686);
+\draw[thick,blue!70!black] (2.1,7.686) -- (3.4,7.686);
+\node[above,blue!70!black,inner sep=1pt] at (2.75,7.686) {\(3s\)};
+\draw[thin,gray] (1.3,7.000) -- (2.1,7.392);
+\draw[thick,blue!70!black] (2.1,7.392) -- (3.4,7.392);
+\node[above,blue!70!black,inner sep=1pt] at (2.75,7.392) {\(2d\)};
+\draw[thin,gray] (1.3,7.000) -- (2.1,6.706);
+\draw[thick,blue!70!black] (2.1,6.706) -- (3.4,6.706);
+\node[above,blue!70!black,inner sep=1pt] at (2.75,6.706) {\(1g\)};
+\draw[thin,gray] (1.3,8.750) -- (2.1,9.632);
+\draw[thick,blue!70!black] (2.1,9.632) -- (3.4,9.632);
+\node[above,blue!70!black,inner sep=1pt] at (2.4,9.632) {\(3p\)};
+\draw[thin,gray] (1.3,8.750) -- (2.1,9.142);
+\draw[thick,blue!70!black] (2.1,9.142) -- (3.4,9.142);
+\node[above,blue!70!black,inner sep=1pt] at (2.75,9.142) {\(2f\)};
+\draw[thin,gray] (1.3,8.750) -- (2.1,8.260);
+\draw[thick,blue!70!black] (2.1,8.260) -- (3.4,8.260);
+\node[above,blue!70!black,inner sep=1pt] at (2.75,8.260) {\(1h\)};
+\draw[thin,gray] (1.3,10.500) -- (2.85,9.765);
+\draw[thick,blue!70!black] (2.85,9.765) -- (3.4,9.765);
+\draw[thin,gray] (3.4,0.000) -- (4.2,0.000);
+\draw[thick,red!70!black] (4.2,0.000) -- (5.5,0.000) -- (5.75,0.000);
+\node[right,inner sep=1pt] at (5.75,0.000) {\(1s_{1/2}\)\ \ (2)};
+\node[right,inner sep=1pt] at (7.5,0.000) {\textbf{\color{red}2}};
+\draw[red,densely dashed] (3.9000000000000004,0.814) -- (5.5,0.814);
+\draw[thin,gray] (3.4,1.750) -- (4.2,1.628);
+\draw[thick,red!70!black] (4.2,1.628) -- (5.5,1.628) -- (5.75,1.628);
+\node[right,inner sep=1pt] at (5.75,1.628) {\(1p_{3/2}\)\ \ (4)};
+\node[right,inner sep=1pt] at (7.5,1.628) {6};
+\draw[thin,gray] (3.4,1.750) -- (4.2,1.995);
+\draw[thick,red!70!black] (4.2,1.995) -- (5.5,1.995) -- (5.75,1.995);
+\node[right,inner sep=1pt] at (5.75,1.995) {\(1p_{1/2}\)\ \ (2)};
+\node[right,inner sep=1pt] at (7.5,1.995) {\textbf{\color{red}8}};
+\draw[red,densely dashed] (3.9000000000000004,2.625) -- (5.5,2.625);
+\draw[thin,gray] (3.4,3.500) -- (4.2,3.255);
+\draw[thick,red!70!black] (4.2,3.255) -- (5.5,3.255) -- (5.75,3.228);
+\node[right,inner sep=1pt] at (5.75,3.228) {\(1d_{5/2}\)\ \ (6)};
+\node[right,inner sep=1pt] at (7.5,3.228) {14};
+\draw[thin,gray] (3.4,3.500) -- (4.2,3.500);
+\draw[thick,red!70!black] (4.2,3.500) -- (5.5,3.500) -- (5.75,3.527);
+\node[right,inner sep=1pt] at (5.75,3.527) {\(2s_{1/2}\)\ \ (2)};
+\node[right,inner sep=1pt] at (7.5,3.527) {16};
+\draw[thin,gray] (3.4,3.500) -- (4.2,3.867);
+\draw[thick,red!70!black] (4.2,3.867) -- (5.5,3.867) -- (5.75,3.867);
+\node[right,inner sep=1pt] at (5.75,3.867) {\(1d_{3/2}\)\ \ (4)};
+\node[right,inner sep=1pt] at (7.5,3.867) {\textbf{\color{red}20}};
+\draw[red,densely dashed] (3.9000000000000004,4.302) -- (5.5,4.302);
+\draw[thin,gray] (3.4,5.103) -- (4.2,4.736);
+\draw[thick,red!70!black] (4.2,4.736) -- (5.5,4.736) -- (5.75,4.736);
+\node[right,inner sep=1pt] at (5.75,4.736) {\(1f_{7/2}\)\ \ (8)};
+\node[right,inner sep=1pt] at (7.5,4.736) {\textbf{\color{red}28}};
+\draw[red,densely dashed] (3.9000000000000004,5.103) -- (5.5,5.103);
+\draw[thin,gray] (3.4,5.593) -- (4.2,5.470);
+\draw[thick,red!70!black] (4.2,5.470) -- (5.5,5.470) -- (5.75,5.329);
+\node[right,inner sep=1pt] at (5.75,5.329) {\(2p_{3/2}\)\ \ (4)};
+\node[right,inner sep=1pt] at (7.5,5.329) {32};
+\draw[thin,gray] (3.4,5.103) -- (4.2,5.593);
+\draw[thick,red!70!black] (4.2,5.593) -- (5.5,5.593) -- (5.75,5.629);
+\node[right,inner sep=1pt] at (5.75,5.629) {\(1f_{5/2}\)\ \ (6)};
+\node[right,inner sep=1pt] at (7.5,5.629) {38};
+\draw[thin,gray] (3.4,5.593) -- (4.2,5.838);
+\draw[thick,red!70!black] (4.2,5.838) -- (5.5,5.838) -- (5.75,5.929);
+\node[right,inner sep=1pt] at (5.75,5.929) {\(2p_{1/2}\)\ \ (2)};
+\node[right,inner sep=1pt] at (7.5,5.929) {40};
+\draw[thin,gray] (3.4,6.706) -- (4.2,6.216);
+\draw[thick,red!70!black] (4.2,6.216) -- (5.5,6.216) -- (5.75,6.229);
+\node[right,inner sep=1pt] at (5.75,6.229) {\(1g_{9/2}\)\ \ (10)};
+\node[right,inner sep=1pt] at (7.5,6.229) {\textbf{\color{red}50}};
+\draw[red,densely dashed] (3.9000000000000004,6.681) -- (5.5,6.681);
+\draw[thin,gray] (3.4,7.392) -- (4.2,7.147);
+\draw[thick,red!70!black] (4.2,7.147) -- (5.5,7.147) -- (5.75,6.912);
+\node[right,inner sep=1pt] at (5.75,6.912) {\(2d_{5/2}\)\ \ (6)};
+\node[right,inner sep=1pt] at (7.5,6.912) {56};
+\draw[thin,gray] (3.4,6.706) -- (4.2,7.318);
+\draw[thick,red!70!black] (4.2,7.318) -- (5.5,7.318) -- (5.75,7.212);
+\node[right,inner sep=1pt] at (5.75,7.212) {\(1g_{7/2}\)\ \ (8)};
+\node[right,inner sep=1pt] at (7.5,7.212) {64};
+\draw[thin,gray] (3.4,8.260) -- (4.2,7.647);
+\draw[thick,red!70!black] (4.2,7.647) -- (5.5,7.647) -- (5.75,7.512);
+\node[right,inner sep=1pt] at (5.75,7.512) {\(1h_{11/2}\)\ \ (12)};
+\node[right,inner sep=1pt] at (7.5,7.512) {76};
+\draw[thin,gray] (3.4,7.686) -- (4.2,7.686);
+\draw[thick,red!70!black] (4.2,7.686) -- (5.5,7.686) -- (5.75,7.812);
+\node[right,inner sep=1pt] at (5.75,7.812) {\(3s_{1/2}\)\ \ (2)};
+\node[right,inner sep=1pt] at (7.5,7.812) {78};
+\draw[thin,gray] (3.4,7.392) -- (4.2,7.760);
+\draw[thick,red!70!black] (4.2,7.760) -- (5.5,7.760) -- (5.75,8.112);
+\node[right,inner sep=1pt] at (5.75,8.112) {\(2d_{3/2}\)\ \ (4)};
+\node[right,inner sep=1pt] at (7.5,8.112) {\textbf{\color{red}82}};
+\draw[red,densely dashed] (3.9000000000000004,8.267) -- (5.5,8.267);
+\draw[thin,gray] (3.4,9.142) -- (4.2,8.774);
+\draw[thick,red!70!black] (4.2,8.774) -- (5.5,8.774) -- (5.75,8.553);
+\node[right,inner sep=1pt] at (5.75,8.553) {\(2f_{7/2}\)\ \ (8)};
+\node[right,inner sep=1pt] at (7.5,8.553) {90};
+\draw[thin,gray] (3.4,8.260) -- (4.2,8.995);
+\draw[thick,red!70!black] (4.2,8.995) -- (5.5,8.995) -- (5.75,8.853);
+\node[right,inner sep=1pt] at (5.75,8.853) {\(1h_{9/2}\)\ \ (10)};
+\node[right,inner sep=1pt] at (7.5,8.853) {100};
+\draw[thin,gray] (3.4,9.765) -- (4.2,9.030);
+\draw[thick,red!70!black] (4.2,9.030) -- (5.5,9.030) -- (5.75,9.153);
+\node[right,inner sep=1pt] at (5.75,9.153) {\(1i_{13/2}\)\ \ (14)};
+\node[right,inner sep=1pt] at (7.5,9.153) {114};
+\draw[thin,gray] (3.4,9.632) -- (4.2,9.510);
+\draw[thick,red!70!black] (4.2,9.510) -- (5.5,9.510) -- (5.75,9.453);
+\node[right,inner sep=1pt] at (5.75,9.453) {\(3p_{3/2}\)\ \ (4)};
+\node[right,inner sep=1pt] at (7.5,9.453) {118};
+\draw[thin,gray] (3.4,9.142) -- (4.2,9.632);
+\draw[thick,red!70!black] (4.2,9.632) -- (5.5,9.632) -- (5.75,9.753);
+\node[right,inner sep=1pt] at (5.75,9.753) {\(2f_{5/2}\)\ \ (6)};
+\node[right,inner sep=1pt] at (7.5,9.753) {124};
+\draw[thin,gray] (3.4,9.632) -- (4.2,9.877);
+\draw[thick,red!70!black] (4.2,9.877) -- (5.5,9.877) -- (5.75,10.053);
+\node[right,inner sep=1pt] at (5.75,10.053) {\(3p_{1/2}\)\ \ (2)};
+\node[right,inner sep=1pt] at (7.5,10.053) {\textbf{\color{red}126}};
+\draw[red,densely dashed] (3.9000000000000004,10.177) -- (5.5,10.177);
+\node[align=center,font=\footnotesize] at (0.65,11.375) {osc.};
+\node[align=center,font=\footnotesize] at (2.75,11.375) {$+\,l^2$};
+\node[align=center,font=\footnotesize] at (4.85,11.375) {$+\,\vec l\cdot\vec s$};
+\node[align=center,font=\footnotesize] at (6.45,11.375) {hladina $(2j{+}1)$};
+\node[align=center,font=\footnotesize] at (7.75,11.375) {$\Sigma$};
+\end{tikzpicture}
+
+Energie (svisle, v jednotkách \(\hbar\omega\)) podle
+\(E/\hbar\omega = N+\tfrac32 - \kappa\mu\big[l(l+1)-\tfrac12N(N+3)\big]
+- 2\kappa\,\vec l\cdot\vec s\) s \(\kappa=0{,}07\), \(\mu=0{,}4\) (pro \(N\ge3\)).
+Vlevo čistý oscilátor s uzavřenými slupkami [2, 8, 20, 40, 70, 112]; uprostřed
+rozštěpení podle \(l\); vpravo rozštěpení \(j=l\pm\frac12\) s obsazením
+\(2j+1\) a kumulativním počtem \(\Sigma\). Velké mezery (červeně čárkovaně)
+vznikají po 2, 8, 20, 28, 50, 82, 126 -- hladiny s maximálním \(j\)
+(\(1f_{7/2}\), \(1g_{9/2}\), \(1h_{11/2}\), \(1i_{13/2}\)) klesnou do nižší slupky.
+\end{grafmodelu}
+
 \paragraph{Spin a parita jader ze slupkového modelu.} Slupkový model umí
 předpovědět \(J^P\) základního stavu:
 \begin{itemize}
@@ -610,6 +1117,59 @@ v souladu s experimentem. (Ekvivalentně: \({}^{15}\)O je
 \uv{\({}^{16}\)O minus jeden neutron} -- díra v \(1p_{1/2}\).)
 \end{priklad}
 
+Kde se slupková struktura projeví v mapě nuklidů? Kapkový model popisuje vazebnou energii
+hladkou funkcí \(N\) a \(Z\); slupkový model k ní přidává \kw{slupkovou korekci} -- jádra s uzavřenými
+slupkami jsou vázána silněji, než by odpovídalo kapce. Odečteme-li tedy od naměřené vazebné energie
+kapkovou, měl by zbytek ukázat právě slupky. To je nejpřímější experimentální doklad magických čísel.
+
+\begin{grafmodelu}[slupkové efekty: rozdíl naměřené a kapkové vazebné energie]
+\begin{tikzpicture}
+\begin{axis}[jcmapa,colormap name=jcdiv,colorbar,
+    colorbar style={ylabel={\(B_{\mathrm{exp}}-B_{\mathrm{kapka}}\) [MeV]},font=\scriptsize,width=0.25cm},
+    point meta min=-10,point meta max=10]
+  \addplot[scatter,only marks,mark=square*,scatter src=explicit]
+    table[x=N,y=Z,meta=dB]{\jcdata rezidua.dat};
+  \jcmagicka
+  \node[font=\scriptsize,anchor=west] at (axis cs:128,82) {\({}^{208}\)Pb};
+  \node[font=\scriptsize,anchor=west] at (axis cs:84,50) {\({}^{132}\)Sn};
+  \node[font=\scriptsize,anchor=east] at (axis cs:26,20) {\({}^{48}\)Ca};
+\end{axis}
+\end{tikzpicture}
+
+Rozdíl naměřené vazebné energie a kapkového modelu pro \(2\,382\) jader s naměřenou hmotností (\(A\geq30\)).
+Aby zbytek neobsahoval hladký trend, jsou zde koeficienty kapkového modelu znovu nafitovány na tato data
+(\(a_V=15{,}57\), \(a_S=17{,}05\), \(a_C=0{,}705\), \(a_A=23{,}1\), \(\delta=36{,}8\,\mathrm{MeV}\) -- blízko hodnotám
+v textu). Červené ostrůvky (jádro vázáno silněji o až \(\sim\!14\,\mathrm{MeV}\)) sedí přesně na
+průsečících magických čísel -- dvojnásobně magická jádra \({}^{132}\)Sn, \({}^{208}\)Pb.
+Modré oblasti mezi magickými čísly jsou jádra se zpola zaplněnými slupkami, často deformovaná
+(viz kolektivní stavy). Rms odchylka kapky je jen \(\sim\!3\,\mathrm{MeV}\) z \(B\sim1\,\mathrm{GeV}\),
+zbytek je ale strukturovaný -- to kapka popsat nemůže. Data: AME2020 (IAEA LiveChart).
+\end{grafmodelu}
+
+Ještě citlivěji ukazuje uzavření slupky \kw{dvouneutronová separační energie}
+\(S_{2n}(Z,N) = B(Z,N)-B(Z,N-2)\): energie potřebná k odtržení posledních dvou neutronů.
+Podél izotopového řetězce (pevné \(Z\)) s přidáváním neutronů pomalu klesá. Jakmile se ale
+uzavře slupka, další neutron musí jít do nové, výše položené slupky, je vázán slaběji a \(S_{2n}\)
+skokem klesne -- stejně jako ionizační energie atomů po vzácném plynu.
+
+\begin{grafmodelu}[dvouneutronové separační energie -- skoky na magických číslech]
+\begin{tikzpicture}
+\begin{axis}[jcgraf,width=0.9\linewidth,height=7cm,xmin=20,xmax=160,ymin=0,ymax=40,
+    xlabel={\(N\)},ylabel={\(S_{2n}\) [MeV]},colormap name=jcvir,point meta min=20,point meta max=90,
+    colorbar,colorbar style={ylabel={\(Z\)},font=\scriptsize,width=0.25cm},empty line=jump]
+  \addplot[mesh,thick,point meta=explicit,mark=*,mark size=0.6pt]
+    table[x=N,y=S2n,meta=Z]{\jcdata s2n.dat};
+  \pgfplotsinvokeforeach{28,50,82,126}{\addplot[black!45,densely dotted] coordinates {(#1,0) (#1,40)};
+    \node[font=\scriptsize,black!60,anchor=south] at (axis cs:#1,36) {#1};}
+\end{axis}
+\end{tikzpicture}
+
+Každá čára je jeden izotopový řetězec se sudým \(Z=20,\dots,90\) (barva podle \(Z\)), jen jádra s naměřenou
+hmotností. Hladký pokles odpovídá kapkovému asymetrickému členu; prudké skoky dolů těsně za
+\(N=50\), \(82\) a \(126\) jsou uzavřené slupky. Mírné zvlnění kolem \(N\approx 90\) je přechod ke
+deformovaným jádrům (vzácné zeminy). Data: AME2020 (IAEA LiveChart).
+\end{grafmodelu}
+
 \subsection{Kolektivní stavy}
 
 Excitované stavy jádra nemusí vznikat jen přeskokem jednoho nukleonu na
@@ -645,6 +1205,47 @@ základním stavem \(0^+\) a prvními jednočásticovými excitacemi mezera
 (rozbití páru stojí energii), proto jsou vibrační pásy dobře
 identifikovatelné. \kw{Oktupólové vibrace} (\(\lambda=3\), tvar
 \uv{hrušky}) mají fonon \(3^-\) a jsou vzácnější.
+
+Tvar povrchu se popisuje rozvojem do kulových funkcí,
+\(R(\theta)=R_0\big[1+\beta_\lambda Y_{\lambda0}(\theta)\big]\); pro osově
+symetrické tvary stačí \(m=0\).
+
+\begin{grafmodelu}[tvary kvadrupólové a oktupólové deformace]
+\begin{tikzpicture}
+\begin{polaraxis}[width=0.36\linewidth, ymin=0, ymax=1.45, ytick=\empty,
+    xtick={0,90,180,270}, xticklabels={,\(z\),,}, tick label style={font=\scriptsize},
+    samples=120, thick, domain=0:360, title={\small\(\lambda=2\)},
+    legend style={font=\scriptsize,draw=none,fill=none,at={(0.5,-0.05)},anchor=north},
+    legend columns=3]
+  \addplot[gray,dashed] {1};
+  \addlegendentry{koule}
+  \addplot[blue] {1+0.4*0.6308*(3*cos(x-90)^2-1)/2};
+  \addlegendentry{\(\beta_2=+0{,}4\)}
+  \addplot[red] {1-0.4*0.6308*(3*cos(x-90)^2-1)/2};
+  \addlegendentry{\(\beta_2=-0{,}4\)}
+\end{polaraxis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{polaraxis}[width=0.36\linewidth, ymin=0, ymax=1.45, ytick=\empty,
+    xtick={0,90,180,270}, xticklabels={,\(z\),,}, tick label style={font=\scriptsize},
+    samples=120, thick, domain=0:360, title={\small\(\lambda=3\)},
+    legend style={font=\scriptsize,draw=none,fill=none,at={(0.5,-0.05)},anchor=north},
+    legend columns=2]
+  \addplot[gray,dashed] {1};
+  \addlegendentry{koule}
+  \addplot[green!50!black] {1+0.3*0.7464*(5*cos(x-90)^3-3*cos(x-90))/2};
+  \addlegendentry{\(\beta_3=+0{,}3\)}
+\end{polaraxis}
+\end{tikzpicture}
+
+Řez povrchem jádra rovinou obsahující osu symetrie \(z\) (svisle):
+\(R(\theta)=R_0[1+\beta_\lambda Y_{\lambda0}(\theta)]\) s
+\(Y_{20}\propto3\cos^2\theta-1\), \(Y_{30}\propto5\cos^3\theta-3\cos\theta\).
+Při kvadrupólových vibracích jádro kmitá mezi protáhlým (\(\beta_2>0\),
+\uv{doutník}) a zploštělým (\(\beta_2<0\), \uv{disk}) tvarem; trvale protáhlá
+jádra (\(\beta_2\approx0{,}3\) u lanthanoidů a aktinoidů) rotují.
+Oktupólový tvar nemá zrcadlovou symetrii \(z\to-z\) -- \uv{hruška} se zápornou paritou.
+\end{grafmodelu}
 
 \begin{vysvetleni}[Rotační pásy]
 Deformované jádro s momentem setrvačnosti \(\mathcal I\) rotuje s energií

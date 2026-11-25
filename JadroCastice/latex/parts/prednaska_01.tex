@@ -89,6 +89,40 @@ Rozptyl tvrdých koulí (s nepohyblivým terčem) je tedy \kw{izotropní} -- do 
 \end{equation}
 což je přesně geometrická plocha kruhu o poloměru $r_1+r_2$: projektil se rozptýlí právě tehdy, když jeho střed proletí uvnitř tohoto kruhu. Tento výsledek je dobrou kontrolou, že definice účinného průřezu dává intuitivně správnou \uv{terčovou plochu}.
 
+Jak vypadá svazek po srážce, ukazuje následující graf: dráhy středů projektilů pro rovnoměrně rozložené $b$ a vedle něj vztah $b(\theta)$, ze kterého jsme účinný průřez spočítali.
+
+\begin{grafmodelu}[Tvrdá koule: dráhy projektilů a vztah \(b(\theta)\)]
+\begin{tikzpicture}[baseline=(current bounding box.center),scale=0.95]
+  % efektivni koule o polomeru r1+r2 = 1 (stred projektilu se od ni odrazi)
+  \fill[gray!12] (0,0) circle (1);
+  \draw[thick] (0,0) circle (1);
+  \fill (0,0) circle (0.035);
+  \draw[->,gray] (0,0) -- (130:1) node[pos=0.55,above right=-2pt,black] {\scriptsize $r_1{+}r_2$};
+  \draw[thick,black!70] (-3.0,0) -- (-1,0);
+  \draw[->,thick,black!70] (-1,0) -- (-2.2,0);
+  \foreach \b in {0.15,0.3,0.45,0.6,0.75,0.9} {
+    \pgfmathsetmacro{\xc}{-sqrt(1-\b*\b)}
+    \pgfmathsetmacro{\th}{2*acos(\b)}
+    \pgfmathsetmacro{\pc}{100*\b}
+    \draw[blue!\pc!red,thick,->] (-3.0,\b) -- (\xc,\b) -- ++(\th:1.7);
+    \draw[blue!\pc!red,thick,->] (-3.0,-\b) -- (\xc,-\b) -- ++(-\th:1.7);
+  }
+  \node[font=\scriptsize,anchor=east] at (-3.05,0.55) {svazek};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\begin{axis}[jcgraf, width=0.46\linewidth, height=4.6cm,
+    xlabel={\(\theta\) [\(^\circ\)]}, ylabel={\(b/(r_1+r_2)\)},
+    xmin=0, xmax=180, ymin=0, ymax=1.08, xtick={0,45,90,135,180}]
+  \addplot[blue!70!black,domain=0:180] {cos(x/2)};
+  \addplot[only marks,mark=*,mark size=1.3pt,red!70!blue,samples at={0.15,0.3,0.45,0.6,0.75,0.9}]
+    ({2*acos(x)},{x});
+  \node[font=\scriptsize,anchor=south west] at (axis cs:95,0.78) {\(b=(r_1{+}r_2)\cos\frac{\theta}{2}\)};
+\end{axis}
+\end{tikzpicture}
+
+\small Vlevo: řez rovinou svazku, záměrné parametry s~krokem $0{,}15\,(r_1+r_2)$; barva odpovídá $b$ (červená = čelní, modrá = tečná srážka). V~řezu jsou paprsky dozadu nahuštěné -- každé $b$ ale ve 3D reprezentuje mezikruží o ploše $2\pi b\,\dd b$, které je pro malé $b$ malé, a obě závislosti se přesně vykompenzují v izotropní $\dv*{\sigma}{\Omega}=\frac14(r_1+r_2)^2$. Vpravo: body odpovídají paprskům vlevo.
+\end{grafmodelu}
+
 \begin{vysvetleni}[Proč se zajímáme o $\dv*{\sigma}{\Omega}$, a ne jen o $\sigma$]
 Celkový účinný průřez nám řekne jen \uv{jak velký} terč je. Úhlové rozdělení $\dv*{\sigma}{\Omega}$ ale nese informaci o \emph{tvaru} interakce: izotropní rozdělení znamená tvrdou kouli, $\sin^{-4}(\theta/2)$ znamená bodový coulombovský náboj (viz níže), odchylky od něj znamenají, že náboj je rozmazaný (formfaktor, viz přednáška 2). Celá historie odhalování struktury hmoty -- jádro (Rutherford 1911), velikost jader (Hofstadter), kvarky v protonu (hluboce nepružný rozptyl) -- je historií měření $\dv*{\sigma}{\Omega}$. Střední volná dráha v terči s koncentrací $n$ rozptylových center je pak $\lambda = 1/(n\sigma)$ (viz Davídkovy slajdy, \uv{Účinný průřez $\sigma$}).
 \end{vysvetleni}
@@ -142,6 +176,45 @@ Označme $\gamma = m_{\text{proj}}/m_{\text{terč}}$. Pro úhel rozptylu v labor
 Pro $\gamma<1$ přispívá jen znaménko $+$ a s $\dv*{\sigma}{\Omega_c} = \frac14(r_1+r_2)^2$ dostaneme první vzorec. Pro $\gamma>1$ přispívají obě větve, $(\gamma\cos\theta+s)^2 + (\gamma\cos\theta-s)^2 = 2(1+\gamma^2\cos2\theta)$, a vyjde vzorec pro obrácený případ. Pro $\gamma=1$ splynou oba vzorce v $(r_1+r_2)^2\cos\theta$.
 \end{vysvetleni}
 
+Jak se laboratorní úhlové rozdělení s rostoucím poměrem hmotností $\gamma=m_2/m_1$ deformuje, je nejlépe vidět, když všechny tři vzorce vyneseme vedle sebe -- jednou jako obvyklou funkci úhlu, jednou jako polární graf \uv{kolem terče}.
+
+\begin{grafmodelu}[Tvrdé koule v laboratorní soustavě pro různé \(\gamma = m_2/m_1\)]
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\begin{axis}[jcgraf, width=0.52\linewidth, height=5.4cm,
+    xlabel={\(\theta_{\mathrm{lab}}\) [\(^\circ\)]},
+    ylabel={\(\dv*{\sigma}{\Omega}\,\big/\,\tfrac14(r_1+r_2)^2\)},
+    xmin=0, xmax=180, ymin=0, ymax=16, xtick={0,30,60,90,120,150,180},
+    legend pos=north east, samples=150]
+  \addplot[gray,dashed,domain=0:180] {1};
+  \addlegendentry{\(\gamma=0\) (nepohyblivý terč)}
+  \addplot[blue!70!black,domain=0:180] {2*0.5*cos(x)+(1+0.25*cos(2*x))/sqrt(1-0.25*sin(x)^2)};
+  \addlegendentry{\(\gamma=0{,}5\)}
+  \addplot[red!75!black,domain=0:90] {4*cos(x)};
+  \addlegendentry{\(\gamma=1\): \(4\cos\theta\)}
+  \addplot[green!50!black,domain=0:29.97,samples=200,restrict y to domain=0:18]
+    {2*(1+4*cos(2*x))/sqrt(1-4*sin(x)^2)};
+  \addlegendentry{\(\gamma=2\)}
+  \draw[green!50!black,densely dotted] (axis cs:30,0) -- (axis cs:30,16);
+  \node[font=\scriptsize,green!40!black,anchor=north west,align=left] at (axis cs:31,8.5)
+    {\(\theta_{\max}=\arcsin\frac1\gamma\)\\\(=30^\circ\)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\begin{polaraxis}[width=0.44\linewidth, ymax=4.3, ytick={1,2,3,4},
+    yticklabel style={font=\tiny}, xticklabel style={font=\scriptsize},
+    xtick={0,45,90,135,180,225,270,315},
+    samples=150, thick]
+  \addplot[gray,dashed,domain=-180:180] {1};
+  \addplot[blue!70!black,domain=-180:180] {2*0.5*cos(x)+(1+0.25*cos(2*x))/sqrt(1-0.25*sin(x)^2)};
+  \addplot[red!75!black,domain=-90:90] {4*cos(x)};
+  \draw[->,very thick,black!60] (axis cs:180,4.2) -- (axis cs:180,2.6);
+  \node[font=\scriptsize,anchor=south] at (axis cs:168,3.1) {svazek};
+\end{polaraxis}
+\end{tikzpicture}
+
+\small Vlevo průběh vzorců výše (normováno na izotropní hodnotu pro nepohyblivý terč), vpravo totéž jako polární graf: vzdálenost křivky od terče ve směru $\theta$ je úměrná $\dv*{\sigma}{\Omega}$ (svazek přilétá zleva; křivka pro $\gamma=2$ s hodnotami $\ge 10$ se do polárního grafu nevejde). S rostoucím $\gamma$ se rozptyl stáčí dopředu; pro $\gamma=1$ je rozdělení kružnice $4\cos\theta$ v přední polorovině, pro $\gamma>1$ je omezené kuželem $\theta<\theta_{\max}$, na jehož okraji (integrovatelně) diverguje. Celkový průřez $\pi(r_1+r_2)^2$ je pro všechna $\gamma$ stejný.
+\end{grafmodelu}
+
 \subsection{Rutherfordův experiment}
 
 Teď stejný postup použijeme na situaci, kvůli které byl celý aparát vymyšlen. Rutherford, Geiger a Marsden (1909--1911) ostřelovali tenkou zlatou (a stříbrnou) fólii částicemi $\alpha$ z radonového zářiče a pozorovali scintilace na stínítku ze ZnS pod úhly $5^\circ$ až $150^\circ$ (viz Davídkovy slajdy, \uv{Rutherfordův experiment (1), (2)}). Podle Thomsonova modelu (\uv{pudink s rozinkami}) měly být odchylky nepatrné; pozorovaný počet částic rozptýlených pod velkými úhly byl ale o mnoho řádů vyšší. Abychom pochopili proč, spočteme, jaké úhlové rozdělení dává rozptyl bodového náboje na \emph{bodovém} náboji.
@@ -173,6 +246,40 @@ kde $r$ je okamžitá vzdálenost od jádra. Dráha je hyperbola, ale tu nebudem
   \Delta\vec{p} = \int \vec{F}\,\dd t ,
 \end{equation}
 protože z ní plyne úhel rozptylu.
+
+Pro představu, jak celá rodina hyperbol vypadá, ji předem vykreslíme pomocí výsledku, ke kterému odvození dospěje v příští přednášce: $b = \frac d2\operatorname{cotg}\frac\theta2$, kde $d = \frac{qQe^2}{4\pi\varepsilon_0 T}$ je vzdálenost nejtěsnějšího přiblížení při čelní srážce. V polárních souřadnicích kolem jádra (úhel $\psi$ měřený od směru, odkud částice přilétá) má dráha tvar $\frac1r = \frac{\sin\psi}{b} - \frac{d}{2b^2}(1-\cos\psi)$, což je řešení Binetovy rovnice pro odpudivou sílu $\propto 1/r^2$.
+
+\begin{grafmodelu}[Rutherfordovy hyperbolické dráhy pro různá \(b\)]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, width=0.92\linewidth, height=9.2cm, axis equal image,
+    axis lines=box, xlabel={\(x/d\)}, ylabel={\(y/d\)},
+    xmin=-4.5, xmax=4, ymin=-3.6, ymax=3.6, xtick={-4,-3,...,4},
+    ytick={-3,-2,-1,0,1,2,3}, colormap/viridis, samples=120, clip=true]
+  % coulombovsky stin: obalka vsech drah je parabola y^2 = 4d(x+d) s ohniskem v jadre
+  \addplot[draw=none,fill=gray!14,domain=-3.6:3.6,samples=60] ({x^2/4-1},{x}) -- (axis cs:6,3.6) -- (axis cs:6,-3.6) -- cycle;
+  \addplot[gray,dashed,thin,domain=-3.6:3.6,samples=60] ({x^2/4-1},{x});
+  \pgfplotsinvokeforeach{0.25,0.5,0.75,1,1.25,1.5,1.75,2,2.25,2.5,2.75,3}{
+    \addplot[color of colormap={1000-#1*310},domain={#1/22}:{2*atan(2*#1)*pi/180-#1/22}]
+      ({-cos(deg(x))/(sin(deg(x))/#1-(1-cos(deg(x)))/(2*#1*#1))},
+       {sin(deg(x))/(sin(deg(x))/#1-(1-cos(deg(x)))/(2*#1*#1))});
+    \addplot[color of colormap={1000-#1*310},domain={#1/22}:{2*atan(2*#1)*pi/180-#1/22}]
+      ({-cos(deg(x))/(sin(deg(x))/#1-(1-cos(deg(x)))/(2*#1*#1))},
+       {-sin(deg(x))/(sin(deg(x))/#1-(1-cos(deg(x)))/(2*#1*#1))});
+  }
+  % celni srazka b = 0: obrat ve vzdalenosti d
+  \addplot[red!80!black,very thick,->] coordinates {(-4.5,0) (-1.08,0)};
+  \fill[red!80!black] (axis cs:-1,0) circle (1.6pt);
+  \fill[black] (axis cs:0,0) circle (2.4pt);
+  \node[font=\scriptsize,anchor=north] at (axis cs:-0.5,-0.05) {\(d\)};
+  \draw[|<->|,thin] (axis cs:-1,-0.25) -- (axis cs:0,-0.25);
+  \node[font=\scriptsize,anchor=west,fill=white,inner sep=1pt] at (axis cs:-0.1,3.15) {\(b=d/2\Rightarrow\theta=90^\circ\)};
+  \draw[->,thin] (axis cs:0,3.05) -- (axis cs:-0.55,2.25);
+  \node[font=\scriptsize,anchor=west,gray!40!black,align=left] at (axis cs:0.9,0) {coulombovský stín\\ \(y^2=4d(x+d)\)};
+\end{axis}
+\end{tikzpicture}
+
+\small Dráhy částic s nábojem $qe$ přilétajících zleva v poli nepohyblivého jádra $Qe$ (v počátku); na levém okraji je $y$ rovno záměrnému parametru. Barva rozlišuje záměrné parametry $b/d = 0{,}25;\,0{,}5;\,\dots;\,3$ (rovnoměrně, jako u homogenního svazku). Velké úhly dostanou jen částice s $b\lesssim d$; s rostoucím $b$ úhel klesá jen pomalu ($\theta\approx d/b$), protože Coulombova síla má nekonečný dosah. Za jádrem vzniká \kw{stín} ve tvaru paraboloidu (obálka všech drah), do kterého se žádná částice nedostane. Pro $\alpha$ o $7{,}7$~MeV na zlatě je $d\approx 30$~fm.
+\end{grafmodelu}
 
 \paragraph{Geometrie hybností.}
 Coulombova síla je konzervativní a jádro je nepohyblivé, takže velikost hybnosti se nemění: $|\vec p_{\mathrm{in}}| = |\vec p_{\mathrm{out}}| = p = m v_0$. Vektory $\vec p_{\mathrm{in}}$, $\vec p_{\mathrm{out}}$ a $\Delta\vec p = \vec p_{\mathrm{out}}-\vec p_{\mathrm{in}}$ tvoří rovnoramenný trojúhelník s úhlem $\theta$ u vrcholu:

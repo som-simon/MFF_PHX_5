@@ -43,6 +43,27 @@ a místo \(n\sigma\) se používá hmotnostní součinitel zeslabení
 \(\mu/\rho\); viz shrnutí cvičení.
 \end{vysvetleni}
 
+\begin{grafmodelu}[Exponenciální zeslabení fotonů \(662\,\text{keV}\)]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, xlabel={tloušťka vrstvy \(x\) [cm]}, ylabel={\(I(x)/I(0)\)},
+  ymode=log, xmin=0, xmax=20, ymin=1e-4, ymax=1.6, domain=0:20, samples=60,
+  legend style={at={(1.03,1)},anchor=north west}]
+  \addplot[blue]   {exp(-0.0857*x)}; \addlegendentry{voda, \(\mu=0{,}086\,\text{cm}^{-1}\)}
+  \addplot[teal]   {exp(-0.202*x)};  \addlegendentry{Al, \(\mu=0{,}20\,\text{cm}^{-1}\)}
+  \addplot[orange] {exp(-0.581*x)};  \addlegendentry{Fe, \(\mu=0{,}58\,\text{cm}^{-1}\)}
+  \addplot[red]    {exp(-1.26*x)};   \addlegendentry{Pb, \(\mu=1{,}26\,\text{cm}^{-1}\)}
+  \addplot[densely dotted, thin, gray, domain=0:20] {exp(-1)};
+  \addplot[only marks, mark=*, mark size=1.6pt] coordinates
+    {(11.67,0.3679) (4.95,0.3679) (1.72,0.3679) (0.794,0.3679)};
+\end{axis}
+\end{tikzpicture}
+
+\small V logaritmické škále je exponenciála přímka se sklonem \(-\mu = -n\sigma\);
+body na tečkované čáře \(1/e\) označují střední volnou dráhu \(\lambda=1/\mu\). Součinitele \(\mu=(\mu/\rho)\,\rho\)
+jsou tabulkové hodnoty (NIST XCOM) pro fotony \({}^{137}\)Cs, platí pro úzký svazek
+(foton po rozptylu ze svazku vypadne).
+\end{grafmodelu}
+
 Hlavní \kw{mechanismy} interakce fotonů s látkou jsou:
 \begin{itemize}
   \item fotoefekt,
@@ -53,7 +74,44 @@ Hlavní \kw{mechanismy} interakce fotonů s látkou jsou:
 Který z nich převládá, záleží hlavně na energii fotonu \(E_\gamma\)
 a na protonovém čísle \(Z\) látky: zhruba fotoefekt dominuje do stovek keV,
 Comptonův rozptyl v oblasti \(\sim\)\,MeV a tvorba párů nad několika MeV
-(pro olovo jsou hranice níže, pro lehké látky výše).
+(u těžkých látek, např.\ olova, se oblast Comptonova rozptylu zužuje z obou stran:
+fotoefekt převládá až do vyšších energií, \(\sim 0{,}5\)\,MeV, a tvorba párů nastupuje dříve, \(\sim 5\)\,MeV;
+u lehkých látek je naopak Comptonova oblast široká).
+
+\begin{grafmodelu}[Oblasti převahy jednotlivých procesů v rovině \(E_\gamma\)–\(Z\)]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, width=0.8\linewidth, height=6cm,
+  xmode=log, xmin=0.01, xmax=100, ymin=0, ymax=100,
+  xlabel={energie fotonu \(E_\gamma\) [MeV]}, ylabel={protonové číslo \(Z\)}]
+  \addplot[very thick, black, smooth] coordinates
+    {(0.020,6) (0.030,8) (0.050,13) (0.085,20) (0.13,29) (0.28,50) (0.50,82) (0.65,100)};
+  \addplot[very thick, black, smooth] coordinates
+    {(28,6) (24,8) (15,13) (11.5,20) (9,29) (6.3,50) (4.8,82) (4.2,100)};
+  \draw[gray, thin, densely dashed] (axis cs:0.01,7.4) -- (axis cs:100,7.4)
+    node[pos=0.99, anchor=south east, font=\scriptsize, text=gray] {voda (tkáň)};
+  \draw[gray, thin, densely dashed] (axis cs:0.01,13) -- (axis cs:100,13)
+    node[pos=0.02, anchor=south west, font=\scriptsize, text=gray] {Al};
+  \draw[gray, thin, densely dashed] (axis cs:0.01,26) -- (axis cs:100,26)
+    node[pos=0.02, anchor=south west, font=\scriptsize, text=gray] {Fe};
+  \draw[gray, thin, densely dashed] (axis cs:0.01,82) -- (axis cs:100,82)
+    node[pos=0.02, anchor=south west, font=\scriptsize, text=gray] {Pb};
+  \draw[red, thin] (axis cs:1.022,0) -- (axis cs:1.022,100)
+    node[pos=0.45, anchor=west, font=\scriptsize, text=red, align=left] {práh\\\(2m_e\)};
+  \draw[blue, thin, dashdotted] (axis cs:0.662,0) -- (axis cs:0.662,60)
+    node[anchor=south, font=\scriptsize, text=blue] {\({}^{137}\)Cs};
+  \node[font=\small\bfseries] at (axis cs:0.03,45) {fotoefekt};
+  \node[font=\small\bfseries, align=center] at (axis cs:2.3,62) {Comptonův\\rozptyl};
+  \node[font=\small\bfseries, align=center] at (axis cs:35,55) {tvorba\\párů};
+\end{axis}
+\end{tikzpicture}
+
+\small Čáry spojují energie, při nichž jsou si účinné průřezy sousedních procesů rovny
+(\(\sigma_\text{f}=\sigma_\text{C}\) vlevo, \(\sigma_\text{C}=\sigma_\text{páry}\) vpravo;
+přibližně podle tabulek NIST XCOM). Hranice fotoefektu se s rostoucím \(Z\) posouvá
+k \emph{vyšším} energiím (\(\sigma_\text{f}\sim Z^5\) vs.\ \(\sigma_\text{C}\sim Z\)), hranice
+tvorby párů k \emph{nižším} (\(\sim Z^2\) vs.\ \(\sim Z\)) – oblast Comptonova
+rozptylu se pro těžké prvky z obou stran zužuje.
+\end{grafmodelu}
 
 \subsubsection{Fotoefekt}
 \[
@@ -146,6 +204,46 @@ odkud plyne vzorec výše. V obvyklých jednotkách:
 \(\lambda' - \lambda = \frac{h}{m_e c}(1-\cos\theta)\).
 \end{vysvetleni}
 
+\begin{grafmodelu}[Comptonova kinematika a spektrum elektronů]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, width=0.45\linewidth, height=5cm, name=lev,
+  xmin=0, xmax=180, ymin=0, ymax=1.05, domain=0:180, xtick={0,45,90,135,180},
+  xlabel={úhel rozptylu \(\theta\) [\(^\circ\)]}, ylabel={\(E'_\gamma/E_\gamma\)},
+  legend columns=2, legend style={at={(0.5,1.03)},anchor=south}]
+  \addplot[blue]   {1/(1+0.1957*(1-cos(x)))}; \addlegendentry{\(100\,\text{keV}\)}
+  \addplot[teal]   {1/(1+1.2955*(1-cos(x)))}; \addlegendentry{\(662\,\text{keV}\)}
+  \addplot[orange] {1/(1+3.914*(1-cos(x)))};  \addlegendentry{\(2\,\text{MeV}\)}
+  \addplot[red]    {1/(1+19.57*(1-cos(x)))};  \addlegendentry{\(10\,\text{MeV}\)}
+\end{axis}
+\begin{axis}[jcgraf, width=0.45\linewidth, height=5cm, at={(lev.east)}, anchor=west, xshift=1.0cm,
+  xmin=0, xmax=1250, ymin=0, ymax=1.3, samples=150,
+  xlabel={kinetická energie elektronu \(T\) [keV]},
+  ylabel={\(\dd\sigma/\dd T\) [b/MeV]},
+  legend columns=2, legend style={at={(0.5,1.03)},anchor=south}]
+  % Klein–Nishina: dsigma/dT = pi r_e^2/(m eps^2) [2 + s^2/(eps^2 (1-s)^2) + s/(1-s) (s - 2/eps)], s = T/E
+  \addplot[teal, domain=0:477.5]
+    {0.2495/(0.511*1.2955^2)*(2 + (x/662)^2/(1.2955^2*(1-x/662)^2) + (x/662)/(1-x/662)*(x/662-2/1.2955))};
+  \addlegendentry{\(E_\gamma=662\,\text{keV}\)\quad}
+  \addplot[violet, domain=0:1117.5]
+    {0.2495/(0.511*2.6067^2)*(2 + (x/1332)^2/(2.6067^2*(1-x/1332)^2) + (x/1332)/(1-x/1332)*(x/1332-2/2.6067))};
+  \addlegendentry{\(E_\gamma=1332\,\text{keV}\)}
+  \draw[teal, thick] (axis cs:477.7,1.126) -- (axis cs:477.7,0);
+  \draw[violet, thick] (axis cs:1117.6,0.458) -- (axis cs:1117.6,0);
+  \node[font=\scriptsize] (hr) at (axis cs:800,0.95) {Comptonovy hrany};
+  \draw[->, thin] (hr.west) -- (axis cs:490,0.95);
+  \draw[->, thin] (hr.south) -- (axis cs:1105,0.5);
+\end{axis}
+\end{tikzpicture}
+
+\small Vlevo: podíl energie, který si foton po rozptylu ponechá. Pro
+\(E_\gamma\ll m_e\) je rozptyl téměř pružný, pro \(E_\gamma\gg m_e\) ztrácí foton už při
+malých úhlech většinu energie (dozadu mu zbude \(\approx m_e/2\)). Vpravo: rozdělení
+energie předané elektronu (Klein–Nishina, na jeden elektron) – v detektoru, který
+zachytí jen elektron, vytvoří spojité „comptonovské kontinuum`` ostře ukončené
+Comptonovou hranou \(T_\text{max}=E_\gamma\,\frac{2E_\gamma/m_e}{1+2E_\gamma/m_e}\)
+(\(478\,\text{keV}\) pro \({}^{137}\)Cs).
+\end{grafmodelu}
+
 \begin{itemize}
   \item Účinný průřez na atom:
   \[
@@ -155,6 +253,47 @@ odkud plyne vzorec výše. V obvyklých jednotkách:
   každém zvlášť), pokles \(1/E\) (přesněji \(\sim \ln E/E\) pro velká \(E\))
   plyne z Klein–Nishinova vzorce.
 \end{itemize}
+
+Úhlové rozdělení rozptýlených fotonů dává právě Kleinův–Nishinův vzorec
+(\(r_e = 2{,}82\,\text{fm}\) je klasický poloměr elektronu,
+\(P(\theta) = E'_\gamma/E_\gamma\) podle Comptonova vzorce výše):
+\[
+  \frac{\dd\sigma}{\dd\Omega} = \frac{r_e^2}{2}\,P^2\left(P + \frac1P - \sin^2\theta\right)
+  \;\xrightarrow{\;E_\gamma\to 0\;}\; \frac{r_e^2}{2}\,(1+\cos^2\theta)\quad\text{(Thomson)} .
+\]
+
+\begin{grafmodelu}[Kleinův–Nishinův úhlový rozptyl fotonu]
+\begin{tikzpicture}[declare function={%
+  knP(\t,\e) = 1/(1+\e*(1-cos(\t)));
+  kn(\t,\e) = 0.5*knP(\t,\e)^2*(knP(\t,\e) + 1/knP(\t,\e) - sin(\t)^2);}]
+\begin{axis}[jcgraf, width=0.47\linewidth, height=5.4cm, name=lev,
+  xmin=0, xmax=180, ymin=0, ymax=1.05, domain=0:180, xtick={0,45,90,135,180},
+  xlabel={úhel rozptylu \(\theta\) [\(^\circ\)]},
+  ylabel={\(\dd\sigma/\dd\Omega\) [\(r_e^2\)]},
+  legend columns=2, legend style={at={(0.5,1.03)},anchor=south}]
+  \addplot[black, dashed] {kn(x,0.0)};  \addlegendentry{Thomson}
+  \addplot[blue]   {kn(x,0.1957)};      \addlegendentry{\(100\,\text{keV}\)}
+  \addplot[teal]   {kn(x,1.2955)};      \addlegendentry{\(662\,\text{keV}\)}
+  \addplot[red]    {kn(x,19.57)};       \addlegendentry{\(10\,\text{MeV}\)}
+\end{axis}
+\begin{polaraxis}[at={(lev.east)}, anchor=west, xshift=1.3cm, width=0.42\linewidth,
+  ymin=0, ymax=1, ytick={0.5,1}, yticklabels={},
+  xtick={0,45,...,315}, xticklabel style={font=\scriptsize},
+  xticklabel={\(\pgfmathprintnumber{\tick}^\circ\)}, samples=180, domain=0:360, thick]
+  \addplot[black, dashed] {kn(x,0.0)};
+  \addplot[blue]   {kn(x,0.1957)};
+  \addplot[teal]   {kn(x,1.2955)};
+  \addplot[red]    {kn(x,19.57)};
+\end{polaraxis}
+\end{tikzpicture}
+
+\small Vlevo \(\dd\sigma/\dd\Omega\) v jednotkách \(r_e^2 = 79{,}4\,\text{mb}\); vpravo
+totéž jako polární diagram (kružnice \(0{,}5\) a \(1\,r_e^2\)) „kolem elektronu`` (foton přilétá zleva ve směru
+\(0^\circ\), vzdálenost křivky od středu \(\propto \dd\sigma/\dd\Omega\) do daného
+směru). Nízkoenergetické fotony se rozptylují symetricky dopředu i dozadu
+(Thomson), s rostoucí energií se rozptyl stáčí \emph{dopředu} a celkový účinný průřez
+klesá – odtud \(\sigma_\text{C}\sim 1/E\).
+\end{grafmodelu}
 
 \strana{P05-2}
 \subsubsection{Tvorba párů}
@@ -239,6 +378,54 @@ energie přispívají málo, ale jsou \pozor{zajímavé pro detekci}:
   ve viditelné oblasti; světlo pak zaznamenáme fotonásobičem.
 \end{itemize}
 
+Pro představu o velikosti ionizačních ztrát uveďme Bethe–Blochovu formuli
+(podle PDG) pro částici s nábojem \(ze\) v látce \((Z, A)\):
+\[
+  -\frac{1}{\rho}\frac{\dd E}{\dd x} = K z^2\,\frac{Z}{A}\,\frac{1}{\beta^2}
+  \left[\frac12\ln\frac{2m_ec^2\beta^2\gamma^2\,T_\text{max}}{I^2} - \beta^2 - \frac{\delta(\beta\gamma)}{2}\right],
+  \qquad K = 0{,}307\,\text{MeV}\,\text{cm}^2\,\text{mol}^{-1},
+\]
+kde \(I\) je střední excitační energie látky (voda \(75\,\text{eV}\)), \(T_\text{max}\)
+maximální energie předaná jednomu elektronu a \(\delta\) korekce na hustotní efekt
+(polarizace prostředí stíní pole částice). Ztráty závisí jen na rychlosti
+\(\beta\gamma = p/(Mc)\), ne na hmotnosti částice.
+
+\begin{grafmodelu}[Bethe–Blochova křivka pro mion ve vodě]
+\begin{tikzpicture}[declare function={%
+  bbg(\x) = sqrt(1+\x*\x);
+  bbb(\x) = \x*\x/(1+\x*\x);
+  bbT(\x) = 1.022*\x*\x/(1 + 2*bbg(\x)*0.004836 + 0.0000234);
+  bbL(\x) = 0.5*(ln(13627) + ln(bbT(\x)*1e6/75) + 2*ln(\x)) - bbb(\x);
+  bbd(\x) = max(0, ln(\x) - 1.2508 - 0.5);}]
+\begin{axis}[jcgraf, width=0.75\linewidth, height=6cm, xmode=log, ymode=log,
+  xmin=0.1, xmax=1000, ymin=1, ymax=100, ytick={1,2,5,10,20,50,100},
+  yticklabels={1,2,5,10,20,50,100},
+  xlabel={\(\beta\gamma = p/(Mc)\)},
+  ylabel={\(-\frac1\rho\frac{\dd E}{\dd x}\) [MeV\,cm\(^2\)/g]},
+  legend style={at={(0.97,0.97)},anchor=north east}]
+  \addplot[blue, domain=-1:3, samples=150]
+    ({10^x}, {0.307075*0.5551/bbb(10^x)*(bbL(10^x) - bbd(10^x))});
+  \addlegendentry{s hustotním efektem}
+  \addplot[blue, dashed, thin, domain=0.5:3, samples=80]
+    ({10^x}, {0.307075*0.5551/bbb(10^x)*bbL(10^x)});
+  \addlegendentry{bez hustotního efektu}
+  \addplot[only marks, mark=*, mark size=1.8pt, red] coordinates {(3.3,2.04)};
+  \draw[->, thin, red] (axis cs:3,6) -- (axis cs:3.25,2.2);
+  \node[font=\scriptsize, red, anchor=west] at (axis cs:3,6)
+    {minimum ionizace \(\approx 2\,\text{MeV}\,\text{cm}^2/\text{g}\) při \(\beta\gamma\approx 3\)–\(4\)};
+  \draw[->, thin] (axis cs:57,3.5) node[above, font=\scriptsize] {mion \(6\,\text{GeV}\)} -- (axis cs:57,2.6);
+\end{axis}
+\end{tikzpicture}
+
+\small Spočteno z formule výše pro mion (\(M=105{,}7\,\text{MeV}\)) ve vodě
+(\(Z/A=0{,}555\), \(I=75\,\text{eV}\), hustotní efekt v asymptotickém tvaru).
+Pomalé částice ztrácejí energii jako \(1/\beta^2\) – proto ji uloží hlavně na konci
+dráhy (Braggův pík, viz další přednáška). Nad minimem ztráty rostou jen logaritmicky
+a hustotní efekt je dále tlumí; prakticky všechny relativistické částice jsou tedy
+„minimálně ionizující`` s \(\approx 2\,\text{MeV}\,\text{cm}^2/\text{g}\) – hodnota
+použitá v příkladu s mionem níže.
+\end{grafmodelu}
+
 \subsubsection{Čerenkovovo záření}
 Letí-li nabitá částice prostředím rychleji, než je fázová rychlost světla
 v tomto prostředí (\(v > c/n\), tj. \(\beta > 1/n\), kde \(n\) je index lomu),
@@ -270,6 +457,43 @@ prahem (\(\beta n \to 1\), \(\theta_c\to 0\)) částice nezáří téměř vůbe
 Energetické ztráty Čerenkovovým zářením jsou zanedbatelné (\(<1\,\%\)
 ionizačních), ale úhel \(\theta_c\) přímo měří rychlost \(\beta\) – a to je
 pro detekci velmi cenné.
+
+\begin{grafmodelu}[Čerenkovův úhel jako měřítko rychlosti]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, width=0.46\linewidth, height=5.2cm, name=lev,
+  xmin=0.6, xmax=1, ymin=0, ymax=50, samples=150,
+  xlabel={\(\beta\)}, ylabel={\(\theta_c\) [\(^\circ\)]},
+  legend style={at={(0.03,0.97)},anchor=north west}]
+  % theta_c = arccos(1/(n beta)) = arctan sqrt(n^2 beta^2 - 1)
+  \addplot[red, domain=0.6803:1]    {atan(sqrt(max(0,1.47^2*x^2-1)))}; \addlegendentry{sklo, \(n=1{,}47\)}
+  \addplot[blue, domain=0.7519:1]   {atan(sqrt(max(0,1.33^2*x^2-1)))}; \addlegendentry{voda, \(n=1{,}33\)}
+  \addplot[teal, domain=0.97088:1]  {atan(sqrt(max(0,1.03^2*x^2-1)))}; \addlegendentry{aerogel, \(n=1{,}03\)}
+  \draw[densely dotted, thin] (axis cs:0.7519,0) -- (axis cs:0.7519,12);
+\end{axis}
+\begin{axis}[jcgraf, width=0.46\linewidth, height=5.2cm, at={(lev.east)}, anchor=west, xshift=1.2cm,
+  xmode=log, xmin=1, xmax=100, ymin=0, ymax=60, samples=120,
+  xlabel={hybnost \(p\) [GeV]}, ylabel={\(\theta_c\) [mrad]},
+  legend style={at={(0.97,0.03)},anchor=south east}]
+  % n = 1,0014 (plyn C4F10): n^2 beta^2 - 1 = (n^2-1) - n^2 m^2/(p^2+m^2)
+  \addplot[orange, domain=0.4212:2] ({10^x}, {1000*rad(atan(sqrt(max(0,0.00280196 - 1.0028*0.13957^2/(10^(2*x)+0.13957^2)))))});
+  \addlegendentry{\(\pi\)}
+  \addplot[violet, domain=0.9700:2] ({10^x}, {1000*rad(atan(sqrt(max(0,0.00280196 - 1.0028*0.49368^2/(10^(2*x)+0.49368^2)))))});
+  \addlegendentry{\(K\)}
+  \addplot[black, domain=1.2487:2]  ({10^x}, {1000*rad(atan(sqrt(max(0,0.00280196 - 1.0028*0.93827^2/(10^(2*x)+0.93827^2)))))});
+  \addlegendentry{\(p\)}
+  \draw[densely dashed, thin, gray] (axis cs:10,0) -- (axis cs:10,60) node[pos=0.93, left, font=\scriptsize, text=black] {\(10\,\text{GeV}\)};
+\end{axis}
+\end{tikzpicture}
+
+\small Vlevo: \(\cos\theta_c = 1/(\beta n)\) pro tři radiátory – pod prahem
+\(\beta = 1/n\) (tečkovaně pro vodu) záření není, nad ním úhel rychle roste k limitě
+\(\arccos(1/n)\) pro \(\beta\to1\). Vpravo: úhel pro \(\pi\), \(K\), \(p\) v plynném
+radiátoru (\(\mathrm{C_4F_{10}}\), \(n=1{,}0014\)) v závislosti na hybnosti; prahy
+\(p_\text{th} = m/\sqrt{n^2-1}\) jsou \(2{,}6\), \(9{,}3\) a \(17{,}7\,\text{GeV}\). Při
+\(10\,\text{GeV}\) září pion (i kaon těsně nad prahem), proton ne – přesně situace
+prahového detektoru v příkladu níže; detektory RICH měří navíc přímo \(\theta_c\)
+a rozliší i částice nad prahem.
+\end{grafmodelu}
 
 \begin{priklad}[Rozlišení \(p\) a \(\pi\) o hybnosti \(10\,\text{GeV}\) – prahový Čerenkovův detektor]
 Proton a pion se stejnou hybností \(p = 10\,\text{GeV}\) mají různé rychlosti,

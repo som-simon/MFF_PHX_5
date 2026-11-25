@@ -27,6 +27,37 @@ vzdálenost \(L\) mezi zdrojem a detektorem, a je proto citlivý na jiný parame
         a vzdáleností (T2K, NOvA, OPERA\dots).
 \end{itemize}
 
+Experiment je citlivý na dané \(\Delta m^2\) tehdy, když leží blízko prvního oscilačního maxima \(1.27\,\Delta m^2L/E=\pi/2\), tj.\ \(L/E\approx500\,\mathrm{km/GeV}\) pro atmosférické a \(\approx1.7\cdot10^4\,\mathrm{km/GeV}\) pro sluneční \(\Delta m^2\). Rozmístění experimentů v rovině \((E,L)\) to dobře ukazuje:
+
+\begin{grafmodelu}[Neutrinové experimenty v rovině \(E\)--\(L\)]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, width=0.9\linewidth, height=7cm, xmode=log, ymode=log,
+  xlabel={\(E_\nu\) [GeV]}, ylabel={\(L\) [km]}, xmin=1e-4, xmax=1e2, ymin=0.1, ymax=1e9,
+  ytick={0.1,1e1,1e3,1e5,1e7,1e9}, legend style={at={(0.98,0.03)},anchor=south east}]
+  % oblasti zdroju
+  \fill[gray!18] (axis cs:0.3,15) rectangle (axis cs:30,12760);
+  \node[font=\scriptsize, anchor=north] at (axis cs:3,1e5) {atmosférická (SK)};
+  \draw[orange!80!black, line width=2.5pt] (axis cs:2e-4,1.5e8) -- (axis cs:1.6e-2,1.5e8);
+  \node[font=\scriptsize, orange!80!black, anchor=south] at (axis cs:1.8e-3,1.5e8) {sluneční (Homestake, SNO, Ga)};
+  % cary prvniho oscilacniho maxima
+  \addplot[blue!70!black, dashed, domain=-4:2, samples=2] ({10^x},{496*10^x});
+  \addlegendentry{1. maximum, \(\Delta m^2_{32}=2.5\cdot10^{-3}\,\mathrm{eV^2}\)}
+  \addplot[orange!80!black, dashed, domain=-4:2, samples=2] ({10^x},{16530*10^x});
+  \addlegendentry{1. maximum, \(\Delta m^2_{21}=7.5\cdot10^{-5}\,\mathrm{eV^2}\)}
+  % experimenty
+  \addplot[only marks, mark=*, mark size=2pt, ForestGreen] coordinates {(0.004,1.6) (0.004,180)};
+  \addplot[only marks, mark=square*, mark size=2pt, red!70!black] coordinates {(0.6,295) (2,810) (2.5,1300)};
+  \node[font=\scriptsize, ForestGreen, anchor=west] at (axis cs:0.005,1.6) {Daya Bay (\(\theta_{13}\))};
+  \node[font=\scriptsize, ForestGreen, anchor=west] at (axis cs:0.005,180) {KamLAND};
+  \node[font=\scriptsize, red!70!black, anchor=east] at (axis cs:0.5,295) {T2K};
+  \node[font=\scriptsize, red!70!black, anchor=north west] at (axis cs:2,700) {NOvA};
+  \node[font=\scriptsize, red!70!black, anchor=south east] at (axis cs:2.5,1500) {DUNE};
+\end{axis}
+\end{tikzpicture}
+
+\small Čárkované přímky \(L=(L/E)_{\max}\,E\) odpovídají prvnímu oscilačnímu maximu. Urychlovačové experimenty (čtverečky) jsou navrženy přesně na atmosférickou přímku, reaktorový Daya Bay (\(L\approx1.6\,\mathrm{km}\), \(E\approx4\,\mathrm{MeV}\)) také -- měří \(\theta_{13}\) zánikem \(\bar\nu_e\) s „atmosférickým“ \(\Delta m^2\). KamLAND (\(\approx180\,\mathrm{km}\)) sedí na sluneční přímce a sluneční neutrina leží daleko nad oběma přímkami (oscilace jsou zcela zprůměrované).
+\end{grafmodelu}
+
 \subsection{CP narušení u neutrin}
 
 Proč nás zajímá CP narušení? Vesmír obsahuje téměř výhradně hmotu a ne antihmotu; jednou z
@@ -77,6 +108,24 @@ Jak se to měří na urychlovači? Svazek neutrin vzniká z rozpadů pionů,
 Magnetickým ,,rohem`` (horn) se fokusují buď kladné, nebo záporné piony -- přepnutím
 polarity tak dostaneme buď svazek \(\nu_\mu\), nebo \(\bar\nu_\mu\), a ve vzdáleném detektoru
 porovnáváme \(\nu_\mu\to\nu_e\) a \(\bar\nu_\mu\to\bar\nu_e\) (T2K, NOvA, budoucí DUNE).
+
+\begin{grafmodelu}[CP asymetrie v \(\nu_\mu\to\nu_e\) pro T2K]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, width=0.75\linewidth, height=5.6cm, xmode=log,
+  xlabel={\(E_\nu\) [GeV]}, ylabel={\(P_{\nu_\mu\to\nu_e}\) [\%]}, xmin=0.2, xmax=2.5, ymin=0, ymax=10,
+  xtick={0.2,0.3,0.5,1,2}, xticklabels={0.2,0.3,0.5,1,2}, legend pos=north east]
+  \addplot[black] coordinates {(0.200,5.537) (0.210,5.788) (0.220,5.515) (0.230,4.833) (0.241,3.901) (0.253,2.882) (0.265,1.915) (0.277,1.102) (0.291,0.505) (0.305,0.148) (0.319,0.026) (0.335,0.111) (0.351,0.365) (0.367,0.744) (0.385,1.202) (0.403,1.701) (0.423,2.204) (0.443,2.686) (0.464,3.124) (0.486,3.507) (0.510,3.825) (0.534,4.076) (0.560,4.259) (0.586,4.379) (0.615,4.439) (0.644,4.447) (0.675,4.409) (0.707,4.332) (0.741,4.222) (0.776,4.086) (0.814,3.931) (0.853,3.761) (0.893,3.580) (0.936,3.394) (0.981,3.204) (1.028,3.015) (1.077,2.828) (1.129,2.646) (1.183,2.468) (1.239,2.298) (1.299,2.135) (1.361,1.980) (1.426,1.832) (1.494,1.694) (1.566,1.564) (1.641,1.441) (1.720,1.327) (1.802,1.221) (1.888,1.122) (1.979,1.031) (2.073,0.946) (2.173,0.867) (2.277,0.795) (2.386,0.728) (2.500,0.666)};
+  \addlegendentry{$\delta=0$: $\nu$ i $\bar\nu$}
+  \addplot[blue!70!black] coordinates {(0.200,8.711) (0.210,7.833) (0.220,6.512) (0.230,4.999) (0.241,3.521) (0.253,2.246) (0.265,1.278) (0.277,0.662) (0.291,0.393) (0.305,0.431) (0.319,0.718) (0.335,1.187) (0.351,1.771) (0.367,2.410) (0.385,3.054) (0.403,3.664) (0.423,4.212) (0.443,4.679) (0.464,5.057) (0.486,5.342) (0.510,5.536) (0.534,5.646) (0.560,5.680) (0.586,5.646) (0.615,5.555) (0.644,5.418) (0.675,5.242) (0.707,5.038) (0.741,4.813) (0.776,4.573) (0.814,4.325) (0.853,4.074) (0.893,3.822) (0.936,3.575) (0.981,3.333) (1.028,3.100) (1.077,2.876) (1.129,2.663) (1.183,2.461) (1.239,2.270) (1.299,2.091) (1.361,1.924) (1.426,1.768) (1.494,1.623) (1.566,1.488) (1.641,1.363) (1.720,1.248) (1.802,1.142) (1.888,1.044) (1.979,0.954) (2.073,0.871) (2.173,0.795) (2.277,0.726) (2.386,0.662) (2.500,0.604)};
+  \addlegendentry{\(\delta=-90^\circ\), \(\nu_\mu\rightarrow\nu_e\)}
+  \addplot[red!70!black, dashed] coordinates {(0.200,1.347) (0.210,1.425) (0.220,1.407) (0.230,1.295) (0.241,1.112) (0.253,0.896) (0.265,0.684) (0.277,0.511) (0.291,0.402) (0.305,0.370) (0.319,0.419) (0.335,0.544) (0.351,0.734) (0.367,0.973) (0.385,1.244) (0.403,1.530) (0.423,1.817) (0.443,2.091) (0.464,2.343) (0.486,2.564) (0.510,2.751) (0.534,2.900) (0.560,3.011) (0.586,3.085) (0.615,3.125) (0.644,3.132) (0.675,3.110) (0.707,3.064) (0.741,2.997) (0.776,2.912) (0.814,2.813) (0.853,2.704) (0.893,2.586) (0.936,2.463) (0.981,2.337) (1.028,2.210) (1.077,2.083) (1.129,1.958) (1.183,1.835) (1.239,1.716) (1.299,1.602) (1.361,1.492) (1.426,1.387) (1.494,1.287) (1.566,1.193) (1.641,1.104) (1.720,1.021) (1.802,0.942) (1.888,0.869) (1.979,0.801) (2.073,0.738) (2.173,0.678) (2.277,0.624) (2.386,0.573) (2.500,0.526)};
+  \addlegendentry{\(\delta=-90^\circ\), \(\bar\nu_\mu\rightarrow\bar\nu_e\)}
+  \draw[gray, densely dotted] (axis cs:0.6,0) -- (axis cs:0.6,7) node[above, font=\scriptsize, black] {svazek T2K};
+\end{axis}
+\end{tikzpicture}
+
+\small Přesný vakuový výpočet se třemi vůněmi pro \(L=295\,\mathrm{km}\) (\(\theta_{12}=34^\circ\), \(\theta_{23}=45^\circ\), \(\theta_{13}=8.5^\circ\), \(\Delta m^2_{21}=7.5\cdot10^{-5}\), \(\Delta m^2_{31}=2.5\cdot10^{-3}\,\mathrm{eV^2}\); hmotové efekty zanedbány). V maximu (\(E\approx0.6\,\mathrm{GeV}\)) je \(P\approx4.4\,\%\) pro \(\delta=0\), ale pro \(\delta=-90^\circ\) je to \(5.6\,\%\) pro neutrina a jen \(3.1\,\%\) pro antineutrina -- rozdíl, který T2K skutečně pozoruje. Pro \(\delta=+90^\circ\) by se role \(\nu\) a \(\bar\nu\) prohodily.
+\end{grafmodelu}
 
 Pro tauonová neutrina připomeňme zdroj z minulé přednášky:
 \[
@@ -136,6 +185,30 @@ takže obyčejný \(\beta^-\) rozpad je energeticky zakázán (přeškrtnutá š
 poločasy (\(\sim10^{19}\)--\(10^{24}\) let; např. \({}^{76}\mathrm{Ge}\), \({}^{130}\mathrm{Te}\),
 \({}^{136}\mathrm{Xe}\)).
 
+Na skutečných hmotnostech izobar \(A=76\) vypadá situace takto:
+
+\begin{grafmodelu}[Izobary \(A=76\): dvě hmotnostní paraboly]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, width=0.72\linewidth, height=6.2cm,
+  xlabel={\(Z\)}, ylabel={hmotnostní přebytek \(\Delta\) [MeV]}, xmin=29.5, xmax=36.5, ymin=-78, ymax=-60,
+  xtick={30,...,36}, xticklabels={{\(_{30}\)Zn},{\(_{31}\)Ga},{\(_{32}\)Ge},{\(_{33}\)As},{\(_{34}\)Se},{\(_{35}\)Br},{\(_{36}\)Kr}},
+  legend style={at={(0.5,0.97)},anchor=north}]
+  \addplot[blue!70!black, domain=29.6:36.4] {-75.51+1.0616*(x-33.507)^2};
+  \addlegendentry{SS (sudo-sudá)}
+  \addplot[red!70!black, dashed, domain=29.6:36.4] {-72.71+1.0616*(x-33.507)^2};
+  \addlegendentry{LL (licho-lichá)}
+  \addplot[only marks, mark=*, mark size=2.2pt, blue!70!black, forget plot] coordinates {(30,-62.30) (32,-73.213) (34,-75.252) (36,-69.014)};
+  \addplot[only marks, mark=square*, mark size=2.2pt, red!70!black, forget plot] coordinates {(31,-66.297) (33,-72.291) (35,-70.289)};
+  \draw[-{Stealth[length=2mm]}, ForestGreen, thick] (axis cs:32.05,-73.4) to[bend right=35] (axis cs:33.95,-75.5);
+  \node[font=\scriptsize, ForestGreen!70!black] at (axis cs:33.0,-77.2) {\(2\nu\beta\beta\), \(Q=2.04\,\mathrm{MeV}\)};
+  \draw[-{Stealth[length=2mm]}, gray, thick, dashed] (axis cs:32.1,-73.0) -- (axis cs:32.9,-72.4);
+  \node[font=\scriptsize, gray!30!black, anchor=east, align=right] at (axis cs:31.8,-75.3) {\(\beta^-\) zakázán\\\(Q=-0.92\,\mathrm{MeV}\)};
+\end{axis}
+\end{tikzpicture}
+
+\small Body jsou naměřené hmotnostní přebytky atomů (tabulky AME), paraboly mají společné zakřivení a posun \(2\delta\approx2.8\,\mathrm{MeV}\) mezi SS a LL větví (prokladem bodů, v souladu s Weizsäckerovou formulí). \(^{76}\)Ge leží \emph{níže} než \(^{76}\)As, takže jednoduchý \(\beta^-\) rozpad nejde, ale \(^{76}\)Se je ještě o \(2.04\,\mathrm{MeV}\) níže -- odtud dvojitý \(\beta\) rozpad (GERDA, LEGEND).
+\end{grafmodelu}
+
 \strana{P11-3}
 Možné jsou dva typy:
 \begin{align*}
@@ -158,6 +231,24 @@ hmotě \(m_{\beta\beta}\)). Proces narušuje leptonové číslo o 2.
   limity na poločas jsou \(T_{1/2}\gtrsim10^{26}\) let (GERDA, KamLAND-Zen), viz Davídkovy slajdy
   ,,Otevřené otázky částicové fyziky``.
 \end{vysvetleni}
+
+\begin{grafmodelu}[Spektrum součtu energií elektronů: \(2\nu\beta\beta\) vs.\ \(0\nu\beta\beta\)]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, width=0.75\linewidth, height=5.4cm,
+  xlabel={\(K_1+K_2\) [MeV]}, ylabel={\(\dd N/\dd K\) [rel.]}, xmin=0, xmax=2.3, ymin=0, ymax=1.15,
+  legend style={at={(0.55,0.97)},anchor=north west}]
+  % Primakoff-Rosen: K v jednotkach m_e c^2, T0 = Q/m_e = 2.039/0.511
+  \addplot[blue!70!black, domain=0:2.039, samples=150]
+    {(x/0.511)*(3.990-x/0.511)^5*(1+2*(x/0.511)+4/3*(x/0.511)^2+(x/0.511)^3/3+(x/0.511)^4/30)/1224.05};
+  \addlegendentry{\(2\nu\beta\beta\) (spojité)}
+  \addplot[red!70!black, very thick, domain=1.95:2.13, samples=120] {0.6*exp(-(x-2.039)^2/(2*0.015^2))};
+  \addlegendentry{\(0\nu\beta\beta\) (pík na \(Q\))}
+  \draw[gray, densely dotted] (axis cs:2.039,0) -- (axis cs:2.039,0.75) node[above, font=\scriptsize, black] {\(Q_{\beta\beta}=2.039\,\mathrm{MeV}\)};
+\end{axis}
+\end{tikzpicture}
+
+\small Tvar \(2\nu\beta\beta\) spektra pro \(^{76}\)Ge podle Primakoffovy--Rosenovy aproximace \(\dd N/\dd K\propto K(T_0-K)^5\left(1+2K+\tfrac43K^2+\tfrac13K^3+\tfrac1{30}K^4\right)\) (\(K\), \(T_0=Q_{\beta\beta}\) v jednotkách \(m_ec^2\)); maximum je kolem \(Q/3\). Pík \(0\nu\beta\beta\) má výšku zvolenou libovolně (ve skutečnosti by byl o mnoho řádů menší) a šířku danou rozlišením detektoru. Experiment hledá několik událostí v úzkém okně u \(Q_{\beta\beta}\), kam už zasahuje jen nepatrný konec \(2\nu\) spektra.
+\end{grafmodelu}
 
 \subsection{Supersymetrie?}
 
@@ -185,6 +276,30 @@ fyzikální stavy jsou jejich kombinace:
   W^\pm,\,H^\pm&:\quad \tilde\chi^\pm_1,\ \tilde\chi^\pm_2,\ \dots && s=\tfrac12
      \quad\text{(dvě \kw{chargina})}.
 \end{align*}
+
+Argument se sjednocením vazbových konstant lze ukázat kvantitativně. V nejnižším řádu běží převrácené hodnoty vazbových konstant lineárně s logaritmem energie, \(\alpha_i^{-1}(\mu)=\alpha_i^{-1}(M_Z)-\frac{b_i}{2\pi}\ln\frac{\mu}{M_Z}\), kde koeficienty \(b_i\) závisí na tom, které částice přispívají do smyček; nové supersymetrické částice (zde od \(\mu\approx1\,\mathrm{TeV}\)) sklon změní.
+
+\begin{grafmodelu}[Běh vazbových konstant: SM vs.\ MSSM]
+\begin{tikzpicture}[declare function={
+   aSM(\a,\b,\x)=\a-\b/(2*pi)*2.302585*(\x-1.96);
+   aMS(\a,\b,\c,\x)=\a-\b/(2*pi)*2.302585*(min(\x,3)-1.96)-\c/(2*pi)*2.302585*max(\x-3,0);}]
+\begin{axis}[jcgraf, width=0.8\linewidth, height=6cm,
+  xlabel={\(\log_{10}(\mu/\mathrm{GeV})\)}, ylabel={\(\alpha_i^{-1}(\mu)\)}, xmin=2, xmax=18, ymin=0, ymax=65,
+  legend style={at={(0.5,-0.24)},anchor=north}, legend columns=2]
+  \addplot[blue!70!black, dashed, domain=1.96:18, samples=2] {aSM(59.0,4.1,x)};  \addlegendentry{\(\alpha_1^{-1}\) SM}
+  \addplot[blue!70!black, domain=1.96:18, samples=40] {aMS(59.0,4.1,6.6,x)};  \addlegendentry{\(\alpha_1^{-1}\) MSSM}
+  \addplot[red!70!black, dashed, domain=1.96:18, samples=2] {aSM(29.6,-3.1667,x)};  \addlegendentry{\(\alpha_2^{-1}\) SM}
+  \addplot[red!70!black, domain=1.96:18, samples=40] {aMS(29.6,-3.1667,1,x)};  \addlegendentry{\(\alpha_2^{-1}\) MSSM}
+  \addplot[ForestGreen, dashed, domain=1.96:18, samples=2] {aSM(8.47,-7,x)};  \addlegendentry{\(\alpha_3^{-1}\) SM}
+  \addplot[ForestGreen, domain=1.96:18, samples=40] {aMS(8.47,-7,-3,x)};  \addlegendentry{\(\alpha_3^{-1}\) MSSM}
+  \draw[gray, densely dotted] (axis cs:16.3,0) -- (axis cs:16.3,24);
+  \node[font=\scriptsize, anchor=east] at (axis cs:16.2,5) {\(\mu\approx2\cdot10^{16}\,\mathrm{GeV}\)};
+  \draw[gray, densely dotted] (axis cs:3,0) -- (axis cs:3,12) node[above, font=\scriptsize, black] {SUSY};
+\end{axis}
+\end{tikzpicture}
+
+\small Jednosmyčkový běh s \(\alpha_1^{-1}(M_Z)=59.0\) (s GUT normalizací \(\frac53\)), \(\alpha_2^{-1}=29.6\), \(\alpha_3^{-1}=8.5\); \(b_i^{\mathrm{SM}}=(\frac{41}{10},-\frac{19}{6},-7)\), \(b_i^{\mathrm{MSSM}}=(\frac{33}{5},1,-3)\). Ve Standardním modelu (čárkovaně) se tři přímky neprotnou v jednom bodě, se supersymetrickými partnery (plné čáry) se potkají přibližně v jednom bodě při \(\mu\approx2\cdot10^{16}\,\mathrm{GeV}\) a \(\alpha^{-1}\approx25\).
+\end{grafmodelu}
 
 \strana{P11-4}
 \textbf{Jak se hledají:} Supersymetrické částice by na LHC vznikaly v párech (zachování
@@ -336,6 +451,29 @@ ustálí na \(l=c/(2f)\) -- proto se tento typ hodí hlavně pro pomalé těžk�
 elektrony, které jsou relativistické už od \(\sim\)\,MeV, se používají vlnovody a rezonátory
 s vysokou frekvencí.
 
+Relativisticky správně je \(l_i=\beta_i c/(2f)\) s \(\gamma_i=1+iQeU_{\max}\sin\varphi_0/(mc^2)\) a \(\beta_i=\sqrt{1-1/\gamma_i^2}\). Poměr \(l_i/(c/2f)=\beta_i\) tak přímo ukazuje, jak se délky trubic mění:
+
+\begin{grafmodelu}[Délky driftových trubic Wideröeho urychlovače]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, width=0.75\linewidth, height=5.6cm, xmode=log,
+  xlabel={číslo mezery \(i\)}, ylabel={\(l_i\,/\,(c/2f)=\beta_i\)}, xmin=1, xmax=1000, ymin=0, ymax=1.3,
+  legend style={at={(0.5,-0.24)},anchor=north}, legend columns=2]
+  % zisk 0.1 MeV na mezeru
+  \addplot[blue!70!black, domain=0:3, samples=120] ({10^x},{sqrt(1-1/(1+0.1*10^x/938.27)^2)});
+  \addlegendentry{proton, relativisticky}
+  \addplot[blue!70!black, dashed, domain=0:3, samples=60] ({10^x},{sqrt(2*0.1*10^x/938.27)});
+  \addlegendentry{proton, \(\propto\sqrt i\)}
+  \addplot[red!70!black, domain=0:3, samples=120] ({10^x},{sqrt(1-1/(1+0.1*10^x/0.511)^2)});
+  \addlegendentry{elektron, relativisticky}
+  \addplot[red!70!black, dashed, domain=0:0.75, samples=40] ({10^x},{sqrt(2*0.1*10^x/0.511)});
+  \addlegendentry{elektron, \(\propto\sqrt i\) (nefyzikální)}
+  \draw[gray, densely dotted] (axis cs:1,1) -- (axis cs:1000,1);
+\end{axis}
+\end{tikzpicture}
+
+\small Zisk \(QeU_{\max}\sin\varphi_0=0.1\,\mathrm{MeV}\) na mezeru. Pro protony platí nerelativistický vztah \(l_i\propto\sqrt i\) dobře až do \(\sim100\,\mathrm{MeV}\) (\(i=1000\)); elektron má \(\beta\approx0.55\) už po první a \(\beta\approx0.86\) po páté mezeře a délka trubic se rychle ustálí na \(c/(2f)\) -- nerelativistický vzorec by dal \(v>c\).
+\end{grafmodelu}
+
 \strana{P11-6}
 \textbf{Fázová stabilita.} Částice ve svazku nemají přesně stejné energie, a tedy ani
 přesně stejný čas příletu do mezery. Je třeba, aby se odchylky samy opravovaly:
@@ -364,6 +502,39 @@ bychom sice nejvíc energie, ale svazek by se postupně rozpadl.
 \pozor{Pozor:} pro ultrarelativistické částice se rychlost s energií téměř nemění, a v
 kruhových urychlovačích (synchrotronech nad tzv. přechodovou energií) je stabilní fáze naopak
 na klesající části.
+
+Pohyb částice vůči synchronní lze popsat ve \kw{fázovém prostoru} (fáze příletu \(\varphi\), odchylka energie \(w\)). Na jednu mezeru se energie změní o \(\Delta w\propto\sin\varphi-\sin\varphi_0\) a fáze o \(\Delta\varphi\propto-w\) (energetičtější částice přiletí dřív). To je pohyb s „hamiltoniánem“ \(H=\frac12w^2+V(\varphi)\), \(V(\varphi)=-\cos\varphi-\varphi\sin\varphi_0\), tedy kyvadlo s nakloněným potenciálem:
+
+\begin{grafmodelu}[Fázová stabilita -- trajektorie ve fázovém prostoru]
+\begin{tikzpicture}[declare function={
+   phiT(\t,\lo,\hi)=\lo+(\hi-\lo)*(1-cos(\t))/2;
+   wP(\p,\H)=sqrt(max(0,2*(\H+cos(\p)+rad(\p)*0.5)));}]
+\begin{axis}[jcgraf, width=0.8\linewidth, height=5.8cm,
+  xlabel={fáze příletu \(\varphi\) [\(^\circ\)]}, ylabel={odchylka energie \(w\) [rel.]},
+  xmin=-60, xmax=185, ymin=-1.35, ymax=1.35, xtick={-30,0,30,60,90,120,150,180},
+  samples=80]
+  \draw[gray, thin] (axis cs:-60,0) -- (axis cs:185,0);
+  % separatrix (H = V(180-phi0)) a vnitrni trajektorie, phi0 = 30 st.
+  \addplot[red!70!black, very thick, domain=0:180, fill=red!8] ({phiT(x,-38.69,150)},{wP(phiT(x,-38.69,150),-0.44297)});
+  \addplot[red!70!black, very thick, domain=0:180, fill=red!8] ({phiT(x,-38.69,150)},{-wP(phiT(x,-38.69,150),-0.44297)});
+  \addplot[blue!70!black, domain=0:180] ({phiT(x,6.456,55.63)},{wP(phiT(x,6.456,55.63),-1.05)});
+  \addplot[blue!70!black, domain=0:180] ({phiT(x,6.456,55.63)},{-wP(phiT(x,6.456,55.63),-1.05)});
+  \addplot[blue!70!black, domain=0:180] ({phiT(x,-9.79,76.63)},{wP(phiT(x,-9.79,76.63),-0.9)});
+  \addplot[blue!70!black, domain=0:180] ({phiT(x,-9.79,76.63)},{-wP(phiT(x,-9.79,76.63),-0.9)});
+  \addplot[blue!70!black, domain=0:180] ({phiT(x,-24.26,99.88)},{wP(phiT(x,-24.26,99.88),-0.7)});
+  \addplot[blue!70!black, domain=0:180] ({phiT(x,-24.26,99.88)},{-wP(phiT(x,-24.26,99.88),-0.7)});
+  \addplot[only marks, mark=*, mark size=2pt, black] coordinates {(30,0)};
+  \addplot[only marks, mark=x, mark size=3pt, very thick, black] coordinates {(150,0)};
+  \node[font=\scriptsize, anchor=north] at (axis cs:30,-0.03) {\(\varphi_0\)};
+  \node[font=\scriptsize, anchor=south west] at (axis cs:150,0.03) {\(\pi-\varphi_0\)};
+  \draw[-{Stealth[length=2mm]}, blue!70!black, thick] (axis cs:40,0.917) -- (axis cs:24,0.92);
+  \draw[-{Stealth[length=2mm]}, blue!70!black, thick] (axis cs:24,-0.92) -- (axis cs:40,-0.917);
+  \node[font=\scriptsize, red!70!black, anchor=south] at (axis cs:100,0.95) {separatrix};
+\end{axis}
+\end{tikzpicture}
+
+\small Synchronní fáze \(\varphi_0=30^\circ\) (na rostoucí části sinusovky). Částice v okolí \(\varphi_0\) obíhají po uzavřených křivkách proti směru hodinových ručiček -- fáze i energie kmitají kolem synchronních hodnot (synchrotronové kmity). Stabilní oblast („bucket“, vybarvená) je ohraničena separatrix, která prochází nestabilním bodem \(\pi-\varphi_0=150^\circ\); částice mimo ni ze svazku vypadnou. Pro \(\varphi_0\to90^\circ\) se stabilní oblast smrští na nulu.
+\end{grafmodelu}
 
 \textbf{Moderní urychlující struktury:}
 \begin{itemize}
@@ -436,6 +607,37 @@ Maximální kinetická energie je dána poloměrem \(R\) magnetu:
   \(E_k\approx (pc)^2/(2m_pc^2) = 225^2/1876\,\mathrm{MeV}\approx 27\,\mathrm{MeV}\).
 \end{priklad}
 
+Protože každým průchodem mezerou přibude stejná energie, je po \(n\) půlobězích \(E_k\propto n\) a poloměr \(r_n=p/(QeB)\propto\sqrt{E_k}\propto\sqrt n\) -- dráha tedy není Archimédova spirála se stejně vzdálenými závity, ale skládá se z půlkružnic, jejichž poloměry rostou jako \(\sqrt n\) a které se směrem ven zhušťují.
+
+\begin{grafmodelu}[Dráha v cyklotronu a maximální energie]
+\begin{tikzpicture}[scale=1.55,baseline=(current bounding box.center)]
+  \fill[gray!12] (-1.45,0.05) arc[start angle=180,end angle=0,radius=1.45] -- cycle;
+  \fill[gray!12] (-1.45,-0.05) arc[start angle=180,end angle=360,radius=1.45] -- cycle;
+  \draw[thick] (-1.45,0.05) arc[start angle=180,end angle=0,radius=1.45] -- cycle;
+  \draw[thick] (-1.45,-0.05) arc[start angle=180,end angle=360,radius=1.45] -- cycle;
+  \draw[ForestGreen, thick] (0,0) foreach \k in {1,...,14} { arc[start angle={180*mod(\k+1,2)}, delta angle=180, radius={0.3*sqrt(\k)}] };
+  \draw[ForestGreen, thick, -{Stealth[length=2mm]}] (0.914,0) arc[start angle=0, delta angle=60, radius={0.3*sqrt(15)}] -- ++(150:1.0);
+  \fill (0,0) circle (1pt);
+  \node[font=\scriptsize, anchor=east] at (-1.1,1.1) {duant};
+  \node[font=\scriptsize, anchor=east] at (-1.1,-1.1) {duant};
+  \node[font=\scriptsize] at (1.15,-1.1) {\(\otimes\vec B\)};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\begin{axis}[jcgraf, width=0.52\linewidth, height=5.2cm,
+  xlabel={poloměr \(R\) [m]}, ylabel={\(E_k\) [MeV]}, xmin=0, xmax=1.5, ymin=0, ymax=250,
+  legend style={at={(0.03,0.97)},anchor=north west}]
+  \addplot[blue!70!black, dashed, domain=0:1.5] {(450*x)^2/(2*938.27)};
+  \addlegendentry{\((QeBR)^2/2m\)}
+  \addplot[red!70!black, domain=0:1.5] {sqrt((450*x)^2+938.27^2)-938.27};
+  \addlegendentry{relativisticky}
+  \addplot[only marks, mark=*, mark size=1.8pt, black] coordinates {(0.5,26.6)};
+  \node[font=\scriptsize, anchor=south east] at (axis cs:0.5,30) {příklad: \(27\,\mathrm{MeV}\)};
+\end{axis}
+\end{tikzpicture}
+
+\small Vlevo: dráha iontu pro prvních 14 půlobězů (pro názornost s obrovským ziskem energie na průchod; ve skutečnosti jsou to stovky oběhů). Poloměr \(n\)-té půlkružnice je \(r_1\sqrt n\) a střed se střídavě posouvá, takže v mezeře se dráha napojuje hladce. Vpravo: kinetická energie protonu v poli \(B=1.5\,\mathrm{T}\) jako funkce poloměru (\(pc=0.3BR\) [GeV]). Kvadratická závislost \(E_k\propto R^2\) znamená, že vyšší energie vyžadují rychle rostoucí (a drahý) magnet.
+\end{grafmodelu}
+
 \strana{P11-7}
 \textbf{Relativita:} \(m\to\gamma m\). S rostoucí energií roste relativistická hmotnost a
 frekvence oběhu klesá:
@@ -453,5 +655,22 @@ klasický cyklotron na \(\sim 20\)--\(30\,\mathrm{MeV}\) (už při \(E_k = 20\,\
         Pak ale lze urychlovat jen jeden shluk částic po druhém -- urychlovač pracuje
         v pulsním režimu (viz Davídkovy slajdy ,,Urychlovače (2)``).
 \end{enumerate}
+
+\begin{grafmodelu}[Pokles oběžné frekvence s energií]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, width=0.75\linewidth, height=5.4cm, xmode=log,
+  xlabel={kinetická energie \(E_k\) [MeV]}, ylabel={\(f/f_0=1/\gamma\)}, xmin=1e-3, xmax=1e3, ymin=0, ymax=1.08,
+  legend style={at={(0.03,0.03)},anchor=south west}]
+  \addplot[blue!70!black, domain=-3:3, samples=120] ({10^x},{1/(1+10^x/938.27)});
+  \addlegendentry{proton (\(mc^2=938\,\mathrm{MeV}\))}
+  \addplot[red!70!black, dashed, domain=-3:3, samples=120] ({10^x},{1/(1+10^x/0.511)});
+  \addlegendentry{elektron (\(mc^2=0.511\,\mathrm{MeV}\))}
+  \addplot[only marks, mark=*, mark size=1.8pt, black] coordinates {(20,0.979)};
+  \node[font=\scriptsize, anchor=north east] at (axis cs:20,0.96) {\(20\,\mathrm{MeV}\): \(-2\,\%\)};
+\end{axis}
+\end{tikzpicture}
+
+\small Oběžná frekvence v homogenním poli \(f=QeB/(2\pi\gamma m)\) relativně k nerelativistické hodnotě \(f_0\). Protože fázový skluz se sčítá přes stovky oběhů, vadí už pokles o jednotky procent; pro protony to omezuje klasický cyklotron na desítky MeV, pro elektrony by nefungoval prakticky vůbec (\(f\) klesne na polovinu už při \(0.5\,\mathrm{MeV}\)).
+\end{grafmodelu}
 Dalším krokem (pevný poloměr, rostoucí pole i frekvence) je synchrotron, kterým se dosahuje
 nejvyšších energií.

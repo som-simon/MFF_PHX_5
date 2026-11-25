@@ -39,7 +39,12 @@ Only the `latex/` directories are tracked; the original scans are kept locally
 - *Grey italics in brackets* – faint pencil notes from the original
 - **Purple "Vysvětlení" boxes** (GeoMetody, JadroCastice) – explanations added during the rewrite, not part of the original notes; based on P. Krtouš, *Geometrické metody ve fyzice*, resp. T. Davídek's lecture slides
 - JadroCastice is not a literal transcription: the terse notes are rewritten as explanatory prose (motivation, meaning of formulas, skipped derivation steps), keeping every formula, number and sketch of the original
-- **Teal text with *[oprava; orig.: …]*** (GeoMetody, JadroCastice) – a definite mistake in the original notes, corrected; the original version is shown next to it
+- **Teal text with *[oprava; orig.: …]*** (GeoMetody, JadroCastice)
+- **Teal-framed "Graf: …" boxes** (JadroCastice) – plots of the physical models added during the rewrite (pgfplots, computed from the formulas in the text with realistic parameters), not part of the original notes
+- Nuclide charts (valley of stability for each nuclear model) use measured data from the
+  [IAEA LiveChart of Nuclides](https://nds.iaea.org/relnsd/) (NUBASE2020, AME2020, ENSDF).
+  `JadroCastice/latex/data/fetch_data.py` downloads the raw tables, `make_charts.py` builds the
+  `*.dat` files the document reads. – a definite mistake in the original notes, corrected; the original version is shown next to it
 - Margin tags (e.g. `QM-I-7`) – page label of the original handwritten notes, for cross-checking
 
 ## Building

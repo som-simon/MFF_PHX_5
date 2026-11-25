@@ -39,6 +39,24 @@ Ve všech rozpadech vystupuje \(\nu_\tau\): leptonové číslo \(L_\tau\) se zac
   \(\tau_\tau\approx 2{,}9\cdot10^{-13}\,\mathrm{s}\) (\(c\tau\approx 87\,\mu\mathrm{m}\)).
 \end{vysvetleni}
 
+\begin{grafmodelu}[Rozpadové kanály \(\tau^-\): naivní počítání vs.\ měření]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, ybar, bar width=14pt, ymin=0, ymax=80,
+  symbolic x coords={e,mu,had}, xtick=data,
+  xticklabels={\(e^-\bar\nu_e\nu_\tau\),\(\mu^-\bar\nu_\mu\nu_\tau\),hadrony \(+\,\nu_\tau\)},
+  ylabel={větvicí poměr [\%]}, enlarge x limits=0.3,
+  nodes near coords, every node near coord/.append style={font=\tiny},
+  legend style={at={(0.02,0.98)},anchor=north west}, legend image code/.code={\draw[#1] (0cm,-0.1cm) rectangle (0.25cm,0.1cm);}]
+  \addplot[fill=gray!40,draw=gray] coordinates {(e,20) (mu,20) (had,60)};
+  \addlegendentry{naivně \(1:1:3\) (barvy)}
+  \addplot[fill=blue!50,draw=blue] coordinates {(e,17.8) (mu,17.4) (had,64.8)};
+  \addlegendentry{měření (PDG)}
+\end{axis}
+\end{tikzpicture}
+
+\small Každý ze tří \uv{kanálů} virtuálního \(W^-\) (\(e\bar\nu_e\), \(\mu\bar\nu_\mu\), \(d\bar u\) ve třech barvách) dostane naivně stejnou váhu, takže hadronové rozpady tvoří \(3/5\). Měření souhlasí na \(\sim10\,\%\); zbytek vysvětlí fázový prostor (\(\mu\) je o něco méně než \(e\)) a opravy QCD (hadronový kanál je o něco větší) -- další nezávislé potvrzení \(N_c=3\).
+\end{grafmodelu}
+
 \subsection{,,Velké`` experimenty}
 
 Objevy těžkých částic Standardního modelu (\(W\), \(Z\), top-kvark, Higgsův boson) se
@@ -102,6 +120,35 @@ To je tentýž vzorec, který je na Davídkových slajdech jako \(p[\mathrm{GeV}
   detektor.
 \end{priklad}
 
+Kvantitativně: na dráze délky \(L\) se kružnice o poloměru \(R\) odchýlí od přímky (tětivy) o
+\kw{sagitu} \(s\approx L^2/(8R)=0{,}3\,qBL^2/(8p)\). Měříme-li polohu stopy s přesností
+\(\sigma_s\), je relativní chyba hybnosti \(\sigma_p/p=\sigma_s/s\propto p/(BL^2)\).
+\begin{grafmodelu}[Sagita stopy a rozlišení hybnosti]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, width=0.46\linewidth, xmode=log, ymode=log, xlabel={\(p\) [GeV]},
+  ylabel={sagita \(s\) [mm]}, xmin=0.5, xmax=1000, ymin=0.01, ymax=300, domain=0.5:1000, samples=2,
+  legend style={at={(0.98,0.98)},anchor=north east}]
+  \addplot[blue] {0.3*2*1000/(8*x)};
+  \addlegendentry{\(B=2\,\mathrm{T}\)}
+  \addplot[red,dashed] {0.3*4*1000/(8*x)};
+  \addlegendentry{\(B=4\,\mathrm{T}\)}
+  \addplot[gray,densely dotted] {0.05};
+  \node[font=\tiny,anchor=south west,gray] at (axis cs:0.6,0.05) {\(\sigma_s=50\,\mu\mathrm{m}\)};
+\end{axis}
+\begin{axis}[jcgraf, width=0.46\linewidth, xshift=0.5\linewidth, xmode=log, ymode=log,
+  xlabel={\(p\) [GeV]}, ylabel={\(\sigma_p/p\)}, xmin=0.5, xmax=1000, ymin=1e-4, ymax=2,
+  domain=0.5:1000, samples=2, legend style={at={(0.98,0.02)},anchor=south east}]
+  \addplot[blue] {8*x*5e-5/(0.3*2*1)};
+  \addlegendentry{\(B=2\,\mathrm{T}\)}
+  \addplot[red,dashed] {8*x*5e-5/(0.3*4*1)};
+  \addlegendentry{\(B=4\,\mathrm{T}\)}
+  \addplot[gray,densely dotted] {1};
+\end{axis}
+\end{tikzpicture}
+
+\small Počítáno pro \(L=1\,\mathrm{m}\), \(q=1\) a přesnost polohy \(\sigma_s=50\,\mu\mathrm{m}\) (bez mnohonásobného rozptylu, který zhoršuje rozlišení při nízkých \(p\)). Sagita klesá jako \(1/p\): při \(1\,\mathrm{TeV}\) a \(2\,\mathrm{T}\) je jen \(75\,\mu\mathrm{m}\), srovnatelná s přesností měření -- \(\sigma_p/p\) dosahuje desítek procent. Dvojnásobné pole (nebo \(\sqrt2\)-krát delší dráha) chybu půlí.
+\end{grafmodelu}
+
 Další vrstvy:
 \begin{itemize}[nosep]
   \item \kw{kalorimetry} (elektromagnetický a hadronový) -- částice v nich vytvoří spršku
@@ -120,6 +167,41 @@ být nulový, protože srážející se svazky nemají žádnou příčnou hybno
 viz Davídkovy slajdy ,,Objev W, Z``): \(W^\pm\to \ell^\pm\nu\) se hledal jako izolovaný nabitý
 lepton s velkou příčnou hybností plus velká chybějící příčná hybnost, \(Z\to\ell^+\ell^-\)
 jako pík v invariantní hmotě páru leptonů.
+
+Invariantní hmotnost páru leptonů \(m_{\ell\ell}^2=(E_1+E_2)^2-|\vec p_1+\vec p_2|^2\) (\(c=1\)) je
+pro pár z rozpadu \(Z\) rovna hmotnosti \(Z\) bez ohledu na jeho pohyb, takže vidíme pík
+s relativistickým Breitovým--Wignerovým tvarem
+\(\propto 1/\big[(m^2-M_Z^2)^2+M_Z^2\Gamma_Z^2\big]\). U \(W\to e\nu\) neutrino nezměříme, a
+proto se využívá příčná hybnost elektronu: \(p_T=\tfrac{M_W}2\sin\theta^*\), a protože
+\(\dd p_T/\dd\theta^*\to0\) pro \(\theta^*\to90^\circ\), hromadí se \(p_T\) u hodnoty \(M_W/2\)
+(\kw{jakobiánový pík}).
+\begin{grafmodelu}[Objev \(Z\) a \(W\): pík v \(m_{\ell\ell}\) a jakobiánový pík v \(p_T\)]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, width=0.46\linewidth, ymode=log, xlabel={\(m_{\ell\ell}\) [GeV]},
+  ylabel={\(\dd N/\dd m_{\ell\ell}\) (rel.)}, xmin=60, xmax=120, ymin=1e-3, ymax=10,
+  domain=60:120, samples=150, legend style={at={(0.02,0.98)},anchor=north west}]
+  \addplot[blue] {(91.19^2*2.495^2)/((x^2-91.19^2)^2+91.19^2*2.495^2)+0.004*(60/x)^4};
+  \addlegendentry{\(Z\) + pozadí}
+  \addplot[gray,dashed] {0.004*(60/x)^4};
+  \addlegendentry{pozadí \(\gamma^*\)}
+  \draw[<->,>=Stealth] (axis cs:89.94,0.5) -- (axis cs:92.44,0.5);
+  \node[font=\tiny,anchor=west] at (axis cs:96,0.5) {\(\Gamma_Z=2{,}5\,\mathrm{GeV}\)};
+\end{axis}
+\begin{axis}[jcgraf, width=0.46\linewidth, xshift=0.5\linewidth, xlabel={\(p_T^{e}\) [GeV]},
+  ylabel={\(\dd N/\dd p_T\) [GeV\(^{-1}\)]}, xmin=20, xmax=50, ymin=0, ymax=0.15,
+  ytick={0,0.05,0.1,0.15}, yticklabels={0,{0,05},{0,1},{0,15}},
+  legend style={at={(0.02,0.98)},anchor=north west}]
+  \addplot[gray,dashed,domain=20:40.17,samples=150] {3/(2*80.38)*(2*x/80.38)*(2-(2*x/80.38)^2)/sqrt(1-(2*x/80.38)^2)};
+  \addlegendentry{\(W\) v klidu, \(\Gamma=0\)}
+  \addplot[red] coordinates {(20.25,0.0237) (20.75,0.0246) (21.25,0.0251) (21.75,0.0253) (22.25,0.0260) (22.75,0.0270) (23.25,0.0274) (23.75,0.0285) (24.25,0.0290) (24.75,0.0296) (25.25,0.0303) (25.75,0.0309) (26.25,0.0318) (26.75,0.0323) (27.25,0.0332) (27.75,0.0340) (28.25,0.0352) (28.75,0.0361) (29.25,0.0367) (29.75,0.0377) (30.25,0.0387) (30.75,0.0402) (31.25,0.0409) (31.75,0.0422) (32.25,0.0434) (32.75,0.0448) (33.25,0.0459) (33.75,0.0475) (34.25,0.0491) (34.75,0.0510) (35.25,0.0533) (35.75,0.0560) (36.25,0.0589) (36.75,0.0630) (37.25,0.0676) (37.75,0.0734) (38.25,0.0809) (38.75,0.0886) (39.25,0.0934) (39.75,0.0896) (40.25,0.0756) (40.75,0.0549) (41.25,0.0349) (41.75,0.0205) (42.25,0.0119) (42.75,0.0075) (43.25,0.0050) (43.75,0.0036) (44.25,0.0028) (44.75,0.0022) (45.25,0.0017) (45.75,0.0014) (46.25,0.0011) (46.75,0.0010) (47.25,0.0007) (47.75,0.0006) (48.25,0.0005) (48.75,0.0003) (49.25,0.0002) (49.75,0.0002) (50.25,0.0001)};
+  \addlegendentry{s \(\Gamma_W\) a rozlišením 2\,\%}
+  \draw[densely dotted] (axis cs:40.19,0) -- (axis cs:40.19,0.15);
+  \node[font=\tiny,anchor=west] at (axis cs:41,0.12) {\(M_W/2\)};
+\end{axis}
+\end{tikzpicture}
+
+\small Vlevo: \(Z\to\ell^+\ell^-\) jako úzký pík nad hladkým pozadím Drellova--Yanova procesu (\(q\bar q\to\gamma^*\to\ell^+\ell^-\), \(\propto1/m^4\) pro ilustraci). Vpravo: rozdělení příčné hybnosti elektronu z \(W\to e\nu\) pro úhlové rozdělení \(1+\cos^2\theta^*\); ideální průběh diverguje v \(M_W/2\approx40\,\mathrm{GeV}\), šířka \(W\) a rozlišení detektoru jej změní na ostrou hranu, z jejíž polohy se určí \(M_W\). (Pohyb \(W\) napříč svazkem hranu dále rozmaže.)
+\end{grafmodelu}
 
 \strana{P09-3}
 \subsection{Objev top-kvarku}
@@ -212,6 +294,21 @@ leptonům, \(6:3\)). Odtud tři kategorie (\(j\) = jet):
 \end{enumerate}
 Kontrola: \(\tfrac49+\tfrac49+\tfrac19=1\).
 
+\begin{grafmodelu}[Rozpadové kanály páru \(t\bar t\)]
+\begin{tikzpicture}[font=\small]
+  \fill[ForestGreen!45,draw=white,thick] (0,0) -- (90:1.8) arc (90:250:1.8) -- cycle;
+  \fill[blue!40,draw=white,thick] (0,0) -- (250:1.8) arc (250:410:1.8) -- cycle;
+  \fill[red!45,draw=white,thick] (0,0) -- (50:1.8) arc (50:90:1.8) -- cycle;
+  \node[align=center] at (170:1.05) {6 jetů\\ \(\tfrac49\approx44\,\%\)};
+  \node[align=center] at (330:1.05) {\(\ell\)+4 jety\\ \(\tfrac49\approx44\,\%\)};
+  \node[align=left,anchor=south west] at (70:1.85) {\(2\ell\): \(\tfrac19\approx11\,\%\)};
+  \node[align=left,anchor=west,font=\scriptsize] at (2.6,0.6) {\(W\to q\bar q'\): \(\tfrac23\)};
+  \node[align=left,anchor=west,font=\scriptsize] at (2.6,0.1) {\(W\to\ell\nu\): \(\tfrac13\)};
+\end{tikzpicture}
+
+\small Podíly plynou jen z počítání kanálů \(W\) (\(3\cdot2\) kvarkových : \(3\) leptonové). Kanál \(\ell\)+jety je kompromis mezi četností a čistotou -- proto rozhodl o objevu.
+\end{grafmodelu}
+
 Proč nestačí brát nejčastější kanál? Kanál a) má sice velkou četnost, ale obrovské pozadí:
 šest jetů vzniká v srážkách hadronů běžně silnou interakcí (QCD). Kanál c) je velmi čistý,
 ale vzácný a se dvěma neutriny nelze hmotu topu úplně rekonstruovat. Objev se proto opíral
@@ -271,6 +368,27 @@ fotony se dají změřit s vynikajícím energetickým rozlišením v elektromag
 a v invariantní hmotě \(m_{\gamma\gamma}\) se objeví úzký pík nad hladkým pozadím. Navíc to, že
 se Higgs rozpadá na dva fotony (spin 1), vylučuje spin 1 Higgsova bosonu (Landauova--Yangova
 věta).
+
+\begin{grafmodelu}[Model spektra \(m_{\gamma\gamma}\): malý pík nad velkým pozadím]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, width=0.46\linewidth, xlabel={\(m_{\gamma\gamma}\) [GeV]},
+  ylabel={události / 2 GeV}, xmin=100, xmax=160, ymin=0, ymax=3000, domain=100:160, samples=150,
+  scaled y ticks=false, legend style={at={(0.98,0.98)},anchor=north east}]
+  \addplot[blue] {2600*exp(-(x-100)/28)+120*exp(-(x-125)^2/(2*1.7^2))};
+  \addlegendentry{pozadí + signál}
+  \addplot[gray,dashed] {2600*exp(-(x-100)/28)};
+  \addlegendentry{pozadí}
+\end{axis}
+\begin{axis}[jcgraf, width=0.46\linewidth, xshift=0.5\linewidth, xlabel={\(m_{\gamma\gamma}\) [GeV]},
+  ylabel={po odečtení pozadí}, xmin=100, xmax=160, ymin=-10, ymax=140, domain=100:160, samples=150]
+  \addplot[red] {120*exp(-(x-125)^2/(2*1.7^2))};
+  \draw[gray] (axis cs:100,0) -- (axis cs:160,0);
+  \node[font=\tiny,anchor=west,align=left] at (axis cs:129,105) {\(m_H=125\,\mathrm{GeV}\)\\ \(\sigma\approx1{,}7\,\mathrm{GeV}\)};
+\end{axis}
+\end{tikzpicture}
+
+\small Modelové (ne naměřené) křivky s řádově realistickými hodnotami pro data z let 2011--2012: hladké, exponenciálně klesající pozadí \(\gamma\gamma\) z QCD a gaussovský pík šířky dané rozlišením kalorimetru. Signál tvoří jen asi \(10\,\%\) pozadí pod píkem -- proto je pro objev nutné výborné rozlišení (úzký pík) a velká statistika.
+\end{grafmodelu}
 
 \subsection{Helicita neutrina}
 

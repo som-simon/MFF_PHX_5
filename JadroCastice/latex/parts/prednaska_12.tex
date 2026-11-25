@@ -126,6 +126,33 @@ prakticky na hranici možností RF systému. Proto se další \(e^+e^-\)
 urychlovače plánují jako lineární (nebo s mnohem větším obvodem, FCC-ee).
 \end{priklad}
 
+Závislost \(\Delta E\propto E^4/(m^4R)\) je nejlépe vidět v logaritmickém grafu, kde je ze čtvrté mocniny přímka se sklonem 4:
+
+\begin{grafmodelu}[Ztráta energie synchrotronovým zářením za oběh]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, width=0.85\linewidth, height=6.4cm, xmode=log, ymode=log,
+  xlabel={energie svazku \(E\) [GeV]}, ylabel={\(\Delta E\) za oběh [GeV]},
+  xmin=1, xmax=1e4, ymin=1e-10, ymax=1e3, ytick={1e-9,1e-6,1e-3,1,1e3}, clip mode=individual,
+  legend style={at={(0.99,0.97)},anchor=north east,fill=white}]
+  \addplot[blue!70!black, domain=0:4, samples=2] ({10^x},{88.5e-6*10^(4*x)/3000});
+  \addlegendentry{\(e^\pm\), \(R=3\,\mathrm{km}\) (LEP)}
+  \addplot[blue!70!black, dashed, domain=0:4, samples=2] ({10^x},{88.5e-6*10^(4*x)/10760});
+  \addlegendentry{\(e^\pm\), \(R=10.8\,\mathrm{km}\) (FCC-ee)}
+  \addplot[red!70!black, domain=0:4, samples=2] ({10^x},{88.5e-6*8.80e-14*10^(4*x)/2804});
+  \addlegendentry{\(p\), \(R=2.8\,\mathrm{km}\) (LHC)}
+  \addplot[gray, densely dotted, domain=0:4, samples=2] ({10^x},{10^x});
+  \addlegendentry{\(\Delta E=E\)}
+  \addplot[only marks, mark=*, mark size=2pt, black] coordinates {(45,0.12) (100,2.95) (182.5,9.1) (7000,6.7e-6)};
+  \node[font=\scriptsize, anchor=north west] at (axis cs:45,0.12) {LEP-1};
+  \node[font=\scriptsize, anchor=north west] at (axis cs:100,2.95) {LEP-2};
+  \node[font=\scriptsize, anchor=south east] at (axis cs:182.5,12) {FCC-ee};
+  \node[font=\scriptsize, anchor=north east] at (axis cs:7000,4e-6) {LHC: \(6.7\,\mathrm{keV}\)};
+\end{axis}
+\end{tikzpicture}
+
+\small \(\Delta E[\mathrm{keV}]=88.5\,E^4[\mathrm{GeV}]/R[\mathrm{m}]\) pro elektrony; pro protony je výsledek \((m_e/m_p)^4\approx8.8\cdot10^{-14}\)krát menší. Elektronový prstenec velikosti LEP by při \(\sim\)\,300 GeV ztrácel za oběh celou energii svazku (průsečík s tečkovanou přímkou \(\Delta E=E\)), zatímco protony v LHC při \(7\,\mathrm{TeV}\) ztrácejí jen \(6.7\,\mathrm{keV}\) za oběh, tj.\ \(10^{-9}\) své energie.
+\end{grafmodelu}
+
 \subsubsection*{b) Lineární urychlovač}
 Zde je síla rovnoběžná s rychlostí, \(\vec\beta\parallel\vec p\parallel
 \dv*{\vec p}{t}\), a mění se velikost hybnosti i energie. Protože
@@ -165,3 +192,36 @@ záření. Specializované zdroje (ondulátory, wigglery) se používají
 v materiálovém výzkumu, chemii a biologii (viz Davídkovy slajdy
 „Urychlovače (7)“).
 \end{vysvetleni}
+
+Odkud se bere kužel \(\sim1/\gamma\)? Pro náboj, jehož zrychlení je kolmé na rychlost (kruhový pohyb), je úhlové rozdělení vyzařovaného výkonu
+\[
+  \dv{P}{\Omega}\propto\frac{1}{(1-\beta\cos\theta)^3}\left[1-\frac{\sin^2\theta\cos^2\phi}{\gamma^2(1-\beta\cos\theta)^2}\right],
+\]
+kde \(\theta\) je úhel od směru rychlosti a \(\phi\) azimut měřený od směru zrychlení. Pro \(\beta\to0\) je to dipólové rozdělení \(\propto\cos^2\theta\) (v rovině dráhy), s rostoucí rychlostí se faktor \((1-\beta\cos\theta)^{-3}\) „sklopí“ dopředu:
+
+\begin{grafmodelu}[Úhlové rozdělení synchrotronového záření]
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\begin{polaraxis}[width=0.44\linewidth, ymin=0, ymax=1.05, ytick={0.5,1}, yticklabels={},
+  xtick={0,90,180,270}, xticklabels={\(\vec v\),\(\vec a\),,}, tick label style={font=\scriptsize},
+  samples=200, thick, legend style={font=\scriptsize, draw=none, fill=white, fill opacity=0.85, text opacity=1, at={(0.0,0.0)}, anchor=north west}, legend columns=3]
+  \addplot[black, domain=0:360] {cos(x)^2};
+  \addlegendentry{\(\beta=0\)}
+  \addplot[blue!70!black, domain=0:360] {((1-0.5)/(1-0.5*cos(x)))^3*(1-(1-0.25)*sin(x)^2/(1-0.5*cos(x))^2)};
+  \addlegendentry{\(\beta=0.5\)}
+  \addplot[red!70!black, domain=0:360] {((1-0.8)/(1-0.8*cos(x)))^3*(1-(1-0.64)*sin(x)^2/(1-0.8*cos(x))^2)};
+  \addlegendentry{\(\beta=0.8\)}
+\end{polaraxis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\begin{axis}[jcgraf, width=0.5\linewidth, height=5cm, xlabel={\(\gamma\theta\)}, ylabel={\(\dd P/\dd\Omega\) [rel.]},
+  xmin=-3, xmax=3, ymin=0, ymax=1.08, samples=150,
+  legend style={at={(0.5,-0.3)},anchor=north}]
+  \addplot[red!70!black, domain=-3:3] {(1-x^2)^2/(1+x^2)^5};
+  \addlegendentry{v rovině dráhy (\(\phi=0\))}
+  \addplot[blue!70!black, dashed, domain=-3:3] {1/(1+x^2)^3};
+  \addlegendentry{kolmo k rovině (\(\phi=90^\circ\))}
+\end{axis}
+\end{tikzpicture}
+
+\small Vlevo: řez rovinou dráhy, rychlost míří doprava, zrychlení (do středu prstence) nahoru; každá křivka normovaná na maximum. Nulové vyzařování je ve směru \(\cos\theta=\beta\), který se s rostoucí \(\beta\) přimyká ke směru letu. Vpravo: ultrarelativistická limita (\(\gamma\gg1\)), kdy rozdělení závisí jen na \(\gamma\theta\): záření je soustředěno do kužele s polovičním úhlem \(\approx1/\gamma\) -- pro elektrony LEP-2 (\(\gamma\approx2\cdot10^5\)) jsou to pouhé \(\sim5\,\mu\mathrm{rad}\).
+\end{grafmodelu}

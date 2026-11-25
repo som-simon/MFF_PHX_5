@@ -27,6 +27,24 @@ a vyjádříme záměrný parametr jako funkci úhlu rozptylu -- to je coulombov
 \end{equation}
 Fyzikálně: čím blíž částice proletí kolem jádra (menší $b$) a čím je pomalejší (menší $m v_0^2 = 2T$), tím víc se odchýlí. Veličina $\frac{qQe^2}{4\pi\varepsilon_0 m v_0^2}$ má rozměr délky; je to polovina vzdálenosti nejtěsnějšího přiblížení při čelní srážce (viz níže).
 
+\begin{grafmodelu}[Záměrný parametr vs.\ úhel: tvrdá koule a Coulomb]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, width=0.6\linewidth, height=5cm,
+    xlabel={\(\theta\) [\(^\circ\)]}, ylabel={\(b\) [jednotky délky]},
+    xmin=0, xmax=180, ymin=0, ymax=3, xtick={0,30,60,90,120,150,180},
+    legend pos=north east, samples=150]
+  \addplot[blue!70!black,domain=0:180] {cos(x/2)};
+  \addlegendentry{tvrdá koule, \(b/(r_1{+}r_2)=\cos\frac\theta2\)}
+  \addplot[red!75!black,domain=2:180,restrict y to domain=0:4] {0.5*cot(x/2)};
+  \addlegendentry{Coulomb, \(b/d=\frac12\operatorname{cotg}\frac\theta2\)}
+  \draw[densely dotted] (axis cs:90,0) -- (axis cs:90,1.4);
+  \node[font=\scriptsize,anchor=west] at (axis cs:91,1.05) {\(b=d/2\): \(\theta=90^\circ\)};
+\end{axis}
+\end{tikzpicture}
+
+\small Obě závislosti jsou monotónní (menší $b$ = větší úhel), liší se ale chováním pro malé úhly: tvrdá koule nerozptyluje vůbec pro $b>r_1+r_2$, kdežto u Coulombovy síly s nekonečným dosahem každé $b$ vede na nenulovou odchylku $\theta\approx d/b$. Proto je celkový Rutherfordův průřez nekonečný ($d = \frac{qQe^2}{4\pi\varepsilon_0 T}$ je vzdálenost nejtěsnějšího přiblížení při čelní srážce).
+\end{grafmodelu}
+
 \paragraph{Diferenciální účinný průřez.}
 Teď použijeme přesně stejný recept jako u tvrdých koulí. K derivaci potřebujeme $(\operatorname{cotg} x)' = -\frac{1}{\sin^2 x}$, takže $\dd b = \frac{qQe^2}{4\pi\varepsilon_0 m v_0^2}\,(-1)\frac{1}{\sin^2\frac{\theta}{2}}\,\frac{\dd\theta}{2}$:
 \begin{equation}
@@ -41,6 +59,54 @@ Po dosazení $\sin\theta = 2\sin\frac{\theta}{2}\cos\frac{\theta}{2}$ a vzetí a
 \end{equation}
 \end{veta}
 Charakteristická závislost $\sin^{-4}(\theta/2)$ je \uv{otisk prstu} \emph{bodového} coulombovského centra. Rutherfordova měření úhlového rozdělení $\alpha$ částic na zlaté fólii s ní souhlasila přes mnoho řádů -- z toho plyne, že kladný náboj atomu je soustředěn v objektu mnohem menším, než je atom (viz Davídkovy slajdy, \uv{Rutherfordův experiment (2)}). V proměnných ze cvičení ($q=Z_1$, $Q=Z_2$, $T_0 = \frac12 m v_0^2$, $\frac{e^2}{4\pi\varepsilon_0} = \alpha\hbar c$) je to $\dv*{\sigma}{\Omega} = \left(\frac{\alpha\hbar c Z_1Z_2}{4T_0}\right)^2\sin^{-4}\frac{\theta}{2}$.
+
+Jak strmá závislost $\sin^{-4}(\theta/2)$ je, ukazuje následující graf pro konkrétní Rutherfordovu situaci. Prefaktor pro $\alpha$ částice o $T_0=7{,}7$~MeV na zlatě je $\left(\frac{1{,}44\ \mathrm{MeV\,fm}\cdot 2\cdot 79}{4\cdot 7{,}7\ \mathrm{MeV}}\right)^2 \approx (7{,}39\ \mathrm{fm})^2 \approx 0{,}55\ \mathrm{b}$ ($1\ \mathrm{b} = 100\ \mathrm{fm}^2$).
+
+\begin{grafmodelu}[Rutherfordův účinný průřez: úhlové rozdělení]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, width=0.9\linewidth, height=6.4cm, ymode=log,
+    xlabel={\(\theta\) [\(^\circ\)]}, ylabel={\(\dv*{\sigma}{\Omega}\) [b/sr]},
+    xmin=0, xmax=180, ymin=0.05, ymax=3e6, xtick={0,15,30,...,180},
+    ytick={0.1,1,10,100,1000,1e4,1e5,1e6},
+    legend style={at={(0.98,0.84)},anchor=north east}, samples=200]
+  \fill[grafbarva!9] (axis cs:5,0.05) rectangle (axis cs:150,3e6);
+  \node[font=\scriptsize,grafbarva!80!black,anchor=north] at (axis cs:77.5,2.4e6) {rozsah měření Geigera a Marsdena (\(5^\circ\)--\(150^\circ\))};
+  \addplot[red!75!black,dashed,domain=3.5:180] {1.2941/sin(x/2)^4};
+  \addlegendentry{\(\alpha\) \(5{,}0\) MeV na Au (\(Z=79\))}
+  \addplot[blue!70!black,very thick,domain=3.2:180] {0.5457/sin(x/2)^4};
+  \addlegendentry{\(\alpha\) \(7{,}7\) MeV na Au (\(Z=79\))}
+  \addplot[green!50!black,densely dashdotted,domain=2.8:180] {0.1931/sin(x/2)^4};
+  \addlegendentry{\(\alpha\) \(7{,}7\) MeV na Ag (\(Z=47\))}
+  \addplot[only marks,mark=*,mark size=1.5pt,blue!70!black] coordinates {(5,1.507e5) (150,0.6268)};
+  \node[font=\scriptsize,anchor=west,blue!60!black] at (axis cs:6,1.5e5) {\(1{,}5\cdot10^5\) b/sr};
+  \node[font=\scriptsize,anchor=south,blue!60!black] at (axis cs:150,0.75) {\(0{,}63\) b/sr};
+\end{axis}
+\end{tikzpicture}
+
+\medskip
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\begin{polaraxis}[width=0.5\linewidth, ymin=0, ymax=7.6, ytick={1,3,5,7},
+    yticklabels={}, xticklabel style={font=\scriptsize},
+    xtick={0,30,...,330}, samples=200, thick]
+  \addplot[draw=none,fill=blue!12,domain=4:356] {1+log10(1/sin(x/2)^4)} -- (axis cs:0,0) -- cycle;
+  \addplot[blue!70!black,domain=4:356] {1+log10(1/sin(x/2)^4)};
+  \addplot[grafbarva,line width=2.2pt,domain=5:150,samples=60] {7.35};
+  \addplot[grafbarva,line width=2.2pt,domain=210:355,samples=60] {7.35};
+  \draw[->,very thick,black!65] (axis cs:180,7.4) -- (axis cs:180,1.25);
+  \node[font=\scriptsize,anchor=south] at (axis cs:172,5.6) {svazek};
+  \fill[black] (axis cs:0,0) circle (1.6pt);
+  \node[font=\tiny,fill=white,inner sep=0.6pt] at (axis cs:112,1) {\(1\)};
+  \node[font=\tiny,fill=white,inner sep=0.6pt] at (axis cs:112,3) {\(10^2\)};
+  \node[font=\tiny,fill=white,inner sep=0.6pt] at (axis cs:112,5) {\(10^4\)};
+  \node[font=\tiny,fill=white,inner sep=0.6pt] at (axis cs:112,7) {\(10^6\)};
+\end{polaraxis}
+\end{tikzpicture}\hfill
+\begin{minipage}[c]{0.44\linewidth}\small\raggedright
+Nahoře: Rutherfordův vzorec v logaritmické škále. Mezi $5^\circ$ a $150^\circ$ klesne $\dv*{\sigma}{\Omega}$ o více než pět řádů; tvar křivky na náboji terče ani energii nezávisí (mění se jen prefaktor $\propto Z_2^2/T_0^2$), v logaritmické škále jde jen o posunutí.
+
+Vlevo: totéž rozdělení \uv{kolem terče} (svazek zleva): vzdálenost modré křivky od jádra ve směru $\theta$ je $1+\log_{10}$ poměru $\dv*{\sigma}{\Omega}(\theta)\big/\dv*{\sigma}{\Omega}(180^\circ)$ -- kružnice tedy odpovídají řádům. V lineární škále by bylo vidět jen úzké kopí dopředu. Tyrkysové oblouky: úhly, pod kterými stálo stínítko ZnS.
+\end{minipage}
+\end{grafmodelu}
 
 \paragraph{Účinný průřez pro rozptyl nad daný úhel.}
 Experimentálně často počítáme všechny částice rozptýlené o víc než nějaký úhel $\theta_0$. Integrujeme přes prostorový úhel $\dd\Omega = 2\pi\sin\theta\,\dd\theta$ a zase píšeme $\sin\theta = 2\sin\frac\theta2\cos\frac\theta2$, $\dd\theta = 2\,\dd\frac{\theta}{2}$:
@@ -58,6 +124,24 @@ Substitucí $\xi = \sin\frac{\theta}{2}$, $\dd\xi = \cos\frac{\theta}{2}\,\dd\fr
 neboť $\int_s^1\xi^{-3}\dd\xi = \frac{1}{2s^2}-\frac12 = \frac{1-s^2}{2s^2} = \frac12\operatorname{cotg}^2\frac{\theta_0}{2}$.
 
 \pozor{Pro $\theta_0\to0$ tento průřez diverguje} -- celkový Rutherfordův účinný průřez je nekonečný. Důvodem je nekonečný dosah Coulombova potenciálu: i částice s obrovským $b$ se trochu odchýlí. Ve skutečnosti je jádro v atomu odstíněno elektrony, takže pro velmi malé úhly (velká $b$, srovnatelná s rozměrem atomu) Rutherfordův vzorec neplatí.
+
+\begin{grafmodelu}[Účinný průřez pro rozptyl nad úhel \(\theta_0\)]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, width=0.62\linewidth, height=5.4cm, ymode=log, axis y line*=left,
+    xlabel={\(\theta_0\) [\(^\circ\)]}, ylabel={\(\sigma(\theta>\theta_0)\) [b]},
+    xmin=0, xmax=180, ymin=1e-2, ymax=1e5, xtick={0,30,...,180}, samples=200]
+  \addplot[blue!70!black,domain=1.5:180] {6.857/tan(x/2)^2};
+  \draw[densely dotted] (axis cs:90,1e-2) -- (axis cs:90,6.857) -- (axis cs:0,6.857);
+  \node[font=\scriptsize,anchor=south west] at (axis cs:91,7) {\(\sigma(\theta>90^\circ)\approx 6{,}9\ \mathrm{b}\)};
+\end{axis}
+\begin{axis}[jcgraf, width=0.62\linewidth, height=5.4cm, ymode=log, axis y line*=right,
+    axis x line=none, xmin=0, xmax=180, ymin=5.906e-8, ymax=0.5906,
+    ylabel={podíl částic pro fólii Au \(1\,\mu\mathrm{m}\)}]
+\end{axis}
+\end{tikzpicture}
+
+\small $\sigma(\theta>\theta_0) = 4\pi\,(0{,}55\ \mathrm{b})\operatorname{cotg}^2\frac{\theta_0}{2}$ pro $\alpha$ o $7{,}7$~MeV na zlatě. Pravá osa: pravděpodobnost $n\,t\,\sigma$ rozptylu nad $\theta_0$ ve zlaté fólii tloušťky $t=1\ \mu$m ($n = 5{,}9\cdot10^{22}\ \mathrm{cm}^{-3}$) -- o více než $90^\circ$ se odchýlí zhruba jedna částice z $25\,000$. Pro $\theta_0\to0$ průřez diverguje jako $4/\theta_0^2$.
+\end{grafmodelu}
 
 \subsection{Nejmenší vzdálenost přiblížení}
 
@@ -79,6 +163,34 @@ Pro $\alpha$ částici ($q=2$) z rozpadu $^{214}$Po o energii $T_\alpha = 7{,}7\
 \]
 Poloměr jádra zlata je $R\approx 1{,}2\,A^{1/3}\ \mathrm{fm}\approx 7\ \mathrm{fm}$, tedy $r_{\min}>R$: částice se k jádru nikdy nedostane natolik, aby cítila jeho strukturu nebo jaderné síly, a proto Rutherfordovi vyšel čistý coulombovský rozptyl na \uv{bodu}. Odchylky od Rutherfordova vzorce (a tím informaci o velikosti jádra) dostaneme až při vyšších energiích nebo lehčích terčích.
 \end{priklad}
+
+Kdy přesně se odchylky objeví, odhadneme porovnáním $r_{\min}$ se součtem poloměrů jádra terče a částice $\alpha$ ($R\approx1{,}2\,A^{1/3}$~fm):
+
+\begin{grafmodelu}[Nejmenší vzdálenost přiblížení vs.\ energie částice \(\alpha\)]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, width=0.66\linewidth, height=5.6cm, xmode=log, ymode=log,
+    xlabel={\(T_\alpha\) [MeV]}, ylabel={\(r_{\min}\) [fm] (čelní srážka)},
+    xmin=1, xmax=60, ymin=0.5, ymax=300, xtick={1,2,5,10,20,50}, xticklabels={1,2,5,10,20,50},
+    ytick={1,10,100}, yticklabels={1,10,100}, legend pos=north east]
+  \addplot[blue!70!black,domain=1:60] {2*79*1.44/x};
+  \addlegendentry{\(\alpha\) + Au (\(Z=79\))}
+  \addplot[red!75!black,domain=1:60] {2*13*1.44/x};
+  \addlegendentry{\(\alpha\) + Al (\(Z=13\))}
+  \addplot[blue!70!black,densely dashed,thin,domain=1:60,forget plot] {8.9};
+  \addplot[red!75!black,densely dashed,thin,domain=1:60,forget plot] {5.5};
+  \node[font=\scriptsize,blue!60!black,anchor=south west] at (axis cs:1.05,8.9) {\(R_{\mathrm{Au}}+R_\alpha\approx 8{,}9\) fm};
+  \node[font=\scriptsize,red!70!black,anchor=north west] at (axis cs:1.05,5.3) {\(R_{\mathrm{Al}}+R_\alpha\approx 5{,}5\) fm};
+  \draw[densely dotted] (axis cs:7.7,0.5) -- (axis cs:7.7,29.5);
+  \node[font=\scriptsize,anchor=south,rotate=90,anchor=south west] at (axis cs:7.7,0.6) {\(7{,}7\) MeV};
+  \fill[blue!70!black] (axis cs:25.6,8.9) circle (1.8pt);
+  \fill[red!75!black] (axis cs:6.8,5.5) circle (1.8pt);
+  \node[font=\scriptsize,anchor=south west,blue!60!black] at (axis cs:26,9.3) {\(\approx 26\) MeV};
+  \node[font=\scriptsize,anchor=north east,red!70!black] at (axis cs:6.5,5.2) {\(\approx 7\) MeV};
+\end{axis}
+\end{tikzpicture}
+
+\small $r_{\min} = \frac{Z_1Z_2\,\alpha\hbar c}{T_\alpha}$ s $\alpha\hbar c = 1{,}44$~MeV\,fm. Nad energií, kde přímka protne součet poloměrů (tečky), se částice při čelní srážce dotkne jádra, uplatní se jaderné síly a pod velkými úhly se objeví odchylky od Rutherfordova vzorce. Pro zlato je to až kolem $26$~MeV, pro lehký hliník už kolem $7$~MeV -- právě na lehkých jádrech byly takové odchylky pozorovány jako první.
+\end{grafmodelu}
 
 \subsection{Kvantový popis (QM)}
 
@@ -209,6 +321,33 @@ Kvadrát $|f|^2$ je \emph{přesně} klasický Rutherfordův vzorec, i když jsme
 Výsledek $f\propto V_0/(q^2+\mu^2)$ je Fourierův obraz Yukawova potenciálu. V jazyce kvantové teorie pole odpovídá výměně částice s hmotností $\mu$ (v jednotkách $\hbar=c=1$) -- tzv. \kw{propagátor} $1/(q^2+\mu^2)$. Yukawa tak v roce 1935 z dosahu jaderných sil ($\sim 1{,}4$ fm) předpověděl pion s hmotností $\approx 140\ \mathrm{MeV}$. Pro foton ($\mu=0$) dostáváme $1/q^2$, tedy coulombovský rozptyl s nekonečným dosahem a divergencí při $q\to 0$.
 \end{vysvetleni}
 
+Konečný dosah potenciálu se v úhlovém rozdělení projeví hlavně pod malými úhly. Dosadíme-li $q = 2k\sin\frac\theta2$, je
+$\dv*{\sigma}{\Omega} \propto \left(\sin^2\frac\theta2 + \kappa^2\right)^{-2}$ s jediným parametrem $\kappa = \mu/(2k)$, tj. poměrem vlnové délky projektilu a dosahu potenciálu:
+
+\begin{grafmodelu}[Bornův průřez pro Yukawův potenciál]
+\begin{tikzpicture}
+\begin{axis}[jcgraf, width=0.72\linewidth, height=5.8cm, ymode=log,
+    xlabel={\(\theta\) [\(^\circ\)]},
+    ylabel={\(\bigl(2\hbar^2k^2/mV_0\bigr)^2\,\dv*{\sigma}{\Omega}\)},
+    xmin=0, xmax=180, ymin=0.05, ymax=1e7, xtick={0,30,...,180},
+    ytick={0.1,1,10,100,1000,1e4,1e5,1e6,1e7},
+    legend pos=north east, samples=200]
+  \addplot[black,very thick,domain=2.1:180] {1/(sin(x/2)^2)^2};
+  \addlegendentry{\(\kappa=0\): Coulomb (Rutherford)}
+  \addplot[blue!70!black,domain=0:180] {1/(sin(x/2)^2+0.01)^2};
+  \addlegendentry{\(\kappa=0{,}1\)}
+  \addplot[green!50!black,domain=0:180] {1/(sin(x/2)^2+0.09)^2};
+  \addlegendentry{\(\kappa=0{,}3\)}
+  \addplot[red!75!black,domain=0:180] {1/(sin(x/2)^2+1)^2};
+  \addlegendentry{\(\kappa=1\)}
+  \node[font=\scriptsize,blue!60!black,anchor=west,align=left] (yk) at (axis cs:22,2e5) {\(\kappa=0{,}1\): pro \(\theta\to0\)\\ konečné \(1/\kappa^4=10^4\)};
+  \draw[->,thin,blue!60!black] (yk.west) -- (axis cs:1.5,1.1e4);
+\end{axis}
+\end{tikzpicture}
+
+\small Normováno tak, že $\dv*{\sigma}{\Omega} = |f|^2 = \left(\frac{mV_0}{2\hbar^2k^2}\right)^2\left(\sin^2\frac\theta2+\kappa^2\right)^{-2}$. Coulombův průřez pro $\theta\to0$ diverguje, Yukawův se pro $\sin\frac\theta2\lesssim\kappa$ (tj. $q\lesssim\mu$) zplošťuje na konečnou hodnotu -- vlna s $\lambda \gg 1/\mu$ už \uv{nevidí} detaily potenciálu. Pro $\kappa\gtrsim1$ (pomalý projektil nebo krátký dosah) je rozptyl téměř izotropní. Stínění jádra elektrony (dosah $\sim$ atomu) odpovídá velmi malému $\kappa$ a mění Rutherfordův vzorec jen pod nepatrnými úhly.
+\end{grafmodelu}
+
 \subsection{Nerozlišitelnost částic}
 
 Rozptylují-li se na sobě dvě \kw{stejné částice} (např. dva elektrony, nebo $\alpha$ na $^4$He), nemůžeme rozlišit, zda detektor pod úhlem $\theta$ (v těžišťové soustavě) zaznamenal projektil rozptýlený o $\theta$, nebo terčovou částici, která odletěla pod tímto úhlem, zatímco projektil se rozptýlil o $\pi-\theta$:
@@ -287,6 +426,39 @@ tj. obsahuje navíc \kw{interferenční (výměnný) člen} $-AB$, který nejví
 \end{tikzpicture}
 \end{center}
 \pozn{v poznámkách následuje tento nejasný náčrtek ($\supset\ \subset\quad \ll\quad \rightleftarrows$); patrně znázorňuje dvě částice letící proti sobě v těžišťové soustavě, případně podmínku malých energií $\beta\ll1$ z následujícího odstavce}
+
+Vliv nerozlišitelnosti nejlépe uvidíme, když porovnáme spinově středovaný Mottův výsledek s klasickým součtem pravděpodobností a pro srovnání přidáme i případ dvou stejných bezspinových bosonů (např. $\alpha$ na $^4$He), kde je prostorová funkce vždy symetrická a $\dv*{\sigma}{\Omega}\propto|f(\theta)+f(\pi-\theta)|^2$:
+
+\begin{grafmodelu}[Rozptyl stejných částic: Mott vs.\ klasický součet]
+\begin{tikzpicture}[baseline=(current bounding box.north)]
+\begin{axis}[jcgraf, width=0.5\linewidth, height=5.6cm, ymode=log,
+    xlabel={\(\theta_{\mathrm{cm}}\) [\(^\circ\)]}, ylabel={\(\dv*{\sigma}{\Omega}\) [rel.\ jedn.]},
+    xmin=0, xmax=180, ymin=1, ymax=1e5, xtick={0,45,90,135,180}, samples=180,
+    legend style={at={(0.5,1.02)},anchor=south}, legend columns=2]
+  \addplot[gray,densely dotted,domain=5:180] {1/sin(x/2)^4};
+  \addlegendentry{jen \(|f(\theta)|^2\)}
+  \addplot[black,dashed,domain=5:175] {1/sin(x/2)^4+1/cos(x/2)^4};
+  \addlegendentry{klasicky \(A^2+B^2\)}
+  \addplot[blue!70!black,domain=5:175] {1/sin(x/2)^4+1/cos(x/2)^4-1/(sin(x/2)^2*cos(x/2)^2)};
+  \addlegendentry{\(e^-e^-\) (Mott)}
+  \addplot[red!75!black,domain=5:175] {1/sin(x/2)^4+1/cos(x/2)^4+2/(sin(x/2)^2*cos(x/2)^2)};
+  \addlegendentry{bosony, spin 0}
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[baseline=(current bounding box.north)]
+\begin{axis}[jcgraf, width=0.44\linewidth, height=5.6cm,
+    xlabel={\(\theta_{\mathrm{cm}}\) [\(^\circ\)]}, ylabel={poměr ke klasickému \(A^2+B^2\)},
+    xmin=0, xmax=180, ymin=0, ymax=2.4, xtick={0,45,90,135,180}, samples=180]
+  \addplot[black,dashed,domain=0:180] {1};
+  \addplot[blue!70!black,domain=0:180] {1-sin(x/2)^2*cos(x/2)^2/(sin(x/2)^4+cos(x/2)^4)};
+  \addplot[red!75!black,domain=0:180] {1+2*sin(x/2)^2*cos(x/2)^2/(sin(x/2)^4+cos(x/2)^4)};
+  \node[font=\scriptsize,blue!60!black,anchor=north] at (axis cs:90,0.47) {\(\tfrac12\) (Mott)};
+  \node[font=\scriptsize,red!70!black,anchor=south] at (axis cs:90,2.02) {\(2\) (bosony)};
+\end{axis}
+\end{tikzpicture}
+
+\small Vlevo v jednotkách $\left(\frac{e^2}{8\pi\varepsilon_0 m v_0^2}\right)^2$, $A = \sin^{-2}\frac\theta2$, $B=\cos^{-2}\frac\theta2$; vpravo poměr ke klasickému součtu. Všechna rozdělení stejných částic jsou souměrná kolem $90^\circ$ (detektor nerozliší projektil od terče). Interferenční člen je největší, kde jsou obě amplitudy stejné, tj. při $\theta=90^\circ$: pro elektrony (fermiony, spinově středováno) zde průřez klesne na polovinu klasické hodnoty, pro bezspinové bosony se zdvojnásobí. Pod malými a velkými úhly převládá jedna amplituda a interference je zanedbatelná.
+\end{grafmodelu}
 
 \subsection{Co přinese QFT?}
 

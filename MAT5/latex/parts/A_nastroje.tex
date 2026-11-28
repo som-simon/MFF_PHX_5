@@ -1,0 +1,91 @@
+%======================================================================
+% Dodatek: nástroje
+%======================================================================
+\section{Nástroje: integrální věty, Fourierova transformace, distribuce}\label{app:nastroje}
+
+\subsection{Gaussova věta, Greenovy identity, polární souřadnice}
+\begin{veta}[Gaussova (divergenční) věta]
+Buď $\Om\subset\R^d$ omezená s~lipschitzovskou hranicí, $n$ vnější normála, $\vec F\in C^1(\clOm;\R^d)$. Pak
+$\displaystyle\int_\Om\div\vec F\dx=\int_{\pOm}\vec F\cdot n\dS$. Speciálně pro $\vec F=u\,v\,e_i$: $\displaystyle\int_\Om\partial_iu\,v\dx=-\int_\Om u\,\partial_iv\dx+\int_{\pOm}uv\,n_i\dS$ (per partes).
+\end{veta}
+\begin{veta}[Greenovy identity]
+Pro $u,v\in C^2(\clOm)$:
+\begin{enumerate}[nosep]
+  \item $\displaystyle\int_\Om\Delta u\dx=\int_{\pOm}\frac{\partial u}{\partial n}\dS$ \quad($\vec F=\nabla u$);
+  \item $\displaystyle\int_\Om\nabla u\cdot\nabla v\dx=-\int_\Om u\,\Delta v\dx+\int_{\pOm}u\,\frac{\partial v}{\partial n}\dS$ \quad($\vec F=u\nabla v$; 1.~Greenova identita);
+  \item $\displaystyle\int_\Om\big(u\,\Delta v-v\,\Delta u\big)\dx=\int_{\pOm}\Big(u\frac{\partial v}{\partial n}-v\frac{\partial u}{\partial n}\Big)\dS$ \quad(2.~Greenova identita -- odečtení 2. pro $(u,v)$ a $(v,u)$).
+\end{enumerate}
+\end{veta}
+\textbf{Polární souřadnice.} Pro $f$ integrovatelnou: $\displaystyle\int_{\R^d}f\dx=\int_0^\infty\Big(\int_{\partial B_r(x_0)}f\dS\Big)\dr$, $\displaystyle\frac{\dd}{\dd r}\int_{B_r(x_0)}f\dx=\int_{\partial B_r(x_0)}f\dS$.
+Označíme $\alpha(d)=|B_1|$ objem jednotkové koule; povrch jednotkové sféry je $|\partial B_1|=d\,\alpha(d)$ ($=2\pi$ pro $d=2$, $4\pi$ pro $d=3$),
+$|B_r|=\alpha(d)r^d$, $|\partial B_r|=d\alpha(d)r^{d-1}$. Průměry: $\displaystyle\avint_{B_r(x)}f\dy=\frac{1}{\alpha(d)r^d}\int_{B_r(x)}f\dy$, $\displaystyle\avint_{\partial B_r(x)}f\dS=\frac{1}{d\alpha(d)r^{d-1}}\int_{\partial B_r(x)}f\dS$.
+Substituce $y=x+rz$: $\displaystyle\avint_{\partial B_r(x)}f(y)\dS(y)=\avint_{\partial B_1(0)}f(x+rz)\dS(z)$.
+
+\begin{veta}[základní lemma variačního počtu]
+Je-li $f\in L^1_{loc}(\Om)$ a $\int_\Om f\varphi\dx=0$ pro všechna $\varphi\in C^\infty_c(\Om)$, je $f=0$ skoro všude (pro spojité $f$ všude).
+\end{veta}
+
+\subsection{Fourierova transformace}
+\strana{P31}
+Na přednášce se používá konvence s~$2\pi$ v~exponentu (Folland):
+\begin{definice}
+Pro $f\in L^1(\R^d)$: $\displaystyle\vzorec{\FT f(\xi)=\mathcal F f(\xi)=\int_{\R^d}f(x)\,e^{-2\pi ix\cdot\xi}\dx},\qquad
+\check g(x)=\mathcal F^{-1}g(x)=\int_{\R^d}g(\xi)\,e^{2\pi ix\cdot\xi}\dxi$.
+\end{definice}
+\begin{veta}[vlastnosti FT]
+Pro $f,g$ ze Schwartzova prostoru $\mathcal S(\R^d)$ (hladké, rychle klesající se všemi derivacemi):
+\begin{enumerate}[nosep]
+  \item \emph{derivace $\to$ násobení}: $\FT{\partial_jf}(\xi)=2\pi i\xi_j\FT f(\xi)$, tedy $\FT{\Delta f}(\xi)=-4\pi^2|\xi|^2\FT f(\xi)$;
+  \item \emph{násobení $\to$ derivace}: $\FT{(-2\pi ix_jf)}=\partial_{\xi_j}\FT f$;
+  \item \emph{posun}: $\FT{f(\cdot-a)}(\xi)=e^{-2\pi ia\cdot\xi}\FT f(\xi)$; \emph{škálování}: $\FT{f(\lambda\,\cdot)}(\xi)=\lambda^{-d}\FT f(\xi/\lambda)$, $\lambda>0$;
+  \item \emph{konvoluce}: $\FT{f*g}=\FT f\,\FT g$, kde $(f*g)(x)=\int_{\R^d}f(x-y)g(y)\dy$;
+  \item \emph{inverze}: $\mathcal F^{-1}\mathcal Ff=f$; \emph{Plancherel}: $\|\FT f\|_{L^2}=\|f\|_{L^2}$; $\ \int\FT fg=\int f\FT g$.
+\end{enumerate}
+\end{veta}
+\begin{dukaz}[1. a 4.]
+1: per partes, hraniční členy vymizí díky klesání: $\int\partial_jf\,e^{-2\pi ix\cdot\xi}\dx=-\int f\,\partial_{x_j}e^{-2\pi ix\cdot\xi}\dx=2\pi i\xi_j\FT f(\xi)$.
+4: Fubini a substituce $z=x-y$: \[\int\!\!\int f(x-y)g(y)e^{-2\pi ix\cdot\xi}\dy\dx=\int g(y)e^{-2\pi iy\cdot\xi}\int f(z)e^{-2\pi iz\cdot\xi}\dd z\dy=\FT f(\xi)\FT g(\xi).\]
+\end{dukaz}
+
+\begin{veta}[FT gaussovky]
+$\FT{e^{-\pi|x|^2}}(\xi)=e^{-\pi|\xi|^2}$, a obecněji pro $a>0$: $\displaystyle\vzorec{\mathcal F\big[e^{-a|x|^2}\big](\xi)=\Big(\frac\pi a\Big)^{d/2}e^{-\pi^2|\xi|^2/a}}$.
+\end{veta}
+\begin{dukaz}
+Protože $e^{-\pi|x|^2}=\prod_je^{-\pi x_j^2}$ a $e^{-2\pi ix\cdot\xi}=\prod_je^{-2\pi ix_j\xi_j}$, stačí $d=1$. Nechť $g(\xi)=\int_\R e^{-\pi x^2}e^{-2\pi ix\xi}\dx$. Derivací pod integrálem a per partes:
+\[
+  \begin{aligned}g'(\xi)&=\int_\R(-2\pi ix)e^{-\pi x^2}e^{-2\pi ix\xi}\dx=i\int_\R\big(e^{-\pi x^2}\big)'e^{-2\pi ix\xi}\dx\\&=-i\int_\R e^{-\pi x^2}(-2\pi i\xi)e^{-2\pi ix\xi}\dx=-2\pi\xi\,g(\xi).\end{aligned}
+\]
+Tedy $g(\xi)=g(0)e^{-\pi\xi^2}$ a $g(0)=\int_\R e^{-\pi x^2}\dx=1$ (z~$\big(\int e^{-\pi x^2}\big)^2=\int_{\R^2}e^{-\pi|x|^2}=\int_0^\infty2\pi re^{-\pi r^2}\dr=1$).
+Obecné $a$: $e^{-a|x|^2}=e^{-\pi|\lambda x|^2}$ s~$\lambda=\sqrt{a/\pi}$ a pravidlo škálování: $\lambda^{-d}e^{-\pi|\xi|^2/\lambda^2}=(\pi/a)^{d/2}e^{-\pi^2|\xi|^2/a}$.
+\end{dukaz}
+
+\subsection{Distribuce}
+\begin{definice}
+$\mathcal D(\Om)=C^\infty_c(\Om)$ (testovací funkce) s~konvergencí: $\varphi_n\to\varphi$, pokud nosiče leží v~pevném kompaktu a $D^\alpha\varphi_n\rightrightarrows D^\alpha\varphi$ pro všechna $\alpha$.
+\kw{Distribuce} je spojitý lineární funkcionál $T\colon\mathcal D(\Om)\to\R$, píšeme $\langle T,\varphi\rangle$; prostor $\mathcal D'(\Om)$.
+\begin{itemize}[nosep]
+  \item regulární distribuce: $f\in L^1_{loc}$, $\langle f,\varphi\rangle=\int f\varphi\dx$;
+  \item Diracova distribuce: $\langle\delta_a,\varphi\rangle=\varphi(a)$; míra sféry $\langle\sigma_R,\varphi\rangle=\int_{\partial B_R}\varphi\dS$;
+  \item \emph{derivace}: $\langle D^\alpha T,\varphi\rangle=(-1)^{|\alpha|}\langle T,D^\alpha\varphi\rangle$ (motivace: per partes);
+  \item \emph{konvoluce} s~hladkou funkcí: $(T*\varphi)(x)=\langle T,\varphi(x-\cdot)\rangle$; $\delta_0*f=f$, $D^\alpha(T*f)=(D^\alpha T)*f=T*D^\alpha f$;
+  \item \emph{tenzorový součin}: $\langle\delta_0(t)\otimes\delta_0(x),\varphi\rangle=\varphi(0,0)$;
+  \item \emph{FT temperované distribuce} ($T\in\mathcal S'$): $\langle\FT T,\varphi\rangle=\langle T,\FT\varphi\rangle$. Např. $\langle\FT{\delta_0},\varphi\rangle=\FT\varphi(0)=\int\varphi$, tj. $\FT{\delta_0}=1$.
+\end{itemize}
+\end{definice}
+\begin{vysvetleni}[formální počítání s~distribucemi]
+V~textu u~každého důkazu s~distribucemi uvádíme nejprve \emph{formální} důkaz (rychlý, „fyzikální``, ukazuje proč výsledek platí) a pak \emph{rigorózní}
+(přes testovací funkce). Formální pravidla, se kterými se zachází s~$\delta$ „jako s~funkcí``:
+\begin{itemize}[nosep]
+  \item $\int\delta_0(x-y)g(y)\dy=g(x)$ (tj. $\delta_0*g=g$), $\ \int\delta_0(x)\dx=1$, $\ g(x)\delta_0(x)=g(0)\delta_0(x)$;
+  \item $\frac{\dd}{\dd t}\chi_{\{t>0\}}=\delta_0(t)$ (derivace Heavisideovy funkce), a tedy $\partial_t\big(g\chi_{\{t>0\}}\big)=\partial_tg\,\chi_{\{t>0\}}+g(0)\delta_0(t)$;
+  \item $L(T*g)=(LT)*g$ -- derivujeme „pod integrálem`` i tam, kde je jádro singulární;
+  \item $\Delta\Phi=0$ mimo počátek a „hmotnost`` v~počátku se určí Gaussovou větou (tokem přes malou sféru);
+  \item $\sigma_R=\delta(|x|-R)$, $\ \int\delta(|x|-R)g(x)\dx=\int_{\partial B_R}g\dS$.
+\end{itemize}
+Rigorózní verze vždy odpovídá přenesení všech derivací na testovací funkci a ošetření singularity limitou (vyříznutím malé koule nebo intervalu $(0,\eps)$).
+\end{vysvetleni}
+\begin{definice}[fundamentální řešení]
+Distribuce $\mathcal E$ je \kw{fundamentální řešení} lineárního operátoru $L$ s~konstantními koeficienty, pokud $L\mathcal E=\delta_0$. Pak $u=\mathcal E*f$ řeší $Lu=f$
+(protože $L(\mathcal E*f)=(L\mathcal E)*f=\delta_0*f=f$). Fundamentální řešení Laplaceova operátoru viz \ref{sec:fundlaplace}, vlnového viz kap.~3.7,
+tepelného $\Phi(t,x)\chi_{t>0}$ viz kap.~\ref{sec:heatkernel}.
+\end{definice}

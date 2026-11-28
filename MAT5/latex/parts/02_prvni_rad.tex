@@ -1,0 +1,468 @@
+%======================================================================
+% 2. Transportní rovnice a rovnice prvního řádu
+%======================================================================
+\section{Transportní rovnice a rovnice prvního řádu}
+
+\subsection{Transportní rovnice s~konstantními koeficienty}\label{sec:transport}
+\strana{Ev 2.1}
+Uvažujme Cauchyho úlohu
+\begin{equation}\label{eq:transport}
+  \partial_tu+b\cdot\nabla u=0\quad\text{v }(0,\infty)\times\R^d,\qquad u(0,x)=g(x),
+\end{equation}
+kde $b\in\R^d$ je konstantní vektor (rychlost unášení).
+
+\textbf{Odvození.} Levá strana je derivace $u$ ve směru vektoru $(1,b)\in\R^{d+1}$ v~časoprostoru:
+$\partial_tu+b\cdot\nabla u=(1,b)\cdot(\partial_tu,\nabla u)$. Zafixujme bod $(t,x)$ a položme
+\[
+  z(s):=u(t+s,\,x+sb),\qquad s\in\R .
+\]
+Pak podle řetízkového pravidla
+\[
+  z'(s)=\partial_tu(t+s,x+sb)+\sum_{i=1}^db_i\,\partial_iu(t+s,x+sb)=\big(\partial_tu+b\cdot\nabla u\big)(t+s,x+sb)=0 .
+\]
+Funkce $u$ je tedy konstantní na přímce $\{(t+s,x+sb):s\in\R\}$ (\kw{charakteristika}). Tato přímka protne
+rovinu $\{t=0\}$ v~parametru $s=-t$, v~bodě $(0,x-tb)$. Proto
+\[
+  u(t,x)=z(0)=z(-t)=u(0,x-tb)=g(x-tb).
+\]
+
+\begin{veta}[transportní rovnice]
+Je-li $g\in C^1(\R^d)$, pak $\vzorec{u(t,x)=g(x-tb)}$ je jediné klasické řešení \eqref{eq:transport}.
+\end{veta}
+\begin{dukaz}
+\emph{Existence}: $\partial_tu=\nabla g(x-tb)\cdot(-b)$, $\nabla u=\nabla g(x-tb)$, tedy $\partial_tu+b\cdot\nabla u=0$ a $u(0,x)=g(x)$.
+\emph{Jednoznačnost}: výpočet výše ukazuje, že \emph{každé} $C^1$ řešení má tvar $g(x-tb)$.
+\end{dukaz}
+
+\begin{vysvetleni}
+Profil $g$ se beze změny tvaru posouvá rychlostí $b$. Pokud $g$ není $C^1$, vzorec $u=g(x-tb)$ stále dává rozumný
+„slabý`` objekt -- nespojitost se posouvá podél charakteristik. Zde poprvé vidíme, že singularity dat se u hyperbolických úloh
+šíří (nezhlazují se).
+\end{vysvetleni}
+
+\subsubsection*{Nehomogenní transportní rovnice}
+\begin{equation}\label{eq:transportnh}
+  \partial_tu+b\cdot\nabla u=f(t,x)\quad\text{v }(0,\infty)\times\R^d,\qquad u(0,x)=g(x).
+\end{equation}
+\textbf{Odvození.} Opět $z(s):=u(t+s,x+sb)$; nyní $z'(s)=f(t+s,x+sb)$. Integrujeme od $s=-t$ do $s=0$:
+\[
+  u(t,x)-g(x-tb)=z(0)-z(-t)=\int_{-t}^0 f(t+s,x+sb)\ds\overset{\tau=t+s}{=}\int_0^t f(\tau,\,x+(\tau-t)b)\dd\tau .
+\]
+\begin{veta}
+Pro $g\in C^1(\R^d)$, $f\in C^1([0,\infty)\times\R^d)$ je jediné klasické řešení \eqref{eq:transportnh}
+\[
+  \vzorec{u(t,x)=g(x-tb)+\int_0^tf\big(s,\,x-(t-s)b\big)\ds .}
+\]
+\end{veta}
+\begin{dukaz}[Ověření]
+Druhý člen označme $w(t,x)=\int_0^tf(s,x-(t-s)b)\ds$. Derivace integrálu s~parametrem v~mezi i v~integrandu
+($\frac{\dd}{\dd t}\int_0^tF(t,s)\ds=F(t,t)+\int_0^t\partial_tF(t,s)\ds$) dává
+\[
+  \partial_tw=f(t,x)+\int_0^t\nabla f(s,x-(t-s)b)\cdot(-b)\ds,\qquad
+  b\cdot\nabla w=\int_0^t b\cdot\nabla f(s,x-(t-s)b)\ds,
+\]
+takže $\partial_tw+b\cdot\nabla w=f$, $w(0,\cdot)=0$. První člen řeší homogenní úlohu. Jednoznačnost: rozdíl dvou řešení řeší
+\eqref{eq:transport} s~$g=0$, tedy je nulový.
+\end{dukaz}
+\begin{vysvetleni}[Duhamelův princip]
+Vzorec je speciálním případem \emph{Duhamelova principu}: řešení s~pravou stranou $f$ a nulovými daty je „součet`` (integrál)
+řešení homogenních úloh startujících v~čase $s$ s~daty $f(s,\cdot)$. Stejnou myšlenku použijeme u vlnové i tepelné rovnice.
+\end{vysvetleni}
+
+\begin{priklad}
+$\partial_tu+2\partial_xu=t$, $u(0,x)=e^{-x^2}$ ($d=1$, $b=2$, $f=t$).
+$u(t,x)=e^{-(x-2t)^2}+\int_0^ts\ds=e^{-(x-2t)^2}+\frac{t^2}{2}$.
+Kontrola: $\partial_tu=4(x-2t)e^{-(x-2t)^2}+t$, $2\partial_xu=-4(x-2t)e^{-(x-2t)^2}$, součet $=t$. \checkmark
+\end{priklad}
+
+\subsection{Lineární rovnice prvního řádu -- metoda charakteristik}
+\strana{P7}
+\begin{priklad}[motivační: $a\partial_xu+b\partial_yu=0$]
+Hledáme $u(x,y)$ s~$a\partial_xu+b\partial_yu=0$, $u=u_0$ na křivce $\Gamma$. Rovnice říká
+$\partial_{(a,b)}u=(a,b)\cdot\nabla u=0$, tj. derivace $u$ ve směru $(a,b)$ je nulová $\Rightarrow$ $u$ je konstantní na přímkách
+rovnoběžných s~$(a,b)$ (charakteristikách) $bx-ay=\text{konst.}$ Tedy $u(x,y)=F(bx-ay)$ pro libovolné $F\in C^1$.
+
+\textbf{Co může být $\Gamma$:}
+\begin{enumerate}[nosep]
+  \item $b\neq0$, $\Gamma=\{(x,0)\}$: každá charakteristika protne $\Gamma$ právě jednou $\Rightarrow$ $\exists!$ řešení
+        $u(x,y)=u_0\big(x-\tfrac aby\big)$ (zkontrolujte: $bx-ay=b(x-\frac aby)$);
+  \item $\Gamma$ rovnoběžná s~$(a,b)$, tj. $\Gamma$ je \emph{charakteristika}: na ní musí být $u_0$ konstantní, jinak řešení neexistuje;
+        je-li konstantní, řešení je nekonečně mnoho (mimo $\Gamma$ je $F$ libovolná).
+\end{enumerate}
+\strana{P8}
+Konkrétně $a=b=1$, $u(x,0)=x$: $u$ je konstantní na přímkách $y=x+c$, tj. $x-y=\text{konst.}$, a $u(x,y)=u(x-y,0)=x-y$.
+\end{priklad}
+
+\subsubsection*{(1) Homogenní lineární rovnice}
+\begin{equation}\label{eq:lin1}
+  \sum_{j=1}^da_j(x)\frac{\partial u}{\partial x_j}=0\quad\text{v }\Om,\qquad u=u_0\ \text{na }\Gamma,
+\end{equation}
+kde $\Gamma$ je $(d-1)$-rozměrná plocha v~$\R^d$ a $a=(a_1,\dots,a_d)\colon\Om\to\R^d$ je vektorové pole.
+\begin{definice}[charakteristika]
+Křivku $x\colon(0,T)\to\R^d$, $x(t)=(x_1(t),\dots,x_d(t))$, nazveme \kw{charakteristikou} rovnice \eqref{eq:lin1}, jestliže
+\[
+  \frac{\dd x_i(t)}{\dd t}=a_i\big(x(t)\big),\qquad i=1,\dots,d,
+\]
+tj. je to integrální křivka (trajektorie) pole $a$.
+\end{definice}
+\strana{P9}
+\begin{veta}
+Nechť $u\in C^1(\Om)$ řeší \eqref{eq:lin1}. Pak je $u$ konstantní na každé charakteristice ležící v~$\Om$.
+\end{veta}
+\begin{dukaz}
+Pro charakteristiku $x(t)$ položme $v(t):=u(x(t))$. Pak
+\[
+  \frac{\dd}{\dd t}v(t)=\sum_{i=1}^d\frac{\partial u}{\partial x_i}(x(t))\frac{\dd x_i(t)}{\dd t}=\sum_{i=1}^da_i(x(t))\frac{\partial u}{\partial x_i}(x(t))=0,
+\]
+protože $u$ řeší \eqref{eq:lin1}. Tedy $v$ je konstantní.
+\end{dukaz}
+
+\begin{postup}[metoda charakteristik pro lineární rovnici 1.~řádu]
+\begin{enumerate}[nosep]
+  \item Sestav charakteristický systém $\dot x_i=a_i(x)$ (případně $\dot z=c(x)$, viz níže) a vyřeš ho.
+  \item Najdi \emph{první integrály} -- funkce $\Phi(x)$ konstantní podél charakteristik (eliminací parametru $t$).
+  \item Obecné řešení: $u=F(\Phi_1,\dots,\Phi_{d-1})$ s~libovolnou $F$ (u nehomogenní rovnice přičti partikulární řešení).
+  \item Z~podmínky na $\Gamma$ urči $F$. Zkontroluj, že každá charakteristika protne $\Gamma$ právě jednou (jinak problém s~existencí/jednoznačností).
+  \item Ověř dosazením.
+\end{enumerate}
+\end{postup}
+
+\begin{priklad}[singularita: $x\partial_xu+y\partial_yu=0$, $u(x,\eps)=x^2$]
+\strana{P9}
+Charakteristiky: $\dot x=x$, $\dot y=y$ $\Rightarrow$ $x=C_1e^t$, $y=C_2e^t$ $\Rightarrow$ $x=Ay$, $A\in\R$ (a polopřímka $y=0$):
+paprsky vycházející z~počátku, kde má pole $a=(x,y)$ \emph{singularitu} (nulu). První integrál je $x/y$, tedy $u=F(x/y)$.
+Z~$u(x,\eps)=F(x/\eps)=x^2$ plyne $F(s)=\eps^2s^2$ a
+\[
+  u(x,y)=\frac{\eps^2x^2}{y^2},\qquad y>0 .
+\]
+Řešení je určeno jen v~horní polorovině (charakteristiky z~dolní poloroviny přímku $y=\eps$ neprotnou) a v~počátku je singulární.
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+  \draw[->] (-2.5,0) -- (2.5,0) node[right] {$x$}; \draw[->] (0,-1.5) -- (0,2.2) node[above] {$y$};
+  \foreach \a in {-60,-30,0,30,60,90,120,150,180,210,240,270,300,330} {\draw[->,gray] (0,0) -- (\a:1.9);}
+  \draw[thick,blue] (-2.4,0.6) -- (2.4,0.6) node[right] {$\Gamma:\ y=\eps$};
+  \fill (0,0) circle (2pt);
+\end{tikzpicture}
+\end{center}
+\pozor{Poučení:} jednoznačnost ani existence obecně nemusí platit (globálně); kritická místa jsou nuly pole $a$ a místa,
+kde se charakteristika dotýká $\Gamma$.
+\end{priklad}
+
+\begin{priklad}[$\partial_xu+y\partial_yu=0$, $y>0$, $u(0,y)=1/y$]
+\strana{P10}
+Charakteristiky: $\dot x=1$, $\dot y=y$ $\Rightarrow$ $x=C_1+t$, $y=C_2e^t$ $\Rightarrow$ $\ln y=\ln C_2+t=x+C_3$, tj. první integrál $x-\ln y=\text{konst.}$
+Hledáme tedy $u(x,y)=U(x-\ln y)$. Kontrola, že to je řešení: $\partial_xu+y\partial_yu=U'(x-\ln y)-U'(x-\ln y)\frac yy=0$. \checkmark\\
+Podmínka: $\frac1y=u(0,y)=U(-\ln y)$, tj. pro $z=-\ln y$: $U(z)=e^{z}$. Proto
+\[
+  u(x,y)=e^{x-\ln y}=\frac{e^x}{y}.
+\]
+Kontrola: $\partial_xu=e^x/y$, $y\partial_yu=-e^x/y$. \checkmark
+\end{priklad}
+
+\subsubsection*{(2) Nehomogenní lineární rovnice}
+\strana{P11}
+\begin{equation}\label{eq:lin2}
+  \sum_{j=1}^da_j(x)\frac{\partial u}{\partial x_j}=c(x).
+\end{equation}
+\begin{definice}
+\kw{Charakteristický systém} rovnice \eqref{eq:lin2} je soustava ODR pro $(x(t),z(t))$:
+\[
+  \frac{\dd x_i(t)}{\dd t}=a_i(x(t)),\quad i=1,\dots,d,\qquad \frac{\dd z(t)}{\dd t}=c(x(t)) .
+\]
+Proměnná $z$ „přibyla`` -- sleduje hodnotu řešení podél charakteristiky. Systém má lokálně řešení podle Picard--Lindelöfa (pro $a,c\in C^1$).
+\end{definice}
+\begin{veta}
+Nechť $u\in C^1(\Om)$ řeší \eqref{eq:lin2} a $(x(t),z(t))$ řeší charakteristický systém se $z(0)=u(x(0))$. Pak $z(t)=u(x(t))$.
+\end{veta}
+\begin{dukaz}
+$\frac{\dd}{\dd t}u(x(t))=\sum_i\partial_iu(x(t))\,a_i(x(t))=c(x(t))=\dot z(t)$ a obě funkce mají stejnou hodnotu v~$t=0$.
+\end{dukaz}
+
+\subsubsection*{(3) Kvazilineární rovnice}
+\begin{equation}\label{eq:qlin}
+  \sum_{j=1}^da_j(x,u)\,\partial_ju=c(x,u).
+\end{equation}
+\begin{definice}
+\kw{Charakteristický systém} kvazilineární rovnice:
+\[
+  \frac{\dd x_i}{\dd t}=a_i\big(x(t),z(t)\big),\quad i=1,\dots,d,\qquad\frac{\dd z}{\dd t}=c\big(x(t),z(t)\big).
+\]
+Na rozdíl od lineárního případu nyní průmět charakteristik do $x$-prostoru \emph{závisí na řešení} (na $z$).
+\end{definice}
+\begin{veta}
+Nechť $u\in C^1(\Om)$ řeší \eqref{eq:qlin}, $x(t)$ řeší $\dot x_i=a_i(x,u(x))$ a $z(t):=u(x(t))$. Pak $(x,z)$ řeší charakteristický systém,
+tj. $u(x(t))=z(t)$. (Důkaz stejně jako výše: $\dot z=\sum_i\partial_iu\,\dot x_i=\sum_ia_i(x,u)\partial_iu=c(x,u)=c(x,z)$.)
+\end{veta}
+
+\subsubsection*{Lokální existence -- necharakteristická podmínka}
+\strana{P12--13}
+\begin{veta}[lokální existence v~$\R^2$]
+Buď $\Om=\{(x,y):y>0\}$, $\Gamma=\{(x,0)\}$ a $(x_0,0)\in\Gamma$. Nechť $a_1,a_2,c\in C^1$, $u_0\in C^1(\Gamma)$ a platí
+\kw{podmínka transverzality (necharakterističnosti)}
+\[
+  (0,1)\cdot\big(a_1(x_0,0,u_0(x_0)),a_2(x_0,0,u_0(x_0))\big)=a_2(x_0,0,u_0(x_0))\neq0,
+\]
+tj. charakteristika procházející bodem $(x_0,0)$ není tečná ke~$\Gamma$. Pak existuje $\eps>0$ a klasické řešení úlohy
+\eqref{eq:qlin} (speciálně \eqref{eq:lin2}), $u=u_0$ na $\Gamma$, na okolí $B_\eps(x_0,0)$ (resp. na $\Om\cap B_\eps(x_0,0)$).
+\end{veta}
+\begin{dukaz}
+\emph{Krok 1 (charakteristiky z~$\Gamma$).} Pro parametr $s$ blízko $s_0=x_0$ řešíme systém
+\begin{multline*}
+  \partial_tx(t,s)=a_1(x,y,z),\quad\partial_ty(t,s)=a_2(x,y,z),\quad\partial_tz(t,s)=c(x,y,z),\qquad\\
+  x(0,s)=s,\ y(0,s)=0,\ z(0,s)=u_0(s).
+\end{multline*}
+Podle Picard--Lindelöfa (s~$C^1$ závislostí na počáteční podmínce) existují pro $|s-s_0|<\delta$, $|t|<\delta$ řešení
+$x(t,s),y(t,s),z(t,s)$, které jsou $C^1$ v~$(t,s)$.
+
+\emph{Krok 2 (zobrazení $\psi$ je lokálně invertibilní).} Definujme $\psi\colon(t,s)\mapsto(x(t,s),y(t,s))$. Jeho Jacobiho matice v~$(0,s_0)$:
+\[
+  \nabla\psi(0,s_0)=\begin{pmatrix}\partial_sx&\partial_tx\\ \partial_sy&\partial_ty\end{pmatrix}(0,s_0)=\begin{pmatrix}1&a_1(x_0,0,u_0(x_0))\\0&a_2(x_0,0,u_0(x_0))\end{pmatrix},
+\]
+neboť $x(0,s)=s\Rightarrow\partial_sx=1$, $y(0,s)=0\Rightarrow\partial_sy=0$. Tedy $\det\nabla\psi(0,s_0)=a_2(x_0,0,u_0(x_0))\neq0$
+a podle věty o inverzní funkci je $\psi$ difeomorfismus okolí $(0,s_0)$ na okolí $(x_0,0)$.
+
+\emph{Krok 3 (definice řešení).} Položme $u:=z\circ\psi^{-1}$, tj. $u(x(t,s),y(t,s))=z(t,s)$. Pak $u\in C^1$, $u(s,0)=z(0,s)=u_0(s)$ a pro pevné $s$
+\[
+  c=\partial_tz=\partial_t\big[u(x(t,s),y(t,s))\big]=\partial_xu\,\partial_tx+\partial_yu\,\partial_ty=a_1\partial_xu+a_2\partial_yu,
+\]
+takže $u$ řeší rovnici.
+\end{dukaz}
+\begin{vysvetleni}
+Podmínka $a_2\neq0$ zaručuje, že charakteristiky vycházející z~$\Gamma$ vyplní okolí bodu a „nerozplétají se`` (navzájem se neprotínají).
+Kdyby byla charakteristika tečná ke $\Gamma$, předepsaná data by se dostala do sporu s~vývojem podél charakteristiky.
+\end{vysvetleni}
+
+\begin{priklad}[kvazilineární rovnice]
+$u_x+u_y=u^2$, $u(x,0)=h(x)$. Charakteristický systém: $\dot x=1$, $\dot y=1$, $\dot z=z^2$; $x(0)=s$, $y(0)=0$, $z(0)=h(s)$.
+Řešení: $x=s+t$, $y=t$, $\frac{\dot z}{z^2}=1\Rightarrow-\frac1z=t-\frac1{h(s)}\Rightarrow z=\frac{h(s)}{1-t\,h(s)}$.
+Inverze $\psi^{-1}$: $t=y$, $s=x-y$. Tedy
+\[
+  u(x,y)=\frac{h(x-y)}{1-y\,h(x-y)} ,
+\]
+definované, dokud $1-y\,h(x-y)\neq0$ -- řešení existuje jen lokálně (pro $h>0$ „vybuchne`` v~konečné výšce $y=1/h$).
+\end{priklad}
+
+
+\begin{veta}[Cauchyova--Kovalevská (bez důkazu)]
+\strana{N17}
+Buď $u_0$ reálně analytická na okolí $x_0\in\R^d$ a $F$ reálně analytická na okolí bodu $(t_0,x_0,u_0(x_0),\nabla u_0(x_0))$. Pak na nějakém okolí $(t_0,x_0)$
+existuje jediné reálně analytické řešení úlohy $\partial_tu+F(t,x,u,\nabla_xu)=0$, $u(0,x)=u_0(x)$.
+\end{veta}
+\pozor{Pozor:} věta platí jen pro analytická data; hladká funkce nemusí být analytická (např. $g(x)=e^{-1/x}$ pro $x>0$, $g=0$ pro $x\le0$ je $C^\infty$,
+všechny derivace v~$0$ jsou nulové, ale $g\not\equiv0$ na žádném okolí $0$). Pro obecnou nelineární rovnici 1.~řádu je teorie slabá -- proto se
+soustředíme na kvazilineární případ a na Burgersovu rovnici jako model.
+
+\subsection{Burgersova nelineární rovnice}
+\strana{Ev 3.4}
+\kw{Burgersova rovnice} (nevazká) je kvazilineární rovnice
+\begin{equation}\label{eq:burgers}
+  \partial_tu+u\,\partial_xu=0\quad\text{v }(0,\infty)\times\R,\qquad u(0,x)=u_0(x),
+\end{equation}
+ekvivalentně v~divergentním tvaru (zákon zachování) $\partial_tu+\partial_x\big(\tfrac12u^2\big)=0$.
+Je to transportní rovnice, kde rychlost unášení je rovna samotné $u$: vyšší hodnoty se pohybují rychleji.
+
+\subsubsection*{Řešení charakteristikami}
+Charakteristický systém v~proměnných $(t,x,z)$ s~parametrem $\tau$: $\dot t=1$, $\dot x=z$, $\dot z=0$; $t(0)=0$, $x(0)=x_0$, $z(0)=u_0(x_0)$.
+Tedy $t=\tau$, $z\equiv u_0(x_0)$ a
+\[
+  \vzorec{x=x_0+t\,u_0(x_0)}
+\]
+-- charakteristiky jsou \emph{přímky} se sklonem $u_0(x_0)$, podél nichž je $u$ konstantní. Řešení je proto dáno implicitně
+\[
+  u(t,x)=u_0\big(x-t\,u(t,x)\big).
+\]
+\begin{veta}[existence klasického řešení]
+Nechť $u_0\in C^1(\R)$ je omezená s~omezenou derivací. Je-li $u_0'\ge0$, existuje klasické řešení pro všechna $t>0$.
+Pokud $u_0'(x_0)<0$ pro nějaké $x_0$, klasické řešení existuje právě do času
+\[
+  \vzorec{T^*=-\frac{1}{\inf_{x}u_0'(x)}}.
+\]
+\end{veta}
+\begin{dukaz}
+Zobrazení $x_0\mapsto X(x_0)=x_0+tu_0(x_0)$ musí být pro pevné $t$ bijekcí $\R\to\R$ (každým bodem prochází právě jedna charakteristika).
+$X'(x_0)=1+tu_0'(x_0)$. Je-li $1+tu_0'>0$ všude, je $X$ rostoucí a (díky omezenosti $u_0$) na; podle věty o implicitní funkci
+je $x_0=x_0(t,x)$ třídy $C^1$ a $u(t,x)=u_0(x_0(t,x))$ je $C^1$. Derivováním $u=u_0(x-tu)$:
+\[
+  u_x=u_0'\,(1-tu_x)\Rightarrow u_x=\frac{u_0'(x_0)}{1+tu_0'(x_0)},\qquad u_t=u_0'\,(-u-tu_t)\Rightarrow u_t=-\frac{u\,u_0'(x_0)}{1+tu_0'(x_0)},
+\]
+odkud $u_t+uu_x=0$. Podmínka $1+tu_0'(x_0)>0$ $\forall x_0$ platí právě pro $t<T^*$. Pro $t\to T^*$ jde $|u_x|\to\infty$ v~bodě, kde $u_0'$ nabývá minima
+-- gradient „exploduje``, charakteristiky se protnou a vznikne \kw{rázová vlna} (šok).
+\end{dukaz}
+
+\begin{priklad}[lineární data]
+$u_0(x)=-x$: $x=x_0(1-t)$, tedy $x_0=\frac{x}{1-t}$ a $u(t,x)=-\frac{x}{1-t}$ pro $t<1=T^*$. Všechny charakteristiky se protnou v~bodě $(1,0)$.\\
+$u_0(x)=x$: $x=x_0(1+t)$, $u(t,x)=\frac{x}{1+t}$ pro všechna $t\ge0$ (charakteristiky se rozbíhají).
+\end{priklad}
+
+\subsubsection*{Slabé řešení}
+\strana{N20--22}
+Riemannovy úlohy ukazují dva problémy: \ding{172} $u_0=0$ pro $x\le0$, $u_0=1$ pro $x>0$ -- do klínu $0<x<t$ nevede žádná charakteristika;
+\ding{173} $u_0=1$ pro $x\le0$, $u_0=0$ pro $x>0$ -- v~klínu $0<x<t$ se charakteristiky kříží. Pojem řešení musíme oslabit.
+
+\textbf{Myšlenka:} pro klasické řešení platí $0=\partial_tu+u\partial_xu=\partial_tu+\partial_x\big(\frac{u^2}{2}\big)$. Rovnici vynásobíme testovací funkcí
+$\varphi\in C^1_c(\R^2)$, integrujeme přes $(0,\infty)\times\R$ a všechny derivace převedeme per partes na $\varphi$ (nosič $\varphi$ je kompaktní, hraniční člen vzniká jen v~$t=0$):
+\[
+  0=\int_0^\infty\!\!\int_\R\Big(\partial_tu+\partial_x\tfrac{u^2}{2}\Big)\varphi\dx\dt=-\int_0^\infty\!\!\int_\R\Big(u\,\partial_t\varphi+\tfrac{u^2}{2}\partial_x\varphi\Big)\dx\dt-\int_\R u(0,x)\varphi(0,x)\dx .
+\]
+Výsledná identita nevyžaduje žádné derivace $u$.
+\begin{definice}[slabé řešení]
+Buď $f\in C^1(\R)$ (tok; pro Burgerse $f(u)=\frac{u^2}2$) a $u_0\in L^\infty(\R)$. Funkce $u\in L^\infty_{loc}((0,\infty)\times\R)$ je \kw{slabé řešení} úlohy
+$\partial_tu+\partial_xf(u)=0$, $u(0)=u_0$, pokud pro všechna $\varphi\in C^1_c(\R^2)$
+\[
+  \vzorec{\int_0^\infty\!\!\int_\R\big(u\,\partial_t\varphi+f(u)\,\partial_x\varphi\big)\dx\dt+\int_\R u_0(x)\varphi(0,x)\dx=0 .}
+\]
+\end{definice}
+\begin{veta}[kompatibilita]
+Je-li $u$ slabé řešení a navíc $u\in C^1([0,\infty)\times\R)$, je $u$ klasické řešení.
+\end{veta}
+\begin{dukaz}
+Per partes zpět (díky hladkosti $u$): pro každou $\varphi\in C_c^1(\R^2)$
+\[
+  0=\int_0^\infty\!\!\int_\R\big(\partial_tu+\partial_xf(u)\big)\varphi\dx\dt+\int_\R\big(u(0,x)-u_0(x)\big)\varphi(0,x)\dx .
+\]
+\emph{(i)} Pro $\varphi\in C^1_c((0,\infty)\times\R)$ je $\varphi(0,\cdot)=0$; integrand $\partial_tu+\partial_xf(u)$ je spojitý a integrál s~libovolnou $\varphi$ je nulový,
+tedy podle základního lemmatu variačního počtu $\partial_tu+\partial_xf(u)=0$ v~$(0,\infty)\times\R$.
+\emph{(ii)} Pak pro libovolnou $\varphi\in C^1_c(\R^2)$ zbude $\int_\R(u(0,x)-u_0(x))\varphi(0,x)\dx=0$, a protože $\varphi(0,\cdot)$ je libovolná, $u(0,\cdot)=u_0$.
+\end{dukaz}
+
+\subsubsection*{Rankineova--Hugoniotova podmínka}
+\strana{N23}
+Nechť $u$ je klasické řešení mimo množinu $\Gamma$ (konečné sjednocení po částech $C^1$ křivek v~$(0,\infty)\times\R$), $\vec m=(m_t,m_x)$ je jednotková normála ke $\Gamma$
+a $u_\pm$ jsou jednostranné limity ($u_+$ na straně, kam míří $\vec m$).
+\begin{veta}[Rankine--Hugoniot]
+$u$ je slabé řešení právě tehdy, když na $\Gamma$ platí
+\[
+  \vzorec{(u_+-u_-)\,m_t+\big(f(u_+)-f(u_-)\big)\,m_x=0 .}
+\]
+Je-li $\Gamma$ graf $x=s(t)$, je $\vec m\parallel(-\dot s,1)$ a podmínka zní $\dot s\,[u]=[f(u)]$, tj. $\dot s=\frac{f(u_+)-f(u_-)}{u_+-u_-}$;
+pro Burgerse $\dot s=\frac{u_++u_-}{2}$ (průměr hodnot na obou stranách).
+\end{veta}
+\begin{dukaz}
+Buď $\varphi\in C^1_c$ s~nosičem protínajícím $\Gamma$; $\Gamma$ dělí nosič na části $V_-$ a $V_+$. Na každé části použijeme Gaussovu větu
+($\iint_V(u\partial_t\varphi+f\partial_x\varphi)=-\iint_V(\partial_tu+\partial_xf)\varphi+\int_{\partial V}(u\,\nu_t+f\,\nu_x)\varphi\dS$, $\nu$ vnější normála $V$).
+Na $\Gamma$ je vnější normála $V_-$ rovna $\vec m$, vnější normála $V_+$ rovna $-\vec m$. Protože $u$ je mimo $\Gamma$ klasické řešení (a počáteční podmínku splňuje), zbude
+\[
+  0=\int_\Gamma\Big((u_--u_+)m_t+\big(f(u_-)-f(u_+)\big)m_x\Big)\varphi\dS .
+\]
+Pro libovolné $\varphi$ to dává (RH). Obráceně, platí-li (RH), stejný výpočet ukazuje, že slabá identita platí.
+\end{dukaz}
+
+\begin{priklad}[šok pro data \ding{173}]
+\strana{N24}
+Hledáme $u=1$ vlevo a $u=0$ vpravo od přímky $\Gamma=\{t=\alpha x\}$, $1<\alpha<\infty$ (aby $\Gamma$ ležela v~klínu, kde se charakteristiky kříží).
+$\vec m=\frac{(1,-\alpha)}{\sqrt{1+\alpha^2}}$ míří doleva nahoru, tedy $u_+=1$, $u_-=0$, $f(u_+)=\frac12$, $f(u_-)=0$:
+\[
+  0=(1-0)\frac{1}{\sqrt{1+\alpha^2}}+\Big(\frac12-0\Big)\frac{-\alpha}{\sqrt{1+\alpha^2}}\quad\Longrightarrow\quad\alpha=2 .
+\]
+Jediné slabé řešení se skokem mezi $1$ a $0$: $u=1$ pro $x<\frac t2$, $u=0$ pro $x\ge\frac t2$ (šok s~rychlostí $\frac12$).
+Stejně se ukáže, že pro data \ding{172} je $u=0$ pro $x<\frac t2$, $u=1$ pro $x\ge\frac t2$ také slabé řešení!
+\end{priklad}
+
+\begin{priklad}[slabých řešení je nekonečně mnoho]
+\strana{N25}
+Pro data \ding{172} zkusme $u=0$ vlevo od $\Gamma_1=\{t=\alpha_1x\}$, $u=a\in(0,1)$ mezi $\Gamma_1$ a $\Gamma_2=\{t=\alpha_2x\}$, $u=1$ vpravo od $\Gamma_2$ ($\alpha_1>\alpha_2$).
+(RH) na $\Gamma_1$ ($u_+=0$, $u_-=a$, po vykrácení $\sqrt{1+\alpha_1^2}$): $-a+\frac{a^2}{2}\alpha_1=0\Rightarrow\alpha_1=\frac2a$;
+na $\Gamma_2$ ($u_+=a$, $u_-=1$): $(a-1)-\alpha_2\frac{a^2-1}{2}=0\Rightarrow\alpha_2=\frac{2}{a+1}$. Tedy
+\[
+  u(t,x)=\begin{cases}0,&x<\frac a2t,\\ a,&\frac a2t\le x<\frac{a+1}2t,\\ 1,&x\ge\frac{a+1}2t\end{cases}
+\]
+je slabé řešení pro každé $a\in(0,1)$ -- a skoků lze sestrojit libovolně mnoho. Potřebujeme \emph{selektor} „správného`` řešení.
+\end{priklad}
+
+\subsubsection*{Zřeďovací vlna a entropická řešení}
+\strana{N26}
+Představme si, že v~bodě $x_0=0$ jsou „zadány všechny mezihodnoty`` $u\in(0,1)$. Charakteristiky z~počátku: $t=\tau$, $x=u\tau$ $\Rightarrow$ $u=\frac xt$. Funkce
+\[
+  u(t,x)=\begin{cases}0,&x<0,\\ \frac xt,&0\le x<t,\\ 1,&x\ge t\end{cases}
+\]
+je klasické řešení mimo $\Gamma_1=\{x=0\}$, $\Gamma_2=\{x=t\}$ (ověření: $\partial_t\frac xt+\frac xt\partial_x\frac xt=-\frac x{t^2}+\frac x{t^2}=0$), je \emph{spojitá} a po částech $C^1$,
+takže (RH) platí triviálně ($u_+=u_-$) a jde o slabé řešení -- \kw{zřeďovací (rarefakční) vlna}. Nemá nespojitosti, je to „správné`` řešení.
+
+\textbf{Selektor -- metoda mizející viskozity.} Burgersova rovnice je limitou rovnice s~malou viskozitou
+$\partial_tu_\eps+\partial_xf(u_\eps)-\eps\,\partial_{xx}u_\eps=0$; „správné`` slabé řešení je $u=\lim_{\eps\to0}u_\eps$.
+\strana{N27}
+\begin{definice}[entropický pár]
+$U\in C^2(\R)$ konvexní („entropie``) a $Q\in C^1(\R)$ („tok entropie``) splňující $Q'=f'\,U'$.
+\end{definice}
+\textbf{Schéma odvození entropické nerovnosti.} Nechť $u_\eps$ jsou klasická řešení, $\|u_\eps\|_\infty\le C$ a $u_\eps\to u$ s.v.
+\begin{enumerate}[label=\alph*),nosep]
+  \item Rovnici pro $u_\eps$ vynásobíme $U'(u_\eps)$. Řetízkové pravidlo: $U'(u_\eps)\partial_tu_\eps=\partial_tU(u_\eps)$, $U'(u_\eps)f'(u_\eps)\partial_xu_\eps=Q'(u_\eps)\partial_xu_\eps=\partial_xQ(u_\eps)$ a
+  $U'(u_\eps)\partial_{xx}u_\eps=\partial_x\big(U'(u_\eps)\partial_xu_\eps\big)-U''(u_\eps)(\partial_xu_\eps)^2=\partial_{xx}U(u_\eps)-U''(u_\eps)(\partial_xu_\eps)^2$. Tedy
+  \[
+    0=\partial_tU(u_\eps)+\partial_xQ(u_\eps)-\eps\,\partial_{xx}U(u_\eps)+\eps\,U''(u_\eps)(\partial_xu_\eps)^2 .
+  \]
+  \item Z~konvexity $U''\ge0$: $\ \partial_tU(u_\eps)+\partial_xQ(u_\eps)-\eps\,\partial_{xx}U(u_\eps)\le0$.
+  \item Vynásobíme $\varphi\ge0$, $\varphi\in C^2_c(\R^2)$, a per partes:
+  $\ \displaystyle 0\ge-\int_0^\infty\!\!\int_\R\big(U(u_\eps)\partial_t\varphi+Q(u_\eps)\partial_x\varphi+\eps\,U(u_\eps)\partial_{xx}\varphi\big)-\int_\R U(u_0)\varphi(0,\cdot)$.
+  \item Lebesgueova věta ($\eps\to0$, člen s~$\eps$ zmizí):
+  \[
+    \vzorec{\int_0^\infty\!\!\int_\R\big(U(u)\,\partial_t\varphi+Q(u)\,\partial_x\varphi\big)\dx\dt+\int_\R U(u_0(x))\varphi(0,x)\dx\ge0\qquad\forall\varphi\ge0 .}
+  \]
+\end{enumerate}
+\begin{definice}[entropické řešení]
+Slabé řešení splňující tuto nerovnost pro všechny entropické páry $(U,Q)$ a všechna $\varphi\ge0$ je \kw{entropické}.
+Stačí ji ověřit pro \kw{Kružkovovy entropie} $U_\lambda(u)=|u-\lambda|$, $Q_\lambda(u)=\big(f(u)-f(\lambda)\big)\sgn(u-\lambda)$, $\lambda\in\R$.
+\end{definice}
+\strana{N28}
+Na nespojitosti (stejně jako při odvození RH) dává entropická nerovnost podmínku
+\[
+  \big(|u_+-\lambda|-|u_--\lambda|\big)m_t+\Big(\big(f(u_+)-f(\lambda)\big)\sgn(u_+-\lambda)-\big(f(u_-)-f(\lambda)\big)\sgn(u_--\lambda)\Big)m_x\ge0\quad\forall\lambda .
+\]
+Pro Burgerse (konvexní $f$) je ekvivalentní \kw{Laxově podmínce} $u_l>\dot s>u_r$, tj. $u_l>u_r$: charakteristiky do šoku z~obou stran \emph{vbíhají}.
+\begin{veta}[Kružkov]
+Pro $\vec f\in C^1(\R;\R^d)$ a $u_0\in L^\infty(\R^d)$ má úloha $\partial_tu+\div\vec f(u)=0$, $u(0)=u_0$ právě jedno globální slabé entropické řešení.
+\end{veta}
+Pro data \ding{172} je tedy jediné entropické řešení zřeďovací vlna (šoky z~předchozích příkladů mají $u_l<u_r$), pro data \ding{173} je entropický šok s~rychlostí $\frac12$.
+
+\subsubsection*{Riemannova úloha -- shrnutí}
+Data $u_0(x)=u_l$ pro $x<0$, $u_0(x)=u_r$ pro $x>0$:
+\begin{itemize}[nosep]
+  \item $u_l>u_r$: \textbf{rázová vlna} $u=u_l$ pro $x<st$, $u=u_r$ pro $x>st$, $s=\frac{u_l+u_r}{2}$;
+  \item $u_l<u_r$: \textbf{zřeďovací vlna} $u=u_l$ pro $x<u_lt$, $u=\frac xt$ pro $u_lt\le x\le u_rt$, $u=u_r$ pro $x>u_rt$.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+  \begin{scope}
+    \draw[->] (-2.2,0) -- (2.4,0) node[right] {$x$}; \draw[->] (0,0) -- (0,2.4) node[above] {$t$};
+    \draw[very thick,red] (0,0) -- (1,2) node[above] {\small šok $x=st$};
+    \foreach \x in {-2,-1.5,-1,-0.5} {\draw[gray] (\x,0) -- ({\x+1*min(2,-\x/(1-0.5))},{min(2,-\x/(1-0.5))});}
+    \foreach \x in {0.5,1,1.5,2} {\draw[gray] (\x,0) -- (\x,2);}
+    \node at (0,-0.5) {\small $u_l=1>u_r=0$};
+  \end{scope}
+  \begin{scope}[xshift=6.5cm]
+    \draw[->] (-2.2,0) -- (2.4,0) node[right] {$x$}; \draw[->] (0,0) -- (0,2.4) node[above] {$t$};
+    \foreach \x in {-2,-1.5,-1,-0.5} {\draw[gray] (\x,0) -- (\x,2);}
+    \foreach \x in {0.5,1,1.5} {\draw[gray] (\x,0) -- ({\x+2},2);}
+    \foreach \k in {0,0.25,0.5,0.75,1} {\draw[blue] (0,0) -- ({2*\k},2);}
+    \node at (0,-0.5) {\small $u_l=0<u_r=1$: vějíř $u=x/t$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{postup}[Burgersova rovnice]
+\begin{enumerate}[nosep]
+  \item Nakresli charakteristiky $x=x_0+tu_0(x_0)$; $u$ je na nich konstantní $=u_0(x_0)$.
+  \item Kde se nekříží, vyjádři $x_0=x_0(t,x)$ a $u=u_0(x_0)$; čas zlomu $T^*=-1/\min u_0'$.
+  \item Kde se kříží: šok s~rychlostí $\dot s=\frac{u_l+u_r}{2}$ (ODR pro $s(t)$, pokud $u_l,u_r$ závisí na čase).
+  \item Kde je „prázdný klín``: zřeďovací vlna $u=\frac{x-x_*}{t-t_*}$ z~bodu $(t_*,x_*)$.
+  \item Zkontroluj entropickou podmínku $u_l>u_r$ na každém šoku.
+\end{enumerate}
+\end{postup}
+
+\begin{priklad}[vznik a pohyb šoku]
+$u_0(x)=1$ pro $x<0$, $1-x$ pro $0\le x\le1$, $0$ pro $x>1$.
+Charakteristiky: $x<0$: $x=x_0+t$; $0\le x_0\le1$: $x=x_0+t(1-x_0)$; $x_0>1$: $x=x_0$. Pro $0\le x_0\le1$ všechny procházejí bodem $(t,x)=(1,1)$
+(dosaď $t=1$: $x=1$) $\Rightarrow T^*=1$ (souhlasí s~$-1/\min u_0'=1$). Pro $t<1$ a $t\le x\le1$: $x=x_0(1-t)+t\Rightarrow x_0=\frac{x-t}{1-t}$,
+$u=1-x_0=\frac{1-x}{1-t}$. Pro $t\ge1$: šok z~bodu $(1,1)$ s~$u_l=1$, $u_r=0$, rychlost $\frac12$: $s(t)=1+\frac{t-1}{2}$.
+\[
+  u(t,x)=\begin{cases}1,&x<t,\\ \frac{1-x}{1-t},&t\le x\le1,\\ 0,&x>1\end{cases}\ (t<1),\qquad
+  u(t,x)=\begin{cases}1,&x<\frac{1+t}{2},\\0,&x>\frac{1+t}{2}\end{cases}\ (t\ge1).
+\]
+\end{priklad}
+
+\begin{zkouska}
+Vzorec $u=g(x-tb)$ a jeho odvození přes $z(s)=u(t+s,x+sb)$; nehomogenní verze (Duhamel); definice charakteristiky,
+věta o konstantnosti na charakteristikách; charakteristický systém pro nehomogenní a kvazilineární rovnici;
+lokální existence s~podmínkou transverzality (důkaz přes větu o inverzní funkci); Burgers: charakteristiky, čas zlomu, RH podmínka, Riemannova úloha.
+\end{zkouska}

@@ -1,0 +1,594 @@
+%======================================================================
+% 3. Vlnová rovnice
+%======================================================================
+\section{Vlnová rovnice}
+
+Vlnová rovnice $\partial_{tt}u-c^2\Delta u=f$ ($c>0$ rychlost šíření) je prototyp hyperbolické rovnice.
+Protože je druhého řádu v~čase, předepisujeme \emph{dvojici} počátečních podmínek -- počáteční výchylku a počáteční rychlost.
+
+\subsection{Cauchyho úloha v~jedné dimenzi, d'Alembertův vzorec}
+\strana{P15--16}
+\begin{equation}\label{eq:wave1d}
+  \partial_{tt}u-c^2\partial_{xx}u=0\quad\text{v }(0,\infty)\times\R,\qquad u(0,x)=u_0(x),\quad\partial_tu(0,x)=u_1(x).
+\end{equation}
+Další úlohy, které budeme řešit: na polopřímce $(0,\infty)\times(0,\infty)$ s~okrajovou podmínkou $u(t,0)=u_b$
+a na intervalu $(0,\infty)\times(a,b)$ s~$u(t,a)=u_a$, $u(t,b)=u_b$.
+
+\subsubsection*{Nalezení obecného řešení}
+\textbf{Pozorování (faktorizace).} Pro $c>0$ a $u\in C^2$ platí
+\[
+  \partial_{tt}u-c^2\partial_{xx}u=(\partial_t-c\partial_x)(\partial_t+c\partial_x)u ,
+\]
+vlnový operátor je složením dvou transportních operátorů s~charakteristikami $x\pm ct=\text{konst.}$
+\textbf{Myšlenka:} zavedeme nové (charakteristické) proměnné
+\[
+  \xi:=x+ct,\qquad\eta:=x-ct,\qquad U(\xi,\eta):=u(t,x),\ \text{ tj. }u(t,x)=U(x+ct,x-ct).
+\]
+Řetízkové pravidlo ($\partial_t\xi=c$, $\partial_t\eta=-c$, $\partial_x\xi=\partial_x\eta=1$):
+\begin{align*}
+  \partial_tu&=c\,U_\xi-c\,U_\eta, & \partial_{tt}u&=c\,(cU_{\xi\xi}-cU_{\xi\eta})-c\,(cU_{\eta\xi}-cU_{\eta\eta})=c^2U_{\xi\xi}-2c^2U_{\xi\eta}+c^2U_{\eta\eta},\\
+  \partial_xu&=U_\xi+U_\eta, & \partial_{xx}u&=U_{\xi\xi}+2U_{\xi\eta}+U_{\eta\eta}.
+\end{align*}
+\strana{P17}
+Odečtením: $0=\partial_{tt}u-c^2\partial_{xx}u=-4c^2\,U_{\xi\eta}$. Tedy $\partial_\xi(\partial_\eta U)=0$, takže $\partial_\eta U=g(\eta)$ nezávisí na $\xi$
+a integrací podle $\eta$: $U(\xi,\eta)=F(\xi)+G(\eta)$ ($G$ je primitivní k~$g$).
+
+\begin{veta}[obecné řešení 1D vlnové rovnice]
+Buď $u\in C^2((0,\infty)\times\R)$ řešení $\partial_{tt}u-c^2\partial_{xx}u=0$ na $(0,\infty)\times\R$. Pak existují $F,G\in C^2(\R)$ takové, že
+\[
+  \vzorec{u(t,x)=F(x+ct)+G(x-ct).}
+\]
+Naopak každá taková funkce je řešením. $G(x-ct)$ je vlna putující doprava rychlostí $c$, $F(x+ct)$ doleva.
+\end{veta}
+
+\begin{definice}[klasické řešení]
+Řekneme, že $u$ je \kw{klasické řešení} \eqref{eq:wave1d} pro počáteční podmínky $u_0,u_1$, pokud
+$u\in C^2((0,\infty)\times\R)\cap C^1([0,\infty)\times\R)$, splňuje rovnici bodově a počáteční podmínky.
+\end{definice}
+
+\begin{veta}[d'Alembertův vzorec]
+Buď $u_0\in C^2(\R)$, $u_1\in C^1(\R)$. Pak úloha \eqref{eq:wave1d} má právě jedno klasické řešení a to je dáno
+\[
+  \vzorec{u(t,x)=\frac{u_0(x+ct)+u_0(x-ct)}{2}+\frac{1}{2c}\int_{x-ct}^{x+ct}u_1(s)\ds .}
+\]
+\end{veta}
+\begin{dukaz}
+\strana{P18}
+\emph{1.~krok (jednoznačnost -- jak musí řešení vypadat).} Pokud řešení existuje, má podle předchozí věty tvar $u=F(x+ct)+G(x-ct)$. Pak
+\[
+  u_0(x)=u(0,x)=F(x)+G(x),\qquad u_1(x)=\partial_tu(0,x)=cF'(x)-cG'(x).
+\]
+Derivujeme první rovnost: $u_0'=F'+G'$. Máme lineární soustavu pro $F',G'$:
+\[
+  \left.\begin{aligned}cu_0'&=cF'+cG'\\u_1&=cF'-cG'\end{aligned}\right\}\quad\Longrightarrow\quad
+  F'=\frac{1}{2c}\big(cu_0'+u_1\big),\qquad G'=\frac1{2c}\big(cu_0'-u_1\big).
+\]
+Integrací od $0$ do $x$:
+\[
+  F(x)=\frac{u_0(x)}{2}+\frac1{2c}\int_0^xu_1(s)\ds+C,\qquad G(x)=\frac{u_0(x)}{2}-\frac1{2c}\int_0^xu_1(s)\ds+D,
+\]
+přičemž z~$u_0=F+G$ plyne $C+D=0$. Dosazením
+\[
+  u(t,x)=F(x+ct)+G(x-ct)=\frac{u_0(x+ct)+u_0(x-ct)}{2}+\frac1{2c}\Big(\int_0^{x+ct}u_1+\int_{x-ct}^0u_1\Big),
+\]
+což je d'Alembertův vzorec. Řešení je tedy nejvýše jedno.
+
+\emph{2.~krok (existence -- dosazením).} Počáteční podmínky: $u(0,x)=\frac{u_0(x)+u_0(x)}2+0=u_0(x)$.
+\strana{P19}
+Derivace integrálu s~proměnnými mezemi: $\frac{\dd}{\dd t}\int_{x-ct}^{x+ct}u_1=c\,u_1(x+ct)+c\,u_1(x-ct)$, a tedy
+\begin{align*}
+  \partial_tu&=\frac{cu_0'(x+ct)-cu_0'(x-ct)}{2}+\frac{u_1(x+ct)+u_1(x-ct)}{2},\quad\Rightarrow\quad \partial_tu(0,x)=u_1(x),\\
+  \partial_{tt}u&=\frac{c^2u_0''(x+ct)+c^2u_0''(x-ct)}{2}+\frac{cu_1'(x+ct)-cu_1'(x-ct)}{2},\\
+  \partial_xu&=\frac{u_0'(x+ct)+u_0'(x-ct)}{2}+\frac1{2c}\big(u_1(x+ct)-u_1(x-ct)\big),\\
+  \partial_{xx}u&=\frac{u_0''(x+ct)+u_0''(x-ct)}{2}+\frac1{2c}\big(u_1'(x+ct)-u_1'(x-ct)\big).
+\end{align*}
+Zřejmě $\partial_{tt}u=c^2\partial_{xx}u$. Regularita: $u_0\in C^2$, $u_1\in C^1$ dávají $u\in C^2$.
+\end{dukaz}
+
+\begin{priklad}[„trojúhelníkový`` puls]
+$c=1$, $u_1=0$, $u_0=\max(0,1-|x|)$ (jen spojitá, vzorec dává „slabé`` řešení): $u(t,x)=\frac12\big(u_0(x+t)+u_0(x-t)\big)$ --
+puls se rozdělí na dvě poloviční kopie, které se rozbíhají rychlostí $1$ doleva a doprava. Pro $t>1$ se nepřekrývají.\\
+$u_0=0$, $u_1=\mathbf 1_{[-1,1]}$: $u(t,x)=\frac12\big|[x-t,x+t]\cap[-1,1]\big|$; pro pevné $x$ a $t\to\infty$ je $u\to1$ -- počáteční rychlost
+„posune`` strunu trvale.\\
+$u_0=\sin x$, $u_1=\cos x$, $c=2$: $u=\frac{\sin(x+2t)+\sin(x-2t)}2+\frac14\big(\sin(x+2t)-\sin(x-2t)\big)=\sin x\cos2t+\frac12\cos x\sin2t$.
+\end{priklad}
+
+\subsection{Vlnový kužel a konečná rychlost šíření informace}
+\strana{P20}
+Z~d'Alembertova vzorce: hodnota $u(t_0,x_0)$ závisí jen na
+\begin{itemize}[nosep]
+  \item hodnotách $u_0$ v~bodech $x_0\pm ct_0$ a
+  \item hodnotách $u_1$ na intervalu $[x_0-ct_0,\,x_0+ct_0]$
+\end{itemize}
+-- tzv. \kw{obor závislosti} (domain of dependence). Je to základna \kw{charakteristického trojúhelníku} ohraničeného charakteristikami
+$x=x_0+c(t-t_0)$, $x=x_0-c(t-t_0)$. Naopak data v~bodě $\bar x$ ovlivní jen body v~\kw{oboru vlivu} $\{|x-\bar x|\le ct\}$.
+Informace se tedy šíří \kw{konečnou rychlostí} $c$: změníme-li data mimo $[x_0-ct_0,x_0+ct_0]$, $u(t_0,x_0)$ se nezmění.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw[->] (-0.5,0) -- (9,0) node[right] {$x$}; \draw[->] (0,0) -- (0,3) node[above] {$t$};
+  \fill[blue!10] (1,0) -- (3,2) -- (5,0) -- cycle;
+  \draw[thick] (1,0) -- (3,2) -- (5,0); \fill (3,2) circle (2pt) node[above] {$(t_0,x_0)$};
+  \draw[very thick,blue] (1,0) -- (5,0);
+  \node[below] at (1,0) {\small $x_0-ct_0$}; \node[below] at (5,0) {\small $x_0+ct_0$};
+  \node at (3,0.6) {\small obor závislosti};
+  \fill[red!10] (7,0) -- (5.2,2.7) -- (8.8,2.7) -- cycle; \draw[thick,red] (5.2,2.7) -- (7,0) -- (8.8,2.7);
+  \fill[red] (7,0) circle (2pt) node[below] {$\bar x$}; \node[red] at (7,1.9) {\small obor vlivu};
+\end{tikzpicture}
+\end{center}
+V~$\R^d$ je obor závislosti bodu $(t_0,x_0)$ koule $\overline{B_{ct_0}(x_0)}$ a množina
+$K(t_0,x_0)=\{(t,x):0\le t\le t_0,\ |x-x_0|\le c(t_0-t)\}$ je \kw{zpětný vlnový (charakteristický) kužel}. Viz energetický důkaz v~oddílu~\ref{sec:wave-energy}.
+
+\subsection{Nehomogenní rovnice -- princip superpozice a Duhamelův princip}
+\strana{P20}
+\textbf{Princip superpozice.} Úlohu $\partial_{tt}u-c^2\partial_{xx}u=f$, $u(0)=u_0$, $\partial_tu(0)=u_1$ rozložíme na $u=v_1+v_2+v_3$:
+\[
+  \begin{array}{lll}
+    \partial_{tt}v_1-c^2\partial_{xx}v_1=0,&v_1(0)=u_0,&\partial_tv_1(0)=0,\\
+    \partial_{tt}v_2-c^2\partial_{xx}v_2=0,&v_2(0)=0,&\partial_tv_2(0)=u_1,\\
+    \partial_{tt}v_3-c^2\partial_{xx}v_3=f,&v_3(0)=0,&\partial_tv_3(0)=0 .
+  \end{array}
+\]
+$v_1,v_2$ dává d'Alembert („umíme``), $v_3$ („neumíme -- vidíte``) dá Duhamelův princip.
+
+\strana{P21}
+\begin{veta}[Duhamelův princip]
+Převede problém s~pravou stranou $f\neq0$ na problém s~počátečními podmínkami. Pro každé $s\ge0$ nechť $w(t,s,x)$ ($s$ je parametr) řeší
+\[
+  \partial_{tt}w-c^2\partial_{xx}w=0\ \text{ na }(s,\infty)\times\R,\qquad w(s,s,x)=0,\qquad\partial_tw(s,s,x)=f(s,x).
+\]
+Pak
+\[
+  \vzorec{u(t,x)=\int_0^tw(t,s,x)\ds}
+\]
+řeší $\partial_{tt}u-c^2\partial_{xx}u=f$ v~$(0,\infty)\times\R$, $u(0)=0$, $\partial_tu(0)=0$.
+\end{veta}
+\begin{dukaz}
+Zřejmě $u(0,x)=0$. Užijeme $\frac{\dd}{\dd t}\int_0^tF(t,s)\ds=F(t,t)+\int_0^t\partial_tF(t,s)\ds$:
+\begin{align*}
+  \partial_tu&=\underbrace{w(t,t,x)}_{=0}+\int_0^t\partial_tw(t,s,x)\ds=\int_0^t\partial_tw(t,s,x)\ds\quad\Rightarrow\quad\partial_tu(0,x)=0,\\
+  \partial_{tt}u&=\underbrace{\partial_tw(t,t,x)}_{=f(t,x)}+\int_0^t\partial_{tt}w(t,s,x)\ds,\qquad
+  \partial_{xx}u=\int_0^t\partial_{xx}w(t,s,x)\ds .
+\end{align*}
+Proto $\partial_{tt}u-c^2\partial_{xx}u=f(t,x)+\int_0^t\underbrace{(\partial_{tt}w-c^2\partial_{xx}w)}_{=0}\ds=f$.
+\end{dukaz}
+\begin{vysvetleni}
+Fyzikálně: síla $f$ působící během krátkého intervalu $(s,s+\dd s)$ předá struně impuls, tj. změní rychlost o $f(s,x)\dd s$.
+Odezva na tuto změnu rychlosti je $w(t,s,x)\dd s$; celková odezva je superpozice (integrál) přes všechna $s$.
+\end{vysvetleni}
+
+Podle d'Alembertova vzorce s~počátečním časem $s$ (posun času) je $w(t,s,x)=\frac1{2c}\int_{x-c(t-s)}^{x+c(t-s)}f(s,y)\dy$. Odtud:
+\strana{P22}
+\begin{veta}[Duhamel + d'Alembert v~1D]
+Buď $u_0\in C^2(\R)$, $u_1\in C^1(\R)$ a $f\in C^1([0,\infty)\times\R)$. Pak existuje právě jedno klasické řešení úlohy
+$\partial_{tt}u-c^2\partial_{xx}u=f$ v~$(0,\infty)\times\R$, $u(0)=u_0$, $\partial_tu(0)=u_1$, a to
+\[
+  \vzorec{u(t,x)=\frac{u_0(x+ct)+u_0(x-ct)}{2}+\frac1{2c}\int_{x-ct}^{x+ct}u_1(s)\ds+\frac1{2c}\int_0^t\int_{x-c(t-s)}^{x+c(t-s)}f(s,y)\dy\ds .}
+\]
+Poslední člen je integrál $f$ přes charakteristický trojúhelník s~vrcholem $(t,x)$.
+\end{veta}
+\begin{dukaz}[Přímé ověření členu s~$f$ ($c=1$)]
+Označme $v(t,x)=\frac12\int_0^t\int_{x-(t-s)}^{x+(t-s)}f(s,y)\dy\ds$. Zřejmě $v(0,x)=0$. Derivaci podle $t$ spočteme z~definice:
+\strana{P23}
+\begin{align*}
+  \partial_tv&=\lim_{h\to0}\frac1{2h}\Big(\int_0^{t+h}\!\!\int_{x-(t+h-s)}^{x+(t+h-s)}f\dy\ds-\int_0^t\!\!\int_{x-(t-s)}^{x+(t-s)}f\dy\ds\Big)\\
+  &=\lim_{h\to0}\frac1{2h}\int_t^{t+h}\!\!\int_{x-(t+h-s)}^{x+(t+h-s)}f\dy\ds+\lim_{h\to0}\int_0^t\frac1{2h}\Big(\int_{x+(t-s)}^{x+(t+h-s)}f\dy+\int_{x-(t+h-s)}^{x-(t-s)}f\dy\Big)\ds\\
+  &=\underbrace{\frac12\int_{x-0}^{x+0}f(t,y)\dy}_{=0}+\frac12\int_0^t\big[f(s,x+(t-s))+f(s,x-(t-s))\big]\ds .
+\end{align*}
+Obecně platí $\frac{\dd}{\dd t}\int_0^tF(t,s)\ds=F(t,t)+\int_0^t\partial_tF(t,s)\ds$. Dále
+\[
+  \partial_{tt}v=\frac12\big[f(t,x)+f(t,x)\big]+\frac12\int_0^t\big[\partial_xf(s,x+(t-s))-\partial_xf(s,x-(t-s))\big]\ds,
+\]
+\begin{multline*}
+  \partial_xv=\frac12\int_0^t\big[f(s,x+(t-s))-f(s,x-(t-s))\big]\ds,\qquad\\
+  \partial_{xx}v=\frac12\int_0^t\big[\partial_xf(s,x+(t-s))-\partial_xf(s,x-(t-s))\big]\ds,
+\end{multline*}
+tedy $\partial_{tt}v-\partial_{xx}v=f(t,x)$ a $\partial_tv(0,x)=0$. Jednoznačnost: rozdíl dvou řešení řeší homogenní úlohu s~nulovými daty, a je tedy podle
+d'Alembertovy věty nulový.
+\end{dukaz}
+
+\begin{priklad}
+$\partial_{tt}u-\partial_{xx}u=x$, $u(0)=0$, $\partial_tu(0)=0$:
+$u=\frac12\int_0^t\int_{x-(t-s)}^{x+(t-s)}y\dy\ds=\frac12\int_0^t\frac{(x+t-s)^2-(x-t+s)^2}{2}\ds=\frac12\int_0^t2x(t-s)\ds=\frac{xt^2}{2}$.
+Kontrola: $\partial_{tt}u=x$, $\partial_{xx}u=0$. \checkmark
+\end{priklad}
+
+\subsection{Vlnová rovnice na polopřímce -- metoda zrcadlení}
+\strana{P24--25}
+\[
+  \begin{gathered}\partial_{tt}u-c^2\partial_{xx}u=0\ \text{na }(0,\infty)\times(0,\infty),\qquad u(t,0)=0,\\ u(0)=u_0\in C^2([0,\infty)),\qquad\partial_tu(0)=u_1\in C^1([0,\infty)).\end{gathered}
+\]
+(Struna upevněná v~bodě $0$; vlna se od konce odráží zpět.) \kw{Metoda zrcadlení:} data rozšíříme \emph{liše}:
+\[
+  \tilde u_0(x):=\begin{cases}u_0(x),&x\ge0,\\-u_0(-x),&x<0,\end{cases}\qquad
+  \tilde u_1(x):=\begin{cases}u_1(x),&x\ge0,\\-u_1(-x),&x<0.\end{cases}
+\]
+\textbf{Podmínky kompatibility.} $\tilde u_0\in C^2(\R)\Leftarrow u_0\in C^2([0,\infty))$, $u_0(0)=0$, $u_0''(0)=0$
+(první derivace liché funkce je sudá, takže se automaticky „slepí``); $\tilde u_1\in C^1(\R)\Leftarrow u_1(0)=0$.
+Definujme $\tilde u$ d'Alembertovým vzorcem pro $\tilde u_0,\tilde u_1$. Je-li $\tilde u(t,\cdot)$ lichá, je $\tilde u(t,0)=0$ a $u:=\tilde u|_{x>0}$ je hledané řešení.
+Lichost: substitucí $r=-s$ a užitím lichosti $\tilde u_0,\tilde u_1$:
+\begin{multline*}
+  \tilde u(t,-x)=\frac{\tilde u_0(-x+ct)+\tilde u_0(-x-ct)}{2}+\frac1{2c}\int_{-x-ct}^{-x+ct}\tilde u_1(s)\ds\\
+  =-\frac{\tilde u_0(x-ct)+\tilde u_0(x+ct)}2-\frac1{2c}\int_{x-ct}^{x+ct}\tilde u_1(r)\dr=-\tilde u(t,x).
+\end{multline*}
+Rozepsáním podle znaménka $x-ct$:
+\[
+  \vzorec{u(t,x)=\begin{cases}\dfrac{u_0(x+ct)+u_0(x-ct)}{2}+\dfrac1{2c}\displaystyle\int_{x-ct}^{x+ct}u_1(s)\ds,&x\ge ct,\\[3mm]
+  \dfrac{u_0(x+ct)-u_0(ct-x)}{2}+\dfrac1{2c}\displaystyle\int_{ct-x}^{x+ct}u_1(s)\ds,&0\le x<ct.\end{cases}}
+\]
+(Pro $x<ct$: $\int_{x-ct}^{x+ct}\tilde u_1=\int_{x-ct}^{ct-x}\tilde u_1+\int_{ct-x}^{x+ct}u_1$ a první integrál z~liché funkce přes symetrický interval je $0$.)
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw[->] (0,0) -- (7,0) node[right] {$x$}; \draw[->] (0,0) -- (0,3) node[above] {$t$};
+  \draw[dashed] (0,0) -- (3,3) node[above] {$x=ct$};
+  \draw[thick] (1.2,2.2) -- (0,1) -- (1,0); \draw[thick] (1.2,2.2) -- (3.4,0);
+  \fill (1.2,2.2) circle (2pt);
+  \draw[thick,blue] (1,0) -- (3.4,0);
+  \draw[thick] (5,2) -- (3,0); \draw[thick] (5,2) -- (7,0); \fill (5,2) circle (2pt);
+  \node[align=center,font=\small] at (2.2,-0.6) {pro $x<ct$ přichází informace\\i odrazem od $x=0$};
+\end{tikzpicture}
+\end{center}
+\begin{vysvetleni}
+Pro Neumannovu podmínku $\partial_xu(t,0)=0$ (volný konec) se data rozšíří \emph{sudě}; pak $\partial_x\tilde u(t,0)=0$ ze sudosti.
+U~liché reflexe se odražená vlna vrací s~opačným znaménkem, u~sudé se stejným.
+\end{vysvetleni}
+
+\subsection{Vlnová rovnice na intervalu -- separace proměnných}
+\strana{P26--28}
+\[
+  \partial_{tt}u-c^2\partial_{xx}u=0\ \text{na }(0,\infty)\times(0,1),\quad u(0)=u_0,\ \partial_tu(0)=u_1\ \text{na }(0,1),\quad u(t,0)=u(t,1)=0 .
+\]
+Explicitní vzorec (opakovaným zrcadlením) je nepraktický. \textbf{Myšlenka:} řešení ve tvaru řady $u=\sum_k u_k$, kde $u_k$ jsou
+speciální řešení se \kw{separovanými proměnnými} $u(t,x)=U(t)V(x)$.
+
+\textbf{Krok 1 (separace).} Dosazením: $0=U''(t)V(x)-c^2U(t)V''(x)$, tj. pro všechna $(t,x)$ s~$UV\ne0$
+\[
+  \frac{U''(t)}{c^2U(t)}=\frac{V''(x)}{V(x)}=\lambda\in\R
+\]
+(levá strana závisí jen na $t$, pravá jen na $x$ $\Rightarrow$ obě jsou konstantní). Dostáváme $V''=\lambda V$, $U''=c^2\lambda U$.
+
+\textbf{Krok 2 (úloha na vlastní čísla s~okrajovými podmínkami $V(0)=V(1)=0$).}
+\begin{itemize}[nosep]
+  \item $\lambda>0$: $V=Ae^{\sqrt\lambda x}+Be^{-\sqrt\lambda x}$; $V(0)=A+B=0$, $V(1)=A(e^{\sqrt\lambda}-e^{-\sqrt\lambda})=0\Rightarrow A=B=0$.
+  \item $\lambda=0$: $V=A+Bx$, okrajové podmínky $\Rightarrow V=0$.
+  \item $\lambda<0$: $V=A\sin(\sqrt{|\lambda|}x)+B\cos(\sqrt{|\lambda|}x)$; $V(0)=0\Rightarrow B=0$; $V(1)=A\sin\sqrt{|\lambda|}=0\Rightarrow\sqrt{|\lambda|}=k\pi$, $k\in\N$.
+\end{itemize}
+Vlastní čísla $\lambda_k=-(k\pi)^2$, vlastní funkce $V_k(x)=\sin(k\pi x)$.
+
+\textbf{Krok 3 (časová část).} $U''=c^2\lambda_kU=-(ck\pi)^2U\Rightarrow U_k(t)=A_k\cos(ck\pi t)+B_k\sin(ck\pi t)$. Tedy
+\[
+  u_k(t,x)=\sin(k\pi x)\big(A_k\cos(ck\pi t)+B_k\sin(ck\pi t)\big)
+\]
+řeší rovnici i okrajové podmínky, s~$u_k(0,x)=A_k\sin k\pi x$, $\partial_tu_k(0,x)=B_k\,ck\pi\sin k\pi x$.
+
+\textbf{Krok 4 (superpozice a počáteční podmínky).} $u(t,x)=\sum_{k=1}^\infty\sin(k\pi x)\big(A_k\cos(ck\pi t)+B_k\sin(ck\pi t)\big)$ a požadujeme
+\[
+  u_0(x)=\sum_{k=1}^\infty A_k\sin k\pi x,\qquad u_1(x)=\sum_{k=1}^\infty ck\pi B_k\sin k\pi x .
+\]
+Z~ortogonality $\int_0^1\sin(k\pi x)\sin(m\pi x)\dx=\frac12\delta_{km}$ (vynásobíme $\sin m\pi x$ a integrujeme):
+\[
+  \vzorec{A_k=2\int_0^1u_0(x)\sin(k\pi x)\dx,\qquad B_k=\frac{2}{ck\pi}\int_0^1u_1(x)\sin(k\pi x)\dx .}
+\]
+\begin{veta}
+Nechť $u_0\in C^3([0,1])$, $u_1\in C^2([0,1])$, $u_0(0)=u_0(1)=0$, $u_0''(0)=u_0''(1)=0$, $u_1(0)=u_1(1)=0$ („hodně předpokladů``). Pak řada
+konverguje i s~derivacemi do 2.~řádu stejnoměrně a $u$ je klasické řešení.
+\end{veta}
+\begin{vysvetleni}[proč tolik hladkosti]
+Integrací per partes (okrajové členy vymizí díky podmínkám kompatibility) $A_k=-\frac{2}{(k\pi)^3}\int_0^1u_0'''(x)\cos(k\pi x)\dx$,
+tedy $\sum k^2|A_k|\le C\sum\frac{|a_k|}{k}\le C(\sum a_k^2)^{1/2}(\sum k^{-2})^{1/2}<\infty$ (Bessel + Cauchy--Schwarz), kde $a_k$ jsou Fourierovy koeficienty $u_0'''$.
+Podobně pro $B_k$. Člen $\partial_{xx}u_k$ má velikost $\sim k^2(|A_k|+|B_k|)$, takže řada druhých derivací konverguje stejnoměrně (Weierstrass).
+\end{vysvetleni}
+\textbf{Obecně} pro $\partial_{tt}u-c^2\Delta u=0$ v~$(0,\infty)\times\Om$, $u=0$ na $\pOm$: rozvoj do vlastních funkcí Laplaceova operátoru,
+$-\Delta\phi_k=\mu_k\phi_k$ v~$\Om$, $\phi_k=0$ na $\pOm$, a $u=\sum_k\big(A_k\cos(c\sqrt{\mu_k}t)+B_k\sin(c\sqrt{\mu_k}t)\big)\phi_k(x)$.
+
+\begin{priklad}[drnknutá struna]
+$c=1$, $u_1=0$, $u_0(x)=\sin(\pi x)+\frac12\sin(3\pi x)$. Koeficienty se čtou přímo: $A_1=1$, $A_3=\frac12$, ostatní $0$, $B_k=0$:
+$u(t,x)=\sin\pi x\cos\pi t+\frac12\sin3\pi x\cos3\pi t$.
+\end{priklad}
+
+\subsection{Cauchyho úloha v~$\R^d$ -- fundamentální řešení}
+\strana{P29}
+Nyní (hlavně $d=2,3$) pracujeme se stejnou konvencí jako v~1D, tj. s~$c^2$ před laplaciánem:
+\[
+  \partial_{tt}u-c^2\Delta u=f\ \text{ v }(0,\infty)\times\R^d,\qquad u(0)=u_0,\quad\partial_tu(0)=u_1 .
+\]
+\pozn{Na přednášce je zde rovnice psána ve tvaru $\frac1{c^2}\partial_{tt}u-\Delta u=f$. Obě konvence se liší jen násobkem pravé strany: řešení s~pravou stranou $f$
+v~konvenci přednášky je řešením naší úlohy s~pravou stranou $c^2f$. Funkce $e$ a $E$ vyjdou v~obou konvencích stejně, liší se jen $\mathcal E$ (na přednášce $\mathcal E=c^2e\chi_{\{t>0\}}$).}
+
+Metodika přednášky: najdeme tři distribuční „stavební kameny`` a řešení dostaneme konvolucí. (Základy distribucí a Fourierovy transformace viz dodatek~\ref{app:nastroje}.)
+\begin{definice}[tři základní úlohy]
+\begin{enumerate}[nosep]
+  \item $e\in\mathcal D'(\R^{d+1})$: $\partial_{tt}e-c^2\Delta e=0$, $e(0,\cdot)=0$, $\partial_te(0,\cdot)=\delta_0$;
+  \item $E\in\mathcal D'(\R^{d+1})$: $\partial_{tt}E-c^2\Delta E=0$, $E(0,\cdot)=\delta_0$, $\partial_tE(0,\cdot)=0$ (tj. $E(t)\to\delta_0$ pro $t\to0$);
+  \item $\mathcal E\in\mathcal D'(\R^{d+1})$: $\partial_{tt}\mathcal E-c^2\Delta\mathcal E=\delta_0(t)\otimes\delta_0(x)$, $\mathcal E=0$ pro $t<0$
+        (\kw{fundamentální řešení} vlnového operátoru).
+\end{enumerate}
+\end{definice}
+\begin{veta}[„Lemma`` -- reprezentace řešení]
+Řešení úlohy $\partial_{tt}u-c^2\Delta u=f$ v~$(0,\infty)\times\R^d$, $u(0)=u_0$, $\partial_tu(0)=u_1$ je
+\[
+  \vzorec{u(t,\cdot)=E(t,\cdot)*_xu_0+e(t,\cdot)*_xu_1+\mathcal E*_{(t,x)}f .}
+\]
+\end{veta}
+\begin{dukaz}[Formální důkaz (počítáme s~distribucemi jako s~funkcemi)]
+\strana{P30}
+Označme $L=\partial_{tt}-c^2\Delta$ a pišme konvoluce jako integrály, jako by $E,e,\mathcal E,\delta$ byly obyčejné funkce.
+
+\emph{(a) Člen s~$u_0$.} $u_E(t,x)=\int_{\R^d}E(t,x-y)u_0(y)\dy$. Operátor $L$ působí na proměnné $(t,x)$, integrujeme přes $y$ -- derivujeme pod integrálem:
+\begin{gather*}
+  Lu_E(t,x)=\int_{\R^d}(LE)(t,x-y)\,u_0(y)\dy=0,\\
+  u_E(0,x)=\int_{\R^d}\delta_0(x-y)u_0(y)\dy=u_0(x),\qquad
+  \partial_tu_E(0,x)=\int_{\R^d}\underbrace{\partial_tE(0,x-y)}_{=0}u_0(y)\dy=0 .
+\end{gather*}
+\emph{(b) Člen s~$u_1$.} Stejně $u_e=e*_xu_1$: $Lu_e=(Le)*u_1=0$, $u_e(0)=0*u_1=0$, $\partial_tu_e(0)=\delta_0*u_1=u_1$.
+
+\emph{(c) Člen s~$f$} ($f$ rozšíříme nulou pro $t<0$). $u_{\mathcal E}(t,x)=\int_\R\int_{\R^d}\mathcal E(t-s,x-y)f(s,y)\dy\ds$ a
+\[
+  Lu_{\mathcal E}(t,x)=\int_\R\int_{\R^d}\delta_0(t-s)\,\delta_0(x-y)\,f(s,y)\dy\ds=f(t,x).
+\]
+Protože $\mathcal E(\tau)=0$ pro $\tau<0$ a $f(s)=0$ pro $s<0$, integruje se jen přes $0<s<t$: $u_{\mathcal E}(t,x)=\int_0^t\big(\mathcal E(t-s)*f(s)\big)(x)\ds$, tedy $u_{\mathcal E}(0)=0$ a
+$\partial_tu_{\mathcal E}(t)=\mathcal E(0^+)*f(t)+\int_0^t\partial_t\mathcal E(t-s)*f(s)\ds$, kde $\mathcal E(0^+)=e(0)=0$; v~$t=0$ je tedy $\partial_tu_{\mathcal E}(0)=0$.
+
+Sečtením (linearita) dostaneme tvrzení.
+\end{dukaz}
+\begin{dukaz}[Rigorózní důkaz (přes testovací funkce, $d=3$, $u_0\in C^3$, $u_1\in C^2$, $f\in C^2$)]
+\emph{Smysl objektů.} $e(t)$ je pro každé $t$ distribuce s~kompaktním nosičem ($\supp e(t)=\partial B_{ct}$), konvoluce s~hladkou funkcí je
+$(e(t)*g)(x)=\langle e(t),g(x-\cdot)\rangle$ a rovnice $Le=0$ s~počátečními podmínkami znamená: pro každou $\psi\in C^\infty(\R^d)$ je
+$t\mapsto\langle e(t),\psi\rangle$ hladká a
+\[
+  \frac{\dd^2}{\dd t^2}\langle e(t),\psi\rangle=c^2\langle e(t),\Delta\psi\rangle,\qquad\langle e(0),\psi\rangle=0,\qquad\frac{\dd}{\dd t}\langle e(t),\psi\rangle\Big|_{t=0}=\psi(0).
+\]
+(To ověříme níže z~explicitního tvaru, resp. z~FT: $\langle e(t),\psi\rangle=\int\FT e(t,\xi)\check\psi(\xi)\dxi$ a derivujeme pod integrálem.)
+
+\emph{(b) Člen s~$u_1$.} Pro pevné $x$ zvolme $\psi(y)=u_1(x-y)$. Pak $u_e(t,x)=\langle e(t),\psi\rangle$ a $\Delta_y\psi(y)=(\Delta u_1)(x-y)$, takže
+\[
+  \partial_{tt}u_e(t,x)=c^2\langle e(t),(\Delta u_1)(x-\cdot)\rangle=c^2\big(e(t)*\Delta u_1\big)(x)=c^2\Delta_x\big(e(t)*u_1\big)(x)=c^2\Delta u_e(t,x),
+\]
+$u_e(0,x)=0$ a $\partial_tu_e(0,x)=\psi(0)=u_1(x)$. (Potřebujeme jen $\psi\in C^2$ na okolí $\overline{B_{ct}}$ -- nosič $e(t)$ je kompaktní.)
+
+\emph{(a) Člen s~$u_0$.} $u_E=\partial_t(e*u_0)$ ($E=\partial_te$, lemma níže). Funkce $v=e*u_0$ řeší podle (b) $Lv=0$, $v(0)=0$, $\partial_tv(0)=u_0$; $L$ komutuje s~$\partial_t$, takže
+$L(\partial_tv)=\partial_t(Lv)=0$, $\partial_tv(0)=u_0$ a $\partial_t(\partial_tv)(0)=\partial_{tt}v(0)=c^2\Delta v(0)=c^2\Delta0=0$. (Proto $u_0\in C^3$: $u_E$ je derivace funkce $v$.)
+
+\emph{(c) Člen s~$f$.} $u_{\mathcal E}(t)=\int_0^tw(t,s)\ds$, $w(t,s)=e(t-s)*f(s)$. Podle (b) (s~počátečním časem $s$) řeší $w(\cdot,s)$ homogenní rovnici pro $t>s$ s~$w(s,s)=0$,
+$\partial_tw(s,s)=f(s)$. To jsou přesně předpoklady Duhamelova principu, jehož důkaz (oddíl 3.3) na dimenzi nezávisí: $Lu_{\mathcal E}=f$, $u_{\mathcal E}(0)=\partial_tu_{\mathcal E}(0)=0$.
+\end{dukaz}
+
+\begin{veta}[Lemma]
+$E=\partial_te$ a $\mathcal E=e\,\chi_{\{t>0\}}$.
+\end{veta}
+\begin{dukaz}[Formální důkaz]
+\emph{$E$:} $Le=0\Rightarrow\partial_t(Le)=0\Rightarrow L(\partial_te)=0$ (koeficienty jsou konstantní, derivace komutují). Počáteční podmínky:
+\strana{P31}
+$\partial_te(0)=\delta_0$ a $\partial_t(\partial_te)(0)=\partial_{tt}e(0)=c^2\Delta e(0)=c^2\Delta0=0$.
+
+\emph{$\mathcal E$:} Formální pravidla: $\partial_t\chi_{\{t>0\}}=\delta_0(t)$ (derivace Heavisideovy funkce) a $g(t)\delta_0(t)=g(0)\delta_0(t)$. Podle Leibnize
+\begin{align*}
+  \partial_t(e\chi)&=\partial_te\,\chi+e\,\delta_0(t)=\partial_te\,\chi+\underbrace{e(0)}_{=0}\delta_0(t)=\partial_te\,\chi,\\
+  \partial_{tt}(e\chi)&=\partial_{tt}e\,\chi+\partial_te\,\delta_0(t)=\partial_{tt}e\,\chi+\underbrace{\partial_te(0)}_{=\delta_0(x)}\,\delta_0(t),
+\end{align*}
+tedy $L(e\chi)=\underbrace{(Le)}_{=0}\chi+\delta_0(t)\otimes\delta_0(x)=\delta_0(t)\otimes\delta_0(x)$, a $e\chi=0$ pro $t<0$.
+\end{dukaz}
+\begin{dukaz}[Rigorózní důkaz]
+\emph{$E$ přes FT.} Podle výpočtu níže je $\FT e(t,\xi)=\frac{\sin(2\pi ct|\xi|)}{2\pi c|\xi|}$, tedy $\FT E(t,\xi)=\partial_t\FT e(t,\xi)=\cos(2\pi ct|\xi|)$. Tato funkce splňuje
+$\partial_{tt}\FT E+4\pi^2c^2|\xi|^2\FT E=0$, $\FT E(0,\xi)=1=\FT{\delta_0}$ a $\partial_t\FT E(0,\xi)=-2\pi c|\xi|\sin0=0$. FT je izomorfismus na $\mathcal S'(\R^d)$, takže $E(t)=\partial_te(t)$
+řeší úlohu 2 (rovnost $\partial_{tt}e(0)=c^2\Delta e(0)$ z~formálního důkazu je tu nahrazena přímým výpočtem v~obrazech).
+
+\emph{$\mathcal E$ přes testovací funkce.} Buď $\varphi\in C^\infty_c(\R^{d+1})$, $\chi=\chi_{\{t>0\}}$. Podle definice derivace distribuce
+\[
+  \langle L(e\chi),\varphi\rangle=\langle e\chi,\partial_{tt}\varphi-c^2\Delta\varphi\rangle=\int_0^\infty\Big(\langle e(t),\partial_{tt}\varphi(t)\rangle-c^2\langle e(t),\Delta\varphi(t)\rangle\Big)\dt .
+\]
+Pro $t>0$ podle součinového pravidla $\frac{\dd}{\dd t}\langle e,\partial_t\varphi\rangle=\langle\partial_te,\partial_t\varphi\rangle+\langle e,\partial_{tt}\varphi\rangle$ a $\frac{\dd}{\dd t}\langle\partial_te,\varphi\rangle=\langle\partial_{tt}e,\varphi\rangle+\langle\partial_te,\partial_t\varphi\rangle$, tedy
+\[
+  \langle e,\partial_{tt}\varphi\rangle=\frac{\dd}{\dd t}\Big[\langle e,\partial_t\varphi\rangle-\langle\partial_te,\varphi\rangle\Big]+\langle\partial_{tt}e,\varphi\rangle .
+\]
+Integrací přes $(0,\infty)$ ($\varphi$ má kompaktní nosič, v~$t\to\infty$ nic nezbude):
+\[
+  \int_0^\infty\langle e,\partial_{tt}\varphi\rangle\dt=-\big[\underbrace{\langle e(0),\partial_t\varphi(0)\rangle}_{=0}-\underbrace{\langle\partial_te(0),\varphi(0)\rangle}_{=\varphi(0,0)}\big]+\int_0^\infty\langle\partial_{tt}e,\varphi\rangle\dt .
+\]
+Dále $\langle e,\Delta\varphi\rangle=\langle\Delta e,\varphi\rangle$. Celkem
+$\langle L(e\chi),\varphi\rangle=\varphi(0,0)+\int_0^\infty\langle\underbrace{\partial_{tt}e-c^2\Delta e}_{=0},\varphi\rangle\dt=\varphi(0,0)=\langle\delta_0(t)\otimes\delta_0(x),\varphi\rangle$.
+\end{dukaz}
+\begin{vysvetleni}[Duhamel v~řeči distribucí]
+$\mathcal E*_{(t,x)}f=\int_0^te(t-s)*_xf(s)\ds$ -- přesně Duhamelův princip: $w(t,s)=e(t-s)*f(s)$ řeší homogenní rovnici s~$w(s)=0$,
+$\partial_tw(s)=f(s)$.
+\end{vysvetleni}
+
+\subsubsection*{Výpočet $e$ Fourierovou transformací}
+\textbf{Formální výpočet.} Aplikujeme FT v~proměnné $x$: $\FT{e}(t,\xi)=\int_{\R^d}e(t,x)e^{-2\pi ix\cdot\xi}\dx$. Protože $\FT{\partial_je}=2\pi i\xi_j\FT e$, je $\FT{\Delta e}=-4\pi^2|\xi|^2\FT e$, a $\FT{\delta_0}=1$:
+\[
+  \partial_{tt}\FT e+4\pi^2c^2|\xi|^2\FT e=0,\qquad\FT e(0,\xi)=0,\qquad\partial_t\FT e(0,\xi)=1 .
+\]
+Pro pevné $\xi$ je to ODR harmonického oscilátoru s~frekvencí $\omega=2\pi c|\xi|$: $\FT e=A\cos\omega t+B\sin\omega t$, $A=0$, $B\omega=1$:
+\[
+  \vzorec{\FT e(t,\xi)=\frac{\sin(2\pi ct|\xi|)}{2\pi c|\xi|}},\qquad\FT e(t,0)=t .
+\]
+Teď hledáme distribuci, jejíž FT je tato funkce. Kandidát (v~$d=3$): povrchová míra sféry.
+\begin{definice}
+$\sigma_R\in\mathcal D'(\R^d)$, $\langle\sigma_R,\varphi\rangle=\int_{\partial B_R(0)}\varphi\dS$ (povrchová míra sféry poloměru $R$).
+\end{definice}
+\strana{P32}
+\textbf{FT sféry v~$\R^3$.} Podle definice FT distribuce a Fubiniho:
+\begin{multline*}
+  \langle\FT{\sigma_R},\varphi\rangle=\langle\sigma_R,\FT\varphi\rangle=\int_{\partial B_R}\FT\varphi(\xi)\dS(\xi)=\int_{\partial B_R}\int_{\R^d}\varphi(x)e^{-2\pi ix\cdot\xi}\dx\dS(\xi)\\
+  =\int_{\R^d}\varphi(x)\underbrace{\Big(\int_{\partial B_R}e^{-2\pi ix\cdot\xi}\dS(\xi)\Big)}_{\FT{\sigma_R}(x)}\dx .
+\end{multline*}
+Výpočet integrálu ($d=3$): integrál je invariantní vůči rotacím, otočme souřadnice tak, aby $x=|x|(0,0,1)$. Sférické souřadnice
+$\xi=R(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$, $\dS=R^2\sin\theta\,\dd\theta\,\dd\phi$, $x\cdot\xi=R|x|\cos\theta$:
+\begin{multline*}
+  \int_{\partial B_R}e^{-2\pi ix\cdot\xi}\dS(\xi)=2\pi R^2\int_0^\pi e^{-2\pi iR|x|\cos\theta}\sin\theta\,\dd\theta\\
+  \overset{s=\cos\theta}{=}2\pi R^2\int_{-1}^1e^{-2\pi iR|x|s}\ds=2\pi R^2\frac{2\sin(2\pi R|x|)}{2\pi R|x|},
+\end{multline*}
+tedy
+\[
+  \FT{\sigma_R}(\xi)=4\pi R^2\,\frac{\sin(2\pi R|\xi|)}{2\pi R|\xi|} .
+\]
+Volbou $R=ct$: $\frac{1}{4\pi c^2t}\FT{\sigma_{ct}}(\xi)=\frac{4\pi c^2t^2}{4\pi c^2t}\cdot\frac{\sin(2\pi ct|\xi|)}{2\pi ct|\xi|}=\frac{\sin(2\pi ct|\xi|)}{2\pi c|\xi|}=\FT e(t,\xi)$. Proto v~$d=3$:
+\[
+  \vzorec{e(t,\cdot)=\frac{\sigma_{ct}}{4\pi c^2t}},\qquad
+  \langle e(t),\varphi\rangle=\frac{1}{4\pi c^2t}\int_{\partial B_{ct}}\varphi\dS\overset{x=cty}{=}\frac{t}{4\pi}\int_{\partial B_1(0)}\varphi(cty)\dS(y).
+\]
+\textbf{Rigorózní zdůvodnění.} Výpočet výše byl formální v~tom, že jsme s~$e(t)$ zacházeli jako s~funkcí a FT jsme „prohodili`` s~$\partial_{tt}$. Korektně postupujeme obráceně:
+\emph{definujeme} $e(t):=\frac{\sigma_{ct}}{4\pi c^2t}$ ($t>0$), $e(0):=0$. FT distribuce $\sigma_R$ jsme spočítali rigorózně (přes $\langle\FT\sigma_R,\varphi\rangle=\langle\sigma_R,\FT\varphi\rangle$), takže
+$\FT e(t,\xi)=\frac{\sin(2\pi ct|\xi|)}{2\pi c|\xi|}$ -- hladká funkce $(t,\xi)$ s~polynomiálně omezenými derivacemi. Pro $\psi\in\mathcal S$ je
+$\langle e(t),\psi\rangle=\langle\FT e(t),\check\psi\rangle=\int\FT e(t,\xi)\check\psi(\xi)\dxi$ a derivací pod integrálem
+\[
+  \frac{\dd^2}{\dd t^2}\langle e(t),\psi\rangle-c^2\langle e(t),\Delta\psi\rangle=\int\big(\partial_{tt}\FT e+4\pi^2c^2|\xi|^2\FT e\big)\check\psi\dxi=0,
+\]
+$\langle e(0),\psi\rangle=0$, $\frac{\dd}{\dd t}\langle e(t),\psi\rangle|_{t=0}=\int\check\psi=\psi(0)$. To je přesně význam úlohy 1, který jsme použili v~rigorózním důkazu reprezentace.
+Alternativně lze z~explicitního $\langle e(t),\psi\rangle=\frac t{4\pi}\int_{\partial B_1}\psi(cty)\dS(y)=t\avint_{\partial B_{ct}}\psi$ ověřit rovnici přímo (vzorec pro $\frac{\dd}{\dd r}\avint_{\partial B_r}\psi=\frac rd\avint_{B_r}\Delta\psi$).
+
+\subsubsection*{Kirchhoffův vzorec ($d=3$)}
+\strana{P32--33}
+\textbf{Formálně:} $\sigma_R$ „je funkce`` $\delta(|y|-R)$ (soustředěná na sféře), tj. $e(t,y)=\frac{\delta(|y|-ct)}{4\pi c^2t}$. V~polárních souřadnicích
+\begin{multline*}
+  (e(t)*u_1)(x)=\frac{1}{4\pi c^2t}\int_{\R^3}\delta(|y|-ct)\,u_1(x-y)\dy\\=\frac{1}{4\pi c^2t}\int_0^\infty\delta(r-ct)\Big(\int_{\partial B_r}u_1(x-y)\dS(y)\Big)\dr=\frac{1}{4\pi c^2t}\int_{\partial B_{ct}}u_1(x-y)\dS(y).
+\end{multline*}
+\textbf{Rigorózně:} konvoluce s~$u_1$: pro testovací $\varphi$
+\[
+  \Big\langle\frac{\sigma_{ct}}{4\pi c^2t}*u_1,\varphi\Big\rangle=\Big\langle\frac{\sigma_{ct}}{4\pi c^2t},\check u_1*\varphi\Big\rangle=\frac{1}{4\pi c^2t}\int_{\partial B_{ct}}(\check u_1*\varphi)\dS,
+  \qquad\check u_1(x)=u_1(-x),
+\]
+což je ekvivalentní s~bodovým vzorcem (substituce $y\mapsto cty$, $\dS\mapsto c^2t^2\dS$)
+\[
+  \Big(\frac{\sigma_{ct}}{4\pi c^2t}*u_1\Big)(x)=\frac{1}{4\pi c^2t}\int_{\partial B_{ct}(0)}u_1(x-y)\dS(y)=\frac{t}{4\pi}\int_{\partial B_1(0)}u_1(x+cty)\dS(y)=t\avint_{\partial B_{ct}(x)}u_1\dS .
+\]
+(Sféra je symetrická, $y\mapsto-y$ nic nemění.) Spolu s~$E=\partial_te$ a $\mathcal E=e\chi_{t>0}$:
+\begin{veta}[Kirchhoffův vzorec]
+Pro $d=3$, $u_0\in C^3(\R^3)$, $u_1\in C^2(\R^3)$, $f\in C^2([0,\infty)\times\R^3)$ je klasické řešení úlohy $\partial_{tt}u-c^2\Delta u=f$, $u(0)=u_0$, $\partial_tu(0)=u_1$
+\[
+  \vzorec{\begin{aligned}&u(t,x)=\partial_t\Big(\frac{t}{4\pi}\int_{\partial B_1}u_0(x+cty)\dS(y)\Big)+\frac{t}{4\pi}\int_{\partial B_1}u_1(x+cty)\dS(y)\\
+&\quad   +\frac{1}{4\pi}\int_0^t(t-s)\int_{\partial B_1}f\big(s,x+c(t-s)y\big)\dS(y)\ds .\end{aligned}}
+\]
+Ekvivalentně $u(t,x)=\partial_t\big(t\avint_{\partial B_{ct}(x)}u_0\big)+t\avint_{\partial B_{ct}(x)}u_1$ (pro $f=0$), a po derivaci
+\[
+  u(t,x)=\avint_{\partial B_{ct}(x)}\Big(u_0(y)+\nabla u_0(y)\cdot(y-x)+t\,u_1(y)\Big)\dS(y).
+\]
+\end{veta}
+\begin{zkouska}
+Kirchhoffův vzorec je na přednášce označen „\emph{ve zkoušce odvodit!}``. Je třeba umět: (1) FT úlohy pro $e$ a vyřešit ODR,
+(2) spočítat $\FT{\sigma_R}$ ve sférických souřadnicích, (3) ztotožnit $e=\sigma_{ct}/(4\pi c^2t)$, (4) převést konvoluci se sférou na integrál přes $\partial B_1$,
+(5) použít $E=\partial_te$, $\mathcal E=e\chi_{t>0}$.
+\end{zkouska}
+
+\begin{vysvetleni}[alternativní odvození -- sférické průměry (Evans 2.4.1)]
+\strana{Ev 2.4}
+Pro $\partial_{tt}u=c^2\Delta u$ v~$\R^3$ definujme sférický průměr $U(x;r,t)=\avint_{\partial B_r(x)}u(t,y)\dS(y)$. Ten splňuje
+\emph{Eulerovu--Poissonovu--Darbouxovu rovnici} $U_{tt}=c^2\big(U_{rr}+\frac2rU_r\big)$
+(užitím $\partial_rU=\frac r3\avint_{B_r}\Delta u$, tj. Gaussovy věty). Pro $\tilde U:=rU$ platí $\tilde U_{rr}=rU_{rr}+2U_r$, tedy
+$\tilde U_{tt}=c^2\tilde U_{rr}$ na $r>0$, $\tilde U(0,t)=0$ -- 1D vlnová rovnice na polopřímce! Ze zrcadlového vzorce
+(pro $0\le r\le ct$) $\tilde U(r,t)=\frac12[\tilde G(r+ct)-\tilde G(ct-r)]+\frac1{2c}\int_{ct-r}^{ct+r}\tilde H$ a
+$u(t,x)=\lim_{r\to0}\frac{\tilde U(r,t)}{r}=\tilde G'(ct)+\frac1c\tilde H(ct)$, kde $\tilde G=r\avint_{\partial B_r}u_0$, $\tilde H=r\avint_{\partial B_r}u_1$.
+To je přesně Kirchhoffův vzorec.
+\end{vysvetleni}
+
+\subsubsection*{Poissonův vzorec ($d=2$) -- metoda sestupu}
+\strana{P33--34}
+\textbf{Myšlenka:} řešení ve 2D je řešením ve 3D, které nezávisí na $x_3$. Pro $f(x_1,x_2)$ definujme $\bar f(x_1,x_2,x_3):=f(x_1,x_2)$.
+Je-li $\bar u$ (Kirchhoff) řešení 3D úlohy s~daty $\bar u_0,\bar u_1$, nezávisí na $x_3$ a $u(t,x_1,x_2):=\bar u(t,x_1,x_2,0)$ řeší 2D úlohu.
+Zbývá přepsat integrál přes sféru $\partial B_1\subset\R^3$ na integrál přes kruh $B_1\subset\R^2$: horní a dolní polosféra jsou grafy
+$y_3=\pm\sqrt{1-|y'|^2}$, $y'=(y_1,y_2)\in B_1$, s~plošným elementem
+\[
+  \dS=\sqrt{1+|\nabla y_3|^2}\,\dd y'=\sqrt{1+\frac{|y'|^2}{1-|y'|^2}}\,\dd y'=\frac{\dd y'}{\sqrt{1-|y'|^2}} .
+\]
+Protože integrand nezávisí na $y_3$, obě polosféry dají stejně:
+\[
+  \frac{t}{4\pi}\int_{\partial B_1}\bar u_1(x+cty)\dS(y)=2\cdot\frac{t}{4\pi}\int_{|y'|<1}\frac{u_1(x+cty')}{\sqrt{1-|y'|^2}}\dd y'=\frac{t}{2\pi}\int_{|y'|<1}\frac{u_1(x+cty')}{\sqrt{1-|y'|^2}}\dd y'.
+\]
+\begin{veta}[Poissonův vzorec]
+Pro $d=2$ (a dostatečně hladká data) je řešení
+\[
+  \vzorec{\begin{aligned}&u(t,x)=\partial_t\Big(\frac t{2\pi}\int_{|y|<1}\frac{u_0(x+cty)}{\sqrt{1-|y|^2}}\dy\Big)+\frac t{2\pi}\int_{|y|<1}\frac{u_1(x+cty)}{\sqrt{1-|y|^2}}\dy\\
+&\quad   +\frac{1}{2\pi}\int_0^t(t-s)\int_{|y|<1}\frac{f(s,x+c(t-s)y)}{\sqrt{1-|y|^2}}\dy\ds .\end{aligned}}
+\]
+Po substituci $z=x+cty$: $\frac{t}{2\pi}\int_{|y|<1}\frac{u_1(x+cty)}{\sqrt{1-|y|^2}}\dy=\frac1{2\pi c}\int_{B_{ct}(x)}\frac{u_1(z)}{\sqrt{c^2t^2-|z-x|^2}}\dd z$.
+\end{veta}
+\begin{zkouska}
+Doma ověřit, že vzorce pro $d=2,3$ splňují rovnici. Metoda sestupu pro $d=2$.
+\end{zkouska}
+
+\subsubsection*{Huygensův princip}
+\strana{P34}
+\begin{itemize}[nosep]
+  \item \textbf{$d=3$:} $u(t,x)$ závisí jen na datech na \emph{sféře} $\partial B_{ct}(x)$. Signál z~kompaktně podporovaných dat projde bodem
+  jako ostrý impuls a pak je opět ticho (vlna se šíří po sféře) -- \kw{silný Huygensův princip}. Proto slyšíme zřetelně.
+  \item \textbf{$d=2$:} $u(t,x)$ závisí na datech v~celém \emph{kruhu} $B_{ct}(x)$ -- po průchodu čela vlny zůstává „dozvuk``
+  (vlny na vodní hladině). Silný Huygensův princip neplatí (platí v~lichých dimenzích $d\ge3$).
+  \item Ve všech dimenzích platí konečná rychlost šíření (slabý Huygens): $u(t,x)$ závisí jen na datech v~$\overline{B_{ct}(x)}$.
+\end{itemize}
+Zároveň vidíme ztrátu hladkosti: pro $u\in C^2$ ve 3D potřebujeme $u_0\in C^3$ (derivace $\partial_t$ před integrálem) -- vlnová rovnice data nezhlazuje.
+
+\subsection{Energetická rovnost a nerovnost, jednoznačnost}\label{sec:wave-energy}
+\strana{P34}
+\textbf{Výpočet (energetická identita).} Rovnici $\partial_{tt}u-c^2\Delta u=0$ vynásobíme $\partial_tu$:
+\begin{align*}
+  0&=\partial_tu\,\partial_{tt}u-c^2\,\partial_tu\,\Delta u=\tfrac12\partial_t|\partial_tu|^2-c^2\,\partial_tu\,\div(\nabla u)\\
+  &=\tfrac12\partial_t|\partial_tu|^2-c^2\div(\partial_tu\,\nabla u)+c^2\,\nabla\partial_tu\cdot\nabla u
+  =\tfrac12\partial_t\Big((\partial_tu)^2+c^2|\nabla u|^2\Big)-c^2\div(\partial_tu\,\nabla u),
+\end{align*}
+kde jsme použili $\div(\phi\vec v)=\phi\div\vec v+\nabla\phi\cdot\vec v$ a $\nabla\partial_tu\cdot\nabla u=\frac12\partial_t|\nabla u|^2$.
+To je lokální zákon zachování energie s~hustotou $\frac12((\partial_tu)^2+c^2|\nabla u|^2)$ a tokem $-c^2\partial_tu\nabla u$.
+
+\begin{definice}[energie]
+$\displaystyle\mathcal{E}_n(t)=\frac12\int_\Om\Big(|\partial_tu(t,x)|^2+c^2|\nabla u(t,x)|^2\Big)\dx$ (kinetická + potenciální energie).
+\end{definice}
+\begin{veta}[zachování energie]
+Nechť $u\in C^2(\overline Q)$ řeší $\partial_{tt}u-c^2\Delta u=0$ v~$Q=(0,T)\times\Om$, $\Om$ omezená s~lipschitzovskou hranicí, a na $\pOm$ platí homogenní
+Dirichletova ($u=0$), Neumannova ($\partial_nu=0$) nebo smíšená podmínka. Pak $\mathcal E_n(t)=\mathcal E_n(0)$ pro všechna $t\in[0,T]$.
+\end{veta}
+\begin{dukaz}
+Integrací identity přes $\Om$ a Gaussovou větou:
+\[
+  \frac{\dd}{\dd t}\mathcal E_n(t)=\int_\Om\big(\partial_tu\,\partial_{tt}u+c^2\nabla u\cdot\nabla\partial_tu\big)\dx
+  =\int_\Om\partial_tu\,\underbrace{(\partial_{tt}u-c^2\Delta u)}_{=0}\dx+c^2\int_{\pOm}\partial_tu\,\frac{\partial u}{\partial n}\dS .
+\]
+Na $\Gamma_D$ je $u(t,x)=0$ pro všechna $t$, tedy i $\partial_tu=0$; na $\Gamma_N$ je $\partial_nu=0$. Hraniční integrál vymizí, $\mathcal E_n'=0$.
+\end{dukaz}
+
+\begin{veta}[jednoznačnost počátečně-okrajové úlohy]
+Úloha $\partial_{tt}u-c^2\Delta u=f$ v~$Q$, $u(0)=u_0$, $\partial_tu(0)=u_1$ v~$\Om$, $u=g$ na $(0,T)\times\Gamma_D$, $\partial_nu=h$ na $(0,T)\times\Gamma_N$ má nejvýše jedno řešení $u\in C^2(\overline Q)$.
+\end{veta}
+\begin{dukaz}
+Pro dvě řešení $u,v$ splňuje $w=u-v$ homogenní rovnici s~nulovými počátečními a homogenními okrajovými podmínkami. Ze zachování energie
+$\mathcal E_n^w(t)=\mathcal E_n^w(0)=\frac12\int_\Om(0+c^2|\nabla0|^2)=0$, tedy $\partial_tw\equiv0$ a $\nabla w\equiv0$ v~$Q$, takže $w$ je konstantní a z~$w(0)=0$ je $w\equiv0$.
+\end{dukaz}
+
+\begin{veta}[energetická nerovnost]
+Pro řešení $\partial_{tt}u-c^2\Delta u=f$ s~homogenními okrajovými podmínkami platí
+\[
+  \vzorec{\sqrt{\mathcal E_n(t)}\le\sqrt{\mathcal E_n(0)}+\frac1{\sqrt2}\int_0^t\|f(s)\|_{L^2(\Om)}\ds .}
+\]
+Speciálně řešení spojitě závisí na datech v~energetické normě (třetí Hadamardova podmínka).
+\end{veta}
+\begin{dukaz}
+Jako výše $\mathcal E_n'(t)=\int_\Om f\,\partial_tu\dx\le\|f\|_{L^2}\|\partial_tu\|_{L^2}\le\|f\|_{L^2}\sqrt{2\mathcal E_n}$ (Cauchy--Schwarz, $\|\partial_tu\|^2\le2\mathcal E_n$).
+Pro $\mathcal E_n>0$ je $\frac{\dd}{\dd t}\sqrt{\mathcal E_n}=\frac{\mathcal E_n'}{2\sqrt{\mathcal E_n}}\le\frac{\|f\|_{L^2}}{\sqrt2}$; integrací od $0$ do $t$ (případ $\mathcal E_n=0$ přes $\sqrt{\mathcal E_n+\eps}$, $\eps\to0$).
+\end{dukaz}
+
+\begin{veta}[konečná rychlost šíření -- energie v~kuželu]
+Nechť $u\in C^2$ řeší $\partial_{tt}u-c^2\Delta u=0$ v~$(0,\infty)\times\R^d$, $(t_0,x_0)$ pevné a
+\[
+  e(t):=\frac12\int_{B(x_0,c(t_0-t))}\Big(|\partial_tu|^2+c^2|\nabla u|^2\Big)\dx,\qquad0\le t\le t_0 .
+\]
+Pak $e$ je nerostoucí. Speciálně: jsou-li $u_0=u_1=0$ na $B(x_0,ct_0)$, je $u\equiv0$ v~celém kuželu $K(t_0,x_0)$.
+\end{veta}
+\begin{dukaz}
+Označme $r(t)=c(t_0-t)$, $B_t=B(x_0,r(t))$. Derivace integrálu přes kouli s~proměnným poloměrem ($\frac{\dd}{\dd t}\int_{B_{r(t)}}F=\int_{B_{r(t)}}\partial_tF+r'(t)\int_{\partial B_{r(t)}}F$):
+\[
+  e'(t)=\int_{B_t}\big(\partial_tu\,\partial_{tt}u+c^2\nabla u\cdot\nabla\partial_tu\big)\dx-\frac c2\int_{\partial B_t}\big(|\partial_tu|^2+c^2|\nabla u|^2\big)\dS .
+\]
+Per partes v~prvním integrálu: $\int_{B_t}c^2\nabla u\cdot\nabla\partial_tu=-\int_{B_t}c^2\Delta u\,\partial_tu+\int_{\partial B_t}c^2\partial_tu\,\partial_nu$, takže
+\[
+  e'(t)=\int_{\partial B_t}\Big(c^2\partial_tu\,\partial_nu-\frac c2|\partial_tu|^2-\frac{c^3}{2}|\nabla u|^2\Big)\dS .
+\]
+Z~Cauchy--Schwarze a AG nerovnosti: $|c^2\partial_tu\,\partial_nu|\le c^2|\partial_tu||\nabla u|\le\frac c2|\partial_tu|^2+\frac{c^3}{2}|\nabla u|^2$. Tedy $e'(t)\le0$.
+Jsou-li data nulová na $B(x_0,ct_0)$, je $e(0)=0$, tedy $e(t)=0$ pro $t\le t_0$, $\partial_tu=\nabla u=0$ v~kuželu a $u\equiv u(0)=0$ tam.
+\end{dukaz}
+\begin{vysvetleni}
+Důsledek: jednoznačnost Cauchyho úlohy na celém $\R^d$ bez jakýchkoli podmínek v~nekonečnu (každý bod leží v~nějakém kuželu) a
+\emph{konečná rychlost šíření} -- rozruch z~kompaktní množiny $K$ v~čase $t$ nepřekročí $\{x:\operatorname{dist}(x,K)\le ct\}$.
+Kontrast s~rovnicí vedení tepla, kde je rychlost šíření nekonečná.
+\end{vysvetleni}
+
+\begin{zkouska}
+d'Alembert (odvození přes $\xi,\eta$ a ověření); Duhamel; zrcadlení; separace na intervalu; tři úlohy $e,E,\mathcal E$ a Kirchhoff (odvodit!), Poisson metodou sestupu;
+Huygens; energetická identita, zachování energie, jednoznačnost, energetická nerovnost, energie v~kuželu.
+\end{zkouska}

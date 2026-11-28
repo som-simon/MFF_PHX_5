@@ -1,0 +1,262 @@
+%======================================================================
+% 1. Úvod do parciálních diferenciálních rovnic
+%======================================================================
+\section{Úvod do parciálních diferenciálních rovnic}
+
+\subsection{Značení}
+\strana{P1--2}
+V~celém textu:
+\begin{itemize}[nosep]
+  \item $\Om\subseteq\R^d$ je \kw{otevřená} množina (oblast), $d=1,2,3,\dots$ je prostorová dimenze, $x=(x_1,\dots,x_d)\in\Om$;
+  \item $(0,T)$ je \kw{časový interval}, $t\in(0,T)$, $T\in(0,\infty]$;
+  \item $Q=(0,T)\times\Om$ je \kw{časoprostorový válec}, $(t,x)\in Q$; jeho \emph{plášť} je $(0,T)\times\pOm$, \emph{podstava} $\{0\}\times\Om$;
+  \item $n=n(x)$ je \kw{jednotková vnější normála} k~$\pOm$.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw[thick] (0,0) ellipse (2 and 0.5);
+  \draw[thick] (-2,0) -- (-2,3); \draw[thick] (2,0) -- (2,3);
+  \draw[thick] (0,3) ellipse (2 and 0.5);
+  \node at (0.9,0) {$\Om$}; \node at (0,3) {$t=T$};
+  \draw[->] (-3,-0.3) -- (-3,3.5) node[left] {$t$};
+  \node[right] at (2.1,1.5) {$(0,T)\times\pOm$ \small (plášť -- okrajové podm.)};
+  \node[right] at (2.1,-0.2) {$\{0\}\times\Om$ \small (podstava -- počáteční podm.)};
+  \node at (0,1.6) {$Q$};
+\end{tikzpicture}
+\end{center}
+
+Parciální derivace značíme
+\[
+  \frac{\partial u}{\partial x_i}=\partial_{x_i}u=\partial_i u,\qquad
+  \frac{\partial^2 u}{\partial x_i\partial x_j}=\partial_{x_ix_j}u=\partial_{ij}u .
+\]
+
+\begin{definice}[multiindex]
+\kw{Multiindex} je $\alpha=(\alpha_1,\dots,\alpha_d)\in\N_0^d$, jeho \kw{délka} je $|\alpha|=\sum_{i=1}^d\alpha_i$. Pak
+\[
+  D^\alpha u:=\frac{\partial^{|\alpha|}u}{\partial x_1^{\alpha_1}\cdots\partial x_d^{\alpha_d}}
+\]
+je „alfatá`` derivace $u$ (řádu $|\alpha|$). Např. pro $d=2$, $\alpha=(1,2)$: $D^\alpha u=\partial_{x_1}\partial^2_{x_2}u$, $|\alpha|=3$.
+Dále $\alpha!=\alpha_1!\cdots\alpha_d!$ a $x^\alpha=x_1^{\alpha_1}\cdots x_d^{\alpha_d}$.
+\end{definice}
+
+Pro $u\colon\Om\to\R$ a $\vec v\colon\Om\to\R^d$:
+\[
+  \nabla u=\Big(\frac{\partial u}{\partial x_1},\dots,\frac{\partial u}{\partial x_d}\Big),\qquad
+  \nabla^2u=\nabla(\nabla u)=\begin{pmatrix}\partial_{11}u&\cdots&\partial_{1d}u\\ \vdots&&\vdots\\ \partial_{d1}u&\cdots&\partial_{dd}u\end{pmatrix}\ \text{(Hessián)},
+\]
+\[
+  \div\vec v=\sum_{i=1}^d\frac{\partial v_i}{\partial x_i}=\nabla\cdot\vec v,\qquad
+  \Delta u=\sum_{i=1}^d\frac{\partial^2u}{\partial x_i^2}=\div(\nabla u),\qquad
+  (\operatorname{rot}\vec v)_i=\sum_{j,k}\eps_{ijk}\frac{\partial v_k}{\partial x_j}\ (d=3).
+\]
+
+\subsection{Co je parciální diferenciální rovnice}
+\strana{P2--3}
+Připomeňme \emph{obyčejnou} diferenciální rovnici (ODR) řádu $n$: $F(x,u(x),u'(x),\dots,u^{(n)}(x))=0$, lineární např.
+$\sum_{i=0}^n a_i(x)u^{(i)}=f(x)$. Pro ODR máme obecnou teorii:
+
+\begin{veta}[Peano, Picard--Lindelöf]
+Úloha $u^{(n)}=F(x,u,\dots,u^{(n-1)})$, $u(x_0)=u_0,\dots,u^{(n-1)}(x_0)=u_{n-1}$ má pro spojité $F$ lokálně řešení (Peano);
+je-li $F$ navíc lokálně lipschitzovská v~proměnných $u,\dots,u^{(n-1)}$, je řešení lokálně jednoznačné (Picard--Lindelöf).
+Řešení hladce (spojitě) závisí na počátečních datech a parametrech.
+\end{veta}
+
+\begin{definice}[PDR]
+\kw{Parciální diferenciální rovnice} (PDR) řádu $k$ pro neznámou $u\colon\Om\to\R$ je vztah
+\[
+  F\big(x,u(x),\nabla u(x),\nabla^2u(x),\dots,\nabla^ku(x)\big)=0,\qquad x\in\Om,
+\]
+kde $F$ je daná funkce a $\nabla^k u$ se skutečně vyskytuje. V~evolučních úlohách píšeme zvlášť čas, např.
+$F(t,x,\partial_tu,\partial_t^2u,u,\nabla u,\nabla^2u)=0$ v~$Q$.
+\kw{Klasické řešení} je funkce $u\in C^k(\Om)$ splňující rovnici bodově.
+\end{definice}
+
+\pozor{Pro PDR obecná existenční věta typu Picard--Lindelöf neexistuje} (až na analytický případ -- Cauchy--Kovalevská).
+Každý typ rovnice proto studujeme zvlášť a vždy se ptáme, jaké doplňující podmínky dávají smysluplnou úlohu.
+
+\subsection{Lineární diferenciální operátory}
+\begin{definice}[lineární parciální diferenciální operátor řádu $k$]
+Buďte $a_\alpha\colon\Om\to\R$ dané funkce, $|\alpha|\le k$, a nechť $a_\alpha\not\equiv0$ pro nějaké $|\alpha|=k$. Zobrazení
+\[
+  \vzorec{Lu=\sum_{|\alpha|\le k}a_\alpha(x)\,D^\alpha u}
+\]
+nazýváme \kw{lineární parciální diferenciální operátor řádu $k$}. Část $L_k u=\sum_{|\alpha|=k}a_\alpha D^\alpha u$ je
+\kw{hlavní část} operátoru, polynom $\sigma(x,\xi)=\sum_{|\alpha|=k}a_\alpha(x)\xi^\alpha$ je jeho \kw{symbol} (hlavní symbol).
+Rovnice $Lu=0$ je \kw{homogenní}, $Lu=f$ (s~$f\not\equiv0$) \kw{nehomogenní}.
+Operátor má \kw{konstantní koeficienty}, jsou-li všechna $a_\alpha$ konstanty.
+\end{definice}
+
+Linearita znamená $L(\lambda u+\mu v)=\lambda Lu+\mu Lv$; odtud plyne \kw{princip superpozice}:
+\begin{veta}[princip superpozice]
+Je-li $L$ lineární, $Lu_1=f_1$ a $Lu_2=f_2$, pak $L(\lambda u_1+\mu u_2)=\lambda f_1+\mu f_2$. Množina řešení $Lu=0$ je vektorový prostor
+a obecné řešení $Lu=f$ je $u=u_p+u_h$ ($u_p$ partikulární řešení, $u_h$ libovolné řešení homogenní rovnice).
+\end{veta}
+
+\begin{definice}[klasifikace podle (ne)linearity]
+\strana{P6}
+\begin{enumerate}[label=\alph*),nosep]
+  \item \kw{lineární}: $\sum_{|\alpha|\le k}a_\alpha(x)D^\alpha u=f(x)$;
+  \item \kw{semilineární}: lineární je jen část nejvyššího řádu a její koeficienty závisí jen na $x$:
+        $\sum_{|\alpha|=k}a_\alpha(x)D^\alpha u+a_0(x,u,\dots,\nabla^{k-1}u)=0$, např. $-\Delta u+u^2=f$;
+  \item \kw{kvazilineární}: rovnice je lineární v~derivacích nejvyššího řádu, koeficienty mohou záviset na $u$ a nižších derivacích:
+        $\sum_{|\alpha|=k}a_\alpha(x,u,\dots,\nabla^{k-1}u)D^\alpha u+a_0(\dots)=0$, např. $-\div(\kappa(u)\nabla u)=0$ nebo Burgersova rovnice $\partial_tu+u\,\partial_xu=0$;
+  \item \kw{plně nelineární}: rovnice závisí nelineárně na nejvyšších derivacích, např. eikonálová rovnice $|\nabla u|^2=1$.
+\end{enumerate}
+\end{definice}
+
+\begin{priklad}[základní rovnice kurzu]
+\strana{P3}
+\begin{enumerate}[nosep]
+  \item \kw{Transportní rovnice} (1.~řád, lineární): $\partial_tu(t,x)+\vec v(t,x)\cdot\nabla u(t,x)=0$, $\vec v\colon Q\to\R^d$ dané pole; doplněná o $u(0,x)=u_0(x)$.
+  \item \kw{Rovnice vedení tepla} (2.~řád, lineární, parabolická): $\partial_tu-\kappa\Delta u=0$, $\kappa>0$; $u(0,x)=u_0(x)$.
+  \item \kw{Vlnová rovnice} (2.~řád, lineární, hyperbolická): $\partial_{tt}u-c^2\Delta u=0$; $u(0,x)=u_0(x)$, $\partial_tu(0,x)=u_1(x)$.
+  \item \kw{Laplaceova / Poissonova rovnice} (2.~řád, lineární, eliptická): $-\Delta u=0$, resp. $-\Delta u=f$.
+  \item Další: \emph{Burgersova} $\partial_tu+u\partial_xu=0$ (kvazilineární 1.~řádu), \emph{Schrödingerova} $i\partial_t\psi+\Delta\psi=0$,
+        \emph{biharmonická} $\Delta^2u=0$ (4.~řád), \emph{Kleinova--Gordonova} $\partial_{tt}u-\Delta u+m^2u=0$,
+        \emph{Kortewegova--de Vriesova} $\partial_tu+u\partial_xu+\partial_{xxx}u=0$ (3.~řád, semilineární).
+\end{enumerate}
+\end{priklad}
+
+\begin{vysvetleni}[odkud se rovnice berou -- zákon zachování]
+Nechť $u(t,x)$ je hustota zachovávající se veličiny (hmota, teplo) a $\vec j$ její tok. Pro každou pevnou podoblast $V\Subset\Om$
+je změna množství rovna tomu, co proteče hranicí:
+\[
+  \frac{\dd}{\dd t}\int_Vu\dx=-\int_{\partial V}\vec j\cdot n\dS\overset{\text{Gauss}}{=}-\int_V\div\vec j\dx
+  \quad\Longrightarrow\quad\int_V(\partial_tu+\div\vec j)\dx=0\ \ \forall V
+  \quad\Longrightarrow\quad\partial_tu+\div\vec j=0 .
+\]
+(Poslední implikace: integrand je spojitý a integrál přes každou kouli je nulový, tedy je nulový bodově.)
+\begin{itemize}[nosep]
+  \item $\vec j=u\vec v$ (unášení rychlostí $\vec v$, $\div\vec v=0$) $\Rightarrow$ $\partial_tu+\vec v\cdot\nabla u=0$ -- \emph{transport};
+  \item $\vec j=-\kappa\nabla u$ (Fourierův zákon: teplo teče z~teplého do studeného) $\Rightarrow$ $\partial_tu-\kappa\Delta u=0$ -- \emph{vedení tepla};
+  \item ustálený stav $\partial_tu=0$ se zdrojem $f$ $\Rightarrow$ $-\kappa\Delta u=f$ -- \emph{Poisson};
+  \item $\vec j=\tfrac12u^2$ (rychlost unášení rovna samotné $u$) v~1D $\Rightarrow$ $\partial_tu+u\partial_xu=0$ -- \emph{Burgers}.
+\end{itemize}
+Vlnová rovnice vzniká z~2.~Newtonova zákona pro malé výchylky struny: $\rho\,\partial_{tt}u=\tau\,\partial_{xx}u$, $c^2=\tau/\rho$.
+\end{vysvetleni}
+
+\subsection{Klasifikace rovnic 2.~řádu}
+\strana{P14--15}
+Uvažujme rovnici
+\[
+  \sum_{i,j=1}^d a_{ij}(x)\frac{\partial^2u}{\partial x_i\partial x_j}+F(x,u,\nabla u)=0 .
+\]
+Je-li $u\in C^2$, je $\partial_{ij}u=\partial_{ji}u$, a proto lze bez újmy předpokládat, že matice $A=(a_{ij})$ je \emph{symetrická}
+(nahradíme $a_{ij}$ hodnotou $\frac12(a_{ij}+a_{ji})$). Typ rovnice určují znaménka vlastních čísel $A$.
+
+\textbf{Odvození (pro konstantní $A$).} Symetrickou matici lze ortogonálně diagonalizovat: $A=QDQ^T$, $D=\operatorname{diag}(d_1,\dots,d_d)$, $QQ^T=I$.
+Zaveďme nové proměnné $x=Qy$, tj. $x_k=\sum_jQ_{kj}y_j$, a $v(y)=u(Qy)$. Podle řetízkového pravidla
+\[
+  \frac{\partial v}{\partial y_j}=\sum_{k}\frac{\partial u}{\partial x_k}\frac{\partial x_k}{\partial y_j}=\sum_k Q_{kj}\,\partial_k u,\qquad
+  \frac{\partial^2 v}{\partial y_i\partial y_j}=\sum_{k,l}Q_{ki}Q_{lj}\,\partial_{kl}u .
+\]
+Pak
+\[
+  \sum_{i,j}D_{ij}\frac{\partial^2v}{\partial y_i\partial y_j}=\sum_{k,l}\Big(\sum_{i,j}Q_{ki}D_{ij}Q^T_{jl}\Big)\partial_{kl}u=\sum_{k,l}(QDQ^T)_{kl}\,\partial_{kl}u=\sum_{k,l}a_{kl}\,\partial_{kl}u ,
+\]
+takže v~proměnných $y$ má hlavní část tvar $\sum_i d_i\,\partial^2_{y_i}v$ (bez smíšených derivací). Dalším přeškálováním
+$y_i\mapsto y_i/\sqrt{|d_i|}$ lze dosáhnout koeficientů $\pm1$ nebo $0$.
+
+\begin{definice}[typ rovnice 2.~řádu]
+Nechť $d_1,\dots,d_d$ jsou vlastní čísla $A(x)$. Rovnice je v~bodě $x$
+\begin{itemize}[nosep]
+  \item \kw{eliptická}, jsou-li všechna $d_i>0$ (nebo všechna $<0$) -- prototyp $-\Delta u=0$;
+  \item \kw{hyperbolická}, je-li jedno $d_1>0$ a ostatní $d_i<0$ (nebo naopak) -- prototyp $\partial_{tt}u-\Delta u=0$;
+  \item \kw{parabolická}, je-li jedno $d_1=0$ a ostatní stejného znaménka -- prototyp $\partial_tu-\Delta u=0$
+        (v~proměnných $(t,x)$ je matice $\operatorname{diag}(0,-1,\dots,-1)$; první derivace podle $t$ hlavní část neovlivní);
+  \item \kw{ultrahyperbolická} (zobecněně hyperbolická), je-li více kladných i více záporných $d_i$ (a žádné nulové);
+  \item \kw{zobecněně parabolická}, je-li více nulových vlastních čísel.
+\end{itemize}
+\end{definice}
+
+\begin{priklad}[určení typu]
+$u_{xx}+4u_{xy}+u_{yy}=0$: $A=\begin{pmatrix}1&2\\2&1\end{pmatrix}$, $\det(A-\lambda I)=(1-\lambda)^2-4=0\Rightarrow\lambda\in\{3,-1\}$ $\Rightarrow$ hyperbolická.\\
+$u_{xx}+2u_{xy}+u_{yy}=0$: $\lambda\in\{2,0\}$ $\Rightarrow$ parabolická. \quad
+Tricomiho rovnice $u_{xx}+x\,u_{yy}=0$: eliptická pro $x>0$, parabolická na $x=0$, hyperbolická pro $x<0$ (typ se může měnit s~bodem).\\
+Pro $d=2$ a $a_{11}u_{xx}+2a_{12}u_{xy}+a_{22}u_{yy}$ stačí znaménko determinantu: $a_{11}a_{22}-a_{12}^2>0$ eliptická, $<0$ hyperbolická, $=0$ parabolická.
+\end{priklad}
+
+\subsection{Úlohy pro PDR}
+\strana{P4--6}
+Samotná PDR má obvykle nekonečně mnoho řešení (např. $\partial_xu=0$ řeší každá $u=g(y)$). Proto ji doplňujeme podmínkami.
+
+\begin{definice}[počáteční a okrajové podmínky]
+\begin{itemize}[nosep]
+  \item \kw{Cauchyho úloha}: rovnice na $(0,T)\times\R^d$ (celý prostor) s~\kw{počátečními podmínkami} v~$t=0$:
+        jedna podmínka $u(0,\cdot)=u_0$ pro rovnice 1.~řádu v~čase (transport, teplo),
+        dvojice $u(0,\cdot)=u_0$, $\partial_tu(0,\cdot)=u_1$ pro rovnice 2.~řádu v~čase (vlnová).
+        Obecněji: data předepsaná na nadploše $\Gamma$ (u 1.~řádu hodnoty $u|_\Gamma$, u $k$-tého řádu $u$ a normálové derivace do řádu $k-1$).
+        Na $\R^d$ se navíc často požaduje \kw{chování v~nekonečnu}, např. $u(t,x)\to0$ pro $|x|\to\infty$
+        nebo $|u(t,x)-u_\infty(t,x)|\to0$ pro dané $u_\infty$.
+  \item \kw{Počátečně-okrajová (smíšená) úloha}: rovnice na $Q=(0,T)\times\Om$, $\Om$ omezená, s~počátečními podmínkami na podstavě a
+        \kw{okrajovými podmínkami} na plášti $(0,T)\times\pOm$.
+  \item \kw{Okrajová úloha}: stacionární rovnice (typicky eliptická) na $\Om$ s~podmínkami na $\pOm$.
+\end{itemize}
+\end{definice}
+
+\begin{definice}[typy okrajových podmínek]
+Nechť $\pOm=\overline{\Gamma_D}\cup\overline{\Gamma_N}\cup\overline{\Gamma_R}$ (disjunktní relativně otevřené části).
+\begin{itemize}[nosep]
+  \item \kw{Dirichletova}: $u=u_D$ na $\Gamma_D$ -- předepsaná hodnota (teplota na hranici, upevněný konec struny);
+  \item \kw{Neumannova}: $\dfrac{\partial u}{\partial n}=\nabla u\cdot n=g$ na $\Gamma_N$ -- předepsaný tok
+        ($\vec j=-\nabla u$, $g=0$: izolovaná hranice, volný konec struny);
+  \item \kw{Newtonova (Robinova)}: $\nabla u\cdot n+\alpha u=\alpha g$ na $\Gamma_R$, $\alpha>0$ -- přestup tepla do okolí o teplotě $g$;
+  \item \kw{smíšená úloha} (ve smyslu okrajových podmínek): na různých částech hranice různé typy, např. Dirichlet na $\Gamma_D$ a Neumann na $\Gamma_N$.
+\end{itemize}
+Podmínka je \kw{homogenní}, je-li pravá strana nulová.
+\end{definice}
+
+\begin{priklad}[kde smí být okrajová podmínka -- transport na intervalu]
+\strana{P4--5}
+Na $\Om=(-1,1)$ uvažujme $\partial_tu+\partial_xu=0$. Řešení je konstantní podél přímek $x-t=\text{konst.}$ (viz kap.~\ref{sec:transport}),
+informace se tedy šíří \emph{doprava}. Okrajovou podmínku lze předepsat jen na \emph{vtokové} hranici $x=-1$;
+hodnota v~$x=1$ je již určena. Naopak pro $\partial_tu-\partial_xu=0$ se informace šíří doleva a podmínka patří na $x=1$.
+Obecně: rovnice si „pamatuje`` informaci ve směru charakteristik a podmínky na odtokové hranici by byly v~rozporu.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \draw[->] (-1.6,0) -- (1.6,0) node[right] {$x$}; \draw[->] (0,0) -- (0,2) node[above] {$t$};
+  \draw[very thick] (-1,0) -- (-1,1.8); \draw[dashed] (1,0) -- (1,1.8);
+  \foreach \s in {-0.6,-0.2,0.2,0.6} {\draw[->,gray] (\s,0) -- (1,{1-\s});}
+  \draw[->,gray] (-1,0) -- (0.8,1.8);
+  \foreach \s/\e in {0.4/0.4,0.8/0,1.2/-0.4} {\draw[->,gray] (-1,\s) -- (\e,1.8);}
+  \node[below] at (-1,0) {$-1$}; \node[below] at (1,0) {$1$};
+  \node at (0,-0.7) {\small $\partial_tu+\partial_xu=0$: OP na $x=-1$};
+\end{tikzpicture}
+\end{center}
+\end{priklad}
+
+\begin{vysvetleni}[hladkost na rozhraní typů podmínek]
+\strana{P5}
+I pro hladká data a hladkou oblast nemusí smíšená úloha mít řešení $u\in C^2(\clOm)$. Např. v~bodě, kde se stýká
+$\Gamma_D$ ($u=0$) s~$\Gamma_N$ ($\nabla u\cdot n=0$): z~$u=0$ podél hranice plyne nulová tečná derivace, z~Neumanna nulová normálová,
+tedy by muselo být $\nabla u=0$ -- obecně to neplatí, a řešení má v~tomto bodě singularitu (typicky chování $r^{1/2}$).
+\end{vysvetleni}
+
+\begin{definice}[korektnost podle Hadamarda]
+\strana{P6}
+Úloha je \kw{korektní} (well-posed), pokud
+\begin{enumerate}[nosep]
+  \item řešení \emph{existuje} pro libovolná („rozumná``) data;
+  \item je \emph{jednoznačné};
+  \item \emph{spojitě závisí na datech} (malá změna dat způsobí malou změnu řešení).
+\end{enumerate}
+Navíc chceme 4. najít \emph{explicitní} řešení alespoň v~jednoduchých geometriích (celý prostor, poloprostor, koule, interval)
+a 5. pochopit kvalitativní vlastnosti řešení.
+\end{definice}
+
+\begin{priklad}[Hadamardův příklad -- nekorektní úloha]
+Cauchyho úloha pro Laplaceovu rovnici $u_{xx}+u_{yy}=0$ v~$\{y>0\}$, $u(x,0)=0$, $u_y(x,0)=\frac1n\sin(nx)$.
+Řešení hledáme ve tvaru $u=Y(y)\sin(nx)$: $-n^2Y+Y''=0$, $Y(0)=0$, $Y'(0)=\frac1n$ $\Rightarrow$ $Y=\frac{1}{n^2}\sinh(ny)$, tedy
+\[
+  u_n(x,y)=\frac{1}{n^2}\sinh(ny)\sin(nx).
+\]
+Data jdou stejnoměrně k~nule ($\|u_y(\cdot,0)\|_\infty=1/n\to0$), ale pro každé $y>0$ je $\sup_x|u_n(x,y)|=\frac{\sinh(ny)}{n^2}\to\infty$.
+Spojitá závislost neplatí $\Rightarrow$ Cauchyho úloha pro eliptickou rovnici \emph{není} korektní; eliptické rovnice patří k~okrajovým úlohám.
+\end{priklad}
+
+\begin{zkouska}
+Umět definovat lineární operátor řádu $k$ (multiindexy), rozlišit lineární/semilineární/kvazilineární,
+určit typ rovnice 2.~řádu a vyjmenovat typy úloh (Cauchyho, počátečně-okrajová, okrajová; Dirichlet, Neumann, Newton, smíšená).
+\end{zkouska}

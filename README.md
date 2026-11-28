@@ -15,6 +15,7 @@ parts highlighted, so the notes are easier to read, search and study from.
 | [`GeoMetody/latex`](GeoMetody/latex) | Geometrické metody teoretické fyziky I | done – [`GeoMetody.pdf`](GeoMetody/latex/GeoMetody.pdf) |
 | [`JadroCastice/latex`](JadroCastice/latex) | Jaderná a částicová fyzika (NOFY029) – rozšířený výklad | done – [`JadroCastice.pdf`](JadroCastice/latex/JadroCastice.pdf) |
 | [`Termo_I/latex`](Termo_I/latex) | Termodynamika a statistická fyzika I (NTMF043) – přednáška + cvičení | done – [`Termo_I.pdf`](Termo_I/latex/Termo_I.pdf) |
+| [`MAT5/latex`](MAT5/latex) | Rovnice matematické fyziky (NOFY163) – studijní text podle sylabu | first draft – [`MAT5.pdf`](MAT5/latex/MAT5.pdf) |
 
 ## Structure
 

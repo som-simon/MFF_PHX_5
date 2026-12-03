@@ -232,58 +232,8 @@ Pro Neumannovu podmínku $\partial_xu(t,0)=0$ (volný konec) se data rozšíří
 U~liché reflexe se odražená vlna vrací s~opačným znaménkem, u~sudé se stejným.
 \end{vysvetleni}
 
-\subsection{Vlnová rovnice na intervalu -- separace proměnných}
-\strana{P26--28}
-\[
-  \partial_{tt}u-c^2\partial_{xx}u=0\ \text{na }(0,\infty)\times(0,1),\quad u(0)=u_0,\ \partial_tu(0)=u_1\ \text{na }(0,1),\quad u(t,0)=u(t,1)=0 .
-\]
-Explicitní vzorec (opakovaným zrcadlením) je nepraktický. \textbf{Myšlenka:} řešení ve tvaru řady $u=\sum_k u_k$, kde $u_k$ jsou
-speciální řešení se \kw{separovanými proměnnými} $u(t,x)=U(t)V(x)$.
-
-\textbf{Krok 1 (separace).} Dosazením: $0=U''(t)V(x)-c^2U(t)V''(x)$, tj. pro všechna $(t,x)$ s~$UV\ne0$
-\[
-  \frac{U''(t)}{c^2U(t)}=\frac{V''(x)}{V(x)}=\lambda\in\R
-\]
-(levá strana závisí jen na $t$, pravá jen na $x$ $\Rightarrow$ obě jsou konstantní). Dostáváme $V''=\lambda V$, $U''=c^2\lambda U$.
-
-\textbf{Krok 2 (úloha na vlastní čísla s~okrajovými podmínkami $V(0)=V(1)=0$).}
-\begin{itemize}[nosep]
-  \item $\lambda>0$: $V=Ae^{\sqrt\lambda x}+Be^{-\sqrt\lambda x}$; $V(0)=A+B=0$, $V(1)=A(e^{\sqrt\lambda}-e^{-\sqrt\lambda})=0\Rightarrow A=B=0$.
-  \item $\lambda=0$: $V=A+Bx$, okrajové podmínky $\Rightarrow V=0$.
-  \item $\lambda<0$: $V=A\sin(\sqrt{|\lambda|}x)+B\cos(\sqrt{|\lambda|}x)$; $V(0)=0\Rightarrow B=0$; $V(1)=A\sin\sqrt{|\lambda|}=0\Rightarrow\sqrt{|\lambda|}=k\pi$, $k\in\N$.
-\end{itemize}
-Vlastní čísla $\lambda_k=-(k\pi)^2$, vlastní funkce $V_k(x)=\sin(k\pi x)$.
-
-\textbf{Krok 3 (časová část).} $U''=c^2\lambda_kU=-(ck\pi)^2U\Rightarrow U_k(t)=A_k\cos(ck\pi t)+B_k\sin(ck\pi t)$. Tedy
-\[
-  u_k(t,x)=\sin(k\pi x)\big(A_k\cos(ck\pi t)+B_k\sin(ck\pi t)\big)
-\]
-řeší rovnici i okrajové podmínky, s~$u_k(0,x)=A_k\sin k\pi x$, $\partial_tu_k(0,x)=B_k\,ck\pi\sin k\pi x$.
-
-\textbf{Krok 4 (superpozice a počáteční podmínky).} $u(t,x)=\sum_{k=1}^\infty\sin(k\pi x)\big(A_k\cos(ck\pi t)+B_k\sin(ck\pi t)\big)$ a požadujeme
-\[
-  u_0(x)=\sum_{k=1}^\infty A_k\sin k\pi x,\qquad u_1(x)=\sum_{k=1}^\infty ck\pi B_k\sin k\pi x .
-\]
-Z~ortogonality $\int_0^1\sin(k\pi x)\sin(m\pi x)\dx=\frac12\delta_{km}$ (vynásobíme $\sin m\pi x$ a integrujeme):
-\[
-  \vzorec{A_k=2\int_0^1u_0(x)\sin(k\pi x)\dx,\qquad B_k=\frac{2}{ck\pi}\int_0^1u_1(x)\sin(k\pi x)\dx .}
-\]
-\begin{veta}
-Nechť $u_0\in C^3([0,1])$, $u_1\in C^2([0,1])$, $u_0(0)=u_0(1)=0$, $u_0''(0)=u_0''(1)=0$, $u_1(0)=u_1(1)=0$ („hodně předpokladů``). Pak řada
-konverguje i s~derivacemi do 2.~řádu stejnoměrně a $u$ je klasické řešení.
-\end{veta}
-\begin{vysvetleni}[proč tolik hladkosti]
-Integrací per partes (okrajové členy vymizí díky podmínkám kompatibility) $A_k=-\frac{2}{(k\pi)^3}\int_0^1u_0'''(x)\cos(k\pi x)\dx$,
-tedy $\sum k^2|A_k|\le C\sum\frac{|a_k|}{k}\le C(\sum a_k^2)^{1/2}(\sum k^{-2})^{1/2}<\infty$ (Bessel + Cauchy--Schwarz), kde $a_k$ jsou Fourierovy koeficienty $u_0'''$.
-Podobně pro $B_k$. Člen $\partial_{xx}u_k$ má velikost $\sim k^2(|A_k|+|B_k|)$, takže řada druhých derivací konverguje stejnoměrně (Weierstrass).
-\end{vysvetleni}
-\textbf{Obecně} pro $\partial_{tt}u-c^2\Delta u=0$ v~$(0,\infty)\times\Om$, $u=0$ na $\pOm$: rozvoj do vlastních funkcí Laplaceova operátoru,
-$-\Delta\phi_k=\mu_k\phi_k$ v~$\Om$, $\phi_k=0$ na $\pOm$, a $u=\sum_k\big(A_k\cos(c\sqrt{\mu_k}t)+B_k\sin(c\sqrt{\mu_k}t)\big)\phi_k(x)$.
-
-\begin{priklad}[drnknutá struna]
-$c=1$, $u_1=0$, $u_0(x)=\sin(\pi x)+\frac12\sin(3\pi x)$. Koeficienty se čtou přímo: $A_1=1$, $A_3=\frac12$, ostatní $0$, $B_k=0$:
-$u(t,x)=\sin\pi x\cos\pi t+\frac12\sin3\pi x\cos3\pi t$.
-\end{priklad}
+\textbf{Výhled.} Na intervalu by bylo třeba zrcadlit opakovaně. To provedeme systematicky v~oddílu~\ref{sec:wave-bounded} pomocí jader $e,E,\mathcal E$
+(distribuční přístup), až je zavedeme pro Cauchyho úlohu v~$\R^d$.
 
 \subsection{Cauchyho úloha v~$\R^d$ -- fundamentální řešení}
 \strana{P29}
@@ -516,6 +466,204 @@ Doma ověřit, že vzorce pro $d=2,3$ splňují rovnici. Metoda sestupu pro $d=2
 \end{itemize}
 Zároveň vidíme ztrátu hladkosti: pro $u\in C^2$ ve 3D potřebujeme $u_0\in C^3$ (derivace $\partial_t$ před integrálem) -- vlnová rovnice data nezhlazuje.
 
+\subsection{Vlnová rovnice na omezené oblasti -- distribuční přístup}\label{sec:wave-bounded}
+\strana{M18--19}
+Řešíme počátečně-okrajovou úlohu s~homogenní Dirichletovou podmínkou
+\begin{equation}\label{eq:wave-bounded}
+  \partial_{tt}u-c^2\Delta u=f\ \text{ v }(0,\infty)\times\Om,\qquad u=0\ \text{ na }(0,\infty)\times\pOm,\qquad u(0)=u_0,\quad\partial_tu(0)=u_1\ \text{ v }\Om,
+\end{equation}
+$\Om\subset\R^d$ omezená. Na přednášce se úloha na intervalu řeší separací proměnných. Zde ji místo toho řešíme \emph{stejnou metodou jako
+Cauchyho úlohu na $\R^d$}: najdeme tři distribuční stavební kameny, tentokrát i s~okrajovou podmínkou, a řešení z~nich poskládáme.
+Klasické vzorce separace proměnných pak vyjdou jako důsledek.
+
+\begin{vysvetleni}[co se mění oproti $\R^d$]
+Na $\R^d$ je úloha invariantní vůči posunutí: odezva na impuls v~bodě $y$ je posunutá odezva na impuls v~počátku, $e(t,x-y)$.
+Proto stačila jedna distribuce $e(t,\cdot)$ a konvoluce. Na $\Om$ hranice posunutí ruší, takže potřebujeme odezvu na impuls v~\emph{každém} bodě
+$y\in\Om$ zvlášť: jádro $e_\Om(t,x,y)$ dvou prostorových proměnných. Konvoluci $\int e(t,x-y)g(y)\dy$ nahradí integrální operátor
+$\int_\Om e_\Om(t,x,y)g(y)\dy$. Fourierovu transformaci (rozklad podle vlastních funkcí $e^{2\pi ix\cdot\xi}$ laplaciánu na $\R^d$) nahradí rozklad
+podle vlastních funkcí laplaciánu na $\Om$.
+\end{vysvetleni}
+
+\begin{definice}[tři základní úlohy na $\Om$]
+Pro každé $y\in\Om$ hledáme (v~proměnných $(t,x)$) distribuce
+\begin{enumerate}[nosep]
+  \item $e_\Om(\cdot,\cdot,y)$: $\partial_{tt}e_\Om-c^2\Delta_xe_\Om=0$ v~$(0,\infty)\times\Om$, $e_\Om=0$ na $\pOm$, $e_\Om(0,\cdot,y)=0$, $\partial_te_\Om(0,\cdot,y)=\delta_y$;
+  \item $E_\Om(\cdot,\cdot,y)$: totéž, ale $E_\Om(0,\cdot,y)=\delta_y$, $\partial_tE_\Om(0,\cdot,y)=0$;
+  \item $\mathcal E_\Om(\cdot,\cdot,y)$: $\partial_{tt}\mathcal E_\Om-c^2\Delta_x\mathcal E_\Om=\delta_0(t)\otimes\delta_y(x)$ v~$\R\times\Om$, $\mathcal E_\Om=0$ na $\pOm$ a pro $t<0$.
+\end{enumerate}
+\end{definice}
+
+\begin{veta}[reprezentace řešení na $\Om$]
+Řešení úlohy \eqref{eq:wave-bounded} je
+\[
+  \vzorec{u(t,x)=\int_\Om E_\Om(t,x,y)\,u_0(y)\dy+\int_\Om e_\Om(t,x,y)\,u_1(y)\dy+\int_0^t\!\!\int_\Om e_\Om(t-s,x,y)\,f(s,y)\dy\ds .}
+\]
+Dále platí $E_\Om=\partial_te_\Om$ a $\mathcal E_\Om=e_\Om\,\chi_{\{t>0\}}$, takže stačí znát jediné jádro $e_\Om$.
+\end{veta}
+\begin{dukaz}[Formální důkaz]
+Slovo od slova jako na $\R^d$ (lemma o~reprezentaci a lemma $E=\partial_te$, $\mathcal E=e\chi_{\{t>0\}}$). Operátor $L=\partial_{tt}-c^2\Delta_x$ působí na $(t,x)$
+a integrujeme přes $y$, takže $L$ vstoupí pod integrál. Počáteční podmínky dávají $\int_\Om\delta_y(x)g(y)\dy=g(x)$. \emph{Navíc} okrajová podmínka:
+pro $x\in\pOm$ je $e_\Om(t,x,y)=0$ pro každé $y$, a tedy každý ze tří integrálů je na $\pOm$ nulový. Okrajovou podmínku tak „zdědí`` řešení od jader.
+Odvození $E_\Om=\partial_te_\Om$ a $\mathcal E_\Om=e_\Om\chi$ se nemění: $L$ komutuje s~$\partial_t$, $\partial_t$ zachovává okrajovou podmínku a
+$\partial_t\chi=\delta_0(t)$ dá $L(e_\Om\chi)=\partial_te_\Om(0)\,\delta_0(t)=\delta_0(t)\otimes\delta_y$.
+\end{dukaz}
+
+\subsubsection*{Výpočet $e_\Om$: rozklad do vlastních funkcí místo Fourierovy transformace}
+\strana{M19}
+\begin{veta}[vlastní funkce Dirichletova laplaciánu]
+Buď $\Om\subset\R^d$ omezená oblast s~$C^1$ hranicí. Pak existují čísla $0<\lambda_1\le\lambda_2\le\dots$, $\lambda_k\to\infty$, a funkce $\phi_k$ tvořící
+ortonormální bázi $L^2(\Om)$ takové, že
+\[
+  -\Delta\phi_k=\lambda_k\phi_k\ \text{ v }\Om,\qquad\phi_k=0\ \text{ na }\pOm .
+\]
+\end{veta}
+\pozn{Důkaz (spektrální věta pro kompaktní samoadjungovaný operátor $(-\Delta)^{-1}$) patří do funkcionální analýzy, viz Evans 6.5. Zde jej užíváme jako hotový nástroj.}
+
+\textbf{„Fourierova transformace na $\Om$``.} Funkci $g\in L^2(\Om)$ přiřadíme posloupnost koeficientů $\hat g_k:=(g,\phi_k)=\int_\Om g\phi_k\dx$, takže $g=\sum_k\hat g_k\phi_k$.
+Tento rozklad hraje roli FT:
+\begin{center}
+\begin{tabular}{l|l|l}
+  & $\R^d$ & $\Om$\\\hline
+  „frekvence`` & $\xi\in\R^d$ & $k\in\N$\\
+  vlastní funkce $-\Delta$ & $e^{2\pi ix\cdot\xi}$, vl. číslo $4\pi^2|\xi|^2$ & $\phi_k(x)$, vl. číslo $\lambda_k$\\
+  transformace & $\FT g(\xi)=\int g(x)e^{-2\pi ix\cdot\xi}\dx$ & $\hat g_k=\int_\Om g\phi_k\dx$\\
+  $\widehat{\Delta g}$ & $-4\pi^2|\xi|^2\FT g(\xi)$ & $-\lambda_k\hat g_k$ \quad(pro $g=0$ na $\pOm$)\\
+  $\widehat{\delta_y}$ & $e^{-2\pi iy\cdot\xi}$ & $\phi_k(y)$
+\end{tabular}
+\end{center}
+Vzorec $\widehat{\Delta g}_k=-\lambda_k\hat g_k$ je Greenova identita: $\int_\Om\Delta g\,\phi_k=\int_\Om g\,\Delta\phi_k=-\lambda_k\hat g_k$. Hraniční členy vymizí,
+protože $g=\phi_k=0$ na $\pOm$. Právě tady se do výpočtu promítne okrajová podmínka.
+
+\textbf{Formální výpočet.} Transformujeme úlohu 1 v~proměnné $x$. Pro každé $k$ dostaneme ODR harmonického oscilátoru s~frekvencí $\omega_k=c\sqrt{\lambda_k}$:
+\[
+  \partial_{tt}\hat e_k+c^2\lambda_k\hat e_k=0,\qquad\hat e_k(0)=0,\qquad\partial_t\hat e_k(0)=\phi_k(y)
+  \quad\Longrightarrow\quad\hat e_k(t,y)=\frac{\sin(c\sqrt{\lambda_k}\,t)}{c\sqrt{\lambda_k}}\,\phi_k(y).
+\]
+Zpětnou transformací $g=\sum_k\hat g_k\phi_k$ dostaneme
+\[
+  \vzorec{e_\Om(t,x,y)=\sum_{k=1}^\infty\frac{\sin(c\sqrt{\lambda_k}\,t)}{c\sqrt{\lambda_k}}\,\phi_k(x)\phi_k(y),\qquad
+  E_\Om(t,x,y)=\partial_te_\Om=\sum_{k=1}^\infty\cos(c\sqrt{\lambda_k}\,t)\,\phi_k(x)\phi_k(y).}
+\]
+Srovnejte s~$\FT e(t,\xi)=\frac{\sin(2\pi c|\xi|t)}{2\pi c|\xi|}$: stačí zaměnit $4\pi^2|\xi|^2\leftrightarrow\lambda_k$. Speciálně
+$E_\Om(0,x,y)=\sum_k\phi_k(x)\phi_k(y)=\delta_y(x)$ je rozklad $\delta$-funkce v~bázi $\{\phi_k\}$ (úplnost).
+
+Dosazením do reprezentace (koeficienty $\hat u_{0,k}=(u_0,\phi_k)$, $\hat u_{1,k}=(u_1,\phi_k)$, prohodíme $\sum$ a $\int_\Om\dy$):
+\[
+  \vzorec{u(t,x)=\sum_{k=1}^\infty\Big(\hat u_{0,k}\cos(c\sqrt{\lambda_k}\,t)+\frac{\hat u_{1,k}}{c\sqrt{\lambda_k}}\sin(c\sqrt{\lambda_k}\,t)
+  +\int_0^t\frac{\sin(c\sqrt{\lambda_k}(t-s))}{c\sqrt{\lambda_k}}\hat f_k(s)\ds\Big)\phi_k(x).}
+\]
+
+\begin{dukaz}[Rigorózní smysl ($f=0$, ve smyslu distribucí)]
+\emph{Jádro jako distribuce na $\Om\times\Om$.} Pro $\psi,\chi\in C_c^\infty(\Om)$ položme
+$\langle e_\Om(t),\psi\otimes\chi\rangle:=\sum_kb_k(t)(\psi,\phi_k)(\chi,\phi_k)$, $b_k(t)=\frac{\sin(c\sqrt{\lambda_k}t)}{c\sqrt{\lambda_k}}$. Protože $|b_k(t)|\le t$,
+konverguje řada absolutně podle Cauchyho--Schwarze a Besselovy nerovnosti:
+$\sum_k|(\psi,\phi_k)||(\chi,\phi_k)|\le\|\psi\|_{L^2}\|\chi\|_{L^2}$. Analogicky $|\cos|\le1$ pro $E_\Om$. Řady tedy dávají smysl, i když $\phi_k(x)\phi_k(y)$
+bodově nekonvergují. Stejně tak $\delta_y=\sum_k\phi_k(y)\phi_k$ platí ve slabém smyslu: $\sum_k(\psi,\phi_k)(\chi,\phi_k)=(\psi,\chi)$ (Parseval).
+
+\emph{Člen s~$u_1\in L^2(\Om)$.} $u_e(t)=\sum_kb_k(t)\hat u_{1,k}\phi_k$ konverguje v~$L^2$. Pro testovací $\psi\in C_c^\infty(\Om)$ je
+$(u_e(t),\psi)=\sum_kb_k(t)\hat u_{1,k}\hat\psi_k$ a $\hat\psi_k=-\frac1{\lambda_k}\widehat{\Delta\psi}_k$. Proto
+$|b_k''\hat u_{1,k}\hat\psi_k|=c^2\lambda_k|b_k||\hat u_{1,k}||\hat\psi_k|\le\frac{c}{\sqrt{\lambda_k}}|\hat u_{1,k}||\widehat{\Delta\psi}_k|$, a to je sčítatelné.
+Smíme tedy derivovat člen po členu:
+\[
+  \frac{\dd^2}{\dd t^2}(u_e(t),\psi)=-\sum_kc^2\lambda_kb_k\hat u_{1,k}\hat\psi_k=c^2\sum_kb_k\hat u_{1,k}\widehat{\Delta\psi}_k=c^2(u_e(t),\Delta\psi),
+\]
+tj. $\partial_{tt}u_e=c^2\Delta u_e$ v~$\mathcal D'$. Počáteční podmínky: $(u_e(0),\psi)=0$, $\frac{\dd}{\dd t}(u_e,\psi)|_{t=0}=\sum_k\hat u_{1,k}\hat\psi_k=(u_1,\psi)$.
+Stejně jako u~FT se rovnice rozpadla na ODR pro jednotlivé „módy``.
+
+\emph{Okrajová podmínka.} $\|\nabla u_e(t)\|_{L^2}^2=\sum_k\lambda_kb_k^2\hat u_{1,k}^2\le c^{-2}\|u_1\|_{L^2}^2$ (užili jsme $\|\nabla\phi\|^2=\sum\lambda_k\hat\phi_k^2$
+pro $\phi$ ze span$\{\phi_k\}$). Proto $u_e(t)\in H^1_0(\Om)$, uzávěru $C_c^\infty(\Om)$ v~normě $\|\nabla\cdot\|_{L^2}$, a okrajová podmínka platí ve smyslu stop.
+
+\emph{Člen s~$u_0$} je $\partial_t$ předchozího s~$u_1\mapsto u_0$. Je-li $\|\nabla u_0\|_{L^2}<\infty$ (tj. $\sum\lambda_k\hat u_{0,k}^2<\infty$) a $u_1\in L^2$,
+jsou to přesně podmínky z~poznámek $\int|\nabla u_0|^2<\infty$, $\int|u_1|^2<\infty$, tj. \emph{konečná počáteční energie}.
+\end{dukaz}
+\begin{vysvetleni}[energie v~řeči módů]
+Je-li $u=\sum_ka_k(t)\phi_k$, pak $\mathcal E_n(t)=\frac12\sum_k\big(|a_k'|^2+c^2\lambda_k|a_k|^2\big)$. Každý mód je harmonický oscilátor se zachovávající se energií
+$\frac12(|a_k'|^2+c^2\lambda_ka_k^2)$. Odtud je zachování energie (oddíl~\ref{sec:wave-energy}) na $\Om$ vidět přímo.
+Je to analogie Plancherelovy věty na $\R^d$.
+\end{vysvetleni}
+
+\subsubsection*{Jednorozměrný případ: jádro $e$ v~1D a metoda obrazů}
+\strana{M15--18}
+\textbf{$e$ v~$d=1$.} Z~d'Alembertova vzorce je $e(t)*u_1=\frac1{2c}\int_{x-ct}^{x+ct}u_1$, tedy
+\[
+  \vzorec{e(t,x)=\frac1{2c}\,\chi_{[-ct,ct]}(x),\qquad E(t,x)=\partial_te=\tfrac12\big(\delta_{ct}+\delta_{-ct}\big),\qquad\mathcal E=e\chi_{\{t>0\}}.}
+\]
+Kontrola FT: $\FT e(t,\xi)=\frac1{2c}\int_{-ct}^{ct}e^{-2\pi ix\xi}\dx=\frac{\sin(2\pi ct\xi)}{2\pi c\xi}$, tedy totéž co v~obecném vzorci pro $d=1$.
+Duhamelův člen $\int_0^t e(t-s)*f(s)\ds=\frac1{2c}\int_0^t\int_{x-c(t-s)}^{x+c(t-s)}f$ je integrál přes charakteristický trojúhelník (oddíl o~Duhamelovi).
+
+\textbf{Polopřímka $(0,\infty)$.} Metoda zrcadlení (oddíl o~polopřímce) v~řeči jader: liché rozšíření dat a d'Alembert dávají
+$u(t,x)=\int_0^\infty\big[e(t,x-y)-e(t,x+y)\big]u_1(y)\dy+\dots$, tedy
+\[
+  e_{(0,\infty)}(t,x,y)=e(t,x-y)-e(t,x+y).
+\]
+Jde o~impuls ve $y$ a „zrcadlový`` impuls s~opačným znaménkem v~$-y$. Rovnici splňují oba členy. Pro $x=0$ je $e(t,-y)-e(t,y)=0$ ze sudosti $e(t,\cdot)$,
+a pro $x,y>0$ je $\partial_te(0,x+y)=\delta(x+y)=0$, takže počáteční podmínka se nezmění.
+
+\textbf{Interval $(0,1)$ -- metoda obrazů.} Chceme lichost vůči $x=0$ \emph{i} vůči $x=1$, tj. lichost a $2$-periodicitu. Zrcadlíme tedy donekonečna:
+\[
+  \vzorec{e_{(0,1)}(t,x,y)=\sum_{n\in\Z}\Big[e(t,x-y-2n)-e(t,x+y-2n)\Big].}
+\]
+\begin{itemize}[nosep]
+  \item Pro pevné $t$ je řada \emph{lokálně konečná}: $e(t,z)\neq0$ jen pro $|z|<ct$, takže nenulových je nejvýše $\approx ct+2$ členů. Je to tedy dobře
+  definovaná distribuce a rovnice platí člen po členu.
+  \item Lichost vůči $0$ (záměna $n\to-n$ v~druhém členu) a vůči $1$ (záměna $n\to1-n$) dává $e_{(0,1)}=0$ pro $x\in\{0,1\}$.
+  \item $\partial_te_{(0,1)}(0)=\sum_n\big[\delta(x-y-2n)-\delta(x+y-2n)\big]$. Pro $x,y\in(0,1)$ přispěje jediný člen $\delta(x-y)$.
+\end{itemize}
+Fyzikálně: vlna z~bodu $y$ se odráží střídavě od obou konců a při každém odrazu změní znaménko.
+
+\textbf{Interval $(0,1)$ -- vlastní funkce.} Pro $\Om=(0,1)$ je $-\phi''=\lambda\phi$, $\phi(0)=\phi(1)=0$ (rozbor $\lambda>0$, $\lambda=0$, $\lambda<0$ jako v~poznámkách) a dává
+$\phi_k(x)=\sqrt2\sin(k\pi x)$, $\lambda_k=(k\pi)^2$. Obecný vzorec dává
+\[
+  \vzorec{e_{(0,1)}(t,x,y)=\sum_{k=1}^\infty\frac{2\sin(ck\pi t)}{ck\pi}\sin(k\pi x)\sin(k\pi y).}
+\]
+\begin{vysvetleni}[proč jsou oba vzorce totéž -- Poissonova sumační formule]
+Pro $2$-periodizaci platí $\sum_{n\in\Z}g(x-2n)=\frac12\sum_{k\in\Z}\FT g\big(\tfrac k2\big)e^{i\pi kx}$. Pro $g=e(t,\cdot)$ je
+$\FT e(t,\tfrac k2)=\frac{\sin(ck\pi t)}{ck\pi}$ (sudé v~$k$). Proto
+\[
+  \begin{aligned}\sum_n\big[e(t,x-y-2n)-e(t,x+y-2n)\big]&=\frac12\sum_{k\in\Z}\frac{\sin(ck\pi t)}{ck\pi}\big(e^{i\pi k(x-y)}-e^{i\pi k(x+y)}\big)\\
+  &=\sum_{k\ge1}\frac{2\sin(ck\pi t)}{ck\pi}\sin(k\pi x)\sin(k\pi y),\end{aligned}
+\]
+kde jsme sečetli členy $\pm k$: $e^{i\pi kx}(e^{-i\pi ky}-e^{i\pi ky})+e^{-i\pi kx}(e^{i\pi ky}-e^{-i\pi ky})=4\sin(k\pi x)\sin(k\pi y)$, a člen $k=0$ je nulový.
+Metoda obrazů je „$e$ v~prostoru``, rozvoj do sinů je „$e$ ve frekvencích``.
+\end{vysvetleni}
+
+\textbf{Důsledek -- vzorce „separace proměnných``.} Dosazením jádra do reprezentace ($f=0$):
+\[
+  u(t,x)=\sum_{k=1}^\infty\sin(k\pi x)\big(A_k\cos(ck\pi t)+B_k\sin(ck\pi t)\big),
+\]
+\[
+  \vzorec{A_k=2\int_0^1u_0(y)\sin(k\pi y)\dy,\qquad B_k=\frac{2}{ck\pi}\int_0^1u_1(y)\sin(k\pi y)\dy .}
+\]
+Tedy přesně řada z~přednášky ($u_k=\sin(k\pi x)(A_k\cos+B_k\sin)$ jsou stojaté vlny). Zde ji ale dostáváme jako \emph{důsledek} distribučního přístupu, ne jako ansatz $u=U(t)V(x)$.
+
+\begin{veta}[klasické řešení na intervalu]
+\strana{M18}
+Nechť $u_0\in C^3([0,1])$, $u_1\in C^2([0,1])$ a platí podmínky kompatibility $u_0(0)=u_0(1)=0$, $u_0''(0)=u_0''(1)=0$, $u_1(0)=u_1(1)=0$. Pak řada
+konverguje i s~derivacemi do 2.~řádu stejnoměrně a $u$ je klasické řešení.
+\end{veta}
+\begin{vysvetleni}[proč tolik hladkosti a proč právě tyto podmínky]
+Podmínky kompatibility jsou přesně podmínky, aby liché $2$-periodické rozšíření $\tilde u_0$ bylo $C^2$ a $\tilde u_1$ bylo $C^1$. Pak je
+$u=\int e_{(0,1)}u_1+\dots$ d'Alembertovo řešení s~daty $\tilde u_0,\tilde u_1$, tedy klasické. Řečí koeficientů: per partes
+(okrajové členy vymizí díky kompatibilitě) $A_k=-\frac{2}{(k\pi)^3}\int_0^1u_0'''(x)\cos(k\pi x)\dx$, tedy
+$\sum k^2|A_k|\le C\sum\frac{|a_k|}{k}\le C(\sum a_k^2)^{1/2}(\sum k^{-2})^{1/2}<\infty$ (Bessel + Cauchy--Schwarz), kde $a_k$ jsou Fourierovy koeficienty $u_0'''$.
+Podobně pro $B_k$. Řada druhých derivací tak konverguje stejnoměrně (Weierstrass).
+\end{vysvetleni}
+
+\begin{priklad}[drnknutá struna]
+$c=1$, $u_1=0$, $u_0(x)=\sin(\pi x)+\frac12\sin(3\pi x)$. Koeficienty se čtou přímo: $A_1=1$, $A_3=\frac12$, ostatní $0$, $B_k=0$:
+$u(t,x)=\sin\pi x\cos\pi t+\frac12\sin3\pi x\cos3\pi t$.
+\end{priklad}
+\begin{priklad}[úder kladívkem -- jádro samo]
+$u_0=0$, $u_1=\delta_{1/2}$ (impuls uprostřed struny), $c=1$. Pak $u(t,x)=e_{(0,1)}(t,x,\tfrac12)$. Z~obrazů je pro $t<\frac12$
+$u=\frac12\chi_{\{|x-1/2|<t\}}$ (dvě čela se rozbíhají). V~čase $t=\frac12$ narazí na konce, odrazí se se změnou znaménka a pro $\frac12<t<1$ je
+$u=\frac12\big(\chi_{\{|x-1/2|<t\}}-\chi_{\{x<t-1/2\}}-\chi_{\{x>3/2-t\}}\big)$. Ze sinové řady: $u=\sum_{k\text{ lichá}}\frac{2(-1)^{(k-1)/2}}{k\pi}\sin(k\pi t)\sin(k\pi x)$.
+\end{priklad}
+
+\begin{vysvetleni}[Neumannova podmínka]
+Pro $\partial_nu=0$ (volné konce) se zrcadlí \emph{sudě}: $e_{(0,1)}^N=\sum_n[e(t,x-y-2n)+e(t,x+y-2n)]$, vlastní funkce $1,\sqrt2\cos(k\pi x)$,
+$\lambda_0=0$. Nulový mód dává člen $t\cdot1$. To je obdoba $\FT e(t,0)=t$: počáteční rychlost se střední hodnotou $\neq0$ posouvá celou strunu.
+\end{vysvetleni}
+
 \subsection{Energetická rovnost a nerovnost, jednoznačnost}\label{sec:wave-energy}
 \strana{P34}
 \textbf{Výpočet (energetická identita).} Rovnici $\partial_{tt}u-c^2\Delta u=0$ vynásobíme $\partial_tu$:
@@ -589,6 +737,7 @@ Kontrast s~rovnicí vedení tepla, kde je rychlost šíření nekonečná.
 \end{vysvetleni}
 
 \begin{zkouska}
-d'Alembert (odvození přes $\xi,\eta$ a ověření); Duhamel; zrcadlení; separace na intervalu; tři úlohy $e,E,\mathcal E$ a Kirchhoff (odvodit!), Poisson metodou sestupu;
+d'Alembert (odvození přes $\xi,\eta$ a ověření); Duhamel; zrcadlení; tři úlohy $e,E,\mathcal E$ a Kirchhoff (odvodit!), Poisson metodou sestupu;
+omezená oblast: jádra $e_\Om,E_\Om,\mathcal E_\Om$, výpočet $e_\Om$ rozkladem do vlastních funkcí $-\Delta$, metoda obrazů v~1D a ekvivalence s~řadou (Poisson);
 Huygens; energetická identita, zachování energie, jednoznačnost, energetická nerovnost, energie v~kuželu.
 \end{zkouska}

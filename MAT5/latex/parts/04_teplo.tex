@@ -7,329 +7,1064 @@
 \[
   \partial_tu-\kappa\Delta u=f\quad\text{v }Q=(0,T)\times\Om,\qquad\kappa>0 .
 \]
-$u(t,x)$ je teplota (koncentrace), $\kappa$ teplotní vodivost (difuzivita). Odvození ze zákona zachování s~Fourierovým zákonem $\vec j=-\kappa\nabla u$ viz kap.~1.
+$u(t,x)$ je teplota (koncentrace), $\kappa$ teplotní vodivost (difuzivita).
 Je prvního řádu v~čase, předepisujeme tedy jen \emph{jednu} počáteční podmínku $u(0)=u_0$.
-\begin{vysvetleni}[škálování]
-Substituce $v(t,x)=u(t/\kappa,x)$ převede rovnici na $\partial_tv-\Delta v=0$; proto se v~literatuře často bere $\kappa=1$ (Evans, skripta NMMA339), případně $\kappa=a^2$ (Pokorný).
-Rovnice je invariantní vůči \emph{parabolickému škálování} $u_\lambda(t,x)=u(\lambda^2t,\lambda x)$ -- proto přirozená proměnná je $|x|^2/t$ a v~řešení se objeví $e^{-|x|^2/(4\kappa t)}$.
+V~celé kapitole (stejně jako na přednášce) bereme $\kappa=1$; obecné $\kappa$ dostaneme přeškálováním času, viz vysvětlení na konci oddílu~\ref{sec:heat-derivation}.
+
+\textbf{Část I (6.~přednáška): rovnice vedení tepla v~celém prostoru $\R^d$.}
+
+\subsection{Fyzikální odvození rovnice vedení tepla}\label{sec:heat-derivation}
+\strana{\shortstack[l]{T6\\M23}}
+\pozn{Zdroj: úvodní část přednášky; J.~Fourier, Théorie analytique de la chaleur (1822); L.~C.~Evans, Partial Differential Equations, AMS, §2.3.}
+
+\subsubsection{Zákon zachování energie}
+
+\begin{minipage}[c]{0.64\textwidth}
+Sledujeme šíření tepla v prostředí $\Om \subset \R^d$ během časového intervalu $(0, T)$. Stav systému popisují tři veličiny:
+\begin{itemize}[leftmargin=*,nosep,topsep=3pt]
+  \item $e(t, x)$ \dots\ hustota vnitřní energie,
+  \item $\vec{j}_e(t, x)$ \dots\ vektor hustoty tepelného toku,
+  \item $f(t, x)$ \dots\ hustota vnitřních zdrojů tepla.
+\end{itemize}
+\vspace{4pt}
+Vybereme pevný kontrolní objem $V \Subset \Om$ s hladkou hranicí $\partial V$ a vnější jednotkovou normálou $\vec{n}$. Změna celkové energie v oblasti $V$ mezi časy $t_1$ a $t_2$ je dána rozdílem energie vzniklé uvnitř $V$ a energie, která odtekla přes hranici $\partial V$:
+\end{minipage}\hfill
+\begin{minipage}[c]{0.32\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.85, >=Stealth]
+  \node[gray] at (-1.3, 1.45) {\small $t \in (0, T)$};
+  \draw[thick, hlavni] plot [smooth cycle, tension=0.8]
+    coordinates {(-1.5,0) (-0.9,1.15) (0.7,1.25) (1.6,0.2) (0.95,-1.05) (-0.7,-1.15)};
+  \node[hlavni] at (1.15, 0.75) {$\Om$};
+  \draw[thick, fill=hlavni!6] plot [smooth cycle, tension=0.8]
+    coordinates {(-0.55,0.1) (-0.1,0.55) (0.45,0.25) (0.25,-0.45) (-0.35,-0.35)};
+  \node at (-0.05, 0.02) {$V$};
+  \draw[->, thick, vysvbarva] (0.42, 0.22) -- (0.95, 0.45) node[right] {\small $\vec{n}$};
+  \draw[->, thick, vzorbarva] (0.32, -0.15) -- (0.88, -0.35) node[right] {\small $\vec{j}_e$};
+\end{tikzpicture}
+\end{minipage}
+
+\[
+  \int_V e(t_2, x)\dx
+  = \int_V e(t_1, x)\dx
+  - \underbrace{\int_{t_1}^{t_2} \int_{\partial V} \vec{j}_e \cdot \vec{n}\dS\dt}_{\text{odteklo hranicí } \partial V}
+  + \underbrace{\int_{t_1}^{t_2} \int_V f(t, x)\dx\dt}_{\text{vzniklo uvnitř } V}.
+\]
+
+\begin{vysvetleni}[Proč je u plošného integrálu znaménko minus?]
+Vektor $\vec{n}$ míří z oblasti $V$ ven. Je-li skalární součin $\vec{j}_e \cdot \vec{n} > 0$, teplo z oblasti $V$ uniká a vnitřní energie v $V$ klesá (proto minus). Naopak záporný součin $\vec{j}_e \cdot \vec{n} < 0$ znamená přítok tepla dovnitř $V$.
 \end{vysvetleni}
 
-\subsection{Cauchyho úloha -- řešení Fourierovou transformací}\label{sec:heatkernel}
+Abychom přešli od integrální bilance k diferenciální rovnici v jednom bodě, převedeme plošný integrál toku na objemový integrál přes $V$ a vydělíme rovnici délkou časového kroku $t_2 - t_1$:
+\[
+  \int_V \frac{e(t_2, x) - e(t_1, x)}{t_2 - t_1}\dx
+  = \frac{1}{t_2 - t_1} \int_{t_1}^{t_2} \int_V f(t, x)\dx\dt
+  - \frac{1}{t_2 - t_1} \int_{t_1}^{t_2} \int_V \div(\vec{j}_e)\dx\dt.
+\]
+\pozn{Použité věty: Gaussova--Ostrogradského věta o divergenci: $\int_{\partial V} \vec{j}_e \cdot \vec{n}\dS = \int_V \div(\vec{j}_e)\dx$.}
+
+Pošleme-li $t_2 \to t_1$, diferenční podíl nalevo přejde v časovou derivaci $\partial_t e$ a časové průměry napravo konvergují k hodnotě v čase $t_1$:
+\[
+  \int_V \partial_t e(t_1, x)\dx
+  = \int_V \bigl( f(t_1, x) - \div(\vec{j}_e(t_1, x)) \bigr)\dx.
+\]
+Protože kontrolní objem $V \Subset \Om$ byl zvolen zcela libovolně, musejí se spojité integrandy rovnat v každém bodě $(t, x)$:
+\[
+  \partial_t e(t, x) = f(t, x) - \div(\vec{j}_e(t, x)).
+\]
+\pozn{Použité věty: Věta o střední hodnotě integrálního počtu (pro $t_2 \to t_1$) a lokalizační lemma reálné analýzy.}
+
+\subsubsection{Konstitutivní zákony a tvar rovnice vedení tepla}
+
+Rovnici kontinuity propojíme s teplotou $\theta(t, x)$ dvěma fyzikálními vztahy:
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Kalorická rovnice:} Vnitřní energie je úměrná teplotě, $e(t, x) = C_v \theta(t, x)$, kde $C_v > 0$ je objemová tepelná kapacita, takže $\partial_t e = C_v \partial_t \theta$.
+  \item \textbf{Fourierův zákon vedení tepla} \pozn{J.~Fourier, 1822}\textbf{:} Rozvineme-li tepelný tok $\vec{j}_e(\theta, \nabla\theta)$ kolem $\nabla\theta = 0$ (při konstantní teplotě teplo neproudí) a zanedbáme-li členy vyšších řádů, dostáváme
+  \[
+    \vec{j}_e(\theta, \nabla\theta) \approx -\kappa(\theta)\nabla\theta.
+  \]
+  Znaménko minus vyjadřuje tok tepla z teplejších míst do chladnějších. Zanedbání nelineárních členů selhává jen při extrémně velkých gradientech teploty.
+\end{enumerate}
+
+Položíme-li tepelnou vodivost $\kappa(\theta) \equiv 1$, platí $-\div(\vec{j}_e) = \Delta\theta$, tedy $C_v \partial_t \theta - \Delta \theta = f$. Po přeškálování času ($C_v = 1$) a přeznačení teploty na $u(t, x)$ získáme Cauchyovu úlohu v celém prostoru:
+
+\begin{definice}[Cauchyova úloha pro rovnici vedení tepla (RVT) v~$\R^d$]
 \begin{equation}\label{eq:heatC}
-  \partial_tu-\kappa\Delta u=0\quad\text{v }(0,\infty)\times\R^d,\qquad u(0,x)=u_0(x).
+  \begin{aligned}
+    \partial_t u - \Delta u &= f &&\text{v } (0, \infty) \times \R^d, \\
+    u(0, x) &= u_0(x) &&\text{pro } x \in \R^d.
+  \end{aligned}
 \end{equation}
+\end{definice}
 
-\subsubsection*{Formální odvození}
-\textbf{Krok 1 (FT v~proměnné $x$).} Označme $\FT u(t,\xi)=\int_{\R^d}u(t,x)e^{-2\pi ix\cdot\xi}\dx$. Protože $\FT{\Delta u}=-4\pi^2|\xi|^2\FT u$ a derivace podle $t$
-komutuje s~FT v~$x$, přejde \eqref{eq:heatC} pro každé pevné $\xi$ v~ODR
+\begin{vysvetleni}[škálování a obecné $\kappa$]
+Pro obecnou vodivost $\kappa>0$ máme $\partial_tu-\kappa\Delta u=f$. Substituce $v(t,x)=u(t/\kappa,x)$ převede homogenní rovnici na $\partial_tv-\Delta v=0$; proto se v~literatuře často bere $\kappa=1$ (Evans, skripta NMMA339), případně $\kappa=a^2$ (Pokorný).
+Všechny vzorce této kapitoly přejdou na obecné $\kappa$ záměnou $t\mapsto\kappa t$ v~jádře, např. $G_\kappa(t,x)=(4\pi\kappa t)^{-d/2}e^{-|x|^2/(4\kappa t)}$.
+Rovnice je invariantní vůči \emph{parabolickému škálování} $u_\lambda(t,x)=u(\lambda^2t,\lambda x)$ -- proto přirozená proměnná je $|x|^2/t$ a v~řešení se objeví $e^{-|x|^2/(4t)}$.
+\end{vysvetleni}
+
+% -------------------------------------------------------------------------
+% SEKCE 2
+% -------------------------------------------------------------------------
+\subsection{Gaussovo tepelné jádro $G$ a fundamentální řešení $\mathcal{G}$}\label{sec:heatkernel}
+
+\subsubsection{Dvě pomocné úlohy a odvození jádra $G$ Fourierovou transformací}
+\strana{M23}
+
+Podobně jako u vlnové rovnice nejprve najdeme speciální distribuční řešení dvou pomocných úloh popisujících odezvu na jednotkový bodový impulz:
+
+\begin{center}
+\begin{minipage}[t]{0.48\textwidth}
+\begin{definice}[1. Gaussovo jádro $G \in \mathcal{S}'\bigl((0,\infty)\times\R^d\bigr)$]
 \[
-  \partial_t\FT u(t,\xi)+4\pi^2\kappa|\xi|^2\,\FT u(t,\xi)=0,\qquad\FT u(0,\xi)=\FT{u_0}(\xi).
+  \begin{aligned}
+    \partial_t G - \Delta G &= 0 &&\text{v } (0, \infty) \times \R^d, \\
+    G(0, \cdot) &= \delta_0 &&\text{v } \R^d.
+  \end{aligned}
 \]
-\textbf{Krok 2 (ODR).} Lineární ODR prvního řádu: $\FT u(t,\xi)=e^{-4\pi^2\kappa|\xi|^2t}\,\FT{u_0}(\xi)$.
-
-\textbf{Krok 3 (zpětná transformace -- součin $\to$ konvoluce).} Hledáme $\Phi(t,\cdot)$ s~$\FT\Phi(t,\xi)=e^{-4\pi^2\kappa t|\xi|^2}$. Ze vzorce
-$\mathcal F[e^{-a|x|^2}](\xi)=(\pi/a)^{d/2}e^{-\pi^2|\xi|^2/a}$ (dodatek) s~volbou $\pi^2/a=4\pi^2\kappa t$, tj. $a=\frac{1}{4\kappa t}$:
+{\small Odezva homogenní rovnice na počáteční impulz v čase $t = 0$.}
+\end{definice}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\begin{definice}[2. Fundamentální řešení $\mathcal{G} \in \mathcal{S}'(\R^{d+1})$]
 \[
-  \mathcal F\big[e^{-|x|^2/(4\kappa t)}\big]=(4\pi\kappa t)^{d/2}e^{-4\pi^2\kappa t|\xi|^2}\quad\Longrightarrow\quad
-  \Phi(t,x)=\frac{1}{(4\pi\kappa t)^{d/2}}\,e^{-\frac{|x|^2}{4\kappa t}} .
+  \begin{aligned}
+    \partial_t \mathcal{G} - \Delta \mathcal{G} &= \delta_0(t) \otimes \delta_0(x), \\
+    \mathcal{G}(t, \cdot) &= 0 \quad \text{pro } t < 0.
+  \end{aligned}
 \]
-Protože $\FT u(t)=\FT{\Phi(t)}\,\FT{u_0}=\FT{\Phi(t)*u_0}$, je $u(t)=\Phi(t)*u_0$.
+{\small Kauzální odezva na časoprostorový bodový zdroj v $(0, 0)$.}
+\end{definice}
+\end{minipage}
+\end{center}
 
+\textbf{Odvození jádra $G$ prostorovou Fourierovou transformací.}
+\strana{M24}
+Předpokládejme, že $G(t, \cdot) \in \mathcal{S}'(\R^d)$, a aplikujme na rovnici $\partial_t G - \Delta G = 0$ Fourierovu transformaci na $\R^d$ v konvenci $\FT{\varphi}(\xi) = \int_{\R^d} \varphi(x)e^{-2\pi i x \cdot \xi}\dx$. Operátor $\Delta_x$ přejde v násobení faktorem $-4\pi^2|\xi|^2$, takže rovnice se pro každé $\xi \in \R^d$ redukuje na lineární ODR 1.~řádu, kterou vyřešíme integračním faktorem $e^{4\pi^2|\xi|^2 t}$:
+\begin{align*}
+  0 = \FT{(\partial_t G - \Delta G)}(t, \xi)
+  &= \partial_t \FT{G}(t, \xi) + 4\pi^2 |\xi|^2 \FT{G}(t, \xi) \\
+  &= e^{-4\pi^2 |\xi|^2 t} \,\partial_t \Bigl( e^{4\pi^2 |\xi|^2 t} \FT{G}(t, \xi) \Bigr)
+  \quad \Longrightarrow \quad
+  \FT{G}(t, \xi) = \FT{G}(0, \xi) e^{-4\pi^2 |\xi|^2 t}.
+\end{align*}
+Z počáteční podmínky pro $t = 0$ máme $\FT{G}(0, \xi) = \FT{\delta_0}(\xi) = 1$, tedy $\FT{G}(t, \xi) = e^{-4\pi^2|\xi|^2 t}$. Ze zpětné Fourierovy transformace Gaussovy funkce dostáváme \textbf{Gaussovo (tepelné) jádro}:
+\[
+  \vzorec{G(t, x) = \frac{1}{(4\pi t)^{d/2}} e^{-\frac{|x|^2}{4t}} \qquad (t > 0,\ x \in \R^d).}
+\]
+\pozn{Použité věty: Vlastnosti Fourierovy transformace na $\mathcal{S}'(\R^d)$, věta o inverzi a Fourierův obraz Gaussovy funkce (L.~Hörmander, kap.~7).}
+
+\begin{vysvetleni}[zpětná transformace podrobně a značení]
+Ze vzorce $\mathcal F[e^{-a|x|^2}](\xi)=(\pi/a)^{d/2}e^{-\pi^2|\xi|^2/a}$ (dodatek~\ref{app:nastroje}) s~volbou $\pi^2/a=4\pi^2t$, tj. $a=\frac{1}{4t}$:
+\[
+  \mathcal F\big[e^{-|x|^2/(4t)}\big]=(4\pi t)^{d/2}e^{-4\pi^2t|\xi|^2}\quad\Longrightarrow\quad
+  G(t,x)=\frac{1}{(4\pi t)^{d/2}}\,e^{-\frac{|x|^2}{4t}} .
+\]
+Protože $\FT u(t)=\FT{G(t)}\,\FT{u_0}=\FT{G(t)*u_0}$, je řešení homogenní úlohy $u(t)=G(t)*u_0$.
+V~jiných kapitolách (a v~části literatury) se tepelné jádro značí $\Phi(t,x)$ a fundamentální řešení $\Phi\chi_{\{t>0\}}$; jde o~totéž co zde $G$ a $\mathcal G$.
+\end{vysvetleni}
 
 \begin{vysvetleni}[alternativní odvození -- samopodobné řešení (cesta skript NMMA339 a Pokorného)]
-\strana{MK 22, Pk 42}
-Pro $\kappa=1$: rovnice je invariantní vůči $u_\lambda(t,x)=u(\lambda^2t,\lambda x)$, hledáme proto $u(t,x)=t^{-\beta}v(\tau)$, $\tau=\frac{|x|^2}{t}$. Výpočet:
+\strana{\shortstack[l]{MK 22\\Pk 42}}
+Rovnice je invariantní vůči $u_\lambda(t,x)=u(\lambda^2t,\lambda x)$, hledáme proto $u(t,x)=t^{-\beta}v(\tau)$, $\tau=\frac{|x|^2}{t}$. Výpočet:
 $u_t=t^{-\beta-1}(-\beta v-\tau v')$, $\partial_iu=t^{-\beta}v'\frac{2x_i}{t}$, $\partial_{ii}u=t^{-\beta}\big(v''\frac{4x_i^2}{t^2}+\frac{2v'}{t}\big)$, tedy $\Delta u=t^{-\beta-1}(4\tau v''+2dv')$ a
 \[
   u_t-\Delta u=0\iff4\tau v''+(2d+\tau)v'+\beta v=0 .
 \]
 Pro $\beta=\frac d2$ (aby se zachovával integrál $\int u\dx$) a po vynásobení $\tau^{d/2-1}$ je levá strana úplná derivace:
 $\frac{\dd}{\dd\tau}\big[\tau^{d/2}(4v'+v)\big]=0$. Volbou integrační konstanty $0$: $4v'+v=0$, $v=De^{-\tau/4}$, $u=Dt^{-d/2}e^{-|x|^2/(4t)}$.
-Normalizace $\int u\dx=1$ dá $D=(4\pi)^{-d/2}$ -- opět tepelné jádro.
+Normalizace $\int u\dx=1$ dá $D=(4\pi)^{-d/2}$ -- opět tepelné jádro $G$.
 \end{vysvetleni}
 
-\begin{definice}[tepelné jádro]
-Funkce
-\[
-  \vzorec{\Phi(t,x)=\frac{1}{(4\pi\kappa t)^{d/2}}\exp\Big(-\frac{|x|^2}{4\kappa t}\Big),\qquad t>0,\ x\in\R^d,}
-\]
-($\Phi=0$ pro $t\le0$) se nazývá \kw{tepelné jádro} (fundamentální řešení rovnice vedení tepla, Gaussovo jádro).
-\end{definice}
-\begin{veta}[vlastnosti tepelného jádra]
-\begin{enumerate}[nosep]
-  \item $\Phi\in C^\infty((0,\infty)\times\R^d)$, $\Phi>0$;
-  \item $\partial_t\Phi-\kappa\Delta\Phi=0$ v~$(0,\infty)\times\R^d$;
-  \item $\int_{\R^d}\Phi(t,x)\dx=1$ pro každé $t>0$;
-  \item pro každé $\delta>0$: $\int_{|x|>\delta}\Phi(t,x)\dx\to0$ pro $t\to0^+$ (tj. $\Phi(t,\cdot)\to\delta_0$ v~$\mathcal D'$).
+\subsubsection{Základní vlastnosti Gaussova jádra}
+
+Formální odvození pomocí Fourierovy transformace nyní potvrdíme přímým výpočtem a přesně popíšeme chování jádra $G$ při $t \to 0^+$.
+
+\begin{veta}[Vlastnosti Gaussova jádra]\phantomsection\label{veta:heat-gauss}
+\strana{\shortstack[l]{T6/2\\M24}}\pozn{Viz G.~B.~Folland, Introduction to Partial Differential Equations, kap.~4A; L.~C.~Evans, PDE, §2.3.1, Lemma~1.}
+Funkce $G(t, x) = (4\pi t)^{-d/2} e^{-|x|^2/(4t)}$ splňuje:
+\begin{enumerate}[label=(\roman*),leftmargin=*,nosep,topsep=4pt]
+  \item Rozšíříme-li $G$ nulou pro $t = 0$ a $x \neq 0$, platí $G \in C^\infty\bigl((0, \infty) \times \R^d\bigr) \cap C^\infty\bigl([0, \infty) \times (\R^d \setminus \{0\})\bigr)$. Navíc $G(t, x) > 0$ a $\|G(t, \cdot)\|_{L^1(\R^d)} = 1$ pro každé $t > 0$.
+  \item Pro všechna $(t, x) \in (0, \infty) \times \R^d$ platí $\partial_t G(t, x) - \Delta G(t, x) = 0$.
+  \item Pro každou spojitou omezenou funkci $\varphi \in C(\R^d) \cap L^\infty(\R^d)$ platí
+  \[
+    \lim_{t \to 0^+} \int_{\R^d} G(t, x)\varphi(x)\dx = \varphi(0)
+    \qquad \text{\textup{(}tj. $G(t, \cdot) \xrightarrow{t \to 0^+} \delta_0$ v $\mathcal{S}'(\R^d)$\textup{)}}.
+  \]
 \end{enumerate}
 \end{veta}
+
 \begin{dukaz}
-2: Pišme $\Phi=(4\pi\kappa t)^{-d/2}e^{-r^2/(4\kappa t)}$, $r=|x|$. Pak
+\textbf{Ad (i):} Pro $t > 0$ je $G$ složením hladkých funkcí. Mimo počátek ($x \neq 0$) přebije exponenciální pokles $e^{-|x|^2/(4t)}$ při $t \to 0^+$ libovolnou zápornou mocninu $t^{-k}$ vzniklou derivováním, takže jediným singulárním bodem je $(0, 0)$. Kladnost je zřejmá a $\|G(t, \cdot)\|_{L^1} = \FT{G}(t, 0) = 1$ (případně plyne ze substituce v bodě~(iii) pro $\varphi \equiv 1$).
+
+\textbf{Ad (ii):} Spočítáme parciální derivace přímo z definice pro $(t, x) \in (0, \infty) \times \R^d$. Pro časovou derivaci dává pravidlo o derivaci součinu:
 \[
-  \partial_t\Phi=\Phi\Big(-\frac{d}{2t}+\frac{|x|^2}{4\kappa t^2}\Big),\qquad
-  \partial_i\Phi=-\frac{x_i}{2\kappa t}\Phi,\qquad
-  \partial_{ii}\Phi=\Big(-\frac1{2\kappa t}+\frac{x_i^2}{4\kappa^2t^2}\Big)\Phi,
+  \partial_t G(t, x)
+  = \partial_t \left( (4\pi t)^{-d/2} e^{-\frac{|x|^2}{4t}} \right)
+  = -\frac{d}{2t} G(t, x) + \frac{|x|^2}{4t^2} G(t, x).
 \]
-tedy $\kappa\Delta\Phi=\Phi\big(-\frac{d}{2t}+\frac{|x|^2}{4\kappa t^2}\big)=\partial_t\Phi$.\\
-3: Substituce $x=\sqrt{4\kappa t}\,z$, $\dx=(4\kappa t)^{d/2}\dd z$: $\int\Phi\dx=\pi^{-d/2}\int_{\R^d}e^{-|z|^2}\dd z=\pi^{-d/2}\cdot\pi^{d/2}=1$.\\
-4: Stejná substituce: $\int_{|x|>\delta}\Phi\dx=\pi^{-d/2}\int_{|z|>\delta/\sqrt{4\kappa t}}e^{-|z|^2}\dd z\to0$, neboť obor integrace utíká do nekonečna a integrand je integrovatelný.
-\end{dukaz}
-\begin{veta}[$\Phi\chi_{\{t>0\}}$ je fundamentální řešení]
-$(\partial_t-\kappa\Delta)\big(\Phi\chi_{\{t>0\}}\big)=\delta_0(t)\otimes\delta_0(x)$ v~$\mathcal D'(\R^{d+1})$.
-\end{veta}
-\begin{dukaz}[Formální důkaz]
-S~pravidly $\partial_t\chi_{\{t>0\}}=\delta_0(t)$ a $g(t)\delta_0(t)=g(0)\delta_0(t)$:
-\[
-  (\partial_t-\kappa\Delta)(\Phi\chi)=\underbrace{(\partial_t\Phi-\kappa\Delta\Phi)}_{=0}\chi+\Phi(0^+,\cdot)\,\delta_0(t)=\delta_0(x)\otimes\delta_0(t),
-\]
-neboť $\Phi(t,\cdot)\to\delta_0$ pro $t\to0^+$ (vlastnosti 3 a 4).
-\end{dukaz}
-\begin{dukaz}[Rigorózní důkaz]
-$\Phi\chi\in L^1_{loc}(\R^{d+1})$ (pro každé $t$ je $\int\Phi=1$). Pro $\varphi\in C^\infty_c(\R^{d+1})$ podle definice derivace distribuce
-\[
-  \langle(\partial_t-\kappa\Delta)(\Phi\chi),\varphi\rangle=-\int_0^\infty\!\!\int_{\R^d}\Phi\,(\partial_t\varphi+\kappa\Delta\varphi)\dx\dt=\lim_{\eps\to0^+}\Big(-\int_\eps^\infty\!\!\int_{\R^d}\Phi\,(\partial_t\varphi+\kappa\Delta\varphi)\dx\dt\Big)
-\]
-(dominovaná konvergence). Na $[\eps,\infty)$ je $\Phi$ hladké, per partes v~$t$ a dvakrát v~$x$ (hraniční členy v~$x$ nejsou -- kompaktní nosič):
-\[
-  -\int_\eps^\infty\!\!\int\Phi\,(\partial_t\varphi+\kappa\Delta\varphi)=\int_{\R^d}\Phi(\eps,x)\varphi(\eps,x)\dx+\int_\eps^\infty\!\!\int\underbrace{(\partial_t\Phi-\kappa\Delta\Phi)}_{=0}\varphi .
-\]
-Zbývá $\int\Phi(\eps,x)\varphi(\eps,x)\dx=\int\Phi(\eps,x)\varphi(0,x)\dx+\int\Phi(\eps,x)\big(\varphi(\eps,x)-\varphi(0,x)\big)\dx$. První člen jde k~$\varphi(0,0)$ (stejný argument jako
-počáteční podmínka ve větě níže, $\varphi(0,\cdot)$ je spojitá omezená), druhý je v~absolutní hodnotě $\le\eps\|\partial_t\varphi\|_\infty\int\Phi=\eps\|\partial_t\varphi\|_\infty\to0$.
-Tedy $\langle(\partial_t-\kappa\Delta)(\Phi\chi),\varphi\rangle=\varphi(0,0)$.
+Pro Laplaceův operátor nejprve spočítáme prostorový gradient $\nabla_x G(t, x) = -\frac{x}{2t} G(t, x)$ a poté jeho divergenci (s využitím $\div_x(x) = d$):
+\begin{align*}
+  \Delta G(t, x)
+  &= \div_x \bigl(\nabla_x G(t, x)\bigr)
+   = -\frac{1}{(4\pi t)^{d/2}} \div_x \left( \frac{x}{2t} e^{-\frac{|x|^2}{4t}} \right) \\
+  &= -\frac{1}{2t(4\pi t)^{d/2}} \left( d e^{-\frac{|x|^2}{4t}} - x \cdot \frac{x}{2t} e^{-\frac{|x|^2}{4t}} \right)
+   = -\frac{d}{2t} G(t, x) + \frac{|x|^2}{4t^2} G(t, x) = \partial_t G(t, x).
+\end{align*}
+
+\textbf{Ad (iii):} Zavedeme substituci $x = 2\sqrt{t}\,y$ s jakobiánem $dx = (2\sqrt{t})^d\dy$, která odstraní singulární činitel $t^{-d/2}$:
+\begin{align*}
+  \lim_{t \to 0^+} \int_{\R^d} G(t, x)\varphi(x)\dx
+  &= \lim_{t \to 0^+} \int_{\R^d} \frac{e^{-|y|^2}}{(4\pi t)^{d/2}} \varphi(2\sqrt{t}\,y) (2\sqrt{t})^d\dy \\
+  &= \lim_{t \to 0^+} \int_{\R^d} \frac{e^{-|y|^2}}{\pi^{d/2}} \varphi(2\sqrt{t}\,y)\dy
+   = \int_{\R^d} \frac{e^{-|y|^2}}{\pi^{d/2}} \varphi(0)\dy = \varphi(0).
+\end{align*}
+Záměna limity a integrálu je oprávněná, neboť $\varphi$ je spojitá v $0$ ($\varphi(2\sqrt{t}\,y) \to \varphi(0)$ pro každé $y \in \R^d$) a omezená, takže integrand má na $t$ nezávislou integrabilní majorantu $\|\varphi\|_{L^\infty}\pi^{-d/2}e^{-|y|^2} \in L^1(\R^d)$. Poslední rovnost plyne z hodnoty Gaussova integrálu $\int_{\R^d} e^{-|y|^2}\dy = \pi^{d/2}$.
+\pozn{Použité věty: Věta o substituci a Lebesgueova věta o dominantní konvergenci.}
 \end{dukaz}
 
-\strana{MK 23, Pk 44}
-\begin{veta}[řešení Cauchyho úlohy]
-Buď $u_0\in C(\R^d)\cap L^\infty(\R^d)$ a
+\subsubsection{Fundamentální řešení $\mathcal{G}(t, x)$ v časoprostoru}
+
+\begin{veta}[Fundamentální řešení operátoru vedení tepla]\phantomsection\label{veta:heat-fund}
+\strana{\shortstack[l]{T6/3\\M24}}\pozn{Viz L.~C.~Evans, PDE, §2.3.1; L.~Hörmander, kap.~7.}
+Definujme $\mathcal{G}(t, x) := G(t, x)\chi_{\{t > 0\}}$. Potom platí
 \[
-  \vzorec{u(t,x)=(\Phi(t,\cdot)*u_0)(x)=\frac1{(4\pi\kappa t)^{d/2}}\int_{\R^d}e^{-\frac{|x-y|^2}{4\kappa t}}\,u_0(y)\dy,\qquad t>0 .}
+  \partial_t \mathcal{G} - \Delta \mathcal{G} = \delta_0(t) \otimes \delta_0(x)
+  \qquad \text{v } \mathcal{D}'(\R^{d+1}) \ \bigl(\text{a tedy i v } \mathcal{S}'(\R^{d+1})\bigr).
 \]
-Pak
-\begin{enumerate}[nosep]
-  \item $u\in C^\infty((0,\infty)\times\R^d)$ a $\|u(t)\|_\infty\le\|u_0\|_\infty$;
-  \item $\partial_tu-\kappa\Delta u=0$ v~$(0,\infty)\times\R^d$;
-  \item $\lim_{(t,x)\to(0^+,x_0)}u(t,x)=u_0(x_0)$ pro každé $x_0\in\R^d$, tj. $u$ spojitě navazuje na počáteční podmínku.
+\end{veta}
+
+\begin{vysvetleni}[Proč nevychází nula, když pro $t > 0$ platí $\partial_t G - \Delta G = 0$?]
+Funkce $\mathcal{G}$ má v nadrovině $t = 0$ skok a v počátku $(0, 0)$ singularitu. Nelze proto integrovat per partes přímo od $t = 0$: integrál přes čas rozdělíme v malém bodě $\eps > 0$ na tenký proužek $(0, \eps)$ a hladkou oblast $(\eps, \infty)$. Hraniční člen v čase $t = \eps$ pak při $\eps \to 0^+$ vygeneruje přesně Diracovu deltu $\delta_0(t)\otimes\delta_0(x)$.
+\end{vysvetleni}
+
+\begin{dukaz}
+Buď $\varphi \in \mathcal{D}(\R^{d+1})$ (případně $\varphi \in \mathcal{S}(\R^{d+1})$). Z definice derivace distribuce a rozdělením časového integrálu v bodě $\eps > 0$ máme:
+\[
+  \langle \partial_t \mathcal{G} - \Delta \mathcal{G}, \varphi \rangle
+  = \int_0^\infty \int_{\R^d} G(t, x)(-\partial_t \varphi - \Delta \varphi)(t, x)\dx\dt
+  = \lim_{\eps \to 0^+} \bigl( I_1(\eps) + I_2(\eps) \bigr),
+\]
+kde $I_1(\eps)$ je integrál přes $(0, \eps) \times \R^d$ a $I_2(\eps)$ je integrál přes $(\eps, \infty) \times \R^d$.
+
+\textbf{1. Odhad $I_1(\eps)$ na $(0, \eps)$:} S využitím $\int_{\R^d} G(t, x)\dx = 1$ platí
+\begin{align*}
+  |I_1(\eps)|
+  &= \left| \int_0^\eps \int_{\R^d} G(t, x)(-\partial_t \varphi - \Delta \varphi)\dx\dt \right| \\
+  &\le \bigl(\|\partial_t \varphi\|_{L^\infty} + \|\Delta \varphi\|_{L^\infty}\bigr)
+     \int_0^\eps \int_{\R^d} G(t, x)\dx\dt
+  = C\eps \xrightarrow{\eps \to 0^+} 0.
+\end{align*}
+
+\textbf{2. Výpočet $I_2(\eps)$ na $(\eps, \infty)$:} Na hladké oblasti $[\eps, \infty) \times \R^d$ užijeme integraci per partes (Gaussovu větu) a kompaktní nosič (resp. rychlý pokles) funkce $\varphi$:
+\begin{align*}
+  I_2(\eps)
+  &= \int_\eps^\infty \int_{\R^d} \underbrace{(\partial_t G - \Delta G)(t, x)}_{= 0}\varphi(t, x)\dx\dt
+     + \int_{\R^d} G(\eps, x)\varphi(\eps, x)\dx \\
+  &\overset{x = 2\sqrt{\eps}\,y}{=}
+     \int_{\R^d} \frac{e^{-|y|^2}}{\pi^{d/2}} \varphi(\eps, 2\sqrt{\eps}\,y)\dy
+     \xrightarrow{\eps \to 0^+} \varphi(0, 0).
+\end{align*}
+Poslední limitní přechod plyne opět z Lebesgueovy věty o dominantní konvergenci, neboť $\varphi$ je spojitá a omezená. Celkem tedy $\langle \partial_t \mathcal{G} - \Delta \mathcal{G}, \varphi \rangle = \varphi(0, 0) = \langle \delta_0(t) \otimes \delta_0(x), \varphi \rangle$.
+\pozn{Použité věty: Fubiniova věta, integrace per partes v $t$, Greenova druhá identita v $x$ a Lebesgueova věta o dominantní konvergenci.}
+\end{dukaz}
+
+% -------------------------------------------------------------------------
+% SEKCE 3
+% -------------------------------------------------------------------------
+\subsection{Homogenní úloha ($f \equiv 0$) a kvalitativní vlastnosti na $\R^d$}
+
+Z tvaru pomocných řešení $G$ a $\mathcal{G}$ očekáváme, že obecné řešení rovnice vedení tepla bude mít tvar součtu prostorové a časoprostorové konvoluce:
+\[
+  u(t, x) := \bigl(G(t, \cdot) *_x u_0\bigr)(x) + \bigl(\mathcal{G} \underset{(t, x)}{*} f\bigr)(t, x).
+\]
+Nejprve podrobně vyšetříme první sčítanec (homogenní rovnici s počáteční podmínkou $u_0$).
+
+\subsubsection{Existence, hladkost a nabývání počáteční podmínky}
+
+\begin{veta}[Řešení homogenní úlohy v $\R^d$]\phantomsection\label{veta:heat-homog}
+\strana{\shortstack[l]{T6/4--5\\M24--25}}\pozn{Viz G.~B.~Folland, Intro to PDE, kap.~4A; L.~C.~Evans, PDE, §2.3.1, Theorem~1.}
+Buď $u_0 \in \mathcal{S}'(\R^d)$ a definujme $u(t, x) := (G(t, \cdot) *_x u_0)(x)$. Potom $u \in C^\infty\bigl((0, \infty) \times \R^d\bigr)$, splňuje $\partial_t u - \Delta u = 0$ v $(0, \infty) \times \R^d$ a počáteční podmínku nabývá v následujících smyslech:
+\begin{enumerate}[label=(\roman*),leftmargin=*,nosep,topsep=4pt]
+  \item \textbf{V prostoru $\mathcal{S}'(\R^d)$:} Pro každé $\varphi \in \mathcal{S}(\R^d)$ platí $\lim_{t \to 0^+} \int_{\R^d} u(t, x)\varphi(x)\dx = \langle u_0, \varphi \rangle$.
+  \item \textbf{V normě $L^p(\R^d)$:} Pokud $u_0 \in L^p(\R^d)$ pro $p \in [1, \infty)$, pak $\lim_{t \to 0^+} \| u(t, \cdot) - u_0 \|_{L^p(\R^d)} = 0$.
+  \item \textbf{Bodově:} Pokud $u_0 \in C(\R^d) \cap L^\infty(\R^d)$, pak pro každé $x \in \R^d$ platí $\lim_{t \to 0^+} u(t, x) = u_0(x)$.
 \end{enumerate}
 \end{veta}
+
 \begin{dukaz}
-1, 2: Funkce $(t,x)\mapsto\Phi(t,x-y)$ je hladká a všechny její derivace jsou na $[\tau,\infty)\times\R^d$, $\tau>0$, majorizovány integrovatelnou
-funkcí proměnné $y$ (polynom krát $e^{-|x-y|^2/(4\kappa t)}$, lokálně stejnoměrně v~$(t,x)$). Lze tedy derivovat pod integrálem libovolně krát a
-$(\partial_t-\kappa\Delta)u=\int(\partial_t-\kappa\Delta)\Phi(t,x-y)u_0(y)\dy=0$. Odhad: $|u|\le\|u_0\|_\infty\int\Phi=\|u_0\|_\infty$.\\
-3: Buď $\eps>0$. Ze spojitosti $u_0$ v~$x_0$ existuje $\delta>0$: $|u_0(y)-u_0(x_0)|<\eps$ pro $|y-x_0|<2\delta$. Pro $|x-x_0|<\delta$ užijeme $\int\Phi=1$:
+Pro každé pevné $t > 0$ a $x \in \R^d$ platí $y \mapsto G(t, x - y) \in \mathcal{S}(\R^d)$. Konvoluce temperované distribuce $u_0 \in \mathcal{S}'(\R^d)$ se Schwartzovou funkcí $G(t, \cdot)$ je proto dobře definována předpisem
 \[
-  \begin{aligned}|u(t,x)-u_0(x_0)|&=\Big|\int\Phi(t,x-y)\big(u_0(y)-u_0(x_0)\big)\dy\Big|\\&\le\underbrace{\int_{|y-x_0|<2\delta}\Phi(t,x-y)\,\eps\dy}_{\le\eps}+2\|u_0\|_\infty\int_{|y-x_0|\ge2\delta}\Phi(t,x-y)\dy .\end{aligned}
+  u(t, x) := \langle u_0(y), G(t, x - y) \rangle.
 \]
-Je-li $|y-x_0|\ge2\delta$ a $|x-x_0|<\delta$, je $|x-y|\ge|y-x_0|-|x-x_0|>\delta$, takže druhý integrál je $\le\int_{|z|>\delta}\Phi(t,z)\dd z\to0$ pro $t\to0^+$.
+Protože $G$ je hladká na $(0, \infty) \times \R^d$ a diferenční podíly funkce $G(t, x - \cdot)$ konvergují v topologii $\mathcal{S}(\R^d)$, smíme libovolné derivace v $t$ i $x$ přesunout dovnitř spojitého funkcionálu $u_0$ na jádro $G$:
+\[
+  D^\alpha_{(t, x)} u(t, x) = \langle u_0(y), D^\alpha_{(t, x)} G(t, x - y) \rangle.
+\]
+Odtud ihned plyne $u \in C^\infty\bigl((0, \infty) \times \R^d\bigr)$ a zároveň
+\[
+  (\partial_t u - \Delta u)(t, x) = \langle u_0(y), (\partial_t G - \Delta G)(t, x - y) \rangle = 0.
+\]
+
+\textbf{Ad (i):} Buď $\varphi \in \mathcal{S}(\R^d)$. Přesunutím integrálu přes $x$ dovnitř spojitého funkcionálu $u_0$ a substitucí $x - y = 2\sqrt{t}\,z$ dostáváme:
+\begin{align*}
+  \int_{\R^d} u(t, x)\varphi(x)\dx
+  &= \int_{\R^d} \langle u_0(y), G(t, x - y) \rangle \varphi(x)\dx
+   = \Big\langle u_0(y), \int_{\R^d} G(t, x - y)\varphi(x)\dx \Big\rangle \\
+  &= \Big\langle u_0(y), \int_{\R^d} \frac{e^{-|z|^2}}{\pi^{d/2}} \varphi(y + 2\sqrt{t}\,z)\dz \Big\rangle
+   \xrightarrow{t \to 0^+} \langle u_0, \varphi \rangle,
+\end{align*}
+neboť hladké funkce $y \mapsto \int_{\R^d} \pi^{-d/2}e^{-|z|^2}\varphi(y + 2\sqrt{t}\,z)\dz$ konvergují pro $t \to 0^+$ k $\varphi(y)$ ve všech seminormách prostoru $\mathcal{S}(\R^d)$.
+
+\textbf{Ad (ii):} Nechť $u_0 \in L^p(\R^d)$ pro $p \in [1, \infty)$. Využijeme $\int_{\R^d} G(t, x - y)\dy = 1$, takže $u_0(x) = \int_{\R^d} G(t, x - y)u_0(x)\dy$. Po sloučení pod jeden integrál užijeme Jensenovu nerovnost pro konvexní funkci $|\cdot|^p$ a pravděpodobnostní míru $G(t, x - y)\dy$, substituci $y - x = 2\sqrt{t}\,z$ a Fubiniovu větu:
+\begin{align*}
+  \int_{\R^d} |u(t, x) - u_0(x)|^p\dx
+  &= \int_{\R^d} \left| \int_{\R^d} G(t, x - y)\bigl(u_0(y) - u_0(x)\bigr)\dy \right|^p dx \\
+  &\overset{\text{Jensen}}{\le}
+     \int_{\R^d} \int_{\R^d} G(t, x - y)\bigl|u_0(y) - u_0(x)\bigr|^p\dy\dx \\
+  &\overset{\text{subst.}}{=}
+     \int_{\R^d} \frac{e^{-|z|^2}}{\pi^{d/2}} \left( \int_{\R^d} \bigl|u_0(x + 2\sqrt{t}\,z) - u_0(x)\bigr|^p\dx \right) dz
+     \xrightarrow{t \to 0^+} 0.
+\end{align*}
+Pro každé pevné $z \in \R^d$ totiž vnitřní integrál $\|u_0(\cdot + 2\sqrt{t}\,z) - u_0\|_{L^p}^p$ konverguje k $0$ ze spojitosti posunu v $L^p(\R^d)$ pro $1 \le p < \infty$ (pro $p = \infty$ spojitost posunu neplatí!) a je shora omezen konstantou $2^p\|u_0\|_{L^p}^p$, takže nulová limita plyne z Lebesgueovy věty o dominantní konvergenci.
+
+\textbf{Ad (iii):} Nechť $u_0 \in C(\R^d) \cap L^\infty(\R^d)$ a $x \in \R^d$ je pevné. Stejnou úpravou dostáváme
+\[
+  u(t, x) - u_0(x)
+  = \int_{\R^d} \frac{e^{-|z|^2}}{\pi^{d/2}} \bigl(u_0(x + 2\sqrt{t}\,z) - u_0(x)\bigr)\dz
+  \xrightarrow{t \to 0^+} 0,
+\]
+protože ze spojitosti $u_0$ v bodě $x$ jde integrand bodově k nule a má integrabilní majorantu
+\[
+  2\|u_0\|_{L^\infty}\pi^{-d/2}e^{-|z|^2} \in L^1(\R^d_z).
+\]
+\pozn{Použité věty: Spojitost konvoluce na $\mathcal{S}(\R^d)$, Jensenova nerovnost, Fubiniova--Tonelliho věta, spojitost posunu v $L^p(\R^d)$ ($1 \le p < \infty$) a Lebesgueova věta o dominantní konvergenci.}
+\end{dukaz}
+
+\strana{\shortstack[l]{MK 23\\Pk 44}}
+\begin{vysvetleni}[zesílení bodu (iii): spojité navázání na počáteční podmínku]
+Pro $u_0\in C(\R^d)\cap L^\infty(\R^d)$ platí dokonce $\lim_{(t,x)\to(0^+,x_0)}u(t,x)=u_0(x_0)$ pro každé $x_0\in\R^d$ (limita ve dvou proměnných, nejen pro pevné $x$), a navíc $\|u(t)\|_\infty\le\|u_0\|_\infty$.
+\emph{Důkaz.} Odhad: $|u|\le\|u_0\|_\infty\int G=\|u_0\|_\infty$.
+Buď $\eps>0$. Ze spojitosti $u_0$ v~$x_0$ existuje $\delta>0$: $|u_0(y)-u_0(x_0)|<\eps$ pro $|y-x_0|<2\delta$. Pro $|x-x_0|<\delta$ užijeme $\int G=1$:
+\[
+  \begin{aligned}|u(t,x)-u_0(x_0)|&=\Big|\int G(t,x-y)\big(u_0(y)-u_0(x_0)\big)\dy\Big|\\&\le\underbrace{\int_{|y-x_0|<2\delta}G(t,x-y)\,\eps\dy}_{\le\eps}+2\|u_0\|_\infty\int_{|y-x_0|\ge2\delta}G(t,x-y)\dy .\end{aligned}
+\]
+Je-li $|y-x_0|\ge2\delta$ a $|x-x_0|<\delta$, je $|x-y|\ge|y-x_0|-|x-x_0|>\delta$, takže druhý integrál je $\le\int_{|z|>\delta}G(t,z)\dz\to0$ pro $t\to0^+$
+(substituce $z=2\sqrt t\,y$ jako v~důkazu vlastností jádra).
 Tedy $\limsup|u(t,x)-u_0(x_0)|\le\eps$ a $\eps$ je libovolné.
-\end{dukaz}
-
-\subsubsection*{Nehomogenní rovnice -- Duhamelův princip}
-\begin{veta}
-Pro $f\in C^{2,1}_1([0,\infty)\times\R^d)$ (spojité $\partial_t f$, $\nabla^2f$) s~kompaktním nosičem a $u_0$ jako výše je řešením $\partial_tu-\kappa\Delta u=f$, $u(0)=u_0$
-\[
-  \vzorec{u(t,x)=\int_{\R^d}\Phi(t,x-y)u_0(y)\dy+\int_0^t\int_{\R^d}\Phi(t-s,x-y)\,f(s,y)\dy\ds .}
-\]
-\end{veta}
-\begin{vysvetleni}[odvození]
-Pro pevné $s$ řeší $w(t,x;s)=\int\Phi(t-s,x-y)f(s,y)\dy$ homogenní rovnici pro $t>s$ s~$w(s,\cdot;s)=f(s,\cdot)$.
-Položíme $u=\int_0^tw(t,x;s)\ds$; pak $\partial_tu=w(t,x;t)+\int_0^t\partial_tw\ds=f(t,x)+\int_0^t\kappa\Delta w\ds=f+\kappa\Delta u$ (formálně;
-korektní důkaz musí ošetřit singularitu $\Phi$ v~$s=t$, Evans 2.3.1, Věta 2). V~řeči distribucí: $u=(\Phi\chi_{t>0})*_{(t,x)}f$, protože $\Phi\chi_{t>0}$ je fundamentální řešení.
 \end{vysvetleni}
 
 \begin{priklad}
-\textbf{(a)} $d=1$, $\kappa=1$, $u_0(x)=e^{-x^2}$: konvoluce dvou gaussovek je gaussovka. Pomocí FT: $\FT{u_0}=\sqrt\pi e^{-\pi^2\xi^2}$,
+\textbf{(a)} $d=1$, $u_0(x)=e^{-x^2}$: konvoluce dvou gaussovek je gaussovka. Pomocí FT: $\FT{u_0}=\sqrt\pi e^{-\pi^2\xi^2}$,
 $\FT u=\sqrt\pi e^{-\pi^2\xi^2(1+4t)}$, a zpět (vzorec s~$a=\frac1{1+4t}$): $u(t,x)=\frac{1}{\sqrt{1+4t}}e^{-\frac{x^2}{1+4t}}$.
 Kontrola v~$t=0$ \checkmark; „hmota`` $\int u\dx=\sqrt\pi$ se zachovává, výška klesá jako $t^{-1/2}$, šířka roste jako $t^{1/2}$.\\
-\textbf{(b)} $u_0=\mathbf 1_{(0,\infty)}$ (skok, $d=1$, $\kappa=1$): $u=\int_0^\infty\frac{1}{\sqrt{4\pi t}}e^{-\frac{(x-y)^2}{4t}}\dy\overset{z=(y-x)/\sqrt{4t}}{=}\frac1{\sqrt\pi}\int_{-x/\sqrt{4t}}^\infty e^{-z^2}\dd z=\frac12\Big(1+\operatorname{erf}\frac{x}{2\sqrt t}\Big)$.
+\textbf{(b)} $u_0=\mathbf 1_{(0,\infty)}$ (skok, $d=1$): $u=\int_0^\infty\frac{1}{\sqrt{4\pi t}}e^{-\frac{(x-y)^2}{4t}}\dy\overset{z=(y-x)/\sqrt{4t}}{=}\frac1{\sqrt\pi}\int_{-x/\sqrt{4t}}^\infty e^{-z^2}\dz=\frac12\Big(1+\operatorname{erf}\frac{x}{2\sqrt t}\Big)$.
 Pro každé $t>0$ je $u\in C^\infty$ a $0<u<1$ -- okamžité vyhlazení skoku a kladnost všude.\\
-\textbf{(c)} $u_0(x)=\cos(2\pi x)$: hledáme $u=a(t)\cos2\pi x$: $a'=-4\pi^2\kappa a$, $u=e^{-4\pi^2\kappa t}\cos(2\pi x)$ -- vysoké frekvence tlumí rychle ($e^{-4\pi^2\kappa|\xi|^2t}$).
+\textbf{(c)} $u_0(x)=\cos(2\pi x)$: hledáme $u=a(t)\cos2\pi x$: $a'=-4\pi^2a$, $u=e^{-4\pi^2t}\cos(2\pi x)$ -- vysoké frekvence tlumí rychle ($e^{-4\pi^2|\xi|^2t}$).
 \end{priklad}
 
-\subsection{Vlastnosti řešení}
-\subsubsection*{Nekonečná rychlost šíření tepla}
-\begin{veta}
-Je-li $u_0\ge0$ spojitá, omezená a $u_0\not\equiv0$, je $u(t,x)=\Phi(t)*u_0(x)>0$ pro \emph{všechna} $t>0$ a $x\in\R^d$.
-\end{veta}
-\begin{dukaz}
-$u_0>0$ na nějaké kouli $B$, a $\Phi(t,x-y)>0$ pro všechna $x,y$; tedy $u(t,x)\ge\int_B\Phi(t,x-y)u_0(y)\dy>0$.
-\end{dukaz}
-I když je počáteční teplo soustředěno do malé oblasti, v~libovolně krátkém čase je teplota kladná všude -- \kw{nekonečná rychlost šíření}
-(srovnej s~vlnovou rovnicí a konečnou rychlostí $c$). Fyzikálně jde o nedostatek modelu (Fourierův zákon), v~praxi jsou ale vzdálené příspěvky
-exponenciálně malé ($e^{-|x|^2/(4\kappa t)}$).
+\subsubsection{Čtyři klíčová pozorování o chování řešení na $\R^d$}
+\strana{\shortstack[l]{T6/6\\M25}}
 
-\subsubsection*{Zhlazující vlastnost}
-Z~věty výše: i pro pouze spojitá omezená (dokonce $L^1$ nebo $L^\infty$) data je $u\in C^\infty((0,\infty)\times\R^d)$. Navíc kvantitativně: protože
-$\partial_i\Phi=-\frac{x_i}{2\kappa t}\Phi$ a substitucí $x=\sqrt{4\kappa t}z$,
-\begin{multline*}
-  \|\nabla u(t)\|_\infty\le\|u_0\|_\infty\int|\nabla\Phi(t,x)|\dx=\frac{C_d}{\sqrt{\kappa t}}\|u_0\|_\infty,\qquad\\
-  \|D^\alpha u(t)\|_\infty\le\frac{C_{\alpha}}{(\kappa t)^{|\alpha|/2}}\|u_0\|_\infty,\qquad\\
-  \|u(t)\|_\infty\le\frac{\|u_0\|_{L^1}}{(4\pi\kappa t)^{d/2}} .
-\end{multline*}
-Ve Fourierově obraze: $|\FT u(t,\xi)|=e^{-4\pi^2\kappa t|\xi|^2}|\FT{u_0}(\xi)|$ klesá rychleji než libovolná mocnina $|\xi|$, tj. $u(t)$ je hladká.
-\pozor{Důsledek:} úloha \emph{zpětně v~čase} (z~$u(T)$ určit $u(0)$) je nekorektní -- hladké $u(T)$ nemůže pocházet z~nehladkých dat, a malé změny $u(T)$
-mohou odpovídat obrovským změnám $u(0)$: $u_n(t,x)=\frac1n e^{4\pi^2n^2\kappa(T-t)}\sin(2\pi nx)$ má $\|u_n(T)\|_\infty=\frac1n\to0$, ale $\|u_n(0)\|_\infty=\frac1ne^{4\pi^2n^2\kappa T}\to\infty$.
-(Jednoznačnost zpětně v~čase ale platí -- viz níže.)
+Z konvolučního vzorce $u(t, x) = (G(t, \cdot) *_x u_0)(x)$ plynou čtyři zásadní fyzikální i analytické vlastnosti rovnice vedení tepla:
 
-\subsubsection*{Principy maxima}
-Pro omezenou otevřenou $\Om$ a $T>0$ označme $\Om_T=(0,T]\times\Om$ a \kw{parabolickou hranici}
-\[
-  \Gamma_T=\overline{\Om_T}\setminus\Om_T=\big(\{0\}\times\clOm\big)\cup\big([0,T]\times\pOm\big)
-\]
-(podstava a plášť, \emph{bez} horního víka $\{T\}\times\Om$). $C^{1,2}_1(\Om_T)$ značí funkce se spojitými $\partial_tu$, $\nabla^2u$ v~$\Om_T$.
-\begin{center}
-\begin{tikzpicture}[scale=0.8]
-  \draw[very thick,red] (0,2.5) -- (0,0) -- (4,0) -- (4,2.5);
-  \draw[dashed] (0,2.5) -- (4,2.5); \node at (2,1.25) {$\Om_T$};
-  \node[above] at (2,2.5) {\small $t=T$ (není v~$\Gamma_T$)}; \node[red,below] at (2,0) {$\{0\}\times\clOm$};
-  \node[red,left] at (0,1.25) {$[0,T]\times\pOm$};
-\end{tikzpicture}
-\end{center}
-\strana{MK 24, Pk 51}
-\begin{veta}[slabý princip maxima]
-Nechť $u\in C^{1,2}_1(\Om_T)\cap C(\overline{\Om_T})$ a $\partial_tu-\kappa\Delta u\le0$ v~$\Om_T$ (\emph{podřešení}). Pak
-\[
-  \vzorec{\max_{\overline{\Om_T}}u=\max_{\Gamma_T}u .}
-\]
-Analogicky pro $\partial_tu-\kappa\Delta u\ge0$ (nadřešení): $\min_{\overline{\Om_T}}u=\min_{\Gamma_T}u$.
-\end{veta}
-\begin{dukaz}
-\emph{Krok 1 (ostrá nerovnost).} Nechť nejprve $\partial_tv-\kappa\Delta v<0$ v~$\Om_T$ a $v$ nabývá maxima na $\overline{\Om_T}$ v~bodě $(t_0,x_0)\in\Om_T$
-(tj. $x_0\in\Om$, $0<t_0\le T$). Ve vnitřním maximu vzhledem k~$x$ je $\nabla^2v(t_0,x_0)$ negativně semidefinitní, tedy $\Delta v(t_0,x_0)\le0$.
-V~čase: je-li $t_0<T$, je $\partial_tv(t_0,x_0)=0$; je-li $t_0=T$, je maximum na „horním víku`` a $\partial_tv(t_0,x_0)\ge0$ (jednostranná derivace zleva).
-V~obou případech $\partial_tv-\kappa\Delta v\ge0$ v~$(t_0,x_0)$ -- spor. Maximum se tedy nabývá na $\Gamma_T$.
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Vyhlazující efekt:}
+  Řešení $u(t, x)$ je pro každé $t > 0$ nekonečně diferencovatelné ($C^\infty$), i když počáteční podmínka $u_0$ má skoky nebo je dokonce jen temperovanou distribucí (např. $\delta_0$). Na rozdíl od vlnové rovnice, kde se singularity šíří podél charakteristik, difuze každou singularitu okamžitě zahladí.
 
-\emph{Krok 2 (perturbace).} Pro $u$ s~$\partial_tu-\kappa\Delta u\le0$ a $\eps>0$ položme $v=u-\eps t$. Pak $\partial_tv-\kappa\Delta v=\partial_tu-\kappa\Delta u-\eps<0$, a podle kroku 1
-\[
-  \max_{\overline{\Om_T}}u\le\max_{\overline{\Om_T}}v+\eps T=\max_{\Gamma_T}v+\eps T\le\max_{\Gamma_T}u+\eps T .
-\]
-Limitou $\eps\to0^+$ dostaneme tvrzení. (Alternativně $v=u+\eps|x|^2$, pak $\partial_tv-\kappa\Delta v\le-2d\kappa\eps<0$.)
-\end{dukaz}
+  \item \textbf{Nekonečná rychlost šíření signálu:}
+  Nechť $u_0 \in C(\R^d)$ splňuje $u_0 \ge 0$, $u_0 = 0$ mimo malou kouli $B_\eps(0)$ a $u_0(0) > 0$. Ze spojitosti je $u_0 > 0$ na jistém okolí počátku, a protože $G(t, x - y) > 0$ všude, platí pro každé $t > 0$ a každé $x \in \R^d$:
+  \[
+    u(t, x) = \int_{\R^d} G(t, x - y)u_0(y)\dy = \int_{B_\eps(0)} G(t, x - y)u_0(y)\dy > 0.
+  \]
+  I když jsou tedy počáteční data lokalizovaná na libovolně malé množině kolem počátku, v každém kladném čase $t > 0$ se informace okamžitě přenese na celý prostor $\R^d$.
 
-\begin{veta}[silný princip maxima]
-Nechť $\Om$ je navíc souvislá, $u\in C^{1,2}_1(\Om_T)\cap C(\overline{\Om_T})$ řeší $\partial_tu-\kappa\Delta u=0$ v~$\Om_T$ a $u$ nabývá maxima
-$\max_{\overline{\Om_T}}u$ v~bodě $(t_0,x_0)\in\Om_T$. Pak je $u$ konstantní na $\overline{\Om_{t_0}}=[0,t_0]\times\clOm$.
-\end{veta}
-\begin{vysvetleni}[idea důkazu (Evans 2.3.3)]
-Řešení rovnice vedení tepla splňuje \emph{vzorec o střední hodnotě přes tepelnou kouli}
-$u(t,x)=\frac{1}{4r^d}\iint_{E(t,x;r)}u(s,y)\frac{|x-y|^2}{(t-s)^2}\dy\ds$, kde $E(t,x;r)=\{(s,y):s\le t,\ \Phi(t-s,x-y)\ge r^{-d}\}$ leží „pod`` bodem $(t,x)$.
-Je-li $u(t_0,x_0)=M$ maximum, je $u\equiv M$ na celé tepelné kouli kolem $(t_0,x_0)$; spojováním lomenými čarami jdoucími v~čase dolů se dostaneme do každého bodu
-$\Om_{t_0}$. Pozorujte: \emph{nic} se netvrdí o~časech $t>t_0$ -- budoucnost neovlivňuje minulost, ale opačně ano. Důsledek: je-li $u=0$ na $[0,T]\times\pOm$ a
-$u_0\ge0$, $u_0\not\equiv0$, pak $u>0$ v~celém $\Om_T$ -- opět nekonečná rychlost šíření.
+  \item \textbf{Zachování znaménka a $L^1$-normy (celkového tepla):}
+  Je-li $u_0 \in L^1(\R^d)$ a $u_0 \ge 0$, pak z kladnosti jádra $G$ plyne $u(t, x) \ge 0$ a pomocí substituce $z = x - y$ a Fubiniovy--Tonelliho věty se zachovává $L^1$-norma:
+  \begin{align*}
+    \|u(t, \cdot)\|_{L^1(\R^d)}
+    &= \int_{\R^d} u(t, x)\dx
+     = \int_{\R^d} \int_{\R^d} G(t, x - y)u_0(y)\dy\dx \\
+    &= \int_{\R^d} G(t, z) \left( \int_{\R^d} u_0(x - z)\dx \right) dz
+     = \|u_0\|_{L^1(\R^d)} \int_{\R^d} G(t, z)\dz = \|u_0\|_{L^1(\R^d)}.
+  \end{align*}
+
+  \item \textbf{Princip maxima a minima na $\R^d$:}
+  Je-li $u_0 \in L^\infty(\R^d)$, označme $m := \inf_{x \in \R^d} u_0(x)$ a $M := \sup_{x \in \R^d} u_0(x)$ (v esencialním smyslu). Díky $G > 0$ a $\int_{\R^d} G(t, x - y)\dy = 1$ platí pro všechna $(t, x) \in (0, \infty) \times \R^d$:
+  \[
+    m = \int_{\R^d} G(t, x - y)m\dy
+    \le \underbrace{\int_{\R^d} G(t, x - y)u_0(y)\dy}_{= u(t, x)}
+    \le \int_{\R^d} G(t, x - y)M\dy = M.
+  \]
+  Teplota v žádném budoucím čase a místě nepřekročí počáteční maximum ani neklesne pod počáteční minimum.
+\end{enumerate}
+
+\begin{vysvetleni}[nekonečná rychlost šíření -- fyzikální komentář]
+I když je počáteční teplo soustředěno do malé oblasti, v~libovolně krátkém čase je teplota kladná všude (srovnej s~vlnovou rovnicí a konečnou rychlostí $c$).
+Fyzikálně jde o~nedostatek modelu (Fourierův zákon), v~praxi jsou ale vzdálené příspěvky exponenciálně malé ($e^{-|x|^2/(4t)}$).
 \end{vysvetleni}
 
-\strana{Pk 53}
+\phantomsection\label{sec:heat-smoothing}\textbf{Zhlazující vlastnost kvantitativně.}
+I~pro pouze spojitá omezená (dokonce $L^1$ nebo $L^\infty$) data je $u\in C^\infty((0,\infty)\times\R^d)$. Navíc: protože
+$\partial_iG=-\frac{x_i}{2t}G$ a substitucí $x=2\sqrt{t}\,z$,
+\begin{multline*}
+  \|\nabla u(t)\|_\infty\le\|u_0\|_\infty\int|\nabla G(t,x)|\dx=\frac{C_d}{\sqrt{t}}\|u_0\|_\infty,\qquad\\
+  \|D^\alpha u(t)\|_\infty\le\frac{C_{\alpha}}{t^{|\alpha|/2}}\|u_0\|_\infty,\qquad\\
+  \|u(t)\|_\infty\le\frac{\|u_0\|_{L^1}}{(4\pi t)^{d/2}} .
+\end{multline*}
+Ve Fourierově obraze: $|\FT u(t,\xi)|=e^{-4\pi^2t|\xi|^2}|\FT{u_0}(\xi)|$ klesá rychleji než libovolná mocnina $|\xi|$, tj. $u(t)$ je hladká.
+\pozor{Důsledek:} úloha \emph{zpětně v~čase} (z~$u(T)$ určit $u(0)$) je nekorektní -- hladké $u(T)$ nemůže pocházet z~nehladkých dat, a malé změny $u(T)$
+mohou odpovídat obrovským změnám $u(0)$: $u_n(t,x)=\frac1n e^{4\pi^2n^2(T-t)}\sin(2\pi nx)$ má $\|u_n(T)\|_\infty=\frac1n\to0$, ale $\|u_n(0)\|_\infty=\frac1ne^{4\pi^2n^2T}\to\infty$.
+(Jednoznačnost zpětně v~čase ale platí -- viz větu \hyperref[veta:heat-backward]{o~zpětné jednoznačnosti} v~oddílu~\ref{veta:heat-backward}.)
+
+% -------------------------------------------------------------------------
+% SEKCE 4
+% -------------------------------------------------------------------------
+\subsection{Nehomogenní úloha, jednoznačnost v $\mathcal{S}'$ a Tichonovův protipříklad}
+
+\subsubsection{Řešení nehomogenní úlohy (Duhamelův princip)}
+
+Nyní vyřešíme rovnici vedení tepla s nulovou počáteční podmínkou $u_0 = 0$ a nenulovým zdrojem $f$.
+
+\begin{veta}[Řešení nehomogenní úlohy — Duhamelův princip]\phantomsection\label{veta:heat-duhamel}
+\strana{\shortstack[l]{T6/7--8\\M26}}\pozn{J.-M.-C.~Duhamel (1833); viz L.~C.~Evans, PDE, §2.3.1, Theorem~2.}
+Nechť $f \in C\bigl([0, \infty) \times \R^d\bigr)$ má spojité parciální derivace $\partial_t f, D_x^2 f \in C\bigl([0, \infty) \times \R^d\bigr)$ a funkce $f, \partial_t f, D_x^2 f$ jsou omezené na každém pásu $[0, T] \times \R^d$ \textup{(}např. má $f$ kompaktní nosič nebo $f \in C^1([0, T], \mathcal{S}(\R^d))$\textup{)}. Potom funkce
+\[
+  u(t, x) := \int_0^t \int_{\R^d} G(t - s, x - y) f(s, y)\dy\ds
+\]
+splňuje $u \in C\bigl([0, \infty) \times \R^d\bigr)$, $\partial_t u, D_x^2 u \in C\bigl((0, \infty) \times \R^d\bigr)$ a řeší úlohu
+\[
+  \partial_t u - \Delta u = f \quad \text{v } (0, \infty) \times \R^d,
+  \qquad u(0, x) = 0 \quad \text{pro } x \in \R^d.
+\]
+\end{veta}
+
+\begin{vysvetleni}[Smysl Duhamelova vzorce a poznámka k distribucím]
+Vnitřní integrál $\int_{\R^d} G(t - s, x - y)f(s, y)\dy$ představuje teplotu v čase $t$ vyvolanou okamžitým tepelným impulzem $f(s, \cdot)\ds$ v čase $s \in [0, t]$, který se po zbývající dobu $t - s$ volně rozplývá difuzí. Časoprostorovou konvoluci $\mathcal{G} * f$ lze obecněji definovat i pro distribuce $f \in \mathcal{S}'(\R^{d+1})$ s nosičem v poloprostoru $[0, \infty) \times \R^d$ (případně pro $f \in \mathcal{D}'(\R^{d+1})$ s kompaktním nosičem v $[0, \infty) \times \R^d$).
+\end{vysvetleni}
+
+\begin{dukaz}
+Pro $t \in [0, T]$ platí $|u(t, x)| \le \int_0^t \|f(s, \cdot)\|_{L^\infty}\ds \le t \sup_{[0, T]\times\R^d} |f| \to 0$ při $t \to 0^+$, takže $u(0, x) = 0$.
+
+Abychom se při derivování vyhnuli neintegrabilní singularitě derivací jádra $G(t - \tau, x - y)$ v bodě $\tau = t$, rozšíříme $f$ nulou pro $\tau < 0$ a provedeme substituci $s = t - \tau$, $z = y - x$. Díky sudosti $G(s, -z) = G(s, z)$ přesuneme proměnné $(t, x)$ z jádra $G$ na hladkou funkci $f$:
+\[
+  u(t, x) = \int_0^t \int_{\R^d} G(s, z) f(t - s, x + z)\dz\ds.
+\]
+Protože $G \in L^1\bigl((0, t) \times \R^d\bigr)$ a derivace $\partial_t f, D_x^2 f$ jsou spojité a omezené na $[0, T] \times \R^d$, smíme derivovat pod integrálem (pro $\partial_t u$ přibude z Leibnizova pravidla hraniční člen v horní mezi $s = t$):
+\begin{align*}
+  \partial_t u(t, x)
+  &= \int_{\R^d} G(t, z) f(0, x + z)\dz
+     + \int_0^t \int_{\R^d} G(s, z) (\partial_t f)(t - s, x + z)\dz\ds, \\
+  \Delta_x u(t, x)
+  &= \int_0^t \int_{\R^d} G(s, z) (\Delta_x f)(t - s, x + z)\dz\ds.
+\end{align*}
+Odečtením obou rovností a rozdělením časového integrálu v malém bodě $\eps \in (0, t)$ na $[0, \eps]$ a $[\eps, t]$ dostáváme (s využitím $\partial_t f(t - s, x + z) = -\partial_s[f(t - s, x + z)]$ a $\Delta_x f(t - s, x + z) = \Delta_z[f(t - s, x + z)]$):
+\begin{align*}
+  (\partial_t u - \Delta_x u)(t, x)
+  &= \int_{\R^d} G(t, z) f(0, x + z)\dz
+     + \int_0^\eps \int_{\R^d} G(s, z) (\partial_t f - \Delta_x f)(t - s, x + z)\dz\ds \\
+  &\quad + \int_\eps^t \int_{\R^d} G(s, z) \bigl(-\partial_s f(t - s, x + z) - \Delta_z f(t - s, x + z)\bigr)\dz\ds.
+\end{align*}
+Poslední integrál na hladké oblasti $[\eps, t] \times \R^d$ upravíme integrací per partes v $s$ a Greenovou identitou v $z$:
+\begin{align*}
+  (\partial_t u - \Delta_x u)(t, x)
+  &= \cancel{\int_{\R^d} G(t, z) f(0, x + z)\dz}
+     + \int_0^\eps \int_{\R^d} G(s, z) (\partial_t f - \Delta_x f)(t - s, x + z)\dz\ds \\
+  &\quad - \cancel{\int_{\R^d} G(t, z) f(0, x + z)\dz}
+     + \int_{\R^d} G(\eps, z) f(t - \eps, x + z)\dz \\
+  &\quad + \int_\eps^t \int_{\R^d} \underbrace{(\partial_s G - \Delta_z G)(s, z)}_{= 0} f(t - s, x + z)\dz\ds.
+\end{align*}
+Po vyrušení hraničních členů v $s = t$ pošleme $\eps \to 0^+$: integrál přes $[0, \eps]$ je odhadnut výrazem $C\eps \to 0$ a integrál $\int_{\R^d} G(\eps, z)f(t - \eps, x + z)\dz$ konverguje k $f(t, x)$.
+\pozn{Použité věty: Leibnizovo pravidlo pro derivování integrálu s proměnnou mezí, integrace per partes v $s$, Greenova druhá identita v $z$ a věta \hyperref[veta:heat-gauss]{o~vlastnostech Gaussova jádra}(iii).}
+\end{dukaz}
+
+Sečtením s~řešením homogenní úlohy (princip superpozice) dostaneme pro $f$ jako ve větě a $u_0\in C(\R^d)\cap L^\infty(\R^d)$ řešení úlohy \eqref{eq:heatC}:
+\[
+  \vzorec{u(t,x)=\int_{\R^d}G(t,x-y)u_0(y)\dy+\int_0^t\int_{\R^d}G(t-s,x-y)\,f(s,y)\dy\ds .}
+\]
+V~řeči distribucí: $u=G(t)*_xu_0+\mathcal G*_{(t,x)}f$, protože $\mathcal G$ je fundamentální řešení.
+
+\subsubsection{Jednoznačnost v $\mathcal{S}'$ a Tichonovův protipříklad}
+
+\begin{veta}[Jednoznačnost řešení Cauchyovy úlohy v $\mathcal{S}'$]\phantomsection\label{veta:heat-uniqueS}
+\strana{\shortstack[l]{T6/8\\M24}}\pozn{Viz L.~Hörmander, The Analysis of Linear Partial Differential Operators I, kap.~7.}
+Řešení Cauchyovy úlohy $\partial_t u - \Delta u = f$, $u(0, \cdot) = u_0$ nalezené ve větách \hyperref[veta:heat-homog]{o~homogenní úloze} a~\hyperref[veta:heat-duhamel]{o~Duhamelově principu} je v prostoru temperovaných distribucí $C\bigl([0, T]; \mathcal{S}'(\R^d)\bigr)$ jednoznačné.
+\end{veta}
+
+\begin{dukaz}
+Nechť $u_1, u_2$ jsou dvě řešení v $C\bigl([0, T]; \mathcal{S}'(\R^d)\bigr)$ příslušná stejným datům $f$ a $u_0$. Položme $w := u_1 - u_2$. Potom $w$ řeší homogenní úlohu
+\[
+  \partial_t w - \Delta w = 0 \quad \text{v } \mathcal{S}'\bigl((0, T) \times \R^d\bigr),
+  \qquad w(0) = 0 \quad \text{v } \mathcal{S}'(\R^d).
+\]
+Protože $w(t) \in \mathcal{S}'(\R^d)$, můžeme aplikovat prostorovou Fourierovu transformaci na $\R^d$:
+\[
+  \partial_t \FT{w}(t, \xi) + 4\pi^2|\xi|^2 \FT{w}(t, \xi) = 0, \qquad \FT{w}(0, \xi) = 0
+  \quad \Longrightarrow \quad
+  \FT{w}(t, \xi) = \FT{w}(0, \xi)e^{-4\pi^2|\xi|^2 t} = 0.
+\]
+Protože Fourierova transformace je izomorfismus na $\mathcal{S}'(\R^d)$, platí $w \equiv 0$, tedy $u_1 \equiv u_2$.
+\end{dukaz}
+
+\strana{\shortstack[l]{T6/8\\M25}}
+\textbf{Tichonovův protipříklad — nejednoznačnost mimo $\mathcal{S}'$} \pozn{A.~N.~Tichonov, 1935}\textbf{.}
+Připustíme-li funkce rostoucí pro $|x| \to \infty$ velmi rychle (rychleji než $e^{c|x|^2}$, takže neleží v $\mathcal{S}'$), jednoznačnost přestane platit! Definujme hladkou funkci
+\[
+  g(t) :=
+  \begin{cases}
+    e^{-1/t^2} & \text{pro } t > 0, \\
+    0 & \text{pro } t \le 0,
+  \end{cases}
+  \qquad \text{takže } g \in C^\infty(\R) \text{ a } g^{(k)}(0) = 0 \quad (\forall k \in \mathbb{N}_0).
+\]
+V dimenzi $d = 1$ (v $\R^d$ stačí nahradit $x$ první souřadnicí $x_1$) položme:
+\[
+  u(t, x) := \sum_{k=0}^\infty g^{(k)}(t) \frac{x^{2k}}{(2k)!}.
+\]
+Díky odhadům na růst derivací $g^{(k)}(t)$ mocninná řada konverguje lokálně stejnoměrně i se všemi derivacemi, takže ji lze derivovat člen po členu:
+\begin{align*}
+  \partial_t u(t, x) &= \sum_{k=0}^\infty g^{(k+1)}(t) \frac{x^{2k}}{(2k)!}, \\
+  \partial_{xx} u(t, x) &= \sum_{k=1}^\infty g^{(k)}(t) \frac{x^{2k-2}}{(2k-2)!}
+  \overset{j = k - 1}{=} \sum_{j=0}^\infty g^{(j+1)}(t) \frac{x^{2j}}{(2j)!} = \partial_t u(t, x).
+\end{align*}
+Funkce $u$ tedy řeší $\partial_t u - \Delta u = 0$ a splňuje $u(0, x) = 0$, přestože pro $t > 0$ je $u(t, x) \not\equiv 0$.
+
+\textbf{Jednoznačnost klasických řešení ve třídě s~omezeným růstem.}
+Tichonovův příklad roste rychleji než $e^{a|x|^2}$. Omezíme-li růst, platí princip maxima i na $\R^d$ a z~něj jednoznačnost.
 \begin{veta}[princip maxima na $\R^d$ (Tichonovova podmínka růstu)]
-Nechť $u\in C^{1,2}_1((0,T]\times\R^d)\cap C([0,T]\times\R^d)$ řeší $\partial_tu-\kappa\Delta u=0$, $u(0)=u_0$, a splňuje odhad růstu
+\strana{Pk 53}Nechť $u\in C([0,T]\times\R^d)$ má spojité $\partial_tu$, $\nabla^2u$ na $(0,T]\times\R^d$, řeší $\partial_tu-\Delta u=0$, $u(0)=u_0$, a splňuje odhad růstu
 $u(t,x)\le Ae^{a|x|^2}$ pro nějaké $A,a>0$. Pak $\sup_{[0,T]\times\R^d}u=\sup_{\R^d}u_0$.
 \end{veta}
-\begin{dukaz}[Náčrt ($\kappa=1$, Evans 2.3.3, Věta 6)]
+\begin{dukaz}[Náčrt (Evans 2.3.3, Věta 6)]
 Nejprve pro $4aT<1$; pak existuje $\eps>0$ s~$4a(T+\eps)<1$. Pro pevné $y$ a $\mu>0$ položme
 $v(t,x)=u(t,x)-\frac{\mu}{(T+\eps-t)^{d/2}}e^{\frac{|x-y|^2}{4(T+\eps-t)}}$. Přímým výpočtem (je to „zpětné`` tepelné jádro s~imaginárním posunem) řeší přidaný člen rovnici vedení tepla,
-takže $v_t-\Delta v=0$. Na válci $(0,T]\times B_r(y)$ použijeme slabý princip maxima. Na plášti $|x-y|=r$:
+takže $v_t-\Delta v=0$. Na válci $(0,T]\times B_r(y)$ použijeme slabý princip maxima (věta \hyperref[veta:heat-max]{v~oddílu~\ref*{veta:heat-max}}). Na plášti $|x-y|=r$:
 $v\le Ae^{a(|y|+r)^2}-\frac{\mu}{(T+\eps)^{d/2}}e^{\frac{r^2}{4(T+\eps)}}$; protože $\frac1{4(T+\eps)}>a$, je pro velké $r$ druhý člen dominantní a $v\le\sup u_0$.
 Na podstavě $v\le u_0\le\sup u_0$. Tedy $v(t,y)\le\sup u_0$, tj. $u(t,y)\le\sup u_0+\mu(T+\eps-t)^{-d/2}$, a $\mu\to0$. Pro obecné $T$ opakujeme na intervalech délky $\frac1{8a}$.
 \end{dukaz}
 \begin{vysvetleni}
-Bez podmínky růstu jednoznačnost neplatí: Tichonovův příklad ukazuje netriviální řešení s~$u(0)=0$, které roste rychleji než $e^{a|x|^2}$. Fyzikálně relevantní řešení jsou
+Bez podmínky růstu jednoznačnost neplatí (Tichonovův příklad výše). Fyzikálně relevantní řešení jsou
 ta nezáporná nebo omezená, pro ta jednoznačnost platí (Widder).
 \end{vysvetleni}
 
-
-\begin{veta}[jednoznačnost a stabilita Cauchyho úlohy]
-\strana{MK 25}
-Cauchyho úloha $\partial_tu-\kappa\Delta u=f$, $u(0)=u_0$ na $\R^d$ má nejvýše jedno řešení ve třídě $|u|\le Ae^{a|x|^2}$ (speciálně ve třídě omezených funkcí).
-Pro omezená řešení s~daty $(u_0,f)$ a $(v_0,g)$ platí $\|u-v\|_\infty\le\|u_0-v_0\|_\infty+T\|f-g\|_\infty$.
+\begin{veta}[jednoznačnost a stabilita klasických řešení Cauchyovy úlohy]
+\strana{MK 25}Cauchyova úloha $\partial_tu-\Delta u=f$, $u(0)=u_0$ na $\R^d$ má nejvýše jedno klasické řešení ve třídě $|u|\le Ae^{a|x|^2}$ (speciálně ve třídě omezených funkcí).
+Pro omezená řešení s~daty $(u_0,f)$ a $(v_0,g)$ platí $\|u-v\|_\infty\le\|u_0-v_0\|_\infty+T\|f-g\|_\infty$ na $[0,T]\times\R^d$.
 \end{veta}
 \begin{dukaz}
-Jednoznačnost: princip maxima pro $\pm(u_1-u_2)$, které mají nulová data. Stabilita: $w=u-v-t\|f-g\|_\infty$ splňuje $w_t-\kappa\Delta w=f-g-\|f-g\|_\infty\le0$,
+Jednoznačnost: princip maxima pro $\pm(u_1-u_2)$, které mají nulová data. Stabilita: $w=u-v-t\|f-g\|_\infty$ splňuje $w_t-\Delta w=f-g-\|f-g\|_\infty\le0$,
 tedy (princip maxima pro podřešení) $w\le\sup(u_0-v_0)$; obdobně zdola.
 \end{dukaz}
 
-\subsection{Jednoznačnost řešení}
-\subsubsection*{Počátečně-okrajová úloha}
-\begin{equation}\label{eq:heatIBVP}
-  \partial_tu-\kappa\Delta u=f\ \text{v }\Om_T,\qquad u(0)=u_0\ \text{v }\Om,\qquad u=g\ \text{na }(0,T)\times\Gamma_D,\qquad\frac{\partial u}{\partial n}=h\ \text{na }(0,T)\times\Gamma_N,
-\end{equation}
-$\pOm=\overline{\Gamma_D}\cup\overline{\Gamma_N}$ (čistě Dirichletova úloha: $\Gamma_N=\emptyset$; Neumannova: $\Gamma_D=\emptyset$; smíšená: obě neprázdné).
-\begin{veta}[jednoznačnost -- princip maxima]
-Dirichletova úloha ($\Gamma_N=\emptyset$) má nejvýše jedno řešení $u\in C^{1,2}_1(\Om_T)\cap C(\overline{\Om_T})$. Navíc platí stabilita
-$\max_{\overline{\Om_T}}|u-\tilde u|\le\max_{\Gamma_T}|u-\tilde u|$ pro dvě řešení s~různými daty (a stejným $f$).
-\end{veta}
-\begin{dukaz}
-$w=u-\tilde u$ řeší homogenní rovnici. Podle slabého principu maxima pro $w$ a $-w$: $\max_{\overline{\Om_T}}(\pm w)\le\max_{\Gamma_T}(\pm w)\le\max_{\Gamma_T}|w|$.
-Mají-li obě řešení stejná data, je $w=0$ na $\Gamma_T$ a $w\equiv0$.
-\end{dukaz}
-\begin{veta}[jednoznačnost -- energetická metoda]
-Nechť $\Om$ je omezená s~lipschitzovskou hranicí. Úloha \eqref{eq:heatIBVP} s~Dirichletovými, Neumannovými či smíšenými podmínkami má nejvýše jedno řešení
-$u\in C^{1,2}_1(\overline{\Om_T})$.
-\end{veta}
-\begin{dukaz}
-Rozdíl $w=u-\tilde u$ řeší $\partial_tw-\kappa\Delta w=0$, $w(0)=0$, $w=0$ na $\Gamma_D$, $\partial_nw=0$ na $\Gamma_N$. Položme
-$e(t)=\int_\Om w^2(t,x)\dx$. Pak (derivace pod integrálem, rovnice, Greenova identita)
+\begin{zkouska}[Shrnutí požadavků k Části I (RVT v $\R^d$)]
+\begin{itemize}[leftmargin=*,nosep]
+  \item Umět odvodit Gaussovo jádro $G$ pomocí Fourierovy transformace (včetně FT gaussovky) a dokázat jeho vlastnosti (oddíl~\ref{veta:heat-gauss}) i vztah pro fundamentální řešení $\mathcal{G}$ (oddíl~\ref{veta:heat-fund}).
+  \item Umět dokázat hladkost řešení a konvergenci k počáteční podmínce v $\mathcal{S}'$, v $L^p$ i bodově (oddíl~\ref{veta:heat-homog}) a odvodit Duhamelovu formuli (oddíl~\ref{veta:heat-duhamel}).
+  \item Rozumět nekonečné rychlosti šíření, zhlazení, zachování $L^1$-normy, principu maxima na $\R^d$, důkazu jednoznačnosti v $\mathcal{S}'$ a Tichonovovu protipříkladu (a jednoznačnosti ve třídě $|u|\le Ae^{a|x|^2}$).
+\end{itemize}
+\end{zkouska}
+
+% =========================================================================
+% ČÁST II: ROVNICE VEDENÍ TEPLA NA OMEZENÉ OBLASTI (7. PŘEDNÁŠKA)
+% =========================================================================
+\textbf{Část II (7.~přednáška): rovnice vedení tepla na omezené oblasti $\Om \subset \R^d$.}
+
+% -------------------------------------------------------------------------
+% SEKCE 5
+% -------------------------------------------------------------------------
+\subsection{Počáteční a okrajová úloha na omezené oblasti}
+\strana{T7/9}
+\pozn{Viz L.~C.~Evans, Partial Differential Equations, §2.3.2–2.3.3.}
+
+V této části se soustředíme na \textbf{kvalitativní teorii} rovnice vedení tepla na omezené oblasti (jednoznačnost, zpětná jednoznačnost, dlouhodobá stabilita a principy maxima/minima). Obecná existenční teorie (slabá řešení v Sobolevových prostorech) je předmětem navazujícího kurzu PDR~1; pro jednorozměrné oblasti si v~oddílu~\ref{sec:heat-explicit} ukážeme dvě explicitní metody: zrcadlení na polopřímce (oddíl~\ref{sec:heat-mirror}) a Greenovu funkci intervalu (oddíl~\ref{sec:heat-bounded}).
+
+\textbf{Geometrie a zadání úlohy.}
+Nechť $\Om \subset \R^d$ je otevřená omezená množina s $C^1$ hranicí $\pOm$ a vnější jednotkovou normálou $\vec{n}$. Označme časoprostorový válec $Q := (0, T) \times \Om$. Pro zadaný zdroj $f : Q \to \R$ a počáteční teplotu $u_0 : \Om \to \R$ hledáme řešení
 \[
-  e'(t)=2\int_\Om w\,\partial_tw\dx=2\kappa\int_\Om w\,\Delta w\dx=-2\kappa\int_\Om|\nabla w|^2\dx+2\kappa\int_{\pOm}w\,\frac{\partial w}{\partial n}\dS .
+  \begin{aligned}
+    \partial_t u - \Delta u &= f &&\text{v } Q = (0, T) \times \Om, \\
+    u(0, x) &= u_0(x) &&\text{pro } x \in \Om.
+  \end{aligned}
 \]
-Hraniční integrál je nulový (na $\Gamma_D$ je $w=0$, na $\Gamma_N$ je $\partial_nw=0$). Tedy $e'(t)\le0$, $0\le e(t)\le e(0)=0$, takže $w\equiv0$.
+Protože oblast $\Om$ má hranici $\pOm$, musíme úlohu doplnit o \textbf{okrajovou podmínku na bočním plášti $(0, T) \times \pOm$}. Rozlišujeme tři standardní fyzikální typy okrajových podmínek:
+
+\begin{definice}[Tři základní typy okrajových podmínek na $(0, T) \times \pOm$]
+\begin{enumerate}[leftmargin=*,nosep,topsep=2pt]
+  \item \textbf{Dirichletova podmínka:} $u = u_D$ \quad {\small(na hranici je přímo udržována předepsaná teplota $u_D$).}
+  \item \textbf{Neumannova podmínka:} $\nabla u \cdot \vec{n} = g$ \quad {\small(předepsaný tepelný tok přes hranici; pro $g = 0$ je hranice dokonale tepelně izolovaná).}
+  \item \textbf{Newtonova (Robinova) podmínka:} $\alpha u + \nabla u \cdot \vec{n} = g$ s konstantou $\alpha > 0$ \quad {\small(volná výměna tepla s okolím úměrná rozdílu povrchové a okolní teploty).}
+\end{enumerate}
+\end{definice}
+
+Pod pojmem \emph{klasické řešení} rozumíme funkci $u \in C(\overline{Q})$ takovou, že $\partial_t u, D_x^2 u \in C(Q)$ (u Neumannovy a Newtonovy podmínky a v energetických důkazech navíc předpokládáme spojitost $\nabla u$ až na hranici $(0, T) \times \pOm$, resp. $u \in C^{1,2}(\overline{Q})$).
+
+\textbf{Smíšená úloha.} Na různých částech hranice lze předepsat různé podmínky: pro $\pOm=\overline{\Gamma_D}\cup\overline{\Gamma_N}$
+\begin{equation}\label{eq:heatIBVP}
+  \partial_tu-\Delta u=f\ \text{v }Q,\qquad u(0)=u_0\ \text{v }\Om,\qquad u=g\ \text{na }(0,T)\times\Gamma_D,\qquad\frac{\partial u}{\partial n}=h\ \text{na }(0,T)\times\Gamma_N
+\end{equation}
+(čistě Dirichletova úloha: $\Gamma_N=\emptyset$; Neumannova: $\Gamma_D=\emptyset$; smíšená: obě neprázdné).
+
+% -------------------------------------------------------------------------
+% SEKCE 6
+% -------------------------------------------------------------------------
+\subsection{Energetická metoda: jednoznačnost, zpětná jednoznačnost a stabilita}
+
+Základní myšlenkou energetické metody je vynásobit rovnici pro rozdíl dvou řešení $w = u_1 - u_2$ samotnou funkcí $w$, integrovat přes $\Om$ a sledovat časový vývoj veličiny $E(t) = \int_\Om w(t, x)^2\dx$.
+
+\subsubsection{Jednoznačnost klasického řešení}
+
+\begin{veta}[Jednoznačnost řešení na omezené oblasti]\phantomsection\label{veta:heat-unique-omega}
+\strana{T7/10--11}\pozn{Viz L.~C.~Evans, PDE, §2.3.3, Theorem~10.}
+Buď $u_1, u_2$ dvě klasická řešení rovnice vedení tepla na $Q = (0, T) \times \Om$ příslušná stejným datům $f, u_0$ a téže okrajové podmínce \textup{(}Dirichletově, Neumannově nebo Newtonově s $\alpha > 0$\textup{)}. Potom $u_1 \equiv u_2$ v $\overline{Q}$.
+\end{veta}
+
+\begin{dukaz}
+Definujme $w := u_1 - u_2$. Z linearity úlohy řeší $w$ homogenní rovnici $\partial_t w - \Delta w = 0$ v $Q$ s nulovou počáteční podmínkou $w(0, x) = 0$ v $\Om$ a jednou ze tří homogenních okrajových podmínek na $(0, T) \times \pOm$:
+\[
+  \text{1) } w = 0, \qquad
+  \text{2) } \nabla w \cdot \vec{n} = 0, \qquad \text{nebo} \qquad
+  \text{3) } \alpha w + \nabla w \cdot \vec{n} = 0 \quad (\alpha > 0).
+\]
+Vynásobíme rovnici $\partial_t w - \Delta w = 0$ funkcí $w$, integrujeme přes $\Om$ a na člen $-\int_\Om \Delta w\, w\dx$ užijeme Gaussovu větu:
+\[
+  0 = \int_\Om (\partial_t w\, w - \Delta w\, w)\dx
+    = \frac{1}{2}\frac{d}{dt}\int_\Om w^2\dx
+      + \int_\Om |\nabla w|^2\dx
+      - \int_{\pOm} (\nabla w \cdot \vec{n})w\dS.
+\]
+Hraniční integrál určíme podle typu okrajové podmínky:
+\begin{itemize}[leftmargin=*,nosep,topsep=2pt]
+  \item Pro podmínku 1) ($w = 0$) i podmínku 2) ($\nabla w \cdot \vec{n} = 0$) je $\int_{\pOm} (\nabla w \cdot \vec{n})w\dS = 0$.
+  \item Pro podmínku 3) platí $\nabla w \cdot \vec{n} = -\alpha w$, takže $\int_{\pOm} (\nabla w \cdot \vec{n})w\dS = -\alpha \int_{\pOm} w^2\dS \le 0$.
+\end{itemize}
+Ve všech třech případech tedy dostáváme
+\[
+  \frac{1}{2}\frac{d}{dt}\int_\Om w^2\dx + \int_\Om |\nabla w|^2\dx
+  =
+  \begin{cases}
+    0 & \text{pro 1) a 2)}, \\
+    -\alpha \int_{\pOm} w^2\dS & \text{pro 3)}
+  \end{cases}
+  \quad \le 0,
+\]
+odkud $\frac{d}{dt}\int_\Om |w(t, x)|^2\dx \le 0$. Protože $w(0, x) = 0$, integrací od $0$ do $t \in (0, T]$ plyne
+\[
+  0 \le \int_\Om |w(t, x)|^2\dx
+  = \int_0^t \frac{d}{d\tau}\left(\int_\Om |w(\tau, x)|^2\dx\right) d\tau \le 0
+  \quad \Longrightarrow \quad w \equiv 0 \text{ v } \overline{Q}.
+\]
 \end{dukaz}
-\begin{vysvetleni}
-Pro Newtonovu podmínku $\partial_nw+\alpha w=0$, $\alpha\ge0$, je hraniční člen $-2\kappa\alpha\int_{\pOm}w^2\le0$ a důkaz projde také.
-Energetický odhad dává i stabilitu v~$L^2$: pro $\partial_tw-\kappa\Delta w=f$ je $e'\le2\int fw\le e+\|f\|^2_{L^2}$ a Gronwall dává $e(t)\le e^t\big(e(0)+\int_0^t\|f\|^2\big)$.
+
+\begin{vysvetleni}[smíšené podmínky a stabilita v~$L^2$]
+Stejný důkaz projde i pro smíšenou úlohu \eqref{eq:heatIBVP} (na $\Gamma_D$ je $w=0$, na $\Gamma_N$ je $\partial_nw=0$, hraniční integrál tedy vymizí); stačí $\Om$ omezená s~lipschitzovskou hranicí a $u\in C^{1,2}(\overline Q)$.
+Energetický odhad dává i stabilitu v~$L^2$: pro $\partial_tw-\Delta w=f$ s~homogenními okrajovými podmínkami a $e(t)=\int_\Om w^2\dx$ je $e'\le2\int_\Om fw\dx\le e+\|f\|^2_{L^2}$ a Gronwallovo lemma dává $e(t)\le e^t\big(e(0)+\int_0^t\|f(s)\|^2_{L^2}\ds\big)$.
 \end{vysvetleni}
 
-\subsubsection*{Zpětná jednoznačnost}
-\strana{Ev 2.3.4}
-\begin{veta}[jednoznačnost zpětně v~čase]
-Nechť $\Om$ je omezená s~hladkou hranicí a $u,\tilde u\in C^{2}(\overline{\Om_T})$ řeší $\partial_tu-\kappa\Delta u=0$ v~$\Om_T$ se stejnými homogenními
-Dirichletovými, Neumannovými či smíšenými okrajovými podmínkami. Je-li $u(T,\cdot)=\tilde u(T,\cdot)$ v~$\Om$, pak $u\equiv\tilde u$ v~celém $\Om_T$.
-\end{veta}
-\begin{dukaz}[Logaritmická konvexita (Evans 2.3.4, Věta 11)]
-$w=u-\tilde u$ řeší rovnici s~homogenními okrajovými podmínkami a $w(T)=0$. Položme $e(t)=\int_\Om w^2\dx$, $0\le t\le T$. Jako výše
-\[
-  e'(t)=2\int_\Om w\,\partial_tw\dx=2\kappa\int_\Om w\,\Delta w\dx=-2\kappa\int_\Om|\nabla w|^2\dx .
-\]
-\emph{Druhá derivace.} Okrajové podmínky platí pro všechna $t$, tedy i $\partial_tw=0$ na $\Gamma_D$ a $\partial_n(\partial_tw)=0$ na $\Gamma_N$. Proto
-\[
-  e''(t)=-4\kappa\int_\Om\nabla w\cdot\nabla\partial_tw\dx=4\kappa\int_\Om\Delta w\,\partial_tw\dx-4\kappa\underbrace{\int_{\pOm}\partial_tw\,\partial_nw\dS}_{=0}=4\kappa^2\int_\Om(\Delta w)^2\dx .
-\]
-\emph{Cauchy--Schwarz.} $\displaystyle(e')^2=4\kappa^2\Big(\int_\Om w\,\Delta w\dx\Big)^2\le4\kappa^2\int_\Om w^2\dx\int_\Om(\Delta w)^2\dx=e\,e''$.
+\subsubsection{Zpětná jednoznačnost (metoda logaritmické konvexity)}
 
-\emph{Závěr.} Předpokládejme sporem, že $e(t_1)>0$ pro nějaké $t_1<T$. Protože $e(T)=0$, existuje $t_2\in(t_1,T]$ s~$e>0$ na $[t_1,t_2)$ a $e(t_2)=0$. Na $[t_1,t_2)$ položme $f(t)=\ln e(t)$:
+Překvapivou vlastností rovnice vedení tepla je, že se dvě různá řešení nemohou v žádném konečném čase $T > 0$ zcela splynout: shodují-li se v koncovém čase $T$, musela se shodovat po celou předchozí historii!
+
+\begin{veta}[Zpětná jednoznačnost]\phantomsection\label{veta:heat-backward}
+\strana{T7/11--12}\pozn{Lees--Protter / Agmon--Nirenberg; viz L.~C.~Evans, PDE, §2.3.3, Theorem~11.}
+Buď $u_1, u_2 \in C^2(\overline{Q})$ dvě hladká klasická řešení rovnice vedení tepla na $Q = (0, T) \times \Om$ příslušná stejnému zdroji $f$ a stejným okrajovým datům $u_D$, resp. $g$ \textup{(}pro Dirichletovu nebo Neumannovu podmínku\textup{)}. Nechť pro nějaké $T > 0$ platí
 \[
-  f''=\frac{e''e-(e')^2}{e^2}\ge0,
+  u_1(T, x) = u_2(T, x) \qquad \forall x \in \Om.
 \]
-$f$ je tedy konvexní na $[t_1,t_2)$. Pro $t_1<t<t_2$ a $\tau\in(0,1)$ z~konvexity: $f\big((1-\tau)t_1+\tau t\big)\le(1-\tau)f(t_1)+\tau f(t)$, tj.
+Potom $u_1 \equiv u_2$ na celém $Q = (0, T) \times \Om$.
+\end{veta}
+
+\begin{dukaz}
+Položme opět $w := u_1 - u_2$ (takže $\partial_t w = \Delta w$ v $Q$, na $\pOm$ platí buď $w = 0$, nebo $\nabla w \cdot \vec{n} = 0$, a v koncovém čase $w(T, \cdot) = 0$) a definujme energii
 \[
-  e\big((1-\tau)t_1+\tau t\big)\le e(t_1)^{1-\tau}e(t)^{\tau} .
+  E(t) := \int_\Om |w(t, x)|^2\dx.
 \]
-Limitou $t\to t_2^-$ (pravá strana $\to0$, protože $e(t)\to e(t_2)=0$) dostaneme $e((1-\tau)t_1+\tau t_2)=0$ pro všechna $\tau\in(0,1)$, tj. $e=0$ na $(t_1,t_2)$ -- spor s~$e>0$ na $[t_1,t_2)$.
+
+\textbf{Krok A (Výpočet $E'$):} Dosazením $\partial_t w = \Delta w$ a použitím Gaussovy věty (hraniční člen vymizí pro Dirichletovu i Neumannovu podmínku) získáme:
+\[
+  E'(t) = \frac{d}{dt}\int_\Om w^2\dx
+  = 2\int_\Om w\,\partial_t w\dx
+  = 2\int_\Om w\,\Delta w\dx
+  = -2\int_\Om |\nabla w|^2\dx.
+\]
+
+\textbf{Krok B (Výpočet $E''$):} Derivováním $E'(t)$ podle času a opětovným užitím Gaussovy věty dostáváme:
+\begin{align*}
+  E''(t)
+  &= \frac{d}{dt}\left(-2\int_\Om |\nabla w|^2\dx\right)
+   = -4\int_\Om \nabla w \cdot \nabla \partial_t w\dx \\
+  &= 4\int_\Om \Delta w\,\partial_t w\dx
+     - 4\int_{\pOm} \underbrace{(\nabla w \cdot \vec{n})\partial_t w}_{= 0}\dS
+   = 4\int_\Om |\Delta w|^2\dx.
+\end{align*}
+Hraniční člen je nulový, protože u Dirichletovy podmínky je $w = 0$ na $(0, T) \times \pOm$, a tedy i časová derivace $\partial_t w = 0$ na $\pOm$, zatímco u Neumannovy podmínky je $\nabla w \cdot \vec{n} = 0$ na $\pOm$.
+
+\textbf{Krok C (Logaritmická konvexita $E$):} Použijeme Cauchyovu--Schwarzovu (Hölderovu) nerovnost na vyjádření $E'(t) = 2\int_\Om w\,\Delta w\dx$:
+\[
+  \bigl(E'(t)\bigr)^2
+  = 4\left(\int_\Om \Delta w \cdot w\dx\right)^2
+  \le 4\left(\int_\Om |\Delta w|^2\dx\right)\left(\int_\Om w^2\dx\right)
+  = E''(t)E(t).
+\]
+
+\textbf{Krok D (Důkaz sporem):} Předpokládejme sporem, že $E \not\equiv 0$ na $[0, T]$. Zvolme $t_1 \in [0, T)$, kde $E(t_1) > 0$, a označme $\tau := \inf\{t \in (t_1, T] : E(t) = 0\}$ první nulový bod napravo od $t_1$. Protože $E$ je spojitá a $E(T) = 0$, platí $t_1 < \tau \le T$, $E(\tau) = 0$ a $E(t) > 0$ pro všechna $t \in [t_1, \tau)$.
+
+Na intervalu $(t_1, \tau)$ je pak dobře definovaná funkce $\ln E(t)$ a z Kroku~C je konvexní, neboť
+\[
+  \bigl(\ln E(t)\bigr)'' = \left(\frac{E'(t)}{E(t)}\right)' = \frac{E''(t)E(t) - (E'(t))^2}{E(t)^2} \ge 0.
+\]
+Z konvexity $\ln E$ platí pro každé pevné $t \in (t_1, \tau)$ a libovolné $t_2 \in (t, \tau)$ nerovnost
+\[
+  \ln E(t) \le \frac{t_2 - t}{t_2 - t_1}\ln E(t_1) + \frac{t - t_1}{t_2 - t_1}\ln E(t_2)
+  \quad \Longrightarrow \quad
+  E(t) \le E(t_1)^{\frac{t_2 - t}{t_2 - t_1}} E(t_2)^{\frac{t - t_1}{t_2 - t_1}}.
+\]
+Pošleme-li nyní $t_2 \to \tau^-$, konverguje $E(t_2) \to E(\tau) = 0$, zatímco kladný exponent $\frac{t - t_1}{t_2 - t_1} \to \frac{t - t_1}{\tau - t_1} > 0$. Pravá strana má tedy limitu $0$, odkud $E(t) \le 0$ — spor s $E(t) > 0$! Proto $E \equiv 0$ na $[0, T]$.
+\pozn{Použité věty: Gaussova věta o divergenci, Cauchyova--Schwarzova nerovnost a vlastnosti konvexních funkcí.}
 \end{dukaz}
-\begin{vysvetleni}
-Tvrzení říká: dva tepelné stavy, které jsou v~čase $T$ shodné, byly shodné i dříve. Neznamená to, že úloha zpětně v~čase je korektní (chybí existence a spojitá závislost),
+
+\begin{vysvetleni}[Pozor: Zpětná úloha je silně nestabilní (špatně podmíněná)!]
+Výsledek o zpětné jednoznačnosti se nesmí přeceňovat v praxi. Rekonstrukce počáteční teploty $u(0)$ ze stavu $u(T)$ je \textbf{extrémně nestabilní}: může se stát, že v čase $T$ jsou dvě řešení prakticky nerozlišitelná ($\|u_1(T) - u_2(T)\|_{L^2} \le \eps$), ale v čase $t = 0$ se liší obrovsky ($\|u_1(0) - u_2(0)\|_{L^2} \gg 1$). Vysokofrekvenční prostorové kmity se totiž směrem dopředu exponenciálně tlumí, takže směrem dozadu v čase libovolně malá chyba měření v čase $T$ exponenciálně exploduje (viz příklad $u_n$ v~oddílu~\ref{sec:heat-smoothing}).
+Věta tedy říká jen: dva tepelné stavy, které jsou v~čase $T$ shodné, byly shodné i dříve. Neznamená to, že úloha zpětně v~čase je korektní (chybí existence a spojitá závislost),
 jen že „informace se neztrácí úplně``.
 \end{vysvetleni}
 
-\subsection{Separace proměnných na intervalu}
-\begin{priklad}[Dirichletova úloha na $(0,1)$]
-$\partial_tu-\kappa\partial_{xx}u=0$ na $(0,\infty)\times(0,1)$, $u(t,0)=u(t,1)=0$, $u(0)=u_0$. Stejně jako u~vlnové rovnice: $u=U(t)V(x)$,
-$\frac{U'}{\kappa U}=\frac{V''}{V}=\lambda$, okrajové podmínky dávají $\lambda_k=-(k\pi)^2$, $V_k=\sin k\pi x$, a nyní $U_k'=-\kappa(k\pi)^2U_k$, $U_k=e^{-\kappa k^2\pi^2t}$:
+\subsubsection{Poincarého nerovnost a exponenciální stabilita v $L^2(\Om)$}
+
+Směrem dopředu v čase je naopak rovnice vedení tepla silně stabilní: rozdíl libovolných dvou řešení se stejnými okrajovými daty exponenciálně vymizí. Klíčovým analytickým nástrojem je Poincarého nerovnost.
+
+\begin{veta}[Lemma: Poincarého nerovnost]\phantomsection\label{lem:heat-poincare}
+\strana{T7/13}\pozn{Důkaz v obecné dimenzi v kurzu PDR~1 (viz L.~C.~Evans, PDE, §5.8.1); v $d = 1$ plyne ze základní věty integrálního počtu a Hölderovy nerovnosti.}
+Buď $\Om \subset \R^d$ otevřená souvislá omezená množina s $C^1$ hranicí a $p \in [1, \infty)$. Pak existuje konstanta $\lambda = \lambda(\Om, p) > 0$ taková, že pro každé $u \in C^1(\clOm)$ splňující buď $u = 0$ na $\pOm$, nebo $\int_\Om u\dx = 0$, platí
 \[
-  u(t,x)=\sum_{k=1}^\infty A_ke^{-\kappa k^2\pi^2t}\sin(k\pi x),\qquad A_k=2\int_0^1u_0(x)\sin(k\pi x)\dx .
+  \frac{\lambda}{2}\|u\|_{L^p(\Om)}^p \le \|\nabla u\|_{L^p(\Om)}^p.
 \]
-Pro $u_0\in L^2$ řada konverguje i se všemi derivacemi pro $t\ge\tau>0$ (faktor $e^{-\kappa k^2\pi^2\tau}$ přebije libovolnou mocninu $k$) -- zhlazení. Pro $t\to\infty$:
-$u\approx A_1e^{-\kappa\pi^2t}\sin\pi x\to0$ exponenciálně.\\
-\textbf{Neumann} $\partial_xu(t,0)=\partial_xu(t,1)=0$: $V_k=\cos k\pi x$, $k\ge0$, $u=\frac{A_0}{2}+\sum_{k\ge1}A_ke^{-\kappa k^2\pi^2t}\cos k\pi x\to\frac{A_0}2=\int_0^1u_0$ (izolovaná tyč: teplota se vyrovná na průměr).
-\end{priklad}
+\end{veta}
 
+\begin{veta}[Exponenciální stabilita v $L^2(\Om)$]\phantomsection\label{veta:heat-stability}
+\strana{T7/13--14}Nechť $\Om \subset \R^d$ je souvislá omezená oblast s $C^1$ hranicí a $u_1, u_2$ jsou dvě klasická řešení rovnice vedení tepla na $(0, \infty) \times \Om$ pro stejný zdroj $f$ a stejná okrajová data \textup{(}$u_D$ pro Dirichletovu, resp. $g$ pro Neumannovu úlohu\textup{)} s počátečními podmínkami $u_0^1, u_0^2$. U Neumannovy úlohy předpokládejme navíc $\int_\Om u_0^1\dx = \int_\Om u_0^2\dx$. Potom existuje konstanta $\lambda = \lambda(\Om) > 0$ taková, že pro všechna $0 \le \tau \le t$ platí
+\[
+  \|u_1(t) - u_2(t)\|_{L^2(\Om)}^2 \le e^{-\lambda(t - \tau)} \|u_1(\tau) - u_2(\tau)\|_{L^2(\Om)}^2.
+\]
+\end{veta}
 
-\begin{priklad}[polopřímka -- zrcadlení]
+\begin{dukaz}
+Položme $w := u_1 - u_2$, takže $\partial_t w - \Delta w = 0$ s homogenní Dirichletovou ($w = 0$ na $\pOm$) nebo Neumannovou ($\nabla w \cdot \vec{n} = 0$ na $\pOm$) podmínkou.
+
+\textbf{1. Zachování nulového průměru u Neumannovy úlohy:} Integrujeme-li rovnici pro $w$ přes $\Om$, dává Gaussova věta
+\[
+  0 = \int_\Om (\partial_t w - \Delta w)\dx
+    = \frac{d}{dt}\int_\Om w\dx - \int_{\pOm} \underbrace{\nabla w \cdot \vec{n}}_{= 0}\dS
+    = \frac{d}{dt}\int_\Om w\dx.
+\]
+Protože $\int_\Om w(0, x)\dx = \int_\Om (u_0^1 - u_0^2)\dx = 0$, zůstává $\int_\Om w(t, x)\dx = 0$ pro všechna $t \ge 0$. (Fyzikálně: v tepelně izolovaném tělese se zachovává celkové teplo, takže dvě řešení mohou konvergovat k téže rovnováze jen tehdy, mají-li na počátku stejné celkové teplo.)
+
+\textbf{2. Energetická rovnost a Poincarého nerovnost:} Stejně jako v důkazu věty \hyperref[veta:heat-unique-omega]{o~jednoznačnosti na omezené oblasti} máme
+\[
+  0 = \int_\Om (\partial_t w - \Delta w)w\dx = \frac{1}{2}\frac{d}{dt}\|w(t)\|_{L^2}^2 + \|\nabla w(t)\|_{L^2}^2.
+\]
+Pro Dirichletovu úlohu je $w = 0$ na $\pOm$ a pro Neumannovu úlohu je $\int_\Om w(t, \cdot)\dx = 0$. V obou případech smíme použít \hyperref[lem:heat-poincare]{Poincarého nerovnost} pro $p = 2$, které dává $2\|\nabla w(t)\|_{L^2}^2 \ge \lambda \|w(t)\|_{L^2}^2$, a tedy
+\[
+  0 = \frac{d}{dt}\|w(t)\|_{L^2}^2 + 2\|\nabla w(t)\|_{L^2}^2
+    \ge \frac{d}{dt}\|w(t)\|_{L^2}^2 + \lambda \|w(t)\|_{L^2}^2.
+\]
+
+\textbf{3. Integrační faktor (Grönwallův odhad):} Vynásobíme nerovnici kladným faktorem $e^{\lambda t}$:
+\[
+  \frac{d}{dt}\Bigl(e^{\lambda t}\|w(t)\|_{L^2}^2\Bigr)
+  = e^{\lambda t}\left(\frac{d}{dt}\|w(t)\|_{L^2}^2 + \lambda \|w(t)\|_{L^2}^2\right) \le 0.
+\]
+Integrací přes interval $[\tau, t]$ dostáváme $e^{\lambda t}\|w(t)\|_{L^2}^2 \le e^{\lambda \tau}\|w(\tau)\|_{L^2}^2$, což po vydělení $e^{\lambda t}$ dává hledaný odhad.
+\pozn{Použité věty: Gaussova věta, Poincarého nerovnost a diferenciální tvar Grönwallova lemmatu.}
+\end{dukaz}
+
+% -------------------------------------------------------------------------
+% SEKCE 7
+% -------------------------------------------------------------------------
+\subsection{Principy maxima, minima a porovnávání na omezené oblasti}
+
+\subsubsection{Pojem parabolické hranice}
+
+\begin{minipage}[c]{0.62\textwidth}
+Uvažujme časoprostorový válec $Q := (t_1, t_2) \times \Om$. Jeho \textbf{parabolickou hranici} $\partial_p Q$ definujeme jako sjednocení dolní podstavy (počátečního času $t = t_1$) a bočního pláště válce:
+\[
+  \partial_p Q := \bigl(\{t_1\} \times \clOm\bigr) \cup \bigl([t_1, t_2] \times \pOm\bigr).
+\]
+Všimněme si, že horní podstava $\{t_2\} \times \Om$ do parabolické hranice \emph{nepatří}! Fyzikálně to odráží kauzalitu času: teplota uvnitř tělesa i v koncovém čase $t = t_2$ je plně určena počátečním stavem v čase $t_1$ a okrajovými podmínkami na $\pOm$ během intervalu $[t_1, t_2]$.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.34\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.85, >=Stealth]
+  % Boční stěny a dno (parabolická hranice)
+  \fill[hlavni!12] (-1.4,0) -- (-1.4,2.2) arc (180:360:1.4 and 0.35) -- (1.4,0) arc (360:180:1.4 and 0.35);
+  \fill[hlavni!24] (0,0) ellipse (1.4 and 0.35);
+  \draw[very thick, hlavni] (-1.4,2.2) -- (-1.4,0) arc (180:360:1.4 and 0.35) -- (1.4,2.2);
+  \draw[thick, hlavni, dashed] (1.4,0) arc (0:180:1.4 and 0.35);
+  % Horní víko (nepatří do parabolické hranice)
+  \fill[white, opacity=0.7] (0,2.2) ellipse (1.4 and 0.35);
+  \draw[thick, dashed, vzorbarva] (0,2.2) ellipse (1.4 and 0.35);
+  % Popisky
+  \draw[->, gray] (-1.9,-0.2) -- (-1.9,2.6) node[above] {\small $t$};
+  \node[left, gray] at (-1.9,0) {\small $t_1$};
+  \node[left, gray] at (-1.9,2.2) {\small $t_2$};
+  \node at (0, 1.1) {$Q$};
+  \node[hlavni] at (0, -0.68) {\small $\partial_p Q$ (dno + plášť)};
+\end{tikzpicture}
+\end{minipage}
+
+\subsubsection{Slabý princip maxima a minima}
+
+\begin{veta}[Slabý princip maxima a minima]\phantomsection\label{veta:heat-max}
+\strana{T7/14--15}\pozn{Energetický důkaz odřezávací metodou (G.~Stampacchia) předznamenává techniku pro slabá řešení v kurzu PDR~1.}
+Buď $u \in C(\overline{Q}) \cap C^{1,2}(\overline{Q})$ na válci $Q = (t_1, t_2) \times \Om$. Označme
+\[
+  M := \max_{(t, x) \in \partial_p Q} u(t, x) \qquad \text{a} \qquad m := \min_{(t, x) \in \partial_p Q} u(t, x).
+\]
+\begin{enumerate}[label=\alph*),leftmargin=*,nosep,topsep=4pt]
+  \item \textbf{Princip maxima:} Splňuje-li $\partial_t u - \Delta u \le 0$ v $Q$, pak pro všechna $(t, x) \in \overline{Q}$ platí $u(t, x) \le M$.
+  \item \textbf{Princip minima:} Splňuje-li $\partial_t u - \Delta u \ge 0$ v $Q$, pak pro všechna $(t, x) \in \overline{Q}$ platí $u(t, x) \ge m$.
+\end{enumerate}
+{\small\textit{(Speciálně řešení homogenní rovnice $\partial_t u - \Delta u = 0$ nabývá svého maxima i minima vždy na parabolické hranici $\partial_p Q$.)}}
+\end{veta}
+
+\begin{vysvetleni}[Proč v důkazu násobíme mocninou $w^{1+\eps}$ místo samotného $w = \max\{0, u - M\}$?]
+Odříznutá funkce $w = \max\{0, u - M\}$ má v hladině $\{u = M\}$ zlom, takže není klasicky diferencovatelná ($w \notin C^1(\overline{Q})$). Jakmile ji však umocníme na $1 + \eps$ s libovolným $\eps > 0$, má složená funkce $s \mapsto (\max\{0, s\})^{1+\eps}$ spojitou derivaci $(1+\eps)(\max\{0, s\})^\eps$, která je v bodě zlomu nulová! Díky tomu je $w^{1+\eps} \in C^1(\overline{Q})$ a můžeme použít klasickou Gaussovu větu bez aparátu Sobolevových prostorů.
+\end{vysvetleni}
+
+\begin{dukaz}
+Dokážeme tvrzení a) pro maximum $M$; tvrzení b) pro minimum $m$ plyne okamžitě aplikací části a) na funkci $-u$.
+
+Definujme odříznutou funkci $w := \max\{0, u - M\}$. Zřejmě $w \ge 0$ v $\overline{Q}$ a $w = 0$ na celé parabolické hranici $\partial_p Q$ (neboť na $\partial_p Q$ platí $u \le M$). Pro pevné $\eps > 0$ je $w^{1+\eps} \in C^1(\overline{Q})$ a $w^{1+\eps} = 0$ na bočním plášti $[t_1, t_2] \times \pOm$. Vynásobíme nerovnici $\partial_t u - \Delta u \le 0$ nezápornou funkcí $w^{1+\eps} \ge 0$, integrujeme přes $\Om$ a užijeme Gaussovu větu:
+\[
+  0 \ge \int_\Om \bigl(\partial_t u\, w^{1+\eps} - \Delta u\, w^{1+\eps}\bigr)\dx
+    = \int_\Om \partial_t u\, w^{1+\eps}\dx + \int_\Om \nabla u \cdot \nabla(w^{1+\eps})\dx.
+\]
+Na množině $\{u > M\}$ platí $w = u - M$, takže $\partial_t u = \partial_t w$ a $\nabla u = \nabla w$, zatímco na množině $\{u \le M\}$ je $w = 0$ i $\nabla(w^{1+\eps}) = 0$. Dostáváme proto:
+\begin{align*}
+  0 &\ge \int_\Om \partial_t w\, w^{1+\eps}\dx
+        + (1 + \eps)\int_\Om w^\eps |\nabla w|^2\dx \\
+    &\ge \int_\Om \partial_t w\, w^{1+\eps}\dx
+     = \frac{1}{2 + \eps}\frac{d}{dt}\int_\Om w^{2+\eps}\dx.
+\end{align*}
+Pošleme-li $\eps \to 0^+$ (případně integrujeme-li nejprve přes čas na $[t_1, t]$ a poté pošleme $\eps \to 0^+$), dostáváme $\frac{1}{2}\frac{d}{dt}\int_\Om w^2\dx \le 0$. Integrací od počátečního času $t_1$ do libovolného $t \in (t_1, t_2]$ pak vzhledem k tomu, že $u(t_1, x) \le M$ na $\{t_1\} \times \clOm$, plyne:
+\[
+  0 \le \int_\Om w(t, x)^2\dx \le \int_\Om w(t_1, x)^2\dx
+    = \int_\Om \bigl(u(t_1, x) - M\bigr)^2 \chi_{\{u(t_1, \cdot) > M\}}\dx = 0.
+\]
+Odtud $w \equiv 0$ v $\overline{Q}$, tedy $\max\{0, u - M\} = 0$, což znamená $u \le M$ v celém $\overline{Q}$.
+\pozn{Použité věty: Řetízkové pravidlo pro $C^1$ zobrazení $s \mapsto s_+^{1+\eps}$ a Gaussova věta o divergenci.}
+\end{dukaz}
+
+\strana{\shortstack[l]{MK 24\\Pk 51}}
+\begin{dukaz}[Alternativní (klasický) důkaz části a)]
+Tento důkaz potřebuje jen $u\in C(\overline Q)$ se spojitými $\partial_tu$, $\nabla^2u$ uvnitř, tj. na $(t_1,t_2]\times\Om$ (třída $C^{1,2}_1$).
+
+\emph{Krok 1 (ostrá nerovnost).} Nechť nejprve $\partial_tv-\Delta v<0$ v~$Q$ a $v$ nabývá maxima na $\overline{Q}$ v~bodě $(t_0,x_0)\notin\partial_pQ$
+(tj. $x_0\in\Om$, $t_1<t_0\le t_2$). Ve vnitřním maximu vzhledem k~$x$ je $\nabla^2v(t_0,x_0)$ negativně semidefinitní, tedy $\Delta v(t_0,x_0)\le0$.
+V~čase: je-li $t_0<t_2$, je $\partial_tv(t_0,x_0)=0$; je-li $t_0=t_2$, je maximum na „horním víku`` a $\partial_tv(t_0,x_0)\ge0$ (jednostranná derivace zleva).
+V~obou případech $\partial_tv-\Delta v\ge0$ v~$(t_0,x_0)$ -- spor. Maximum se tedy nabývá na $\partial_pQ$.
+
+\emph{Krok 2 (perturbace).} Pro $u$ s~$\partial_tu-\Delta u\le0$ a $\eps>0$ položme $v=u-\eps (t-t_1)$. Pak $\partial_tv-\Delta v=\partial_tu-\Delta u-\eps<0$, a podle kroku 1
+\[
+  \max_{\overline{Q}}u\le\max_{\overline{Q}}v+\eps (t_2-t_1)=\max_{\partial_pQ}v+\eps (t_2-t_1)\le\max_{\partial_pQ}u+\eps (t_2-t_1) .
+\]
+Limitou $\eps\to0^+$ dostaneme tvrzení. (Alternativně $v=u+\eps|x|^2$, pak $\partial_tv-\Delta v\le-2d\eps<0$.)
+\end{dukaz}
+
+\begin{veta}[silný princip maxima]
+Nechť $\Om$ je navíc souvislá, $Q=(0,T)\times\Om$, $u\in C(\overline Q)$ má spojité $\partial_tu$, $\nabla^2u$ na $(0,T]\times\Om$, řeší $\partial_tu-\Delta u=0$ a $u$ nabývá maxima
+$\max_{\overline{Q}}u$ v~bodě $(t_0,x_0)$ s~$x_0\in\Om$, $0<t_0\le T$. Pak je $u$ konstantní na $[0,t_0]\times\clOm$.
+\end{veta}
+\begin{vysvetleni}[idea důkazu (Evans 2.3.3)]
+Řešení rovnice vedení tepla splňuje \emph{vzorec o střední hodnotě přes tepelnou kouli}
+$u(t,x)=\frac{1}{4r^d}\iint_{E(t,x;r)}u(s,y)\frac{|x-y|^2}{(t-s)^2}\dy\ds$, kde $E(t,x;r)=\{(s,y):s\le t,\ G(t-s,x-y)\ge r^{-d}\}$ leží „pod`` bodem $(t,x)$.
+Je-li $u(t_0,x_0)=M$ maximum, je $u\equiv M$ na celé tepelné kouli kolem $(t_0,x_0)$; spojováním lomenými čarami jdoucími v~čase dolů se dostaneme do každého bodu
+$(0,t_0]\times\Om$. Pozorujte: \emph{nic} se netvrdí o~časech $t>t_0$ -- budoucnost neovlivňuje minulost, ale opačně ano. Důsledek: je-li $u=0$ na $[0,T]\times\pOm$ a
+$u_0\ge0$, $u_0\not\equiv0$, pak $u>0$ v~celém $(0,T]\times\Om$ -- opět nekonečná rychlost šíření.
+\end{vysvetleni}
+
+\begin{veta}[jednoznačnost Dirichletovy úlohy -- princip maxima]
+Dirichletova úloha má nejvýše jedno řešení $u\in C(\overline Q)$ se spojitými $\partial_tu$, $\nabla^2u$ na $(0,T]\times\Om$ (bez předpokladů na hladkost až do hranice). Navíc platí stabilita
+$\max_{\overline{Q}}|u-\tilde u|\le\max_{\partial_pQ}|u-\tilde u|$ pro dvě řešení s~různými daty (a stejným $f$).
+\end{veta}
+\begin{dukaz}
+$w=u-\tilde u$ řeší homogenní rovnici. Podle slabého principu maxima (v~klasické verzi) pro $w$ a $-w$: $\max_{\overline{Q}}(\pm w)\le\max_{\partial_pQ}(\pm w)\le\max_{\partial_pQ}|w|$.
+Mají-li obě řešení stejná data, je $w=0$ na $\partial_pQ$ a $w\equiv0$.
+\end{dukaz}
+
+\subsubsection{Apriorní odhad pro nehomogenní rovnici a porovnávací princip}
+
+Ze základního principu maxima plynou dvě užitečná zobecnění pro rovnici s pravou stranou.
+
+\begin{veta}[Apriorní odhad pro nehomogenní rovnici]\phantomsection\label{veta:heat-apriori}
+\strana{T7/16}Buď $u \in C(\overline{Q}) \cap C^{1,2}(\overline{Q})$ řešení rovnice $\partial_t u - \Delta u = f$ na válci $Q = (0, T) \times \Om$. Označme
+\[
+  M_1 := \max_{(t, x) \in \partial_p Q} u(t, x) \qquad \text{a} \qquad
+  M_2 := \max\Bigl\{0,\, \max_{(t, x) \in \overline{Q}} f(t, x)\Bigr\}.
+\]
+Potom pro všechna $(t, x) \in \overline{Q}$ platí odhad
+\[
+  u(t, x) \le M_1 + M_2 t.
+\]
+\end{veta}
+
+\begin{dukaz}
+Definujme pomocnou funkci $v(t, x) := u(t, x) - M_2 t$, která od řešení odečte lineární růst způsobený kladnými zdroji tepla. Potom v $Q$ platí
+\[
+  \partial_t v - \Delta v = \partial_t u - M_2 - \Delta u = f - M_2 \le 0.
+\]
+Na funkci $v$ tak můžeme aplikovat slabý princip maxima (část a) věty \hyperref[veta:heat-max]{v~oddílu~\ref*{veta:heat-max}}). Protože $M_2 \ge 0$ a na $\overline{Q}$ je $t \ge 0$, platí $-M_2 t \le 0$, a tedy pro každé $(t, x) \in \overline{Q}$:
+\[
+  v(t, x) \le \max_{(s, y) \in \partial_p Q} v(s, y)
+  = \max_{(s, y) \in \partial_p Q} \bigl(u(s, y) - M_2 s\bigr)
+  \le \max_{(s, y) \in \partial_p Q} u(s, y) = M_1.
+\]
+Dosazením $v(t, x) = u(t, x) - M_2 t$ dostáváme $u(t, x) \le M_1 + M_2 t$.
+\end{dukaz}
+
+\begin{veta}[Porovnávací princip]\phantomsection\label{veta:heat-comparison}
+\strana{T7/16}Buď $u_1, u_2 \in C(\overline{Q}) \cap C^{1,2}(\overline{Q})$ řešení rovnic $\partial_t u_1 - \Delta u_1 = f_1$ a $\partial_t u_2 - \Delta u_2 = f_2$ v $Q$ splňující
+\[
+  u_1 \le u_2 \quad \text{na } \partial_p Q \qquad \text{a} \qquad f_1 \le f_2 \quad \text{v } Q.
+\]
+Potom $u_1 \le u_2$ v celém $\overline{Q}$.
+\end{veta}
+
+\begin{dukaz}
+Položme $w := u_1 - u_2$. Potom $\partial_t w - \Delta w = f_1 - f_2 \le 0$ v $Q$ a na parabolické hranici $\partial_p Q$ platí $w \le 0$ (tedy $\max_{\partial_p Q} w \le 0$). Ze slabého principu maxima (část a)) plyne $w \le 0$ v $\overline{Q}$, neboli $u_1 \le u_2$ v $\overline{Q}$.
+\end{dukaz}
+
+% -------------------------------------------------------------------------
+% SEKCE 8
+% -------------------------------------------------------------------------
+\subsection{Nalezení explicitního řešení ve speciálních geometriích ($d = 1$)}\label{sec:heat-explicit}
+\strana{T7/17}
+\pozn{Viz W.~A.~Strauss, Partial Differential Equations: An Introduction, kap.~3–4.}
+
+V obecné vícerozměrné oblasti $\Om \subset \R^d$ žádný uzavřený vzorec pro řešení neexistuje a řešení se hledá aproximačními či numerickými metodami. V dimenzi $d = 1$ však můžeme u jednoduchých intervalů využít stejné konstrukční postupy jako u vlnové rovnice: \textbf{zrcadlení} (oddíl~\ref{sec:heat-mirror}) a pro interval \textbf{periodizaci}, tj. Greenovu funkci intervalu (oddíl~\ref{sec:heat-bounded}).
+
+\subsubsection{Metoda zrcadlení na polopřímce $(0, \infty)$}\label{sec:heat-mirror}
+
+Řešíme počáteční a okrajovou úlohu na polopřímce s homogenní Dirichletovou podmínkou v počátku:
+\[
+  \begin{aligned}
+    \partial_t u - \partial_{xx} u &= 0 &&\text{pro } t > 0,\ x > 0, \\
+    u(0, x) &= u_0(x) &&\text{pro } x > 0, \\
+    u(t, 0) &= 0 &&\text{pro } t > 0.
+  \end{aligned}
+\]
+\textbf{Postup:}
+\begin{enumerate}[leftmargin=*,nosep,topsep=2pt]
+  \item Počáteční funkci $u_0$ rozšíříme \textbf{liše} na celou osu $\R$ na funkci $\tilde{u}_0$ (tj. $\tilde{u}_0(x) = u_0(x)$ pro $x > 0$ a $\tilde{u}_0(x) = -u_0(-x)$ pro $x < 0$).
+  \item Vyřešíme úlohu na celém $\R$ konvolucí s Gaussovým jádrem $\tilde{u}(t, x) = (G(t, \cdot) * \tilde{u}_0)(x)$. Protože $G(t, \cdot)$ je sudá a $\tilde{u}_0$ je lichá, je $\tilde{u}(t, \cdot)$ pro každé $t > 0$ rovněž lichá funkce, a proto automaticky splňuje okrajovou podmínku $\tilde{u}(t, 0) = 0$!
+  \item Restrikce $u := \tilde{u}|_{(0, \infty) \times (0, \infty)}$ řeší původní úlohu a po rozdělení integrálu na $(-\infty, 0)$ a $(0, \infty)$ má explicitní tvar
+  \[
+    u(t, x) = \int_0^\infty \bigl(G(t, x - y) - G(t, x + y)\bigr) u_0(y)\dy
+            = \frac{1}{\sqrt{4\pi t}} \int_0^\infty \left( e^{-\frac{(x-y)^2}{4t}} - e^{-\frac{(x+y)^2}{4t}} \right) u_0(y)\dy.
+  \]
+\end{enumerate}
+\pozn{Poznámka: Pro homogenní Neumannovu podmínku $\partial_x u(t, 0) = 0$ bychom $u_0$ rozšířili sudě, což vede na součet jader $G(t, x - y) + G(t, x + y)$.}
+
+\begin{priklad}[náhlé zahřátí konce tyče]
 \strana{Pk 59--62}
-$\partial_tu-\partial_{xx}u=0$ na $(0,\infty)\times(0,\infty)$, $u(0,x)=u_0(x)$, $u(t,0)=0$: liché rozšíření $\tilde u_0$ a $u=\Phi(t)*\tilde u_0$, tj.
-$u(t,x)=\int_0^\infty\big(\Phi(t,x-y)-\Phi(t,x+y)\big)u_0(y)\dy$ (pro Neumannovu podmínku $\partial_xu(t,0)=0$ sudé rozšíření, znaménko $+$).
-Úloha $u(0,x)=0$, $u(t,0)=1$ (náhlé zahřátí konce tyče): $v=1-u$ řeší úlohu s~$v(t,0)=0$, $v(0)=1$, a z~liché reflexe
+Úloha $\partial_tu-\partial_{xx}u=0$ na $(0,\infty)\times(0,\infty)$, $u(0,x)=0$, $u(t,0)=1$: $v=1-u$ řeší úlohu s~$v(t,0)=0$, $v(0)=1$, a z~liché reflexe
 $u(t,x)=1-\frac{2}{\sqrt\pi}\int_0^{x/(2\sqrt t)}e^{-\rho^2}\dd\rho=\operatorname{erfc}\frac{x}{2\sqrt t}$; tok tepla koncem $\partial_xu(t,0)=-\frac{1}{\sqrt{\pi t}}$.
 \end{priklad}
 
-\begin{zkouska}
-Odvození tepelného jádra FT (včetně FT gaussovky); důkaz, že $\Phi*u_0$ je řešení a nabývá počáteční podmínky; nekonečná rychlost šíření; zhlazení;
-slabý princip maxima s~důkazem; silný princip (formulace); jednoznačnost (princip maxima i energie, pro Dirichlet/Neumann/smíšené); zpětná jednoznačnost přes $\ln e$ konvexní.
+\subsection{Tepelné jádro omezené oblasti -- distribuční přístup}\label{sec:heat-bounded}
+\strana{M19, M23}
+Stejně jako u~vlnové rovnice (oddíl~\ref{sec:wave-bounded}) řešíme úlohu na omezené oblasti, a nejen na intervalu, \emph{stejnou metodou jako na $\R^d$}.
+Najdeme distribuční jádra s~okrajovou podmínkou a řešení z~nich poskládáme. Klasickou Fourierovu řadu („separaci proměnných``) pak dostaneme jako důsledek.
+\[
+  \partial_tu-\Delta u=f\ \text{ v }(0,\infty)\times\Om,\qquad u=0\ \text{ na }(0,\infty)\times\pOm,\qquad u(0)=u_0\ \text{ v }\Om .
+\]
+\begin{definice}[jádra na $\Om$]
+Pro $y\in\Om$ hledáme v~proměnných $(t,x)$ distribuce
+\begin{enumerate}[nosep]
+  \item $G_\Om(\cdot,\cdot,y)$: $\partial_tG_\Om-\Delta_xG_\Om=0$ v~$(0,\infty)\times\Om$, $G_\Om=0$ na $\pOm$, $G_\Om(0,\cdot,y)=\delta_y$;
+  \item $\mathcal G_\Om(\cdot,\cdot,y)$: $\partial_t\mathcal G_\Om-\Delta_x\mathcal G_\Om=\delta_0(t)\otimes\delta_y(x)$ v~$\R\times\Om$, $\mathcal G_\Om=0$ na $\pOm$ a pro $t<0$.
+\end{enumerate}
+\end{definice}
+\begin{veta}[reprezentace]
+$\mathcal G_\Om=G_\Om\chi_{\{t>0\}}$ a řešení je
+\[
+  \vzorec{u(t,x)=\int_\Om G_\Om(t,x,y)\,u_0(y)\dy+\int_0^t\!\!\int_\Om G_\Om(t-s,x,y)\,f(s,y)\dy\ds .}
+\]
+\end{veta}
+\begin{dukaz}[Formálně]
+Jako na $\R^d$, kde se místo konvoluce integruje přes $y\in\Om$. $\partial_t(G_\Om\chi)=(\partial_tG_\Om)\chi+G_\Om(0)\delta_0(t)=(\partial_tG_\Om)\chi+\delta_0(t)\otimes\delta_y$.
+Okrajovou podmínku řešení zdědí od jádra: $G_\Om(t,x,y)=0$ pro $x\in\pOm$.
+\end{dukaz}
+
+\textbf{Výpočet $G_\Om$.} Na $\R^d$ jsme užili FT. Na $\Om$ užijeme rozklad do vlastních funkcí Dirichletova laplaciánu,
+$-\Delta\phi_k=\lambda_k\phi_k$, $\phi_k=0$ na $\pOm$, $\{\phi_k\}$ ON báze $L^2(\Om)$ (oddíl~\ref{sec:wave-bounded}). Koeficienty
+$\hat G_k(t,y)=(G_\Om(t,\cdot,y),\phi_k)$ splňují (díky $\widehat{\Delta g}_k=-\lambda_k\hat g_k$ a $\widehat{\delta_y}_k=\phi_k(y)$)
+\[
+  \partial_t\hat G_k+\lambda_k\hat G_k=0,\quad\hat G_k(0)=\phi_k(y)\quad\Longrightarrow\quad\hat G_k(t,y)=e^{-\lambda_kt}\phi_k(y),
+\]
+přesná obdoba $\FT G(t,\xi)=e^{-4\pi^2|\xi|^2t}$ (záměna $4\pi^2|\xi|^2\leftrightarrow\lambda_k$). Tedy
+\[
+  \vzorec{G_\Om(t,x,y)=\sum_{k=1}^\infty e^{-\lambda_kt}\,\phi_k(x)\phi_k(y),\qquad
+  u(t)=\sum_{k=1}^\infty\Big(e^{-\lambda_kt}\hat u_{0,k}+\int_0^te^{-\lambda_k(t-s)}\hat f_k(s)\ds\Big)\phi_k .}
+\]
+\begin{dukaz}[Rigorózně ($f=0$, $u_0\in L^2(\Om)$)]
+$u(t)=\sum_ke^{-\lambda_kt}\hat u_{0,k}\phi_k$ konverguje v~$L^2$ a $\|u(t)-u_0\|^2=\sum_k(1-e^{-\lambda_kt})^2\hat u_{0,k}^2\to0$ pro $t\to0^+$
+(majoranta $\hat u_{0,k}^2$). Pro $\psi\in C_c^\infty(\Om)$ je $\frac{\dd}{\dd t}(u(t),\psi)=-\sum_k\lambda_ke^{-\lambda_kt}\hat u_{0,k}\hat\psi_k=\sum_ke^{-\lambda_kt}\hat u_{0,k}\widehat{\Delta\psi}_k=(u(t),\Delta\psi)$.
+Derivace člen po členu je oprávněná, protože $\lambda_k\hat\psi_k=-\widehat{\Delta\psi}_k$ a řada je absolutně sčítatelná. Tedy $\partial_tu=\Delta u$ v~$\mathcal D'$.
+Pro $t>0$ je navíc $\|\nabla u(t)\|^2=\sum_k\lambda_ke^{-2\lambda_kt}\hat u_{0,k}^2\le\frac1{2et}\|u_0\|^2$ (užili jsme $\lambda e^{-2\lambda t}\le\frac1{2et}$),
+takže $u(t)\in H^1_0(\Om)$ a okrajová podmínka platí ve smyslu stop. Obecně $\lambda^me^{-\lambda t}\le(m/et)^m$, a proto má $u(t)$ pro $t>0$ všechny
+„derivace`` $(-\Delta)^mu(t)$ v~$L^2$. To je okamžité zhlazení.
+\end{dukaz}
+
+\begin{vysvetleni}[vlastnosti z~předchozích oddílů v~řeči jádra]
+\begin{itemize}[nosep]
+  \item \textbf{Exponenciální stabilita} (\hyperref[veta:heat-stability]{věta o~stabilitě v~$L^2$}): Parseval dává $\|u(t)\|_{L^2}^2=\sum_ke^{-2\lambda_kt}\hat u_{0,k}^2\le e^{-2\lambda_1t}\|u_0\|_{L^2}^2$.
+  Optimální rychlost útlumu určuje první vlastní číslo $\lambda_1$ (nejlepší konstanta Poincarého nerovnosti $\|w\|^2\le\lambda_1^{-1}\|\nabla w\|^2$).
+  \item \textbf{Nestabilita zpětné úlohy} (\hyperref[veta:heat-backward]{zpětná jednoznačnost}): mód $\phi_k$ se za čas $T$ utlumí faktorem $e^{-\lambda_kT}$. Při zpětném chodu
+  se tedy chyba v~$k$-tém koeficientu zesílí faktorem $e^{\lambda_kT}\to\infty$.
+  \item \textbf{Princip maxima} (\hyperref[veta:heat-max]{slabý princip maxima}) dává $G_\Om\ge0$ a $\int_\Om G_\Om(t,x,y)\dy\le1$. Hranice teplo „odsává``, na rozdíl od $\int_{\R^d}G=1$.
+\end{itemize}
+\end{vysvetleni}
+
+\textbf{Interval $(0,1)$ -- metoda obrazů.} Zrcadlení na polopřímce (oddíl~\ref{sec:heat-mirror}) v~řeči jader zní
+$G_{(0,\infty)}(t,x,y)=G(t,x-y)-G(t,x+y)$. Na intervalu vyžadujeme lichost vůči $0$ i vůči $1$ a zrcadlíme opakovaně:
+\[
+  \vzorec{G_{(0,1)}(t,x,y)=\sum_{n\in\Z}\Big[G(t,x-y-2n)-G(t,x+y-2n)\Big],\qquad G(t,z)=\frac{e^{-z^2/4t}}{\sqrt{4\pi t}} .}
+\]
+Na rozdíl od vlnové rovnice řada není konečná ($G>0$ všude, nekonečná rychlost šíření), ale díky gaussovskému útlumu konverguje i se všemi derivacemi
+lokálně stejnoměrně na $(0,\infty)\times\R$. Každý člen řeší rovnici, lichost vůči $0$ a $1$ dává $G_{(0,1)}=0$ v~$x\in\{0,1\}$. Pro $t\to0^+$ jde
+v~$\mathcal D'((0,1))$ k~$\delta_y$ jen člen $G(t,x-y)$, protože ostatní obrazy leží mimo $(0,1)$.
+Pro malé $t$ je obrazová řada výhodná (stačí pár členů).
+
+\textbf{Interval $(0,1)$ -- vlastní funkce.} S~$\phi_k=\sqrt2\sin(k\pi x)$, $\lambda_k=(k\pi)^2$:
+\[
+  \vzorec{G_{(0,1)}(t,x,y)=2\sum_{k=1}^\infty e^{-k^2\pi^2t}\sin(k\pi x)\sin(k\pi y).}
+\]
+Pro velká $t$ je výhodná tato řada, protože dominuje první člen $2e^{-\pi^2t}\sin\pi x\sin\pi y$.
+Oba vzorce jsou totéž podle Poissonovy sumační formule $\sum_ng(x-2n)=\frac12\sum_{k\in\Z}\FT g(\frac k2)e^{i\pi kx}$ s~$\FT G(t,\frac k2)=e^{-\pi^2k^2t}$.
+Výpočet je stejný jako u~vlnové rovnice. Jde o~známou identitu pro Jacobiho theta funkci.
+
+\textbf{Důsledek -- Fourierova řada.} Dosazením do reprezentace
+\[
+  \vzorec{u(t,x)=\sum_{n=1}^\infty c_n\,e^{-\pi^2n^2t}\sin(\pi nx),\qquad c_n=2\int_0^1u_0(y)\sin(\pi ny)\dy .}
+\]
+To je vzorec „separace proměnných``, tentokrát jako důsledek jádrového (distribučního) přístupu. Na rozdíl od vlnové rovnice nepotřebujeme podmínky
+kompatibility ani extra hladkost: pro $u_0\in L^2(0,1)$ faktor $e^{-\pi^2n^2t}$ zajistí konvergenci všech derivací pro $t>0$, takže $u\in C^\infty((0,\infty)\times[0,1])$.
+
+\begin{priklad}
+$u_0=\delta_{1/2}$ (bodový zdroj tepla uprostřed tyče): $u(t,x)=G_{(0,1)}(t,x,\tfrac12)=2\sum_{k\text{ lichá}}(-1)^{(k-1)/2}e^{-k^2\pi^2t}\sin(k\pi x)$.
+Pro malé $t$ je $u\approx G(t,x-\frac12)$ (konce „necítí``), pro velké $t$ je $u\approx2e^{-\pi^2t}\sin\pi x$.\\
+$u_0=1$: $c_n=\frac{2(1-(-1)^n)}{n\pi}$, $u=\frac4\pi\sum_{n\text{ lichá}}\frac{e^{-\pi^2n^2t}}{n}\sin(n\pi x)$. Počáteční podmínka je nekompatibilní s~okrajovou,
+přesto je $u$ pro $t>0$ hladké.
+\end{priklad}
+\begin{vysvetleni}[Neumannova podmínka]
+Při izolovaných koncích ($\partial_xu=0$) se zrcadlí sudě, $G^N_{(0,1)}=\sum_n[G(t,x-y-2n)+G(t,x+y-2n)]=1+2\sum_{k\ge1}e^{-k^2\pi^2t}\cos k\pi x\cos k\pi y$.
+Nulový mód $\lambda_0=0$ se netlumí: $u(t)\to\int_0^1u_0$, teplota se vyrovná na průměr a celkové teplo se zachová.
+\end{vysvetleni}
+
+\begin{zkouska}[Shrnutí požadavků k Části II (RVT na omezené oblasti $\Om$)]
+\begin{itemize}[leftmargin=*,nosep]
+  \item Znát formulaci úlohy s Dirichletovou, Neumannovou a Newtonovou podmínkou a umět dokázat jednoznačnost klasického řešení energetickou metodou (oddíl~\ref{veta:heat-unique-omega}; pro Dirichletovu úlohu i principem maxima).
+  \item Umět dokázat zpětnou jednoznačnost metodou logaritmické konvexity (oddíl~\ref{veta:heat-backward}; $\ln E$ je konvexní), rozumět její nestabilitě a umět dokázat exponenciální stabilitu v $L^2(\Om)$ pomocí Poincarého nerovnosti (oddíl~\ref{veta:heat-stability}).
+  \item Znát definici parabolické hranice $\partial_p Q$, umět dokázat slabý princip maxima pomocí odříznutí $w^{1+\eps}$ i klasicky (oddíl~\ref{veta:heat-max}), znát formulaci silného principu maxima, apriorní odhad a porovnávací princip (oddíl~\ref{veta:heat-comparison}) a v 1D použít zrcadlení i Greenovu funkci intervalu (zrcadlení / rozvoj jádra).
+\end{itemize}
 \end{zkouska}

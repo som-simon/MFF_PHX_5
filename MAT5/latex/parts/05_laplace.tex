@@ -264,6 +264,14 @@ Přesněji: pro $|x|\to\infty$ je $\ln|x-y|=\ln|x|+o(1)$ stejnoměrně pro $y\in
 
 \subsection{Vzorce o střední hodnotě a jejich důsledky}
 \strana{Ev 2.2.2, MK 20}
+\textbf{Kam míříme.} Na $\R^d$ máme řešení explicitně ($\Phi*f$). Na obecné oblasti žádný vzorec nemáme, a přesto chceme o~řešeních něco vědět:
+jak velká mohou být, jak hladká, zda jsou jednoznačná. Všechny výsledky tohoto oddílu plynou z~\emph{jediné} vlastnosti, vzorce o~střední hodnotě.
+Jeho důsledky jsou:
+\begin{itemize}[nosep]
+  \item \emph{princip maxima}: jednoznačnost a stabilita okrajových úloh, aniž bychom je uměli vyřešit;
+  \item \emph{hladkost a odhady derivací}: harmonické funkce jsou automaticky $C^\infty$;
+  \item \emph{Liouville a Harnack}: kvalitativní „tuhost`` harmonických funkcí.
+\end{itemize}
 \begin{veta}[vzorce o střední hodnotě]
 Je-li $u\in C^2(\Om)$ harmonická, pak pro každou kouli $\overline{B_r(x)}\subset\Om$:
 \[
@@ -283,12 +291,31 @@ $\phi(r)=\lim_{\rho\to0^+}\phi(\rho)=\lim_{\rho\to0^+}\frac{1}{|\partial B_\rho(
 
 \emph{Koule.} Polární souřadnice: $\int_{B_r(x)}u\dy=\int_0^r\Big(\int_{\partial B_s(x)}u\dS\Big)\ds=\int_0^ru(x)\,d\alpha(d)s^{d-1}\ds=\alpha(d)r^d\,u(x)$.
 \end{dukaz}
+
+\begin{vysvetleni}[co to znamená a k~čemu to je]
+\textbf{Význam.} Hodnota harmonické funkce v~bodě je přesně průměr jejích hodnot na libovolné sféře (i kouli) kolem tohoto bodu.
+Fyzikálně: ustálená teplota bez zdrojů. Kdyby byl bod teplejší než průměr okolí, teplo by z~něj odtékalo a stav by nebyl ustálený.
+Rovnice $\Delta u=0$ je infinitezimální verze téhož: $\Delta u(x)$ měří, o~kolik se průměr přes malou sféru liší od $u(x)$,
+\[
+  \frac{1}{|\partial B_r(x)|}\int_{\partial B_r(x)}u\dS-u(x)=\frac{r^2}{2d}\Delta u(x)+o(r^2).
+\]
+\textbf{Proč to chceme.} Vzorec obsahuje jen hodnoty $u$, žádné derivace. Lze z~něj tedy usuzovat o~funkcích, o~jejichž derivacích nic nevíme
+(hladkost), a porovnávat hodnoty v~různých bodech (princip maxima, Harnack, Liouville). Pro rovnici s~proměnnými koeficienty
+takový přesný vzorec není. Proto je teorie Laplaceovy rovnice tak „čistá`` a slouží jako vzor.
+\end{vysvetleni}
 \begin{veta}[obrácená věta]
 Je-li $u\in C^2(\Om)$ a $u(x)=\frac{1}{|\partial B_r(x)|}\int_{\partial B_r(x)}u\dS$ pro každou kouli $\overline{B_r(x)}\subset\Om$, je $u$ harmonická.
 \end{veta}
 \begin{dukaz}
 Kdyby $\Delta u(x_0)\neq0$, např. $>0$, pak $\Delta u>0$ na nějaké $B_r(x_0)$ a podle výpočtu výše $0=\phi'(r)=\frac rd\frac{1}{|B_r(x_0)|}\int_{B_r(x_0)}\Delta u>0$ -- spor.
 \end{dukaz}
+
+\begin{vysvetleni}[co to znamená a k~čemu to je]
+Vzorec o~střední hodnotě \emph{charakterizuje} harmonické funkce. Harmonicitu tak lze definovat i bez druhých derivací: spojitá funkce je
+harmonická, právě když splňuje vzorec o~střední hodnotě. Přesně toho využívá věta o~hladkosti níže (předpokládá jen $u\in C(\Om)$). Je to také
+nástroj, jak ověřit harmonicitu limit: stejnoměrná limita harmonických funkcí splňuje vzorec o~střední hodnotě (limitu lze prohodit s~integrálem),
+je tedy harmonická.
+\end{vysvetleni}
 \begin{vysvetleni}
 Pro subharmonickou funkci ($\Delta u\ge0$) je $\phi'\ge0$, a tedy $u(x)\le\frac{1}{|\partial B_r(x)|}\int_{\partial B_r(x)}u\dS$, $u(x)\le\frac{1}{|B_r(x)|}\int_{B_r(x)}u\dy$ -- hodnota je nejvýše průměrem okolí.
 To je podstata principu maxima.
@@ -312,6 +339,20 @@ a ze spojitosti je relativně uzavřená v~$\Om$; je neprázdná, a protože $\O
 1: Maximum spojité funkce na kompaktu $\clOm$ se nabývá. Nabývá-li se uvnitř nějaké komponenty $\Om$, je $u$ na ní konstantní (bod 2), a ze spojitosti se stejná hodnota nabývá
 i na hranici této komponenty, která je částí $\pOm$. Minimum: aplikujeme na $-u$.
 \end{dukaz}
+
+\begin{vysvetleni}[co to znamená a k~čemu to je]
+\textbf{Význam.} Ustálená teplota bez zdrojů nemá uvnitř tělesa „horké`` ani „studené`` místo. Nejteplejší a nejstudenější bod leží vždy na hranici.
+Silný princip navíc říká, že vnitřní extrém je možný jen pro konstantní teplotu.
+
+\textbf{Proč to chceme.} Princip maxima dává informace o~řešení, \emph{aniž bychom je uměli spočítat}:
+\begin{itemize}[nosep]
+  \item odhad $\min_{\pOm}g\le u\le\max_{\pOm}g$ přímo z~okrajových dat;
+  \item jednoznačnost Dirichletovy úlohy (rozdíl dvou řešení má nulová okrajová data);
+  \item spojitou závislost na datech (důsledky níže), tedy třetí Hadamardovu podmínku korektnosti;
+  \item porovnávání: $g_1\le g_2$ na hranici $\Rightarrow$ $u_1\le u_2$ uvnitř.
+\end{itemize}
+Funguje i v~situacích, kde energetická metoda selhává ($u$ jen spojitá až do hranice) a přenáší se na obecné eliptické operátory bez explicitních vzorců.
+\end{vysvetleni}
 \begin{vysvetleni}
 Slabý princip lze dokázat i bez vzorců o střední hodnotě, stejně jako u rovnice vedení tepla: pro $v=u+\eps|x|^2$ je $\Delta v=2d\eps>0$, a ve vnitřním maximu by bylo $\Delta v\le0$.
 Tento důkaz funguje i pro subharmonické funkce ($\Delta u\ge0\Rightarrow\max_{\clOm}u=\max_{\pOm}u$).
@@ -322,6 +363,16 @@ Tento důkaz funguje i pro subharmonické funkce ($\Delta u\ge0\Rightarrow\max_{
   \item Pro řešení $u_1,u_2\in C^2(\Om)\cap C(\clOm)$ úlohy $-\Delta u=f$ s~okrajovými daty $g_1,g_2$: $\max_{\clOm}|u_1-u_2|\le\max_{\pOm}|g_1-g_2|$.
 \end{enumerate}
 \end{veta}
+
+\begin{vysvetleni}[co to znamená a k~čemu to je]
+\begin{enumerate}[nosep]
+  \item \emph{Pozitivita:} ohřejeme-li hranici kdekoli a jakkoli málo, ustálená teplota je kladná v~\emph{celé} oblasti. Je to eliptická obdoba nekonečné rychlosti
+  šíření u~rovnice vedení tepla. Plyne ze silného principu: minimum $0$ by se nabylo uvnitř, takže by $u\equiv0$, a to je spor s~$g\not\equiv0$.
+  \item \emph{Stabilita:} chyba v~okrajových datech se dovnitř nezesílí. Změříme-li teplotu na hranici s~chybou $\eps$, spočtené řešení se od skutečného
+  liší nejvýše o~$\eps$. Důkaz: $w=u_1-u_2$ je harmonická s~$w=g_1-g_2$ na $\pOm$, a stačí použít princip maxima na $\pm w$. Spolu s~existencí
+  a jednoznačností je tak Dirichletova úloha \kw{korektní} (well-posed) v~supremové normě.
+\end{enumerate}
+\end{vysvetleni}
 
 \subsubsection*{Hladkost}
 \begin{veta}[hladkost harmonických funkcí]
@@ -337,6 +388,16 @@ $u^\eps=\eta_\eps*u\in C^\infty(\Om_\eps)$ (derivujeme jádro). Ukážeme $u^\ep
 \end{multline*}
 kde jsme užili $\int_{\partial B_r(x)}u\dS=d\alpha(d)r^{d-1}u(x)$. Tedy $u=u^\eps\in C^\infty(\Om_\eps)$ pro každé $\eps>0$.
 \end{dukaz}
+
+\begin{vysvetleni}[co to znamená a k~čemu to je]
+\textbf{Význam.} Harmonické funkce jsou hladké \emph{uvnitř} oblasti bez ohledu na to, jak nehladká jsou okrajová data. Rovnice sama „vyhladí`` vše,
+co je daleko od hranice. Tím se zásadně liší od vlnové rovnice, kde se zlom v~počátečních datech šíří po charakteristikách a nikdy nezmizí.
+Laplaceova rovnice charakteristiky nemá (je eliptická) a singularity se nemají kudy šířit.
+
+\textbf{Proč to chceme.} Moderní existenční teorie hledá nejprve \emph{slabé} řešení (jen integrovatelné, s~derivacemi ve slabém smyslu). Věta o~hladkosti
+(resp. obecněji \emph{eliptická regularita}, Weylovo lemma) pak zaručí, že takové řešení je ve skutečnosti klasické. Nemusíme tedy hladkost předpokládat,
+dostaneme ji zadarmo. Proto také v~důkazech stačí předpokládat $u\in C^2$: zbytek hladkosti plyne automaticky.
+\end{vysvetleni}
 \begin{veta}[odhady derivací]
 \strana{Ev 2.2.3}
 Je-li $u$ harmonická v~$\Om$ a $\overline{B_r(x_0)}\subset\Om$, pak $\displaystyle|\nabla u(x_0)|\le\frac{d}{r}\max_{\overline{B_r(x_0)}}|u|$, obecně $|D^\alpha u(x_0)|\le\frac{C_k}{r^{d+k}}\|u\|_{L^1(B_r(x_0))}$, $|\alpha|=k$.
@@ -439,7 +500,32 @@ Tedy $2^du(x)\ge u(y)\ge2^{-d}u(x)$ pro $|x-y|\le r$.
 spojují každé dva body). Libovolné $x,y\in V$ lze spojit řetězcem nejvýše $N$ bodů s~vzdálenostmi $\le r$, a opakováním kroku 1: $u(x)\ge2^{-dN}u(y)$. Tedy $C=2^{dN}$.
 \end{dukaz}
 
+\begin{vysvetleni}[co to znamená a k~čemu to je]
+\textbf{Význam.} Harnackova nerovnost je \emph{kvantitativní} silný princip maxima. Silný princip říká: nezáporná harmonická funkce, která je někde
+nulová, je nulová všude. Harnack říká víc: je-li někde \emph{malá}, je malá všude na $V$, a to s~konstantou, která závisí jen na geometrii ($V$ a $\Om$),
+\emph{ne} na funkci $u$. Fyzikálně: ustálená kladná teplota se nemůže na kompaktní podoblasti lišit libovolně mnoho.
+
+\textbf{Proč to chceme.}
+\begin{itemize}[nosep]
+  \item Liouville pro funkce omezené jen zdola: $u\ge m$ na $\R^d$ $\Rightarrow$ $u-m\ge0$ a Harnack na velkých koulích dá $u$ konstantní.
+  \item Harnackova věta o~konvergenci: monotónní posloupnost harmonických funkcí konverguje buď všude k~$+\infty$, nebo lokálně stejnoměrně k~harmonické funkci.
+  \item V~teorii rovnic s~nehladkými koeficienty (De Giorgi--Nash--Moser) je Harnackova nerovnost hlavní nástroj, jak dokázat spojitost řešení.
+  Tam vzorec o~střední hodnotě neplatí, ale Harnack ano.
+\end{itemize}
+\end{vysvetleni}
+
 \subsection{Greenovy funkce}
+\textbf{Kam míříme.} Na $\R^d$ řeší Poissonovu rovnici konvoluce $\Phi*f$, tj. superpozice odezev na bodové zdroje. Na omezené oblasti chceme
+analogický \emph{vzorec} pro řešení okrajové úlohy $-\Delta u=f$ v~$\Om$, $u=g$ na $\pOm$. Postup:
+\begin{enumerate}[nosep]
+  \item věta o~třech potenciálech vyjádří $u$ pomocí $\Delta u$, $u|_{\pOm}$ a $\nabla u\cdot n|_{\pOm}$. To jsou ale \emph{tři} údaje, a okrajová úloha
+  zadává jen dva ($f$ a $g$);
+  \item přidáme ke $\Phi$ harmonický korektor, který neznámý člen $\nabla u\cdot n$ odstraní. Tak vznikne Greenova funkce $G$;
+  \item pro speciální oblasti (poloprostor, koule) najdeme $G$ explicitně zrcadlením.
+\end{enumerate}
+Je to tentýž program jako v~kapitolách o~vlnové rovnici a rovnici vedení tepla (oddíly~\ref{sec:wave-bounded} a~\ref{sec:heat-bounded}):
+jádro s~okrajovou podmínkou místo jádra na celém prostoru.
+
 \subsubsection*{Věta o třech potenciálech (Greenova reprezentační formule)}
 \strana{MK 25}
 \begin{veta}[o třech potenciálech]
@@ -479,6 +565,17 @@ Zná-li se $\Delta u$ v~$\Om$ a $u$ \emph{i} $\nabla u\cdot n$ na hranici, je $u
 -- Greenova funkce odstraní neznámý člen. Důsledek věty: harmonická funkce je uvnitř dána integrály s~jádry hladkými v~$x$ (pro $x\notin\pOm$), tedy je $C^\infty$.
 \end{vysvetleni}
 
+\begin{vysvetleni}[fyzikální význam tří potenciálů]
+V~elektrostatice ($-\Delta u=\rho$, $u$ potenciál) má každý člen přímý význam:
+\begin{itemize}[nosep]
+  \item \emph{objemový potenciál} $\int_\Om\Phi\,(-\Delta u)$ je potenciál náboje rozloženého v~$\Om$ s~hustotou $-\Delta u$;
+  \item \emph{jednoduchá vrstva} $\int_{\pOm}\Phi\,\nabla u\cdot n$ je potenciál náboje rozprostřeného po ploše $\pOm$ s~plošnou hustotou $\nabla u\cdot n$;
+  \item \emph{dvojvrstva} $-\int_{\pOm}u\,\nabla_y\Phi\cdot n$ je potenciál dipólů na ploše $\pOm$ orientovaných podle normály, s~hustotou $u$.
+\end{itemize}
+Věta tedy říká: působení vnějšku na vnitřek $\Om$ lze nahradit vhodnými náboji a dipóly na hranici. Matematicky je to první místo, kde vidíme,
+jak se \emph{okrajové hodnoty} propisují dovnitř. Je to výchozí bod metody hraničních integrálních rovnic (numerika: metoda hraničních prvků).
+\end{vysvetleni}
+
 \subsubsection*{Greenova funkce}
 Chceme vyřešit Dirichletovu úlohu
 \begin{equation}\label{eq:dirichlet}
@@ -496,6 +593,16 @@ Buď $\Phi$ fundamentální řešení Laplaceovy rovnice (\hyperref[def:Phi]{odd
 Funkce $G(x,y)=\Phi(y-x)-\phi^x(y)$, $x,y\in\Om$, $x\ne y$, se nazývá \kw{Greenova funkce} oblasti $\Om$ (pro Dirichletovu úlohu). Pro pevné $x$ platí
 $-\Delta_yG(x,\cdot)=\delta_x$ v~$\Om$, $G(x,\cdot)=0$ na $\pOm$.
 \end{definice}
+
+\begin{vysvetleni}[co to znamená a k~čemu to je]
+\textbf{Význam.} $G(x,y)$ je potenciál v~bodě $y$ buzený jednotkovým bodovým nábojem v~bodě $x$ uvnitř \emph{uzemněného} vodiče $\pOm$ (potenciál na
+hranici je $0$). Člen $\Phi(y-x)$ je potenciál samotného náboje a korektor $\phi^x$ potenciál náboje, který se indukuje na povrchu vodiče.
+Teplotně: ustálená teplota od bodového zdroje tepla v~$x$, je-li hranice držena na nulové teplotě.
+
+\textbf{Proč to chceme.} Je to „$\Phi$ s~okrajovou podmínkou``: odezva na bodový zdroj, která už okrajovou podmínku splňuje. Řešení s~libovolným zdrojem
+$f$ pak dostaneme superpozicí, $\int_\Om G(x,y)f(y)\dy$, stejně jako $\Phi*f$ na $\R^d$. Je to přesná eliptická obdoba jader $e_\Om$
+(vlnová rovnice) a $G_\Om$ (rovnice vedení tepla). Navíc platí $G(x,y)=\int_0^\infty G_\Om(t,x,y)\dt$: ustálený stav je časový integrál tepelné odezvy.
+\end{vysvetleni}
 \begin{veta}[reprezentace Greenovou funkcí]
 Buď $\Om$ omezená s~$C^1$ hranicí a $G$ Greenova funkce oblasti $\Om$ (definice výše, sestavená z~fundamentálního řešení $\Phi$ a korektoru $\phi^x$).
 Je-li $u\in C^2(\clOm)$ řešení \eqref{eq:dirichlet} (tj. $-\Delta u=f$, $u$ tedy obecně \emph{není} harmonická), pak
@@ -504,6 +611,18 @@ Je-li $u\in C^2(\clOm)$ řešení \eqref{eq:dirichlet} (tj. $-\Delta u=f$, $u$ t
 \]
 Funkce $K(x,y)=-\nabla_yG(x,y)\cdot n(y)$, $x\in\Om$, $y\in\pOm$, je \kw{Poissonovo jádro} oblasti $\Om$.
 \end{veta}
+
+\begin{vysvetleni}[co to znamená a k~čemu to je]
+\textbf{Význam.} Řešení je součet dvou příspěvků:
+\begin{itemize}[nosep]
+  \item $\int_\Om f\,G$ je odezva na zdroje uvnitř (s~nulovou okrajovou hodnotou);
+  \item $\int_{\pOm}g\,K$ je harmonická funkce s~okrajovou hodnotou $g$. Poissonovo jádro $K(x,\cdot)$ je pro pevné $x$ \emph{hustota pravděpodobnosti}
+  na $\pOm$ ($K\ge0$, $\int_{\pOm}K(x,y)\dS(y)=1$). Hodnota $u(x)$ je tedy vážený průměr okrajových hodnot, a body hranice blízko $x$ mají větší váhu.
+  Pravděpodobnostně: $K(x,\cdot)$ je rozdělení místa, kde Brownův pohyb vyšlý z~$x$ poprvé zasáhne hranici, a $u(x)$ je střední hodnota $g$ v~tomto místě.
+\end{itemize}
+\pozor{Pozor na logiku:} věta \emph{předpokládá}, že řešení $u\in C^2(\clOm)$ existuje, a říká, jak musí vypadat. Odtud plyne jednoznačnost. Existenci
+je třeba ověřit zvlášť: vzít vzorec jako definici a zkontrolovat, že řeší úlohu. Přesně to děláme níže pro kouli a poloprostor.
+\end{vysvetleni}
 \begin{veta}[symetrie Greenovy funkce]
 $G(x,y)=G(y,x)$ pro všechna $x,y\in\Om$, $x\neq y$.
 \end{veta}
@@ -523,6 +642,14 @@ Druhá Greenova identita na $V$ (vnější normála $V$ na malých sférách mí
 $\int_{\partial B_\eps(x)}v\,\nabla w\cdot n\to0$ a $\int_{\partial B_\eps(x)}w\,\nabla v\cdot n=\int w\,\nabla\Phi\cdot n+\int w\,O(1)\to w(x)$. Podobně u~$y$: $\int_{\partial B_\eps(y)}v\,\nabla w\cdot n\to v(y)$, $\int w\,\nabla v\cdot n\to0$.
 Limitou: $0=-w(x)+v(y)$, tj. $G(y,x)=G(x,y)$.
 \end{dukaz}
+
+\begin{vysvetleni}[co to znamená a k~čemu to je]
+\textbf{Význam.} Princip \emph{reciprocity}: potenciál v~$y$ od jednotkového náboje v~$x$ je stejný jako potenciál v~$x$ od náboje v~$y$, a to v~libovolně
+nesymetrické oblasti. (Na $\R^d$ je to zřejmé, protože $\Phi(y-x)=\Phi(x-y)$. Na $\Om$ to zřejmé není, protože korektor $\phi^x(y)$ symetrický tvar nemá.)
+
+\textbf{Proč to chceme.} $G(x,y)$ je z~definice harmonická v~$y$. Symetrie dává, že je harmonická i v~$x$. Odtud je Poissonovo jádro $K(x,y)$ harmonické
+v~$x$, a funkce $u(x)=\int_{\pOm}g\,K(x,\cdot)$ je tedy harmonická. Na tomto kroku stojí důkazy Poissonových vzorců pro kouli a poloprostor.
+\end{vysvetleni}
 \begin{vysvetleni}
 Greenova funkce existuje jen tehdy, umíme-li vyřešit Dirichletovu úlohu pro korektor -- v~obecné oblasti je to stejně těžké jako původní úloha. Explicitně ji umíme
 pro jednoduché geometrie, kde korektor najdeme \emph{metodou zrcadlení}: $\phi^x(y)$ je potenciál „zrcadlového`` náboje umístěného mimo $\clOm$.
@@ -577,6 +704,20 @@ Pak $u\in C^\infty(B_r(0))\cap C(\overline{B_r(0)})$, $\Delta u=0$ v~$B_r(0)$.
 (ii) $K>0$ a $\int_{\partial B_r}K(x,y)\dS(y)=1$ (reprezentace pro $u\equiv1$); (iii) pro $x\to x_0\in\partial B_r$ se $K(x,\cdot)$ koncentruje do $x_0$ (je malé pro $|y-x_0|>\delta$),
 tedy $u(x)\to g(x_0)$ -- stejný argument jako u tepelného jádra.
 \end{vysvetleni}
+
+\begin{vysvetleni}[co to znamená a k~čemu to je]
+\textbf{Význam.} Explicitní řešení Dirichletovy úlohy na kouli pro libovolná spojitá okrajová data. Je to první \emph{existenční} výsledek pro omezenou oblast.
+V~$x=0$ dává vzorec o~střední hodnotě a pro $x\neq0$ jeho „vážené`` zobecnění.
+
+\textbf{Proč to chceme.}
+\begin{itemize}[nosep]
+  \item Koule je „stavební kámen``: Perronova metoda řeší Dirichletovu úlohu na obecných oblastech tak, že opakovaně nahrazuje funkci na malých koulích
+  jejím Poissonovým integrálem.
+  \item Z~Poissonova vzorce plyne, že harmonické funkce jsou reálně analytické. Jádro je analytické v~$x$, a z~něj plynou i odhady derivací.
+  \item Plyne z~něj obrácená věta o~střední hodnotě pro spojité funkce a Harnackova nerovnost s~explicitními konstantami
+  $\frac{r-|x|}{(r+|x|)}\frac{r^{d-2}}{(r+|x|)^{d-2}}\,u(0)\le u(x)\le\frac{r+|x|}{(r-|x|)}\frac{r^{d-2}}{(r-|x|)^{d-2}}\,u(0)$ pro $u\ge0$.
+\end{itemize}
+\end{vysvetleni}
 \begin{priklad}[Poissonův vzorec v~rovině]
 $d=2$, $x=\rho e^{i\theta}$, $y=re^{i\varphi}$: $|x-y|^2=r^2-2r\rho\cos(\theta-\varphi)+\rho^2$, $\dS=r\,\dd\varphi$:
 \[
@@ -613,6 +754,15 @@ Omezenost: $|u|\le\|g\|_\infty\int K=\|g\|_\infty$.
 Pro $|y-x^0|\ge\delta$ je $|y-x|\ge|y-x^0|-\frac\delta2\ge\frac12|y-x^0|$, takže poslední integrál je $\le2^d\int_{|y-x^0|\ge\delta}|y-x^0|^{-d}\dS<\infty$ a člen je $\le Cx_d\to0$ pro $x\to x^0$.
 \end{dukaz}
 
+\begin{vysvetleni}[co to znamená a k~čemu to je]
+\textbf{Význam.} Existence (a díky Liouvillovi níže i jednoznačnost v~třídě omezených funkcí) pro oblast \emph{neomezenou}, s~daty, která jsou jen spojitá
+a omezená. Řešení je uvnitř $C^\infty$, i když $g$ je jen spojité. To je opět vyhlazování eliptické rovnice.
+
+\textbf{Struktura důkazu} je tatáž jako pro tepelné jádro a $t\to0^+$: jádro je kladné, má jednotkový integrál a při přiblížení k~hranici
+($x_d\to0$) se koncentruje do bodu $x^0$. Proměnná $x_d$ hraje roli $\sqrt t$. Rodina $\{K(x,\cdot)\}$ je \emph{aproximace jednotky}.
+Tento typ argumentu se opakuje všude, kde jádro „přechází v~$\delta$``.
+\end{vysvetleni}
+
 \begin{priklad}[horní polorovina]
 $d=2$, $g=\chi_{(-1,1)}$ na ose $x_1$:
 $u(x)=\frac1\pi\int_{-1}^1\frac{x_2\ds}{(x_1-s)^2+x_2^2}=\frac1\pi\Big[\arctan\frac{x_1+1}{x_2}-\arctan\frac{x_1-1}{x_2}\Big]=\frac{\theta(x)}{\pi}$,
@@ -636,6 +786,17 @@ $w=u_1-u_2$ je harmonická s~$w=0$ na $\pOm$; slabý princip maxima pro $\pm w$ 
 Vynásobíme $-\Delta w=0$ funkcí $w$ a užijeme 1. Greenovu identitu: $0=-\int_\Om w\Delta w\dx=\int_\Om|\nabla w|^2\dx-\int_{\pOm}w\nabla w\cdot n\dS=\int_\Om|\nabla w|^2\dx$.
 Tedy $\nabla w\equiv0$, $w$ je konstantní na každé komponentě a z~$w=0$ na $\pOm$ je $w\equiv0$.
 \end{dukaz}
+
+\begin{vysvetleni}[co to znamená a k~čemu to je]
+Dva důkazy, dva přístupy, které se vracejí u~všech tří typů rovnic:
+\begin{itemize}[nosep]
+  \item \emph{princip maxima} potřebuje jen $u\in C(\clOm)$ a dává navíc odhad $\max|u_1-u_2|\le\max|g_1-g_2|$. Je ale omezen na skalární rovnice
+  (pro soustavy, např. rovnice pružnosti, obecně neplatí);
+  \item \emph{energetická metoda} potřebuje $\nabla u$ až do hranice, ale funguje pro soustavy, pro slabá řešení a pro Neumannovu a Newtonovu podmínku.
+  Je to základ teorie v~Sobolevových prostorech.
+\end{itemize}
+Jednoznačnost spolu s~existencí (Poissonův vzorec, obecně Perron nebo variační metoda) a stabilitou dává korektnost úlohy podle Hadamarda.
+\end{vysvetleni}
 \begin{veta}[Neumannova a Newtonova úloha]
 \begin{enumerate}[nosep]
   \item Neumannova úloha $-\Delta u=f$ v~$\Om$, $\nabla u\cdot n=h$ na $\pOm$ ($\Om$ souvislá) má řešení jen při splnění \kw{podmínky kompatibility}
@@ -645,6 +806,15 @@ Tedy $\nabla w\equiv0$, $w$ je konstantní na každé komponentě a z~$w=0$ na $
   \item Smíšená úloha (Dirichlet na $\Gamma_D$ s~kladnou mírou, Neumann na $\Gamma_N$): nejvýše jedno řešení (konstantu určí $\Gamma_D$).
 \end{enumerate}
 \end{veta}
+
+\begin{vysvetleni}[co to znamená a k~čemu to je]
+\textbf{Podmínka kompatibility fyzikálně:} v~ustáleném stavu musí všechno teplo vyrobené zdroji uvnitř ($\int_\Om f$) odtéct hranicí. Tok ven je
+$-\int_{\pOm}\nabla u\cdot n=-\int_{\pOm}h$. Pokud se bilance nevyrovná, ustálený stav neexistuje a teplota roste (nebo klesá) donekonečna.
+
+\textbf{Konstanta:} Neumannova podmínka předepisuje jen \emph{toky}, nikoli úroveň teploty. Přičtením konstanty se toky nezmění, takže řešení je
+určeno až na konstantu (stejně jako potenciál ve fyzice je určen až na volbu nulové hladiny). Newtonova podmínka ($\alpha>0$) výměnou tepla s~okolím
+o~teplotě $g$ úroveň ukotví, a řešení je proto jednoznačné. Stejně tak stačí kousek hranice $\Gamma_D$ s~předepsanou teplotou.
+\end{vysvetleni}
 
 \subsection{Souvislost s~variačním počtem}
 \strana{Ev 2.2.5}
@@ -673,6 +843,19 @@ Odečtením $\frac12\int|\nabla u|^2$: $I[u]\le I[w]$.
 \end{multline*}
 Protože $v\in C^\infty_c(\Om)$ je libovolná, podle základního lemmatu variačního počtu $-\Delta u=f$ v~$\Om$.
 \end{dukaz}
+
+\begin{vysvetleni}[co to znamená a k~čemu to je]
+\textbf{Význam.} Řešení Poissonovy rovnice je stav s~\emph{nejmenší energií}. Membrána upnutá do rámu ($w=g$ na hranici) a zatížená silou $f$
+zaujme tvar, který minimalizuje elastickou energii zmenšenou o~práci vnější síly. Rovnice $-\Delta u=f$ je podmínkou rovnováhy, $I'[u]=0$.
+
+\textbf{Proč to chceme.} Dává úplně jinou cestu k~\emph{existenci}: místo hledání vzorce stačí ukázat, že funkcionál $I$ nabývá minima.
+\begin{itemize}[nosep]
+  \item Historie: Riemann bral existenci minima za samozřejmou. Weierstrass ukázal, že nemusí existovat (infimum se nemusí nabývat). Hilbert pak
+  ukázal, jak to opravit: hledat minimum ve větším prostoru (dnes $H^1(\Om)$), kde se nabývá. Tak vznikla \emph{přímá metoda variačního počtu} a pojem slabého řešení.
+  \item Numerika: metoda konečných prvků minimalizuje $I$ na konečněrozměrném prostoru po částech polynomiálních funkcí.
+  \item Jednoznačnost je zde zadarmo: $I$ je striktně konvexní, a ta má nejvýše jeden minimizér.
+\end{itemize}
+\end{vysvetleni}
 \begin{vysvetleni}[Eulerova--Lagrangeova rovnice obecně]
 Pro funkcionál $I[w]=\int_\Om L(\nabla w,w,x)\dx$ (lagranžián $L(p,z,x)$) stejný postup ($i'(0)=0$ pro $u+\tau v$, per partes) vede na
 \[

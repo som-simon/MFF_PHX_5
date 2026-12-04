@@ -15,16 +15,18 @@ $\ln|x|$ v~$\R^2\setminus\{0\}$; $|x|^{2-d}$ v~$\R^d\setminus\{0\}$, $d\ge3$.
 \subsubsection*{Odvození fundamentálního řešení}
 Laplaceova rovnice je invariantní vůči rotacím, hledáme proto radiální řešení $u(x)=v(r)$, $r=|x|$, na $\R^d\setminus\{0\}$.
 Protože $\partial_ir=\frac{x_i}{r}$ (z~$r^2=\sum x_j^2$: $2r\partial_ir=2x_i$),
+v~Einsteinově sumační konvenci (sčítá se přes opakovaný index, $\delta_{ii}=d$, $x_ix_i=r^2$)
 \[
   \partial_iu=v'(r)\frac{x_i}{r},\qquad
-  \partial_{ii}u=v''\frac{x_i^2}{r^2}+v'\Big(\frac1r-\frac{x_i^2}{r^3}\Big)\quad\Longrightarrow\quad
+  \Delta u=\partial_i\partial_iu=v''\frac{x_ix_i}{r^2}+v'\Big(\frac{\delta_{ii}}r-\frac{x_ix_i}{r^3}\Big)
+  =v''+v'\Big(\frac dr-\frac1r\Big)\quad\Longrightarrow\quad
   \vzorec{\Delta u=v''(r)+\frac{d-1}{r}v'(r).}
 \]
 $\Delta u=0$ tedy znamená $v''=-\frac{d-1}{r}v'$, tj. $(\ln|v'|)'=\frac{1-d}{r}$, $v'=\frac{a}{r^{d-1}}$. Integrací
 \[
   v(r)=\begin{cases}a\ln r+b,&d=2,\\ \dfrac{a}{(2-d)\,r^{d-2}}+b,&d\ge3.\end{cases}
 \]
-Konstanty zvolíme tak, aby $-\Delta\Phi=\delta_0$ (viz níže: tok $-\int_{\partial B_r}\frac{\partial\Phi}{\partial n}\dS=1$).
+Konstanty zvolíme tak, aby $-\Delta\Phi=\delta_0$ (viz níže: tok $-\int_{\partial B_r}\nabla\Phi\cdot n\dS=1$).
 \begin{definice}[fundamentální řešení Laplaceovy rovnice]
 \[
   \vzorec{\Phi(x)=\begin{cases}-\dfrac{1}{2\pi}\ln|x|,&d=2,\\[3mm] \dfrac{1}{d(d-2)\alpha(d)}\dfrac{1}{|x|^{d-2}},&d\ge3,\end{cases}}
@@ -45,8 +47,8 @@ neboť $\alpha(d)=\frac{\pi^{d/2}}{\Gamma(d/2+1)}$ a $\Gamma(\frac d2+1)=\frac d
 \textbf{Užitečné odhady:} $|\nabla\Phi(x)|=\frac{1}{d\alpha(d)}\frac{1}{|x|^{d-1}}$ (pro všechna $d\ge2$), $|\nabla^2\Phi(x)|\le\frac{C}{|x|^d}$;
 $\nabla\Phi(x)=-\frac{1}{d\alpha(d)}\frac{x}{|x|^d}$. Normálová derivace na sféře $\partial B_\eps(0)$ s~normálou $n=-\frac x{|x|}$ (mířící \emph{do} počátku, tj. vnější vzhledem k~$\R^d\setminus B_\eps$):
 \[
-  \frac{\partial\Phi}{\partial n}=\nabla\Phi\cdot n=\frac{1}{d\alpha(d)}\frac{1}{\eps^{d-1}}\quad\text{na }\partial B_\eps(0),\qquad
-  \int_{\partial B_\eps}\frac{\partial\Phi}{\partial n}\dS=\frac{d\alpha(d)\eps^{d-1}}{d\alpha(d)\eps^{d-1}}=1 .
+  \nabla\Phi\cdot n=\frac{1}{d\alpha(d)}\frac{1}{\eps^{d-1}}\quad\text{na }\partial B_\eps(0),\qquad
+  \int_{\partial B_\eps}\nabla\Phi\cdot n\dS=\frac{d\alpha(d)\eps^{d-1}}{d\alpha(d)\eps^{d-1}}=1 .
 \]
 \begin{vysvetleni}[fyzikální význam a souvislost s~FT]
 $\Phi$ je potenciál jednotkového bodového náboje (až na konstanty, $\frac1{4\pi|x|}$ je Coulombův potenciál). Distribučně $-\Delta\Phi=\delta_0$ (věta níže).
@@ -61,13 +63,66 @@ Mimo počátek je $\Delta\Phi=0$, takže $-\Delta\Phi$ je „soustředěno do po
 $m=\int_{B_\eps}(-\Delta\Phi)\dx=-\int_{\partial B_\eps}\nabla\Phi\cdot\frac{x}{|x|}\dS=\frac{1}{d\alpha(d)\eps^{d-1}}\,d\alpha(d)\eps^{d-1}=1$ (tok jednotkového náboje).
 \end{dukaz}
 \begin{dukaz}[Rigorózní důkaz]
-$\Phi\in L^1_{loc}$, tedy $-\int\Phi\Delta\varphi=\lim_{\eps\to0}\big(-\int_{|x|>\eps}\Phi\Delta\varphi\big)$. Druhá Greenova identita na $\{|x|>\eps\}$ (normála $n=-x/|x|$ na $\partial B_\eps$, $\Delta\Phi=0$):
+Pevně zvolme $\varphi\in C_c^\infty(\R^d)$ a $R>0$ tak, aby $\supp\varphi\subset B_R(0)$. Podle definice derivace distribuce
+$\langle-\Delta\Phi,\varphi\rangle:=-\langle\Phi,\Delta\varphi\rangle=-\int_{\R^d}\Phi\,\Delta\varphi\dx$. Máme tedy dokázat $-\int_{\R^d}\Phi\,\Delta\varphi\dx=\varphi(0)$.
+
+\emph{Krok 0 ($\Phi$ je distribuce, tj. $\Phi\in L^1_{loc}$).} Jediný problematický bod je počátek. V~polárních souřadnicích ($\dx=r^{d-1}\dr\dS(\omega)$, $|\partial B_1|=d\alpha(d)$):
 \[
-  -\int_{|x|>\eps}\Phi\,\Delta\varphi\dx=-\int_{\partial B_\eps}\Big(\Phi\frac{\partial\varphi}{\partial n}-\varphi\frac{\partial\Phi}{\partial n}\Big)\dS
-  =-\underbrace{\int_{\partial B_\eps}\Phi\frac{\partial\varphi}{\partial n}\dS}_{|\cdot|\le C\eps|\ln\eps|\text{ resp. }C\eps}+\avint_{\partial B_\eps}\varphi\dS\ \xrightarrow{\eps\to0}\ \varphi(0),
+  \int_{B_\eps}|\Phi|\dx=d\alpha(d)\int_0^\eps|\Phi(r)|\,r^{d-1}\dr=\begin{cases}\dfrac{2\pi}{2\pi}\displaystyle\int_0^\eps|\ln r|\,r\dr\le\eps^2|\ln\eps|\ \ (\eps<e^{-1/2}),&d=2,\\[3mm]
+  \dfrac{d\alpha(d)}{d(d-2)\alpha(d)}\displaystyle\int_0^\eps r^{2-d}r^{d-1}\dr=\dfrac{\eps^2}{2(d-2)},&d\ge3.\end{cases}
 \]
-kde jsme užili $\frac{\partial\Phi}{\partial n}=\frac{1}{d\alpha(d)\eps^{d-1}}$ na $\partial B_\eps$.
+(Pro $d=2$: $\int_0^\eps r|\ln r|\dr=\frac{\eps^2}{2}|\ln\eps|+\frac{\eps^2}4\le\eps^2|\ln\eps|$ pro $\eps<e^{-1/2}$.) Integrál je konečný, takže $\langle\Phi,\psi\rangle=\int\Phi\psi$ má smysl
+a navíc $\int_{B_\eps}|\Phi|\to0$ pro $\eps\to0$.
+
+\emph{Krok 1 (vyříznutí singularity).} Rozdělíme
+\[
+  -\int_{\R^d}\Phi\,\Delta\varphi\dx=\underbrace{-\int_{B_\eps}\Phi\,\Delta\varphi\dx}_{I_\eps}\ \underbrace{-\int_{A_\eps}\Phi\,\Delta\varphi\dx}_{J_\eps},\qquad A_\eps:=B_R\setminus\overline{B_\eps}\quad(0<\eps<R).
+\]
+Mimo $B_R$ je $\varphi=0$, takže na místo $\R^d\setminus B_\eps$ stačí integrovat přes mezikruží $A_\eps$, což je omezená oblast s~hladkou hranicí
+$\partial A_\eps=\partial B_R\cup\partial B_\eps$. Podle kroku 0 je
+$|I_\eps|\le\|\Delta\varphi\|_\infty\int_{B_\eps}|\Phi|\to0$. Levá strana na $\eps$ nezávisí, proto $-\int\Phi\Delta\varphi=\lim_{\eps\to0}J_\eps$.
+
+\emph{Krok 2 ($\Phi$ je harmonická mimo počátek).} Na $A_\eps$ je $\Phi\in C^\infty$ a podle radiálního vzorce $\Delta\Phi=v''+\frac{d-1}rv'$, kde
+$v'(r)=-\frac{1}{d\alpha(d)}r^{1-d}$ (pro $d=2$: $-\frac1{2\pi r}$, $2\alpha(2)=2\pi$) a $v''=\frac{d-1}{d\alpha(d)}r^{-d}$. Tedy
+$\Delta\Phi=\frac{d-1}{d\alpha(d)}r^{-d}-\frac{d-1}{r}\cdot\frac{1}{d\alpha(d)}r^{1-d}=0$ na $A_\eps$.
+
+\emph{Krok 3 (druhá Greenova identita na $A_\eps$).} Pro $u,w\in C^2(\overline{A_\eps})$ platí
+$\int_{A_\eps}(u\Delta w-w\Delta u)\dx=\int_{\partial A_\eps}\big(u\nabla w\cdot n-w\nabla u\cdot n\big)\dS$ s~vnější normálou $n$ k~$A_\eps$.
+Volba $u=\Phi$, $w=\varphi$ a $\Delta\Phi=0$ dává
+\[
+  J_\eps=-\int_{A_\eps}\Phi\,\Delta\varphi\dx=-\int_{\partial A_\eps}\Big(\Phi\nabla\varphi\cdot n-\varphi\nabla\Phi\cdot n\Big)\dS .
+\]
+Na $\partial B_R$ je $\varphi=0$ a $\nabla\varphi=0$ (nosič $\varphi$ je kompaktní podmnožina otevřené $B_R$), takže tato část hranice nepřispěje.
+Na vnitřní sféře $\partial B_\eps$ míří vnější normála k~$A_\eps$ \emph{do počátku}: $n=-\frac{x}{|x|}$. Zbývá
+\[
+  J_\eps=\underbrace{-\int_{\partial B_\eps}\Phi\,\nabla\varphi\cdot n\dS}_{K_\eps}+\underbrace{\int_{\partial B_\eps}\varphi\,\nabla\Phi\cdot n\dS}_{L_\eps}.
+\]
+
+\emph{Krok 4 ($K_\eps\to0$).} $|\nabla\varphi\cdot n|\le\|\nabla\varphi\|_\infty$ a $\Phi$ je na $\partial B_\eps$ konstantní, $\Phi=v(\eps)$. Plocha sféry je $|\partial B_\eps|=d\alpha(d)\eps^{d-1}$, tedy
+\[
+  |K_\eps|\le\|\nabla\varphi\|_\infty\,|v(\eps)|\,d\alpha(d)\eps^{d-1}=\|\nabla\varphi\|_\infty\cdot\begin{cases}\frac{1}{2\pi}|\ln\eps|\cdot2\pi\eps=\eps|\ln\eps|,&d=2,\\[1mm]
+  \frac{\eps^{2-d}}{d(d-2)\alpha(d)}\cdot d\alpha(d)\eps^{d-1}=\frac{\eps}{d-2},&d\ge3,\end{cases}
+\]
+a obojí jde k~nule pro $\eps\to0$. Singularita $\Phi$ je slabší, než jak rychle se zmenšuje plocha sféry.
+
+\emph{Krok 5 ($L_\eps\to\varphi(0)$).} Z~$\partial_i\Phi=v'(r)\frac{x_i}r$ je $\nabla\Phi(x)=-\frac{1}{d\alpha(d)}\frac{x}{|x|^d}$, a tedy na $\partial B_\eps$
+\[
+  \nabla\Phi\cdot n=\nabla\Phi\cdot\Big(-\frac{x}{|x|}\Big)=\frac{1}{d\alpha(d)}\frac{x\cdot x}{|x|^{d+1}}=\frac{1}{d\alpha(d)\eps^{d-1}}=\frac{1}{|\partial B_\eps|}.
+\]
+Proto je $L_\eps$ přesně průměr $\varphi$ přes sféru:
+\[
+  L_\eps=\frac{1}{|\partial B_\eps|}\int_{\partial B_\eps}\varphi\dS=\avint_{\partial B_\eps}\varphi\dS,\qquad
+  |L_\eps-\varphi(0)|=\Big|\avint_{\partial B_\eps}\big(\varphi(x)-\varphi(0)\big)\dS\Big|\le\max_{|x|=\eps}|\varphi(x)-\varphi(0)|\le\eps\|\nabla\varphi\|_\infty\to0 .
+\]
+
+\emph{Závěr.} $-\int_{\R^d}\Phi\,\Delta\varphi\dx=\lim_{\eps\to0}(I_\eps+K_\eps+L_\eps)=0+0+\varphi(0)=\langle\delta_0,\varphi\rangle$. Protože $\varphi$ byla libovolná, je $-\Delta\Phi=\delta_0$ v~$\mathcal D'(\R^d)$.
 \end{dukaz}
+\begin{vysvetleni}[co se v~důkazu skutečně stalo]
+Celá „hmota`` $\delta_0$ vzniká v~kroku 5. Tok $-\nabla\Phi$ ven z~malé sféry je přesně $1$ pro každé $\eps$, a právě tak byla zvolena normalizační konstanta
+$\frac{1}{d(d-2)\alpha(d)}$, resp. $\frac1{2\pi}$. Kroky 0 a 4 jen ověřují, že singularita $\Phi$ ($\sim r^{2-d}$, resp. $\ln r$) je dost slabá a
+v~objemovém integrálu i v~členu s~$\nabla\varphi\cdot n$ zmizí. Stejná struktura (vyříznout kouli, Greenova identita, dva hraniční členy) se opakuje
+v~důkazu pro Newtonův potenciál a v~Greenově reprezentační formuli.
+\end{vysvetleni}
 
 \subsubsection*{Poissonova rovnice na $\R^d$ -- Newtonův potenciál}
 \strana{Ev 2.2.1}
@@ -100,10 +155,10 @@ $\int_{B_\eps}|y|^{2-d}\dy=d\alpha(d)\int_0^\eps r^{2-d}r^{d-1}\dr=\frac{d\alpha
 \emph{Krok 3 (zbytek -- Greenova identita).} Na $\R^d\setminus B_\eps$ (s~normálou $n$ mířící do počátku na $\partial B_\eps$):
 \begin{multline*}
   J_\eps=\int_{\R^d\setminus B_\eps}\Phi\,\Delta_yf(x-y)\dy\\
-  =\underbrace{\int_{\R^d\setminus B_\eps}\Delta\Phi(y)\,f(x-y)\dy}_{=0}+\int_{\partial B_\eps}\Big(\Phi\frac{\partial f(x-y)}{\partial n}-f(x-y)\frac{\partial\Phi}{\partial n}\Big)\dS=K_\eps+L_\eps .
+  =\underbrace{\int_{\R^d\setminus B_\eps}\Delta\Phi(y)\,f(x-y)\dy}_{=0}+\int_{\partial B_\eps}\Big(\Phi\nabla_yf(x-y)\cdot n-f(x-y)\nabla\Phi\cdot n\Big)\dS=K_\eps+L_\eps .
 \end{multline*}
 $|K_\eps|\le\|\nabla f\|_\infty\int_{\partial B_\eps}|\Phi|\dS\le C\eps|\ln\eps|$ ($d=2$), resp. $C\eps$ ($d\ge3$) $\to0$ (povrch $\sim\eps^{d-1}$, $|\Phi|\sim\eps^{2-d}$).
-Podle výpočtu výše $\frac{\partial\Phi}{\partial n}=\frac{1}{d\alpha(d)\eps^{d-1}}$ na $\partial B_\eps$, tedy
+Podle výpočtu výše $\nabla\Phi\cdot n=\frac{1}{d\alpha(d)\eps^{d-1}}$ na $\partial B_\eps$, tedy
 \[
   L_\eps=-\frac{1}{d\alpha(d)\eps^{d-1}}\int_{\partial B_\eps}f(x-y)\dS(y)=-\avint_{\partial B_\eps(x)}f\dS\ \xrightarrow{\eps\to0}\ -f(x)
 \]
@@ -127,10 +182,10 @@ Je-li $u\in C^2(\Om)$ harmonická, pak pro každou kouli $\overline{B_r(x)}\subs
 \begin{dukaz}
 \emph{Sféra.} Položme $\phi(r)=\avint_{\partial B_r(x)}u(y)\dS(y)=\avint_{\partial B_1(0)}u(x+rz)\dS(z)$ (substituce $y=x+rz$). Derivací pod integrálem
 \begin{multline*}
-  \phi'(r)=\avint_{\partial B_1(0)}\nabla u(x+rz)\cdot z\dS(z)=\avint_{\partial B_r(x)}\nabla u(y)\cdot\frac{y-x}{r}\dS(y)=\avint_{\partial B_r(x)}\frac{\partial u}{\partial n}\dS\\
+  \phi'(r)=\avint_{\partial B_1(0)}\nabla u(x+rz)\cdot z\dS(z)=\avint_{\partial B_r(x)}\nabla u(y)\cdot\frac{y-x}{r}\dS(y)=\avint_{\partial B_r(x)}\nabla u\cdot n\dS\\
   =\frac{1}{d\alpha(d)r^{d-1}}\int_{B_r(x)}\Delta u\dy=\frac rd\avint_{B_r(x)}\Delta u\dy=0,
 \end{multline*}
-kde jsme užili Gaussovu větu ($\int_{\partial B}\partial_nu=\int_B\Delta u$) a $|B_r|=\frac rd|\partial B_r|$. Tedy $\phi$ je konstantní a
+kde jsme užili Gaussovu větu ($\int_{\partial B}\nabla u\cdot n=\int_B\Delta u$) a $|B_r|=\frac rd|\partial B_r|$. Tedy $\phi$ je konstantní a
 $\phi(r)=\lim_{\rho\to0^+}\phi(\rho)=\lim_{\rho\to0^+}\avint_{\partial B_\rho(x)}u\dS=u(x)$ (spojitost $u$).
 
 \emph{Koule.} Polární souřadnice: $\int_{B_r(x)}u\dy=\int_0^r\Big(\int_{\partial B_s(x)}u\dS\Big)\ds=\int_0^ru(x)\,d\alpha(d)s^{d-1}\ds=\alpha(d)r^d\,u(x)$.
@@ -239,13 +294,13 @@ spojují každé dva body). Libovolné $x,y\in V$ lze spojit řetězcem nejvýš
 \begin{veta}[o třech potenciálech]
 Buď $\Om$ omezená s~$C^1$ hranicí, $u\in C^2(\clOm)$ a $x\in\Om$. Pak
 \[
-  \vzorec{u(x)=\underbrace{\int_{\pOm}\Phi(y-x)\frac{\partial u}{\partial n}(y)\dS(y)}_{\text{jednoduchá vrstva}}-\underbrace{\int_{\pOm}u(y)\frac{\partial\Phi(y-x)}{\partial n_y}\dS(y)}_{\text{dvojvrstva}}-\underbrace{\int_\Om\Phi(y-x)\Delta u(y)\dy}_{\text{objemový (Newtonův) potenciál}} .}
+  \vzorec{u(x)=\underbrace{\int_{\pOm}\Phi(y-x)\nabla u(y)\cdot n(y)\dS(y)}_{\text{jednoduchá vrstva}}-\underbrace{\int_{\pOm}u(y)\nabla_y\Phi(y-x)\cdot n\dS(y)}_{\text{dvojvrstva}}-\underbrace{\int_\Om\Phi(y-x)\Delta u(y)\dy}_{\text{objemový (Newtonův) potenciál}} .}
 \]
 \end{veta}
 \begin{dukaz}[Formální důkaz]
 Druhá Greenova identita pro $u$ a $v(y)=\Phi(y-x)$, kde formálně $\Delta_yv=-\delta_x$:
 \[
-  \int_\Om\big(\Phi(y-x)\Delta u(y)-u(y)\underbrace{\Delta_y\Phi(y-x)}_{=-\delta_x(y)}\big)\dy=\int_{\pOm}\Big(\Phi(y-x)\frac{\partial u}{\partial n}-u\frac{\partial\Phi(y-x)}{\partial n_y}\Big)\dS .
+  \int_\Om\big(\Phi(y-x)\Delta u(y)-u(y)\underbrace{\Delta_y\Phi(y-x)}_{=-\delta_x(y)}\big)\dy=\int_{\pOm}\Big(\Phi(y-x)\nabla u\cdot n-u\nabla_y\Phi(y-x)\cdot n\Big)\dS .
 \]
 Člen $-\int_\Om u(y)(-\delta_x(y))\dy=u(x)$, a přerovnáním dostaneme tvrzení.
 \end{dukaz}
@@ -253,18 +308,18 @@ Druhá Greenova identita pro $u$ a $v(y)=\Phi(y-x)$, kde formálně $\Delta_yv=-
 Pevné $x\in\Om$, $\eps>0$ malé, $V_\eps=\Om\setminus\overline{B_\eps(x)}$. Na $V_\eps$ je $y\mapsto\Phi(y-x)$ hladká a harmonická. Druhá Greenova identita na $V_\eps$
 pro $u$ a $\Phi(\cdot-x)$:
 \[
-  \int_{V_\eps}\big(\Phi(y-x)\Delta u(y)-u(y)\underbrace{\Delta_y\Phi(y-x)}_{=0}\big)\dy=\int_{\partial V_\eps}\Big(\Phi(y-x)\frac{\partial u}{\partial n}-u\frac{\partial\Phi(y-x)}{\partial n}\Big)\dS .
+  \int_{V_\eps}\big(\Phi(y-x)\Delta u(y)-u(y)\underbrace{\Delta_y\Phi(y-x)}_{=0}\big)\dy=\int_{\partial V_\eps}\Big(\Phi(y-x)\nabla u\cdot n-u\nabla_y\Phi(y-x)\cdot n\Big)\dS .
 \]
 $\partial V_\eps=\pOm\cup\partial B_\eps(x)$, na $\partial B_\eps(x)$ míří vnější normála $V_\eps$ do $x$. Integrály přes $\partial B_\eps(x)$:
 \begin{itemize}[nosep]
-  \item $\Big|\int_{\partial B_\eps(x)}\Phi\,\partial_nu\dS\Big|\le\|\nabla u\|_\infty\,|\Phi|_{|y-x|=\eps}\,d\alpha(d)\eps^{d-1}\le C\eps|\ln\eps|$ resp. $C\eps$ $\to0$;
-  \item $\int_{\partial B_\eps(x)}u\,\frac{\partial\Phi}{\partial n}\dS=\frac{1}{d\alpha(d)\eps^{d-1}}\int_{\partial B_\eps(x)}u\dS=\avint_{\partial B_\eps(x)}u\dS\to u(x)$.
+  \item $\Big|\int_{\partial B_\eps(x)}\Phi\,\nabla u\cdot n\dS\Big|\le\|\nabla u\|_\infty\,|\Phi|_{|y-x|=\eps}\,d\alpha(d)\eps^{d-1}\le C\eps|\ln\eps|$ resp. $C\eps$ $\to0$;
+  \item $\int_{\partial B_\eps(x)}u\,\nabla\Phi\cdot n\dS=\frac{1}{d\alpha(d)\eps^{d-1}}\int_{\partial B_\eps(x)}u\dS=\avint_{\partial B_\eps(x)}u\dS\to u(x)$.
 \end{itemize}
 Levá strana konverguje k~$\int_\Om\Phi(y-x)\Delta u\dy$ ($\Phi$ je lokálně integrovatelná). Limitou $\eps\to0$:
-$\int_\Om\Phi\Delta u=\int_{\pOm}(\Phi\partial_nu-u\partial_n\Phi)\dS-u(x)$, což je tvrzení.
+$\int_\Om\Phi\Delta u=\int_{\pOm}(\Phi\nabla u\cdot n-u\nabla\Phi\cdot n)\dS-u(x)$, což je tvrzení.
 \end{dukaz}
 \begin{vysvetleni}
-Zná-li se $\Delta u$ v~$\Om$ a $u$ \emph{i} $\partial_nu$ na hranici, je $u$ určena. Pro okrajovou úlohu ale známe jen jedno z~nich (Dirichlet: $u$; Neumann: $\partial_nu$)
+Zná-li se $\Delta u$ v~$\Om$ a $u$ \emph{i} $\nabla u\cdot n$ na hranici, je $u$ určena. Pro okrajovou úlohu ale známe jen jedno z~nich (Dirichlet: $u$; Neumann: $\nabla u\cdot n$)
 -- Greenova funkce odstraní neznámý člen. Důsledek věty: harmonická funkce je uvnitř dána integrály s~jádry hladkými v~$x$ (pro $x\notin\pOm$), tedy je $C^\infty$.
 \end{vysvetleni}
 
@@ -278,8 +333,8 @@ Chceme vyřešit Dirichletovu úlohu
   \Delta_y\phi^x(y)=0\ \text{ v }\Om,\qquad\phi^x(y)=\Phi(y-x)\ \text{ na }\pOm .
 \]
 Druhá Greenova identita pro $u$ a $\phi^x$ (oba hladké, $\phi^x$ harmonická):
-$-\int_\Om\phi^x\Delta u\dy=\int_{\pOm}\big(u\,\partial_n\phi^x-\phi^x\,\partial_nu\big)\dS=\int_{\pOm}\big(u\,\partial_n\phi^x-\Phi(y-x)\partial_nu\big)\dS$.
-Přičtením k~větě o třech potenciálech se člen s~neznámým $\partial_nu$ odečte:
+$-\int_\Om\phi^x\Delta u\dy=\int_{\pOm}\big(u\,\nabla\phi^x\cdot n-\phi^x\,\nabla u\cdot n\big)\dS=\int_{\pOm}\big(u\,\nabla\phi^x\cdot n-\Phi(y-x)\nabla u\cdot n\big)\dS$.
+Přičtením k~větě o třech potenciálech se člen s~neznámým $\nabla u\cdot n$ odečte:
 \begin{definice}[Greenova funkce]
 $G(x,y)=\Phi(y-x)-\phi^x(y)$, $x,y\in\Om$, $x\ne y$, se nazývá \kw{Greenova funkce} oblasti $\Om$ (pro Dirichletovu úlohu). Pro pevné $x$ platí
 $-\Delta_yG(x,\cdot)=\delta_x$ v~$\Om$, $G(x,\cdot)=0$ na $\pOm$.
@@ -287,9 +342,9 @@ $-\Delta_yG(x,\cdot)=\delta_x$ v~$\Om$, $G(x,\cdot)=0$ na $\pOm$.
 \begin{veta}[reprezentace Greenovou funkcí]
 Je-li $u\in C^2(\clOm)$ řešení \eqref{eq:dirichlet}, pak
 \[
-  \vzorec{u(x)=-\int_{\pOm}g(y)\frac{\partial G}{\partial n_y}(x,y)\dS(y)+\int_\Om f(y)\,G(x,y)\dy,\qquad x\in\Om .}
+  \vzorec{u(x)=-\int_{\pOm}g(y)\nabla_yG(x,y)\cdot n(y)\dS(y)+\int_\Om f(y)\,G(x,y)\dy,\qquad x\in\Om .}
 \]
-Funkce $K(x,y)=-\frac{\partial G}{\partial n_y}(x,y)$, $x\in\Om$, $y\in\pOm$, je \kw{Poissonovo jádro} oblasti $\Om$.
+Funkce $K(x,y)=-\nabla_yG(x,y)\cdot n(y)$, $x\in\Om$, $y\in\pOm$, je \kw{Poissonovo jádro} oblasti $\Om$.
 \end{veta}
 \begin{veta}[symetrie Greenovy funkce]
 $G(x,y)=G(y,x)$ pro všechna $x,y\in\Om$, $x\neq y$.
@@ -304,10 +359,10 @@ $-\Delta_zG(x,z)=\delta_x(z)$, $G(x,\cdot)=0$ na $\pOm$. Druhá Greenova identit
 Pevné $x\neq y$, $v(z)=G(x,z)$, $w(z)=G(y,z)$. Pak $v$ je harmonická pro $z\neq x$, $w$ pro $z\neq y$, a $v=w=0$ na $\pOm$. Pro malé $\eps$ položme $V=\Om\setminus(\overline{B_\eps(x)}\cup\overline{B_\eps(y)})$.
 Druhá Greenova identita na $V$ (vnější normála $V$ na malých sférách míří dovnitř koulí):
 \[
-  0=\int_{\partial B_\eps(x)}\Big(v\frac{\partial w}{\partial n}-w\frac{\partial v}{\partial n}\Big)\dS+\int_{\partial B_\eps(y)}\Big(v\frac{\partial w}{\partial n}-w\frac{\partial v}{\partial n}\Big)\dS
+  0=\int_{\partial B_\eps(x)}\Big(v\nabla w\cdot n-w\nabla v\cdot n\Big)\dS+\int_{\partial B_\eps(y)}\Big(v\nabla w\cdot n-w\nabla v\cdot n\Big)\dS
 \]
 (hraniční člen na $\pOm$ vymizí, $\Delta v=\Delta w=0$ ve $V$). U~$x$: $w$ je hladká, $v=\Phi(z-x)-\phi^x(z)$; jako ve větě o třech potenciálech
-$\int_{\partial B_\eps(x)}v\,\partial_nw\to0$ a $\int_{\partial B_\eps(x)}w\,\partial_nv=\int w\,\partial_n\Phi+\int w\,O(1)\to w(x)$. Podobně u~$y$: $\int_{\partial B_\eps(y)}v\,\partial_nw\to v(y)$, $\int w\,\partial_nv\to0$.
+$\int_{\partial B_\eps(x)}v\,\nabla w\cdot n\to0$ a $\int_{\partial B_\eps(x)}w\,\nabla v\cdot n=\int w\,\nabla\Phi\cdot n+\int w\,O(1)\to w(x)$. Podobně u~$y$: $\int_{\partial B_\eps(y)}v\,\nabla w\cdot n\to v(y)$, $\int w\,\nabla v\cdot n\to0$.
 Limitou: $0=-w(x)+v(y)$, tj. $G(y,x)=G(x,y)$.
 \end{dukaz}
 \begin{vysvetleni}
@@ -323,11 +378,11 @@ Korektor $\phi^x(y)=\Phi(y-\tilde x)$: je harmonický v~$\R^d_+$ ($\tilde x\noti
 \[
   \vzorec{G(x,y)=\Phi(y-x)-\Phi(y-\tilde x),\qquad x,y\in\R^d_+,\ x\ne y .}
 \]
-\textbf{Poissonovo jádro.} Vnější normála je $n=-e_d$, tedy $\frac{\partial G}{\partial n_y}=-\frac{\partial G}{\partial y_d}$. Z~$\partial_{y_d}\Phi(y-x)=-\frac{1}{d\alpha(d)}\frac{y_d-x_d}{|y-x|^d}$:
+\textbf{Poissonovo jádro.} Vnější normála je $n=-e_d$, tedy $\nabla_yG\cdot n=-\frac{\partial G}{\partial y_d}$. Z~$\partial_{y_d}\Phi(y-x)=-\frac{1}{d\alpha(d)}\frac{y_d-x_d}{|y-x|^d}$:
 \[
   \frac{\partial G}{\partial y_d}(x,y)=-\frac{1}{d\alpha(d)}\Big(\frac{y_d-x_d}{|y-x|^d}-\frac{y_d+x_d}{|y-\tilde x|^d}\Big)\overset{y_d=0}{=}\frac{1}{d\alpha(d)}\frac{2x_d}{|x-y|^d}.
 \]
-Tedy $-\frac{\partial G}{\partial n_y}=\frac{\partial G}{\partial y_d}$ a
+Tedy $-\nabla_yG\cdot n=\frac{\partial G}{\partial y_d}$ a
 \[
   \vzorec{K(x,y)=\frac{2x_d}{d\alpha(d)}\frac{1}{|x-y|^d},\qquad x\in\R^d_+,\ y\in\partial\R^d_+ .}
 \]
@@ -349,7 +404,7 @@ tedy $\phi^x(y)=\Phi(y-x)$ na $\partial B$. Proto
 $\partial_{y_i}\Phi(|x|(y-\tilde x))=-\frac{1}{d\alpha(d)}\frac{|x|^2(y_i-\tilde x_i)}{(|x||y-\tilde x|)^d}=-\frac{1}{d\alpha(d)}\frac{y_i|x|^2-x_i}{|x-y|^d}$ na $\partial B$.
 S~$n=y$ na $\partial B$:
 \[
-  \begin{aligned}\frac{\partial G}{\partial n}&=\sum_iy_i\partial_{y_i}G=-\frac{1}{d\alpha(d)|x-y|^d}\sum_iy_i\big[(y_i-x_i)-(y_i|x|^2-x_i)\big]\\&=-\frac{1}{d\alpha(d)}\frac{|y|^2(1-|x|^2)}{|x-y|^d}=-\frac{1-|x|^2}{d\alpha(d)|x-y|^d}.\end{aligned}
+  \begin{aligned}\nabla G\cdot n&=\sum_iy_i\partial_{y_i}G=-\frac{1}{d\alpha(d)|x-y|^d}\sum_iy_i\big[(y_i-x_i)-(y_i|x|^2-x_i)\big]\\&=-\frac{1}{d\alpha(d)}\frac{|y|^2(1-|x|^2)}{|x-y|^d}=-\frac{1-|x|^2}{d\alpha(d)|x-y|^d}.\end{aligned}
 \]
 Pro kouli $B_r(0)$ škálujeme ($u(x)=\tilde u(x/r)$, $\tilde u$ na jednotkové kouli):
 \begin{veta}[Poissonův vzorec pro kouli]
@@ -420,15 +475,15 @@ Buď $\Om$ omezená. Úloha $-\Delta u=f$ v~$\Om$, $u=g$ na $\pOm$ má nejvýše
 $w=u_1-u_2$ je harmonická s~$w=0$ na $\pOm$; slabý princip maxima pro $\pm w$ dává $\max_{\clOm}|w|=\max_{\pOm}|w|=0$.
 \end{dukaz}
 \begin{dukaz}[2 -- energetická metoda, pro $u\in C^2(\clOm)$, $\Om$ s~$C^1$ hranicí]
-Vynásobíme $-\Delta w=0$ funkcí $w$ a užijeme 1. Greenovu identitu: $0=-\int_\Om w\Delta w\dx=\int_\Om|\nabla w|^2\dx-\int_{\pOm}w\frac{\partial w}{\partial n}\dS=\int_\Om|\nabla w|^2\dx$.
+Vynásobíme $-\Delta w=0$ funkcí $w$ a užijeme 1. Greenovu identitu: $0=-\int_\Om w\Delta w\dx=\int_\Om|\nabla w|^2\dx-\int_{\pOm}w\nabla w\cdot n\dS=\int_\Om|\nabla w|^2\dx$.
 Tedy $\nabla w\equiv0$, $w$ je konstantní na každé komponentě a z~$w=0$ na $\pOm$ je $w\equiv0$.
 \end{dukaz}
 \begin{veta}[Neumannova a Newtonova úloha]
 \begin{enumerate}[nosep]
-  \item Neumannova úloha $-\Delta u=f$ v~$\Om$, $\partial_nu=h$ na $\pOm$ ($\Om$ souvislá) má řešení jen při splnění \kw{podmínky kompatibility}
-  $\displaystyle\int_\Om f\dx+\int_{\pOm}h\dS=0$ (integrujeme rovnici a užijeme Gaussovu větu: $-\int_\Om\Delta u=-\int_{\pOm}\partial_nu$),
+  \item Neumannova úloha $-\Delta u=f$ v~$\Om$, $\nabla u\cdot n=h$ na $\pOm$ ($\Om$ souvislá) má řešení jen při splnění \kw{podmínky kompatibility}
+  $\displaystyle\int_\Om f\dx+\int_{\pOm}h\dS=0$ (integrujeme rovnici a užijeme Gaussovu větu: $-\int_\Om\Delta u=-\int_{\pOm}\nabla u\cdot n$),
   a řešení je jednoznačné \emph{až na aditivní konstantu} (energetický důkaz dá $\nabla w=0$, ale okrajová podmínka konstantu neurčí).
-  \item Newtonova úloha $\partial_nu+\alpha u=\alpha g$, $\alpha>0$, má nejvýše jedno řešení: $0=\int|\nabla w|^2+\alpha\int_{\pOm}w^2\Rightarrow w\equiv0$.
+  \item Newtonova úloha $\nabla u\cdot n+\alpha u=\alpha g$, $\alpha>0$, má nejvýše jedno řešení: $0=\int|\nabla w|^2+\alpha\int_{\pOm}w^2\Rightarrow w\equiv0$.
   \item Smíšená úloha (Dirichlet na $\Gamma_D$ s~kladnou mírou, Neumann na $\Gamma_N$): nejvýše jedno řešení (konstantu určí $\Gamma_D$).
 \end{enumerate}
 \end{veta}

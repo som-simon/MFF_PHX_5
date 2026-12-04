@@ -9,11 +9,12 @@ Buď $\Om\subset\R^d$ omezená s~lipschitzovskou hranicí, $n$ vnější normál
 $\displaystyle\int_\Om\div\vec F\dx=\int_{\pOm}\vec F\cdot n\dS$. Speciálně pro $\vec F=u\,v\,e_i$: $\displaystyle\int_\Om\partial_iu\,v\dx=-\int_\Om u\,\partial_iv\dx+\int_{\pOm}uv\,n_i\dS$ (per partes).
 \end{veta}
 \begin{veta}[Greenovy identity]
+Značení: $\nabla u\cdot n$ je \kw{normálová derivace} (derivace ve směru vnější normály $n$), tj. skalár.
 Pro $u,v\in C^2(\clOm)$:
 \begin{enumerate}[nosep]
-  \item $\displaystyle\int_\Om\Delta u\dx=\int_{\pOm}\frac{\partial u}{\partial n}\dS$ \quad($\vec F=\nabla u$);
-  \item $\displaystyle\int_\Om\nabla u\cdot\nabla v\dx=-\int_\Om u\,\Delta v\dx+\int_{\pOm}u\,\frac{\partial v}{\partial n}\dS$ \quad($\vec F=u\nabla v$; 1.~Greenova identita);
-  \item $\displaystyle\int_\Om\big(u\,\Delta v-v\,\Delta u\big)\dx=\int_{\pOm}\Big(u\frac{\partial v}{\partial n}-v\frac{\partial u}{\partial n}\Big)\dS$ \quad(2.~Greenova identita -- odečtení 2. pro $(u,v)$ a $(v,u)$).
+  \item $\displaystyle\int_\Om\Delta u\dx=\int_{\pOm}\nabla u\cdot n\dS$ \quad($\vec F=\nabla u$);
+  \item $\displaystyle\int_\Om\nabla u\cdot\nabla v\dx=-\int_\Om u\,\Delta v\dx+\int_{\pOm}u\,\nabla v\cdot n\dS$ \quad($\vec F=u\nabla v$; 1.~Greenova identita);
+  \item $\displaystyle\int_\Om\big(u\,\Delta v-v\,\Delta u\big)\dx=\int_{\pOm}\Big(u\nabla v\cdot n-v\nabla u\cdot n\Big)\dS$ \quad(2.~Greenova identita -- odečtení 2. pro $(u,v)$ a $(v,u)$).
 \end{enumerate}
 \end{veta}
 \textbf{Polární souřadnice.} Pro $f$ integrovatelnou: $\displaystyle\int_{\R^d}f\dx=\int_0^\infty\Big(\int_{\partial B_r(x_0)}f\dS\Big)\dr$, $\displaystyle\frac{\dd}{\dd r}\int_{B_r(x_0)}f\dx=\int_{\partial B_r(x_0)}f\dS$.

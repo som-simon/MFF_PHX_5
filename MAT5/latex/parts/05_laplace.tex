@@ -30,7 +30,7 @@ $\Delta u=0$ tedy znamená $v''=-\frac{d-1}{r}v'$, tj. $(\ln|v'|)'=\frac{1-d}{r}
   v(r)=\begin{cases}a\ln r+b,&d=2,\\ \dfrac{a}{(2-d)\,r^{d-2}}+b,&d\ge3.\end{cases}
 \]
 Konstanty zvolíme tak, aby $-\Delta\Phi=\delta_0$ (viz níže: tok $-\int_{\partial B_r}\nabla\Phi\cdot n\dS=1$).
-\begin{definice}[fundamentální řešení Laplaceovy rovnice]
+\begin{definice}[fundamentální řešení Laplaceovy rovnice]\phantomsection\label{def:Phi}
 \[
   \vzorec{\Phi(x)=\begin{cases}-\dfrac{1}{2\pi}\ln|x|,&d=2,\\[3mm] \dfrac{1}{d(d-2)\alpha(d)}\dfrac{1}{|x|^{d-2}},&d\ge3,\end{cases}}
   \qquad\text{speciálně }\ \Phi(x)=\frac{1}{4\pi|x|}\ \text{ pro }d=3,
@@ -342,23 +342,80 @@ kde jsme užili $\int_{\partial B_r(x)}u\dS=d\alpha(d)r^{d-1}u(x)$. Tedy $u=u^\e
 Je-li $u$ harmonická v~$\Om$ a $\overline{B_r(x_0)}\subset\Om$, pak $\displaystyle|\nabla u(x_0)|\le\frac{d}{r}\max_{\overline{B_r(x_0)}}|u|$, obecně $|D^\alpha u(x_0)|\le\frac{C_k}{r^{d+k}}\|u\|_{L^1(B_r(x_0))}$, $|\alpha|=k$.
 \end{veta}
 \begin{dukaz}[pro první derivace]
-$\partial_iu$ je harmonická, tedy podle vzorce o střední hodnotě a Gaussovy věty
+Pevně zvolme jednotkový vektor $e\in\R^d$, $|e|=1$, a označme $M_r:=\max_{\overline{B_r(x_0)}}|u|$. Ukážeme $|\nabla u(x_0)\cdot e|\le\frac dr M_r$.
+
+\emph{Krok 1 (směrová derivace je harmonická).} Podle věty o~hladkosti je $u\in C^\infty(\Om)$, takže derivace lze zaměňovat:
 \[
-  |\partial_iu(x_0)|=\Big|\frac{1}{|B_r(x_0)|}\int_{B_r(x_0)}\partial_iu\dy\Big|=\frac{1}{\alpha(d)r^d}\Big|\int_{\partial B_r(x_0)}u\,n_i\dS\Big|\le\frac{d\alpha(d)r^{d-1}}{\alpha(d)r^d}\max_{\partial B_r}|u|=\frac dr\max|u| .
+  \Delta(\nabla u\cdot e)=\Delta\Big(\sum_ie_i\,\partial_iu\Big)=\sum_ie_i\,\partial_i(\Delta u)=0 .
 \]
+Funkce $v:=\nabla u\cdot e$ je tedy harmonická v~$\Om$ a splňuje vzorec o~střední hodnotě přes kouli $B_r(x_0)$:
+\[
+  \nabla u(x_0)\cdot e=v(x_0)=\frac{1}{|B_r(x_0)|}\int_{B_r(x_0)}\nabla u\cdot e\dy .
+\]
+
+\emph{Krok 2 (Gaussova věta).} Pro konstantní vektor $e$ je $\nabla u\cdot e=\div(u\,e)$. Gaussova věta pro pole $\vec F=u\,e$ dává
+\[
+  \int_{B_r(x_0)}\nabla u\cdot e\dy=\int_{B_r(x_0)}\div(u\,e)\dy=\int_{\partial B_r(x_0)}u\,(e\cdot n)\dS .
+\]
+Derivace tak zmizela z~integrandu a zbyla jen hodnota $u$ na hranici.
+
+\emph{Krok 3 (odhad).} Protože $|e|=|n|=1$, je $|e\cdot n|\le1$ (Cauchy--Schwarz), a tedy
+\[
+  |\nabla u(x_0)\cdot e|\le\frac{1}{|B_r(x_0)|}\int_{\partial B_r(x_0)}|u|\dS\le\frac{|\partial B_r|}{|B_r|}\,M_r=\frac{d\alpha(d)r^{d-1}}{\alpha(d)r^d}\,M_r=\frac dr\,M_r .
+\]
+
+\emph{Krok 4 (celý gradient).} Je-li $\nabla u(x_0)\neq0$, zvolíme $e=\frac{\nabla u(x_0)}{|\nabla u(x_0)|}$. Pak $\nabla u(x_0)\cdot e=|\nabla u(x_0)|$ a z~kroku 3 plyne
+$|\nabla u(x_0)|\le\frac dr M_r$. Je-li $\nabla u(x_0)=0$, není co dokazovat.
 \end{dukaz}
+\begin{vysvetleni}[proč odhad funguje]
+Klíčové je, že $\frac{|\partial B_r|}{|B_r|}=\frac dr$: povrch roste o~řád pomaleji než objem. Harmonická funkce omezená na velké kouli proto musí mít
+ve středu malý gradient. Požadavek $\overline{B_r(x_0)}\subset\Om$ zaručuje, že vzorec o~střední hodnotě i Gaussovu větu smíme na kouli použít.
+\end{vysvetleni}
 
 \subsubsection*{Liouvilleova věta}
 \begin{veta}[Liouville]
 Je-li $u\colon\R^d\to\R$ harmonická a omezená, je konstantní.
 \end{veta}
 \begin{dukaz}
-Pro libovolné $x_0$ a $r>0$ podle odhadu derivací $|\nabla u(x_0)|\le\frac dr\sup_{\R^d}|u|\xrightarrow{r\to\infty}0$. Tedy $\nabla u\equiv0$ a $u$ je konstantní.\\
-\emph{Alternativně} (přímo z~průměrů): pro $x,y$ a $R>0$: $|u(x)-u(y)|=\frac{1}{\alpha(d)R^d}\big|\int_{B_R(x)}u-\int_{B_R(y)}u\big|\le\frac{M}{\alpha(d)R^d}\big|B_R(x)\triangle B_R(y)\big|\le\frac{M\,C\,|x-y|R^{d-1}}{\alpha(d)R^d}\to0$.
+Buď $M:=\sup_{\R^d}|u|<\infty$ a $x_0\in\R^d$ libovolný bod.
+
+\emph{Krok 1 (proč smíme použít odhad derivací pro každé $r$).} Odhad derivací vyžaduje jen to, aby $u$ byla harmonická na nějaké oblasti $\Om$ obsahující
+$\overline{B_r(x_0)}$. Zde je $u$ harmonická na \emph{celém} $\R^d$, takže můžeme vzít $\Om=\R^d$. Podmínka $\overline{B_r(x_0)}\subset\R^d$ platí pro
+\emph{každé} $r>0$, a poloměr tedy není ničím omezen. (Na omezené oblasti by $r$ nemohlo překročit vzdálenost $x_0$ od hranice, a důkaz by nefungoval.)
+
+\emph{Krok 2 (odhad nezávislý na $r$ v~čitateli).} Pro každé $r>0$ je
+\[
+  |\nabla u(x_0)|\le\frac dr\max_{\overline{B_r(x_0)}}|u|\le\frac dr\,M .
+\]
+Druhá nerovnost platí, protože maximum přes kouli nepřekročí supremum přes celé $\R^d$. Zde potřebujeme \emph{omezenost} $u$: díky ní je čitatel $dM$
+pro všechna $r$ stejný.
+
+\emph{Krok 3 (limita).} Levá strana na $r$ nezávisí. Limitním přechodem $r\to\infty$ dostaneme $|\nabla u(x_0)|\le\lim_{r\to\infty}\frac{dM}{r}=0$, tj. $\nabla u(x_0)=0$.
+
+\emph{Krok 4 (konstanta).} Bod $x_0$ byl libovolný, takže $\nabla u\equiv0$ na $\R^d$. Pro libovolné $x,y\in\R^d$ podle věty o~střední hodnotě
+pro funkci jedné proměnné $g(s)=u(y+s(x-y))$ platí
+\[
+  u(x)-u(y)=g(1)-g(0)=\int_0^1g'(s)\ds=\int_0^1\nabla u\big(y+s(x-y)\big)\cdot(x-y)\ds=0 .
+\]
+Tedy $u$ je konstantní.
+\end{dukaz}
+\begin{dukaz}[Alternativní důkaz -- přímo z~průměrů]
+Buď $x,y\in\R^d$, $h:=|x-y|$ a $R>h$. Podle vzorce o~střední hodnotě (opět smíme vzít libovolné $R$) je
+\[
+  |u(x)-u(y)|=\frac{1}{|B_R|}\Big|\int_{B_R(x)}u\dz-\int_{B_R(y)}u\dz\Big|=\frac{1}{|B_R|}\Big|\int_{B_R(x)\setminus B_R(y)}u\dz-\int_{B_R(y)\setminus B_R(x)}u\dz\Big| ,
+\]
+protože integrály přes průnik $B_R(x)\cap B_R(y)$ se odečtou. Každý bod $B_R(x)\setminus B_R(y)$ má od $x$ vzdálenost aspoň $R-h$ (jinak by ležel v~$B_R(y)$),
+takže $B_R(x)\setminus B_R(y)\subset B_R(x)\setminus B_{R-h}(x)$, a stejně pro druhou množinu. Proto
+\[
+  |u(x)-u(y)|\le\frac{M}{\alpha(d)R^d}\cdot2\alpha(d)\big(R^d-(R-h)^d\big)\le\frac{2M\,d\,h\,R^{d-1}}{R^d}=\frac{2Mdh}{R}\xrightarrow{R\to\infty}0,
+\]
+kde jsme užili $R^d-(R-h)^d\le d\,h\,R^{d-1}$ (Lagrangeova věta o~střední hodnotě pro $s\mapsto s^d$ na $[R-h,R]$). Tedy $u(x)=u(y)$.
 \end{dukaz}
 \begin{vysvetleni}
+Oba důkazy stojí na stejné myšlence: hodnota v~bodě je průměr přes libovolně velkou kouli. Omezená funkce má na obrovských koulích, které se skoro
+překrývají, téměř stejné průměry.
 Stačí jednostranná omezenost: harmonická funkce omezená zdola (nebo shora) na $\R^d$ je konstantní (plyne z~Harnackovy nerovnosti).
-Bez omezenosti věta neplatí: $u=x_1$.
+Bez omezenosti věta neplatí: $u=x_1$ je harmonická, ale není konstantní. Odhad pak dává jen $|\nabla u(x_0)|\le\frac dr\max_{B_r}|u|\approx\frac dr(|x_0|+r)$, a to k~nule nejde.
 \end{vysvetleni}
 
 \subsubsection*{Harnackova nerovnost}
@@ -386,7 +443,12 @@ spojují každé dva body). Libovolné $x,y\in V$ lze spojit řetězcem nejvýš
 \subsubsection*{Věta o třech potenciálech (Greenova reprezentační formule)}
 \strana{MK 25}
 \begin{veta}[o třech potenciálech]
-Buď $\Om$ omezená s~$C^1$ hranicí, $u\in C^2(\clOm)$ a $x\in\Om$. Pak
+Buď $\Om$ omezená s~$C^1$ hranicí, $u\in C^2(\clOm)$ (\emph{nemusí} být harmonická) a $x\in\Om$. Dále buď $\Phi$ fundamentální řešení
+Laplaceovy rovnice (\hyperref[def:Phi]{definice v~oddílu~\ref*{sec:fundlaplace}}),
+\[
+  \Phi(z)=\begin{cases}-\dfrac{1}{2\pi}\ln|z|,&d=2,\\[2mm]\dfrac{1}{d(d-2)\alpha(d)}\dfrac{1}{|z|^{d-2}},&d\ge3,\end{cases}\qquad-\Delta\Phi=\delta_0 .
+\]
+Pak
 \[
   \vzorec{u(x)=\underbrace{\int_{\pOm}\Phi(y-x)\nabla u(y)\cdot n(y)\dS(y)}_{\text{jednoduchá vrstva}}-\underbrace{\int_{\pOm}u(y)\nabla_y\Phi(y-x)\cdot n\dS(y)}_{\text{dvojvrstva}}-\underbrace{\int_\Om\Phi(y-x)\Delta u(y)\dy}_{\text{objemový (Newtonův) potenciál}} .}
 \]
@@ -430,11 +492,13 @@ Druhá Greenova identita pro $u$ a $\phi^x$ (oba hladké, $\phi^x$ harmonická):
 $-\int_\Om\phi^x\Delta u\dy=\int_{\pOm}\big(u\,\nabla\phi^x\cdot n-\phi^x\,\nabla u\cdot n\big)\dS=\int_{\pOm}\big(u\,\nabla\phi^x\cdot n-\Phi(y-x)\nabla u\cdot n\big)\dS$.
 Přičtením k~větě o třech potenciálech se člen s~neznámým $\nabla u\cdot n$ odečte:
 \begin{definice}[Greenova funkce]
-$G(x,y)=\Phi(y-x)-\phi^x(y)$, $x,y\in\Om$, $x\ne y$, se nazývá \kw{Greenova funkce} oblasti $\Om$ (pro Dirichletovu úlohu). Pro pevné $x$ platí
+Buď $\Phi$ fundamentální řešení Laplaceovy rovnice (\hyperref[def:Phi]{oddíl~\ref*{sec:fundlaplace}}) a $\phi^x$ korektor výše.
+Funkce $G(x,y)=\Phi(y-x)-\phi^x(y)$, $x,y\in\Om$, $x\ne y$, se nazývá \kw{Greenova funkce} oblasti $\Om$ (pro Dirichletovu úlohu). Pro pevné $x$ platí
 $-\Delta_yG(x,\cdot)=\delta_x$ v~$\Om$, $G(x,\cdot)=0$ na $\pOm$.
 \end{definice}
 \begin{veta}[reprezentace Greenovou funkcí]
-Je-li $u\in C^2(\clOm)$ řešení \eqref{eq:dirichlet}, pak
+Buď $\Om$ omezená s~$C^1$ hranicí a $G$ Greenova funkce oblasti $\Om$ (definice výše, sestavená z~fundamentálního řešení $\Phi$ a korektoru $\phi^x$).
+Je-li $u\in C^2(\clOm)$ řešení \eqref{eq:dirichlet} (tj. $-\Delta u=f$, $u$ tedy obecně \emph{není} harmonická), pak
 \[
   \vzorec{u(x)=-\int_{\pOm}g(y)\nabla_yG(x,y)\cdot n(y)\dS(y)+\int_\Om f(y)\,G(x,y)\dy,\qquad x\in\Om .}
 \]

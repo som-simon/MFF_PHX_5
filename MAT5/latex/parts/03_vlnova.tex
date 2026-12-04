@@ -384,7 +384,7 @@ $\langle e(t),\psi\rangle=\langle\FT e(t),\check\psi\rangle=\int\FT e(t,\xi)\che
   \frac{\dd^2}{\dd t^2}\langle e(t),\psi\rangle-c^2\langle e(t),\Delta\psi\rangle=\int\big(\partial_{tt}\FT e+4\pi^2c^2|\xi|^2\FT e\big)\check\psi\dxi=0,
 \]
 $\langle e(0),\psi\rangle=0$, $\frac{\dd}{\dd t}\langle e(t),\psi\rangle|_{t=0}=\int\check\psi=\psi(0)$. To je přesně význam úlohy 1, který jsme použili v~rigorózním důkazu reprezentace.
-Alternativně lze z~explicitního $\langle e(t),\psi\rangle=\frac t{4\pi}\int_{\partial B_1}\psi(cty)\dS(y)=t\avint_{\partial B_{ct}}\psi$ ověřit rovnici přímo (vzorec pro $\frac{\dd}{\dd r}\avint_{\partial B_r}\psi=\frac rd\avint_{B_r}\Delta\psi$).
+Alternativně lze z~explicitního $\langle e(t),\psi\rangle=\frac t{4\pi}\int_{\partial B_1}\psi(cty)\dS(y)=t\frac{1}{|\partial B_{ct}|}\int_{\partial B_{ct}}\psi$ ověřit rovnici přímo (vzorec pro $\frac{\dd}{\dd r}\frac{1}{|\partial B_r|}\int_{\partial B_r}\psi=\frac rd\frac{1}{|B_r|}\int_{B_r}\Delta\psi$).
 
 \subsubsection*{Kirchhoffův vzorec ($d=3$)}
 \strana{P32--33}
@@ -399,7 +399,7 @@ Alternativně lze z~explicitního $\langle e(t),\psi\rangle=\frac t{4\pi}\int_{\
 \]
 což je ekvivalentní s~bodovým vzorcem (substituce $y\mapsto cty$, $\dS\mapsto c^2t^2\dS$)
 \[
-  \Big(\frac{\sigma_{ct}}{4\pi c^2t}*u_1\Big)(x)=\frac{1}{4\pi c^2t}\int_{\partial B_{ct}(0)}u_1(x-y)\dS(y)=\frac{t}{4\pi}\int_{\partial B_1(0)}u_1(x+cty)\dS(y)=t\avint_{\partial B_{ct}(x)}u_1\dS .
+  \Big(\frac{\sigma_{ct}}{4\pi c^2t}*u_1\Big)(x)=\frac{1}{4\pi c^2t}\int_{\partial B_{ct}(0)}u_1(x-y)\dS(y)=\frac{t}{4\pi}\int_{\partial B_1(0)}u_1(x+cty)\dS(y)=t\frac{1}{|\partial B_{ct}(x)|}\int_{\partial B_{ct}(x)}u_1\dS .
 \]
 (Sféra je symetrická, $y\mapsto-y$ nic nemění.) Spolu s~$E=\partial_te$ a $\mathcal E=e\chi_{t>0}$:
 \begin{veta}[Kirchhoffův vzorec]
@@ -408,9 +408,9 @@ Pro $d=3$, $u_0\in C^3(\R^3)$, $u_1\in C^2(\R^3)$, $f\in C^2([0,\infty)\times\R^
   \vzorec{\begin{aligned}&u(t,x)=\partial_t\Big(\frac{t}{4\pi}\int_{\partial B_1}u_0(x+cty)\dS(y)\Big)+\frac{t}{4\pi}\int_{\partial B_1}u_1(x+cty)\dS(y)\\
 &\quad   +\frac{1}{4\pi}\int_0^t(t-s)\int_{\partial B_1}f\big(s,x+c(t-s)y\big)\dS(y)\ds .\end{aligned}}
 \]
-Ekvivalentně $u(t,x)=\partial_t\big(t\avint_{\partial B_{ct}(x)}u_0\big)+t\avint_{\partial B_{ct}(x)}u_1$ (pro $f=0$), a po derivaci
+Ekvivalentně $u(t,x)=\partial_t\big(t\frac{1}{|\partial B_{ct}(x)|}\int_{\partial B_{ct}(x)}u_0\big)+t\frac{1}{|\partial B_{ct}(x)|}\int_{\partial B_{ct}(x)}u_1$ (pro $f=0$), a po derivaci
 \[
-  u(t,x)=\avint_{\partial B_{ct}(x)}\Big(u_0(y)+\nabla u_0(y)\cdot(y-x)+t\,u_1(y)\Big)\dS(y).
+  u(t,x)=\frac{1}{|\partial B_{ct}(x)|}\int_{\partial B_{ct}(x)}\Big(u_0(y)+\nabla u_0(y)\cdot(y-x)+t\,u_1(y)\Big)\dS(y).
 \]
 \end{veta}
 \begin{zkouska}
@@ -421,12 +421,12 @@ Kirchhoffův vzorec je na přednášce označen „\emph{ve zkoušce odvodit!}``
 
 \begin{vysvetleni}[alternativní odvození -- sférické průměry (Evans 2.4.1)]
 \strana{Ev 2.4}
-Pro $\partial_{tt}u=c^2\Delta u$ v~$\R^3$ definujme sférický průměr $U(x;r,t)=\avint_{\partial B_r(x)}u(t,y)\dS(y)$. Ten splňuje
+Pro $\partial_{tt}u=c^2\Delta u$ v~$\R^3$ definujme sférický průměr $U(x;r,t)=\frac{1}{|\partial B_r(x)|}\int_{\partial B_r(x)}u(t,y)\dS(y)$. Ten splňuje
 \emph{Eulerovu--Poissonovu--Darbouxovu rovnici} $U_{tt}=c^2\big(U_{rr}+\frac2rU_r\big)$
-(užitím $\partial_rU=\frac r3\avint_{B_r}\Delta u$, tj. Gaussovy věty). Pro $\tilde U:=rU$ platí $\tilde U_{rr}=rU_{rr}+2U_r$, tedy
+(užitím $\partial_rU=\frac r3\frac{1}{|B_r|}\int_{B_r}\Delta u$, tj. Gaussovy věty). Pro $\tilde U:=rU$ platí $\tilde U_{rr}=rU_{rr}+2U_r$, tedy
 $\tilde U_{tt}=c^2\tilde U_{rr}$ na $r>0$, $\tilde U(0,t)=0$ -- 1D vlnová rovnice na polopřímce! Ze zrcadlového vzorce
 (pro $0\le r\le ct$) $\tilde U(r,t)=\frac12[\tilde G(r+ct)-\tilde G(ct-r)]+\frac1{2c}\int_{ct-r}^{ct+r}\tilde H$ a
-$u(t,x)=\lim_{r\to0}\frac{\tilde U(r,t)}{r}=\tilde G'(ct)+\frac1c\tilde H(ct)$, kde $\tilde G=r\avint_{\partial B_r}u_0$, $\tilde H=r\avint_{\partial B_r}u_1$.
+$u(t,x)=\lim_{r\to0}\frac{\tilde U(r,t)}{r}=\tilde G'(ct)+\frac1c\tilde H(ct)$, kde $\tilde G=r\frac{1}{|\partial B_r|}\int_{\partial B_r}u_0$, $\tilde H=r\frac{1}{|\partial B_r|}\int_{\partial B_r}u_1$.
 To je přesně Kirchhoffův vzorec.
 \end{vysvetleni}
 

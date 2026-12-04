@@ -19,7 +19,10 @@ v~Einsteinově sumační konvenci (sčítá se přes opakovaný index, $\delta_{
 \[
   \partial_iu=v'(r)\frac{x_i}{r},\qquad
   \Delta u=\partial_i\partial_iu=v''\frac{x_ix_i}{r^2}+v'\Big(\frac{\delta_{ii}}r-\frac{x_ix_i}{r^3}\Big)
-  =v''+v'\Big(\frac dr-\frac1r\Big)\quad\Longrightarrow\quad
+  =v''+v'\Big(\frac dr-\frac1r\Big),
+\]
+tedy
+\[
   \vzorec{\Delta u=v''(r)+\frac{d-1}{r}v'(r).}
 \]
 $\Delta u=0$ tedy znamená $v''=-\frac{d-1}{r}v'$, tj. $(\ln|v'|)'=\frac{1-d}{r}$, $v'=\frac{a}{r^{d-1}}$. Integrací
@@ -111,8 +114,8 @@ a obojí jde k~nule pro $\eps\to0$. Singularita $\Phi$ je slabší, než jak ryc
 \]
 Proto je $L_\eps$ přesně průměr $\varphi$ přes sféru:
 \[
-  L_\eps=\frac{1}{|\partial B_\eps|}\int_{\partial B_\eps}\varphi\dS=\avint_{\partial B_\eps}\varphi\dS,\qquad
-  |L_\eps-\varphi(0)|=\Big|\avint_{\partial B_\eps}\big(\varphi(x)-\varphi(0)\big)\dS\Big|\le\max_{|x|=\eps}|\varphi(x)-\varphi(0)|\le\eps\|\nabla\varphi\|_\infty\to0 .
+  L_\eps=\frac{1}{|\partial B_\eps|}\int_{\partial B_\eps}\varphi\dS,\qquad
+  |L_\eps-\varphi(0)|=\Big|\frac{1}{|\partial B_\eps|}\int_{\partial B_\eps}\big(\varphi(x)-\varphi(0)\big)\dS\Big|\le\max_{|x|=\eps}|\varphi(x)-\varphi(0)|\le\eps\|\nabla\varphi\|_\infty\to0 .
 \]
 
 \emph{Závěr.} $-\int_{\R^d}\Phi\,\Delta\varphi\dx=\lim_{\eps\to0}(I_\eps+K_\eps+L_\eps)=0+0+\varphi(0)=\langle\delta_0,\varphi\rangle$. Protože $\varphi$ byla libovolná, je $-\Delta\Phi=\delta_0$ v~$\mathcal D'(\R^d)$.
@@ -160,44 +163,134 @@ $\int_{B_\eps}|y|^{2-d}\dy=d\alpha(d)\int_0^\eps r^{2-d}r^{d-1}\dr=\frac{d\alpha
 $|K_\eps|\le\|\nabla f\|_\infty\int_{\partial B_\eps}|\Phi|\dS\le C\eps|\ln\eps|$ ($d=2$), resp. $C\eps$ ($d\ge3$) $\to0$ (povrch $\sim\eps^{d-1}$, $|\Phi|\sim\eps^{2-d}$).
 Podle výpočtu výše $\nabla\Phi\cdot n=\frac{1}{d\alpha(d)\eps^{d-1}}$ na $\partial B_\eps$, tedy
 \[
-  L_\eps=-\frac{1}{d\alpha(d)\eps^{d-1}}\int_{\partial B_\eps}f(x-y)\dS(y)=-\avint_{\partial B_\eps(x)}f\dS\ \xrightarrow{\eps\to0}\ -f(x)
+  L_\eps=-\frac{1}{d\alpha(d)\eps^{d-1}}\int_{\partial B_\eps}f(x-y)\dS(y)=-\frac{1}{|\partial B_\eps(x)|}\int_{\partial B_\eps(x)}f\dS\ \xrightarrow{\eps\to0}\ -f(x)
 \]
 (spojitost $f$). Celkem $\Delta u(x)=\lim_{\eps\to0}(I_\eps+K_\eps+L_\eps)=-f(x)$.
 \end{dukaz}
 \begin{veta}[jednoznačnost na $\R^d$, $d\ge3$]
-Je-li $f\in C^2_c(\R^d)$, $d\ge3$, pak každé omezené řešení $-\Delta u=f$ na $\R^d$ má tvar $u=\Phi*f+C$, $C\in\R$.
+Buď $d\ge3$ a $f\in C^2_c(\R^d)$. Pak
+\begin{enumerate}[nosep,label=(\roman*)]
+  \item $\Phi*f$ je omezené řešení $-\Delta u=f$ a $\Phi*f(x)\to0$ pro $|x|\to\infty$;
+  \item každé omezené řešení $u\in C^2(\R^d)$ má tvar $u=\Phi*f+C$, $C\in\R$;
+  \item speciálně $\Phi*f$ je \emph{jediné} řešení, které jde k~nule v~nekonečnu.
+\end{enumerate}
 \end{veta}
+
+\begin{postup}[myšlenka důkazu]
+Máme jedno řešení $\Phi*f$. Rozdíl dvou řešení je harmonická funkce. Jsou-li obě řešení omezená, je rozdíl omezená harmonická funkce na celém $\R^d$,
+a ta je podle Liouvilla konstantní. Jediná práce je tedy ukázat, že $\Phi*f$ \emph{je} omezená.
+\end{postup}
+
 \begin{dukaz}
-$\Phi*f$ je omezená a jde k~nule v~nekonečnu (pro $d\ge3$ je $\Phi(x)\to0$ pro $|x|\to\infty$; pro $d=2$ to obecně neplatí -- $\Phi*f\sim-\frac{1}{2\pi}\ln|x|\int f$, pokud $\int f\neq0$). Rozdíl $w=u-\Phi*f$ je omezená harmonická funkce na $\R^d$, podle Liouvilleovy věty (níže) konstantní.
+\textbf{Příprava.} Zvolme $R>0$ s~$\supp f\subset B_R(0)$ a označme $M:=\|f\|_\infty$. Pro $d\ge3$ je
+\[
+  \Phi(z)=\frac{1}{d(d-2)\alpha(d)}\,\frac{1}{|z|^{d-2}},
+\]
+tedy $\Phi>0$ a $\Phi$ klesá s~rostoucím $|z|$.
+
+\textbf{Krok 1: $\Phi*f$ je řešení.} To je předchozí věta: $\Phi*f\in C^2(\R^d)$ a $-\Delta(\Phi*f)=f$.
+
+\textbf{Krok 2: $\Phi*f$ je omezená.} Protože $f=0$ mimo $B_R(0)$ a $|f|\le M$,
+\[
+  |\Phi*f(x)|\le M\int_{B_R(0)}\Phi(x-y)\dy .
+\]
+Integrál rozdělíme na body $y$ \emph{blízko} $x$ ($|x-y|<1$, kde je $\Phi$ velká) a \emph{daleko} od $x$ ($|x-y|\ge1$).
+\begin{itemize}[nosep]
+  \item \emph{Blízko:} substituce $z=x-y$ a zvětšení oblasti na celou kouli $B_1(0)$ (smíme, protože $\Phi>0$):
+  \[
+    \int_{\{|x-y|<1\}}\Phi(x-y)\dy\le\int_{B_1(0)}\Phi(z)\dz=\frac{1}{2(d-2)} .
+  \]
+  Hodnotu integrálu jsme spočítali v~kroku~0 důkazu $-\Delta\Phi=\delta_0$.
+  \item \emph{Daleko:} pro $|x-y|\ge1$ je $\Phi(x-y)\le\Phi|_{|z|=1}=\frac{1}{d(d-2)\alpha(d)}$, protože $\Phi$ klesá. Oblast integrace má objem nejvýše $|B_R|=\alpha(d)R^d$:
+  \[
+    \int_{B_R(0)\cap\{|x-y|\ge1\}}\Phi(x-y)\dy\le\frac{\alpha(d)R^d}{d(d-2)\alpha(d)}=\frac{R^d}{d(d-2)} .
+  \]
+\end{itemize}
+Sečtením
+\[
+  |\Phi*f(x)|\le\frac{M}{d-2}\Big(\frac12+\frac{R^d}{d}\Big)\qquad\text{pro všechna }x\in\R^d .
+\]
+Pravá strana nezávisí na $x$, takže $\Phi*f$ je omezená.
+
+\textbf{Krok 3: $\Phi*f\to0$ v~nekonečnu.} Buď $|x|\ge2R$. Pro $y\in B_R(0)$ pak platí
+\[
+  |x-y|\ge|x|-|y|\ge|x|-R\ge\frac{|x|}{2},
+\]
+a protože $\Phi$ klesá,
+\[
+  |\Phi*f(x)|\le\int_{B_R(0)}\Phi(x-y)\,|f(y)|\dy\le\Phi\Big(\frac{|x|}{2}\Big)\|f\|_{L^1}
+  =\frac{\|f\|_{L^1}}{d(d-2)\alpha(d)}\Big(\frac{2}{|x|}\Big)^{d-2}\xrightarrow{|x|\to\infty}0 .
+\]
+\pozor{Tady potřebujeme $d\ge3$}, aby exponent $d-2$ byl kladný.
+
+\textbf{Krok 4: rozdíl dvou řešení je harmonický.} Buď $u\in C^2(\R^d)$ libovolné omezené řešení a $w:=u-\Phi*f$. Pak
+\[
+  \Delta w=\Delta u-\Delta(\Phi*f)=(-f)-(-f)=0\quad\text{v }\R^d,\qquad
+  |w|\le\sup|u|+\sup|\Phi*f|<\infty .
+\]
+Tedy $w$ je harmonická a omezená na celém $\R^d$.
+
+\textbf{Krok 5: Liouville.} Podle Liouvilleovy věty (níže) je $w$ konstantní. Krátce proč: $w$ je harmonická na celém $\R^d$, takže odhad derivací
+smíme užít na libovolně velké kouli $B_r(x_0)$:
+\[
+  |\nabla w(x_0)|\le\frac{d}{r}\sup_{\R^d}|w|\xrightarrow{r\to\infty}0 .
+\]
+Tedy $\nabla w\equiv0$, a protože $\R^d$ je souvislá, $w\equiv C$. Odtud $u=\Phi*f+C$, což je (ii).
+
+\textbf{Krok 6: zbytek.} Každá funkce $\Phi*f+C$ je omezené řešení (kroky 1 a 2), takže (ii) popisuje všechna omezená řešení. Jde-li navíc $u\to0$ v~nekonečnu,
+pak podle kroku 3
+\[
+  C=\lim_{|x|\to\infty}\big(u(x)-\Phi*f(x)\big)=0-0=0,
+\]
+tj. $u=\Phi*f$. To je (iii).
 \end{dukaz}
+
+\begin{vysvetleni}[proč $d\ge3$ a co se děje pro $d=2$]
+Pro $d=2$ je $\Phi(z)=-\frac1{2\pi}\ln|z|$. Tato funkce v~nekonečnu neklesá k~nule, ale jde do $-\infty$, takže selžou kroky 2 a 3.
+Přesněji: pro $|x|\to\infty$ je $\ln|x-y|=\ln|x|+o(1)$ stejnoměrně pro $y\in B_R$, a proto
+\[
+  \Phi*f(x)=-\frac1{2\pi}\ln|x|\int_{\R^2}f\dy+o(1).
+\]
+\begin{itemize}[nosep]
+  \item \emph{$\int f\neq0$:} $\Phi*f$ je neomezená a omezené řešení \emph{vůbec neexistuje}. Jiné řešení by mělo tvar $\Phi*f+h$ s~harmonickou $h$.
+  Aby bylo omezené, musela by $h$ růst jako $\ln|x|$, tj. $|h(x)|\le C(1+\ln(1+|x|))$. Odhad derivací ale dává
+  \[
+    |\nabla h(x_0)|\le\frac2r\sup_{B_r(x_0)}|h|\le\frac{2C}{r}\big(1+\ln(1+|x_0|+r)\big)\xrightarrow{r\to\infty}0,
+  \]
+  takže $h$ je konstantní a $\Phi*f+h$ zůstane neomezená. To je spor.
+  \item \emph{$\int f=0$:} logaritmický člen vypadne, $\Phi*f$ je omezená a jednoznačnost až na konstantu platí stejně jako pro $d\ge3$.
+\end{itemize}
+\end{vysvetleni}
 
 \subsection{Vzorce o střední hodnotě a jejich důsledky}
 \strana{Ev 2.2.2, MK 20}
 \begin{veta}[vzorce o střední hodnotě]
 Je-li $u\in C^2(\Om)$ harmonická, pak pro každou kouli $\overline{B_r(x)}\subset\Om$:
 \[
-  \vzorec{u(x)=\avint_{\partial B_r(x)}u\dS=\avint_{B_r(x)}u\dy .}
+  \vzorec{u(x)=\frac{1}{|\partial B_r(x)|}\int_{\partial B_r(x)}u\dS=\frac{1}{|B_r(x)|}\int_{B_r(x)}u\dy .}
 \]
 \end{veta}
 \begin{dukaz}
-\emph{Sféra.} Položme $\phi(r)=\avint_{\partial B_r(x)}u(y)\dS(y)=\avint_{\partial B_1(0)}u(x+rz)\dS(z)$ (substituce $y=x+rz$). Derivací pod integrálem
-\begin{multline*}
-  \phi'(r)=\avint_{\partial B_1(0)}\nabla u(x+rz)\cdot z\dS(z)=\avint_{\partial B_r(x)}\nabla u(y)\cdot\frac{y-x}{r}\dS(y)=\avint_{\partial B_r(x)}\nabla u\cdot n\dS\\
-  =\frac{1}{d\alpha(d)r^{d-1}}\int_{B_r(x)}\Delta u\dy=\frac rd\avint_{B_r(x)}\Delta u\dy=0,
-\end{multline*}
+\emph{Sféra.} Položme $\phi(r)=\frac{1}{|\partial B_r(x)|}\int_{\partial B_r(x)}u(y)\dS(y)=\frac{1}{|\partial B_1(0)|}\int_{\partial B_1(0)}u(x+rz)\dS(z)$ (substituce $y=x+rz$). Derivací pod integrálem
+\begin{align*}
+  \phi'(r)&=\frac{1}{|\partial B_1(0)|}\int_{\partial B_1(0)}\nabla u(x+rz)\cdot z\dS(z)
+  =\frac{1}{|\partial B_r(x)|}\int_{\partial B_r(x)}\nabla u(y)\cdot\frac{y-x}{r}\dS(y)\\
+  &=\frac{1}{|\partial B_r(x)|}\int_{\partial B_r(x)}\nabla u\cdot n\dS
+  =\frac{1}{|\partial B_r(x)|}\int_{B_r(x)}\Delta u\dy=\frac rd\,\frac{1}{|B_r(x)|}\int_{B_r(x)}\Delta u\dy=0,
+\end{align*}
 kde jsme užili Gaussovu větu ($\int_{\partial B}\nabla u\cdot n=\int_B\Delta u$) a $|B_r|=\frac rd|\partial B_r|$. Tedy $\phi$ je konstantní a
-$\phi(r)=\lim_{\rho\to0^+}\phi(\rho)=\lim_{\rho\to0^+}\avint_{\partial B_\rho(x)}u\dS=u(x)$ (spojitost $u$).
+$\phi(r)=\lim_{\rho\to0^+}\phi(\rho)=\lim_{\rho\to0^+}\frac{1}{|\partial B_\rho(x)|}\int_{\partial B_\rho(x)}u\dS=u(x)$ (spojitost $u$).
 
 \emph{Koule.} Polární souřadnice: $\int_{B_r(x)}u\dy=\int_0^r\Big(\int_{\partial B_s(x)}u\dS\Big)\ds=\int_0^ru(x)\,d\alpha(d)s^{d-1}\ds=\alpha(d)r^d\,u(x)$.
 \end{dukaz}
 \begin{veta}[obrácená věta]
-Je-li $u\in C^2(\Om)$ a $u(x)=\avint_{\partial B_r(x)}u\dS$ pro každou kouli $\overline{B_r(x)}\subset\Om$, je $u$ harmonická.
+Je-li $u\in C^2(\Om)$ a $u(x)=\frac{1}{|\partial B_r(x)|}\int_{\partial B_r(x)}u\dS$ pro každou kouli $\overline{B_r(x)}\subset\Om$, je $u$ harmonická.
 \end{veta}
 \begin{dukaz}
-Kdyby $\Delta u(x_0)\neq0$, např. $>0$, pak $\Delta u>0$ na nějaké $B_r(x_0)$ a podle výpočtu výše $0=\phi'(r)=\frac rd\avint_{B_r(x_0)}\Delta u>0$ -- spor.
+Kdyby $\Delta u(x_0)\neq0$, např. $>0$, pak $\Delta u>0$ na nějaké $B_r(x_0)$ a podle výpočtu výše $0=\phi'(r)=\frac rd\frac{1}{|B_r(x_0)|}\int_{B_r(x_0)}\Delta u>0$ -- spor.
 \end{dukaz}
 \begin{vysvetleni}
-Pro subharmonickou funkci ($\Delta u\ge0$) je $\phi'\ge0$, a tedy $u(x)\le\avint_{\partial B_r(x)}u\dS$, $u(x)\le\avint_{B_r(x)}u\dy$ -- hodnota je nejvýše průměrem okolí.
+Pro subharmonickou funkci ($\Delta u\ge0$) je $\phi'\ge0$, a tedy $u(x)\le\frac{1}{|\partial B_r(x)|}\int_{\partial B_r(x)}u\dS$, $u(x)\le\frac{1}{|B_r(x)|}\int_{B_r(x)}u\dy$ -- hodnota je nejvýše průměrem okolí.
 To je podstata principu maxima.
 \end{vysvetleni}
 
@@ -212,7 +305,7 @@ Buď $\Om$ omezená otevřená a $u\in C^2(\Om)\cap C(\clOm)$ harmonická v~$\Om
 \begin{dukaz}
 2: Nechť $M=u(x_0)=\max_{\clOm}u$. Pro $0<r<\operatorname{dist}(x_0,\pOm)$ podle vzorce o střední hodnotě
 \[
-  M=u(x_0)=\avint_{B_r(x_0)}u\dy\le M,
+  M=u(x_0)=\frac{1}{|B_r(x_0)|}\int_{B_r(x_0)}u\dy\le M,
 \]
 rovnost nastává jen pokud $u\equiv M$ na $B_r(x_0)$ (jinak by $u<M$ na otevřené podmnožině a průměr byl $<M$). Množina $\{x\in\Om:u(x)=M\}$ je tedy otevřená,
 a ze spojitosti je relativně uzavřená v~$\Om$; je neprázdná, a protože $\Om$ je souvislá, je rovna $\Om$.\\
@@ -251,7 +344,7 @@ Je-li $u$ harmonická v~$\Om$ a $\overline{B_r(x_0)}\subset\Om$, pak $\displayst
 \begin{dukaz}[pro první derivace]
 $\partial_iu$ je harmonická, tedy podle vzorce o střední hodnotě a Gaussovy věty
 \[
-  |\partial_iu(x_0)|=\Big|\avint_{B_r(x_0)}\partial_iu\dy\Big|=\frac{1}{\alpha(d)r^d}\Big|\int_{\partial B_r(x_0)}u\,n_i\dS\Big|\le\frac{d\alpha(d)r^{d-1}}{\alpha(d)r^d}\max_{\partial B_r}|u|=\frac dr\max|u| .
+  |\partial_iu(x_0)|=\Big|\frac{1}{|B_r(x_0)|}\int_{B_r(x_0)}\partial_iu\dy\Big|=\frac{1}{\alpha(d)r^d}\Big|\int_{\partial B_r(x_0)}u\,n_i\dS\Big|\le\frac{d\alpha(d)r^{d-1}}{\alpha(d)r^d}\max_{\partial B_r}|u|=\frac dr\max|u| .
 \]
 \end{dukaz}
 
@@ -279,9 +372,10 @@ Speciálně $\frac1Cu(y)\le u(x)\le Cu(y)$ pro všechna $x,y\in V$: nezáporná 
 \end{veta}
 \begin{dukaz}
 \emph{Krok 1 (blízké body).} Buď $r=\frac14\operatorname{dist}(V,\pOm)$ a $x,y\in V$ s~$|x-y|\le r$. Pak $B_r(y)\subset B_{2r}(x)\subset\Om$ a z~nezápornosti $u$:
-\[
-  u(x)=\avint_{B_{2r}(x)}u\dz=\frac{1}{\alpha(d)2^dr^d}\int_{B_{2r}(x)}u\dz\ge\frac{1}{\alpha(d)2^dr^d}\int_{B_r(y)}u\dz=\frac{1}{2^d}\avint_{B_r(y)}u\dz=\frac{1}{2^d}u(y).
-\]
+\begin{align*}
+  u(x)&=\frac{1}{|B_{2r}(x)|}\int_{B_{2r}(x)}u\dz=\frac{1}{\alpha(d)2^dr^d}\int_{B_{2r}(x)}u\dz\\
+  &\ge\frac{1}{\alpha(d)2^dr^d}\int_{B_r(y)}u\dz=\frac{1}{2^d}\,\frac{1}{|B_r(y)|}\int_{B_r(y)}u\dz=\frac{1}{2^d}u(y).
+\end{align*}
 Tedy $2^du(x)\ge u(y)\ge2^{-d}u(x)$ pro $|x-y|\le r$.
 
 \emph{Krok 2 (řetězec koulí).} $\overline V$ je kompaktní a souvislá, lze ji pokrýt konečně mnoha koulemi $B_1,\dots,B_N$ o poloměru $r/2$ s~$B_i\cap B_{i-1}\ne\emptyset$ (po vhodném očíslování
@@ -313,7 +407,7 @@ pro $u$ a $\Phi(\cdot-x)$:
 $\partial V_\eps=\pOm\cup\partial B_\eps(x)$, na $\partial B_\eps(x)$ míří vnější normála $V_\eps$ do $x$. Integrály přes $\partial B_\eps(x)$:
 \begin{itemize}[nosep]
   \item $\Big|\int_{\partial B_\eps(x)}\Phi\,\nabla u\cdot n\dS\Big|\le\|\nabla u\|_\infty\,|\Phi|_{|y-x|=\eps}\,d\alpha(d)\eps^{d-1}\le C\eps|\ln\eps|$ resp. $C\eps$ $\to0$;
-  \item $\int_{\partial B_\eps(x)}u\,\nabla\Phi\cdot n\dS=\frac{1}{d\alpha(d)\eps^{d-1}}\int_{\partial B_\eps(x)}u\dS=\avint_{\partial B_\eps(x)}u\dS\to u(x)$.
+  \item $\int_{\partial B_\eps(x)}u\,\nabla\Phi\cdot n\dS=\frac{1}{|\partial B_\eps(x)|}\int_{\partial B_\eps(x)}u\dS\to u(x)$.
 \end{itemize}
 Levá strana konverguje k~$\int_\Om\Phi(y-x)\Delta u\dy$ ($\Phi$ je lokálně integrovatelná). Limitou $\eps\to0$:
 $\int_\Om\Phi\Delta u=\int_{\pOm}(\Phi\nabla u\cdot n-u\nabla\Phi\cdot n)\dS-u(x)$, což je tvrzení.

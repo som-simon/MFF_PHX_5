@@ -19,8 +19,9 @@ Pro $u,v\in C^2(\clOm)$:
 \end{veta}
 \textbf{Polární souřadnice.} Pro $f$ integrovatelnou: $\displaystyle\int_{\R^d}f\dx=\int_0^\infty\Big(\int_{\partial B_r(x_0)}f\dS\Big)\dr$, $\displaystyle\frac{\dd}{\dd r}\int_{B_r(x_0)}f\dx=\int_{\partial B_r(x_0)}f\dS$.
 Označíme $\alpha(d)=|B_1|$ objem jednotkové koule; povrch jednotkové sféry je $|\partial B_1|=d\,\alpha(d)$ ($=2\pi$ pro $d=2$, $4\pi$ pro $d=3$),
-$|B_r|=\alpha(d)r^d$, $|\partial B_r|=d\alpha(d)r^{d-1}$. Průměry: $\displaystyle\avint_{B_r(x)}f\dy=\frac{1}{\alpha(d)r^d}\int_{B_r(x)}f\dy$, $\displaystyle\avint_{\partial B_r(x)}f\dS=\frac{1}{d\alpha(d)r^{d-1}}\int_{\partial B_r(x)}f\dS$.
-Substituce $y=x+rz$: $\displaystyle\avint_{\partial B_r(x)}f(y)\dS(y)=\avint_{\partial B_1(0)}f(x+rz)\dS(z)$.
+$|B_r|=\alpha(d)r^d$, $|\partial B_r|=d\alpha(d)r^{d-1}$. \kw{Průměr} funkce přes kouli, resp. sféru, je integrál vydělený mírou množiny:
+$\displaystyle\frac{1}{|B_r(x)|}\int_{B_r(x)}f\dy=\frac{1}{\alpha(d)r^d}\int_{B_r(x)}f\dy$, $\displaystyle\frac{1}{|\partial B_r(x)|}\int_{\partial B_r(x)}f\dS=\frac{1}{d\alpha(d)r^{d-1}}\int_{\partial B_r(x)}f\dS$.
+Substituce $y=x+rz$, $\dS(y)=r^{d-1}\dS(z)$: $\displaystyle\frac{1}{|\partial B_r(x)|}\int_{\partial B_r(x)}f(y)\dS(y)=\frac{1}{|\partial B_1|}\int_{\partial B_1(0)}f(x+rz)\dS(z)$.
 
 \begin{veta}[základní lemma variačního počtu]
 Je-li $f\in L^1_{loc}(\Om)$ a $\int_\Om f\varphi\dx=0$ pro všechna $\varphi\in C^\infty_c(\Om)$, je $f=0$ skoro všude (pro spojité $f$ všude).

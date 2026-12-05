@@ -15,7 +15,7 @@ parts highlighted, so the notes are easier to read, search and study from.
 | [`GeoMetody/latex`](GeoMetody/latex) | Geometrické metody teoretické fyziky I | done – [`GeoMetody.pdf`](GeoMetody/latex/GeoMetody.pdf) |
 | [`JadroCastice/latex`](JadroCastice/latex) | Jaderná a částicová fyzika (NOFY029) – rozšířený výklad | done – [`JadroCastice.pdf`](JadroCastice/latex/JadroCastice.pdf) |
 | [`Termo_I/latex`](Termo_I/latex) | Termodynamika a statistická fyzika I (NTMF043) – přednáška + cvičení | done – [`Termo_I.pdf`](Termo_I/latex/Termo_I.pdf) |
-| [`MAT5/latex`](MAT5/latex) | Rovnice matematické fyziky (NOFY163) – studijní text podle sylabu | first draft – [`MAT5.pdf`](MAT5/latex/MAT5.pdf) |
+| [`MAT5/latex`](MAT5/latex) | Rovnice matematické fyziky (NOFY163) – studijní text podle sylabu + pracovní list k učení | done – [`MAT5.pdf`](MAT5/latex/MAT5.pdf), worksheet [`MAT5_uceni.pdf`](MAT5/latex/MAT5_uceni.pdf) |
 
 ## Structure
 
@@ -46,6 +46,12 @@ Only the `latex/` directories are tracked; the original scans are kept locally
   [IAEA LiveChart of Nuclides](https://nds.iaea.org/relnsd/) (NUBASE2020, AME2020, ENSDF).
   `JadroCastice/latex/data/fetch_data.py` downloads the raw tables, `make_charts.py` builds the
   `*.dat` files the document reads. – a definite mistake in the original notes, corrected; the original version is shown next to it
+- MAT5 is a study text built from the syllabus rather than a transcription of one set of notes: it combines the 2026 lecture notes,
+  the NMMA339 notes and the handwritten notes *Matalýza*, with derivations written out step by step. Margin tags name the source
+  (`P`/`N`/`M`/`T` = lecture notes, `Ev`, `Pk`, `MK` = literature), and the bounded-domain parts of the wave and heat equations use the
+  distributional (kernel) approach instead of separation of variables
+- `MAT5_uceni.tex` is a learning worksheet: every definition and theorem from the syllabus, in the order of `MAT5.pdf`,
+  with an empty ruled box to write the statement and proof idea in by hand
 - Margin tags (e.g. `QM-I-7`) – page label of the original handwritten notes, for cross-checking
 
 ## Building

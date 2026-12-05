@@ -658,7 +658,13 @@ Je-li Greenova funkce jednoznačná (je -- dva korektory mají stejné okrajové
 
 \subsubsection*{Greenova funkce poloprostoru}
 \strana{Ev 2.2.4}
-$\R^d_+=\{x=(x_1,\dots,x_d):x_d>0\}$. \kw{Zrcadlení} podle $\partial\R^d_+$: $\tilde x=(x_1,\dots,x_{d-1},-x_d)$.
+$\R^d_+=\{x=(x_1,\dots,x_d):x_d>0\}$ je horní poloprostor. Jeho hranice
+\[
+  \partial\R^d_+=\{x\in\R^d:x_d=0\}=\R^{d-1}\times\{0\}
+\]
+je nadrovina, která dělí $\R^d$ na horní ($x_d>0$) a dolní ($x_d<0$) poloprostor. Bod hranice píšeme $y=(y',0)$, $y'\in\R^{d-1}$,
+a funkci na $\partial\R^d_+$ ztotožňujeme s~funkcí na $\R^{d-1}$ (proto se v~zadání píše $g\in C(\R^{d-1})$). Plošná míra $\dS(y)$ na $\partial\R^d_+$ je
+obyčejná $(d-1)$-rozměrná Lebesgueova míra $\dd y'$. \kw{Zrcadlení} podle $\partial\R^d_+$: $\tilde x=(x_1,\dots,x_{d-1},-x_d)$.
 Korektor $\phi^x(y)=\Phi(y-\tilde x)$: je harmonický v~$\R^d_+$ ($\tilde x\notin\R^d_+$) a pro $y\in\partial\R^d_+$ ($y_d=0$) je $|y-\tilde x|=|y-x|$, tedy $\phi^x(y)=\Phi(y-x)$. Proto
 \[
   \vzorec{G(x,y)=\Phi(y-x)-\Phi(y-\tilde x),\qquad x,y\in\R^d_+,\ x\ne y .}

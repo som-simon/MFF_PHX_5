@@ -40,41 +40,6 @@ Profil $g$ se beze změny tvaru posouvá rychlostí $b$. Pokud $g$ není $C^1$, 
 šíří (nezhlazují se).
 \end{vysvetleni}
 
-\subsubsection*{Nehomogenní transportní rovnice}
-\begin{equation}\label{eq:transportnh}
-  \partial_tu+b\cdot\nabla u=f(t,x)\quad\text{v }(0,\infty)\times\R^d,\qquad u(0,x)=g(x).
-\end{equation}
-\textbf{Odvození.} Opět $z(s):=u(t+s,x+sb)$; nyní $z'(s)=f(t+s,x+sb)$. Integrujeme od $s=-t$ do $s=0$:
-\[
-  u(t,x)-g(x-tb)=z(0)-z(-t)=\int_{-t}^0 f(t+s,x+sb)\ds\overset{\tau=t+s}{=}\int_0^t f(\tau,\,x+(\tau-t)b)\dd\tau .
-\]
-\begin{veta}
-Pro $g\in C^1(\R^d)$, $f\in C^1([0,\infty)\times\R^d)$ je jediné klasické řešení \eqref{eq:transportnh}
-\[
-  \vzorec{u(t,x)=g(x-tb)+\int_0^tf\big(s,\,x-(t-s)b\big)\ds .}
-\]
-\end{veta}
-\begin{dukaz}[Ověření]
-Druhý člen označme $w(t,x)=\int_0^tf(s,x-(t-s)b)\ds$. Derivace integrálu s~parametrem v~mezi i v~integrandu
-($\frac{\dd}{\dd t}\int_0^tF(t,s)\ds=F(t,t)+\int_0^t\partial_tF(t,s)\ds$) dává
-\[
-  \partial_tw=f(t,x)+\int_0^t\nabla f(s,x-(t-s)b)\cdot(-b)\ds,\qquad
-  b\cdot\nabla w=\int_0^t b\cdot\nabla f(s,x-(t-s)b)\ds,
-\]
-takže $\partial_tw+b\cdot\nabla w=f$, $w(0,\cdot)=0$. První člen řeší homogenní úlohu. Jednoznačnost: rozdíl dvou řešení řeší
-\eqref{eq:transport} s~$g=0$, tedy je nulový.
-\end{dukaz}
-\begin{vysvetleni}[Duhamelův princip]
-Vzorec je speciálním případem \emph{Duhamelova principu}: řešení s~pravou stranou $f$ a nulovými daty je „součet`` (integrál)
-řešení homogenních úloh startujících v~čase $s$ s~daty $f(s,\cdot)$. Stejnou myšlenku použijeme u vlnové i tepelné rovnice.
-\end{vysvetleni}
-
-\begin{priklad}
-$\partial_tu+2\partial_xu=t$, $u(0,x)=e^{-x^2}$ ($d=1$, $b=2$, $f=t$).
-$u(t,x)=e^{-(x-2t)^2}+\int_0^ts\ds=e^{-(x-2t)^2}+\frac{t^2}{2}$.
-Kontrola: $\partial_tu=4(x-2t)e^{-(x-2t)^2}+t$, $2\partial_xu=-4(x-2t)e^{-(x-2t)^2}$, součet $=t$. \checkmark
-\end{priklad}
-
 \subsection{Lineární rovnice prvního řádu -- metoda charakteristik}
 \strana{P7}
 \begin{priklad}[motivační: $a\partial_xu+b\partial_yu=0$]
@@ -462,7 +427,7 @@ $u=1-x_0=\frac{1-x}{1-t}$. Pro $t\ge1$: šok z~bodu $(1,1)$ s~$u_l=1$, $u_r=0$, 
 \end{priklad}
 
 \begin{zkouska}
-Vzorec $u=g(x-tb)$ a jeho odvození přes $z(s)=u(t+s,x+sb)$; nehomogenní verze (Duhamel); definice charakteristiky,
+Vzorec $u=g(x-tb)$ a jeho odvození přes $z(s)=u(t+s,x+sb)$; definice charakteristiky,
 věta o konstantnosti na charakteristikách; charakteristický systém pro nehomogenní a kvazilineární rovnici;
 lokální existence s~podmínkou transverzality (důkaz přes větu o inverzní funkci); Burgers: charakteristiky, čas zlomu, RH podmínka, Riemannova úloha.
 \end{zkouska}

@@ -53,6 +53,7 @@ Kurzívou je jen nápověda, o~čem položka je. Plné znění najdeš ve studij
 \definice{multiindex}{$\alpha$, $|\alpha|$, $D^\alpha u$}{\D}
 \definice{lineární parciální diferenciální operátor řádu $k$}{obecný tvar, příklady (transport, vlna, teplo, Laplace)}{\D}
 \veta{princip superpozice}{pro lineární operátor}{\D}
+\definice{klasifikace rovnic podle (ne)linearity}{lineární, semilineární, kvazilineární, plně nelineární -- obecný tvar každé třídy a příklady}{\V}
 \definice{typ rovnice 2.~řádu}{eliptická, parabolická, hyperbolická -- podle matice koeficientů u~druhých derivací; příklady}{\V}
 \definice{úlohy pro PDR}{Cauchyho úloha; počáteční a okrajová úloha; okrajová úloha}{\V}
 \definice{typy okrajových podmínek}{Dirichletova, Neumannova, Newtonova (Robinova), smíšená}{\V}
@@ -63,7 +64,6 @@ Kurzívou je jen nápověda, o~čem položka je. Plné znění najdeš ve studij
 \section{Transportní rovnice a rovnice prvního řádu}
 \subsection{Transportní rovnice s~konstantními koeficienty}
 \veta{homogenní transportní rovnice}{$\partial_tu+b\cdot\nabla u=0$, $u(0)=g$ -- vzorec a jednoznačnost}{\VD}
-\veta{nehomogenní transportní rovnice}{pravá strana $f$ -- vzorec}{\V}
 
 \subsection{PDR prvního řádu}
 \definice{charakteristika lineární homogenní rovnice}{$\sum a_i\partial_iu=0$}{\D}
@@ -86,20 +86,18 @@ Kurzívou je jen nápověda, o~čem položka je. Plné znění najdeš ve studij
 %=====================================================================
 \newpage
 \section{Vlnová rovnice}
-\subsection{Cauchyho úloha v~1D}
+\subsection{Cauchyho úloha v~1D, d'Alembertův vzorec}
 \definice{Cauchyho úloha pro vlnovou rovnici, klasické řešení}{dvojice počátečních podmínek}{\D}
 \veta{obecné řešení 1D vlnové rovnice}{$u(t,x)=F(x+ct)+G(x-ct)$ -- odvození}{\VD}
 \veta{d'Alembertův vzorec}{elementární vlnová funkce v~1D}{\VD}
+
+\subsection{Vlnový kužel a konečná rychlost šíření informace}
+\veta{vlnový kužel a konečná rychlost šíření}{oblast závislosti a oblast vlivu}{\V}
+
+\subsection{Nehomogenní rovnice -- Duhamelův princip}
 \veta{Duhamelův princip}{nehomogenní rovnice}{\V}
 
-\subsection{Vlastnosti řešení}
-\veta{vlnový kužel a konečná rychlost šíření}{oblast závislosti a oblast vlivu}{\V}
-\definice{energie}{kinetická + potenciální}{\D}
-\veta{zachování energie}{}{\VD}
-\veta{jednoznačnost počátečně-okrajové úlohy}{energetická metoda}{\VD}
-\veta{energetická nerovnost (energie v~kuželu)}{konečná rychlost šíření}{\VD}
-
-\subsection{Reprezentační vzorce}
+\subsection{Cauchyho úloha v~$\R^d$ -- fundamentální řešení}
 \definice{tři základní úlohy pro $e$, $E$, $\mathcal E$}{}{\V}
 \veta{reprezentace řešení pomocí $e$, $E$, $\mathcal E$}{}{\V}
 \veta{vztah $E=\partial_te$, $\mathcal E=e\chi_{\{t>0\}}$}{}{\V}
@@ -108,36 +106,48 @@ Kurzívou je jen nápověda, o~čem položka je. Plné znění najdeš ve studij
 \veta{Kirchhoffův vzorec ($d=3$)}{}{\VD}
 \veta{Poissonův vzorec ($d=2$)}{metoda sestupu}{\VD}
 
+\subsection{Energetická rovnost a nerovnost, jednoznačnost}
+\definice{energie}{kinetická + potenciální}{\D}
+\veta{zachování energie}{}{\VD}
+\veta{jednoznačnost počátečně-okrajové úlohy}{energetická metoda}{\VD}
+\veta{energetická nerovnost (energie v~kuželu)}{konečná rychlost šíření}{\VD}
+
 %=====================================================================
 \newpage
 \section{Rovnice vedení tepla}
-\subsection{Cauchyho úloha}
+\subsection{Gaussovo tepelné jádro a fundamentální řešení}
 \definice{Cauchyova úloha pro rovnici vedení tepla v~$\R^d$}{}{\D}
 \definice{Gaussovo jádro $G$}{úloha, kterou řeší}{\D}
 \definice{fundamentální řešení $\mathcal G$}{úloha, kterou řeší}{\D}
 \veta{odvození a vlastnosti Gaussova jádra}{výpočet Fourierovou transformací}{\VD}
 \veta{fundamentální řešení operátoru vedení tepla}{$\mathcal G=G\chi_{\{t>0\}}$}{\V}
-\veta{řešení homogenní úlohy v~$\R^d$}{existence, hladkost, nabývání počáteční podmínky}{\VD}
-\veta{Duhamelův princip}{nehomogenní úloha}{\V}
 
-\subsection{Vlastnosti řešení}
-\veta{nekonečná rychlost šíření tepla}{}{\D}
+\subsection{Homogenní úloha a vlastnosti řešení na $\R^d$}
+\veta{řešení homogenní úlohy v~$\R^d$}{existence, hladkost, nabývání počáteční podmínky}{\VD}
 \veta{zhlazující vlastnost}{}{\D}
+\veta{nekonečná rychlost šíření tepla}{}{\D}
+
+\subsection{Nehomogenní úloha a jednoznačnost na $\R^d$}
+\veta{Duhamelův princip}{nehomogenní úloha}{\V}
+\veta{jednoznačnost Cauchyovy úlohy v~$\mathcal S'$}{a Tichonovův protipříklad}{\VD}
 \veta{princip maxima na $\R^d$}{Tichonovova podmínka růstu}{\VD}
+\veta{jednoznačnost a stabilita klasických řešení Cauchyovy úlohy}{}{\V}
+
+\subsection{Počáteční a okrajová úloha na omezené oblasti}
+\definice{okrajové podmínky pro rovnici vedení tepla}{Dirichletova, Neumannova, smíšená}{\D}
+
+\subsection{Energetická metoda: jednoznačnost a zpětná jednoznačnost}
+\veta{jednoznačnost počátečně-okrajové úlohy}{energetická metoda}{\VD}
+\veta{zpětná jednoznačnost}{Dirichlet/Neumann/smíšené podmínky, logaritmická konvexita}{\VD}
+\veta{Poincarého nerovnost}{}{\D}
+
+\subsection{Principy maxima na omezené oblasti}
 \definice{parabolická hranice}{}{\D}
 \veta{slabý princip maxima a minima}{omezená oblast}{\VD}
 \veta{silný princip maxima}{}{\V}
+\veta{jednoznačnost Dirichletovy úlohy}{pomocí principu maxima}{\V}
 \veta{apriorní odhad pro nehomogenní rovnici}{}{\V}
 \veta{porovnávací princip}{}{\V}
-
-\subsection{Jednoznačnost řešení}
-\veta{jednoznačnost Cauchyovy úlohy v~$\mathcal S'$}{a Tichonovův protipříklad}{\VD}
-\veta{jednoznačnost a stabilita klasických řešení Cauchyovy úlohy}{}{\V}
-\definice{okrajové podmínky pro rovnici vedení tepla}{Dirichletova, Neumannova, smíšená}{\D}
-\veta{jednoznačnost počátečně-okrajové úlohy}{energetická metoda}{\VD}
-\veta{jednoznačnost Dirichletovy úlohy}{pomocí principu maxima}{\V}
-\veta{Poincarého nerovnost}{}{\D}
-\veta{zpětná jednoznačnost}{Dirichlet/Neumann/smíšené podmínky, logaritmická konvexita}{\VD}
 
 %=====================================================================
 \newpage

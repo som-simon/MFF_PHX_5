@@ -529,38 +529,11 @@ Díky odhadům na růst derivací $g^{(k)}(t)$ mocninná řada konverguje lokál
 \end{align*}
 Funkce $u$ tedy řeší $\partial_t u - \Delta u = 0$ a splňuje $u(0, x) = 0$, přestože pro $t > 0$ je $u(t, x) \not\equiv 0$.
 
-\textbf{Jednoznačnost klasických řešení ve třídě s~omezeným růstem.}
-Tichonovův příklad roste rychleji než $e^{a|x|^2}$. Omezíme-li růst, platí princip maxima i na $\R^d$ a z~něj jednoznačnost.
-\begin{veta}[princip maxima na $\R^d$ (Tichonovova podmínka růstu)]
-\strana{Pk 53}Nechť $u\in C([0,T]\times\R^d)$ má spojité $\partial_tu$, $\nabla^2u$ na $(0,T]\times\R^d$, řeší $\partial_tu-\Delta u=0$, $u(0)=u_0$, a splňuje odhad růstu
-$u(t,x)\le Ae^{a|x|^2}$ pro nějaké $A,a>0$. Pak $\sup_{[0,T]\times\R^d}u=\sup_{\R^d}u_0$.
-\end{veta}
-\begin{dukaz}[Náčrt (Evans 2.3.3, Věta 6)]
-Nejprve pro $4aT<1$; pak existuje $\eps>0$ s~$4a(T+\eps)<1$. Pro pevné $y$ a $\mu>0$ položme
-$v(t,x)=u(t,x)-\frac{\mu}{(T+\eps-t)^{d/2}}e^{\frac{|x-y|^2}{4(T+\eps-t)}}$. Přímým výpočtem (je to „zpětné`` tepelné jádro s~imaginárním posunem) řeší přidaný člen rovnici vedení tepla,
-takže $v_t-\Delta v=0$. Na válci $(0,T]\times B_r(y)$ použijeme slabý princip maxima (věta \hyperref[veta:heat-max]{v~oddílu~\ref*{veta:heat-max}}). Na plášti $|x-y|=r$:
-$v\le Ae^{a(|y|+r)^2}-\frac{\mu}{(T+\eps)^{d/2}}e^{\frac{r^2}{4(T+\eps)}}$; protože $\frac1{4(T+\eps)}>a$, je pro velké $r$ druhý člen dominantní a $v\le\sup u_0$.
-Na podstavě $v\le u_0\le\sup u_0$. Tedy $v(t,y)\le\sup u_0$, tj. $u(t,y)\le\sup u_0+\mu(T+\eps-t)^{-d/2}$, a $\mu\to0$. Pro obecné $T$ opakujeme na intervalech délky $\frac1{8a}$.
-\end{dukaz}
-\begin{vysvetleni}
-Bez podmínky růstu jednoznačnost neplatí (Tichonovův příklad výše). Fyzikálně relevantní řešení jsou
-ta nezáporná nebo omezená, pro ta jednoznačnost platí (Widder).
-\end{vysvetleni}
-
-\begin{veta}[jednoznačnost a stabilita klasických řešení Cauchyovy úlohy]
-\strana{MK 25}Cauchyova úloha $\partial_tu-\Delta u=f$, $u(0)=u_0$ na $\R^d$ má nejvýše jedno klasické řešení ve třídě $|u|\le Ae^{a|x|^2}$ (speciálně ve třídě omezených funkcí).
-Pro omezená řešení s~daty $(u_0,f)$ a $(v_0,g)$ platí $\|u-v\|_\infty\le\|u_0-v_0\|_\infty+T\|f-g\|_\infty$ na $[0,T]\times\R^d$.
-\end{veta}
-\begin{dukaz}
-Jednoznačnost: princip maxima pro $\pm(u_1-u_2)$, které mají nulová data. Stabilita: $w=u-v-t\|f-g\|_\infty$ splňuje $w_t-\Delta w=f-g-\|f-g\|_\infty\le0$,
-tedy (princip maxima pro podřešení) $w\le\sup(u_0-v_0)$; obdobně zdola.
-\end{dukaz}
-
 \begin{zkouska}[Shrnutí požadavků k Části I (RVT v $\R^d$)]
 \begin{itemize}[leftmargin=*,nosep]
   \item Umět odvodit Gaussovo jádro $G$ pomocí Fourierovy transformace (včetně FT gaussovky) a dokázat jeho vlastnosti (oddíl~\ref{veta:heat-gauss}) i vztah pro fundamentální řešení $\mathcal{G}$ (oddíl~\ref{veta:heat-fund}).
   \item Umět dokázat hladkost řešení a konvergenci k počáteční podmínce v $\mathcal{S}'$, v $L^p$ i bodově (oddíl~\ref{veta:heat-homog}) a odvodit Duhamelovu formuli (oddíl~\ref{veta:heat-duhamel}).
-  \item Rozumět nekonečné rychlosti šíření, zhlazení, zachování $L^1$-normy, principu maxima na $\R^d$, důkazu jednoznačnosti v $\mathcal{S}'$ a Tichonovovu protipříkladu (a jednoznačnosti ve třídě $|u|\le Ae^{a|x|^2}$).
+  \item Rozumět nekonečné rychlosti šíření, zhlazení, zachování $L^1$-normy, principu maxima na $\R^d$, důkazu jednoznačnosti v $\mathcal{S}'$ a Tichonovovu protipříkladu.
 \end{itemize}
 \end{zkouska}
 
@@ -870,27 +843,6 @@ V~obou případech $\partial_tv-\Delta v\ge0$ v~$(t_0,x_0)$ -- spor. Maximum se 
 Limitou $\eps\to0^+$ dostaneme tvrzení. (Alternativně $v=u+\eps|x|^2$, pak $\partial_tv-\Delta v\le-2d\eps<0$.)
 \end{dukaz}
 
-\begin{veta}[silný princip maxima]
-Nechť $\Om$ je navíc souvislá, $Q=(0,T)\times\Om$, $u\in C(\overline Q)$ má spojité $\partial_tu$, $\nabla^2u$ na $(0,T]\times\Om$, řeší $\partial_tu-\Delta u=0$ a $u$ nabývá maxima
-$\max_{\overline{Q}}u$ v~bodě $(t_0,x_0)$ s~$x_0\in\Om$, $0<t_0\le T$. Pak je $u$ konstantní na $[0,t_0]\times\clOm$.
-\end{veta}
-\begin{vysvetleni}[idea důkazu (Evans 2.3.3)]
-Řešení rovnice vedení tepla splňuje \emph{vzorec o střední hodnotě přes tepelnou kouli}
-$u(t,x)=\frac{1}{4r^d}\iint_{E(t,x;r)}u(s,y)\frac{|x-y|^2}{(t-s)^2}\dy\ds$, kde $E(t,x;r)=\{(s,y):s\le t,\ G(t-s,x-y)\ge r^{-d}\}$ leží „pod`` bodem $(t,x)$.
-Je-li $u(t_0,x_0)=M$ maximum, je $u\equiv M$ na celé tepelné kouli kolem $(t_0,x_0)$; spojováním lomenými čarami jdoucími v~čase dolů se dostaneme do každého bodu
-$(0,t_0]\times\Om$. Pozorujte: \emph{nic} se netvrdí o~časech $t>t_0$ -- budoucnost neovlivňuje minulost, ale opačně ano. Důsledek: je-li $u=0$ na $[0,T]\times\pOm$ a
-$u_0\ge0$, $u_0\not\equiv0$, pak $u>0$ v~celém $(0,T]\times\Om$ -- opět nekonečná rychlost šíření.
-\end{vysvetleni}
-
-\begin{veta}[jednoznačnost Dirichletovy úlohy -- princip maxima]
-Dirichletova úloha má nejvýše jedno řešení $u\in C(\overline Q)$ se spojitými $\partial_tu$, $\nabla^2u$ na $(0,T]\times\Om$ (bez předpokladů na hladkost až do hranice). Navíc platí stabilita
-$\max_{\overline{Q}}|u-\tilde u|\le\max_{\partial_pQ}|u-\tilde u|$ pro dvě řešení s~různými daty (a stejným $f$).
-\end{veta}
-\begin{dukaz}
-$w=u-\tilde u$ řeší homogenní rovnici. Podle slabého principu maxima (v~klasické verzi) pro $w$ a $-w$: $\max_{\overline{Q}}(\pm w)\le\max_{\partial_pQ}(\pm w)\le\max_{\partial_pQ}|w|$.
-Mají-li obě řešení stejná data, je $w=0$ na $\partial_pQ$ a $w\equiv0$.
-\end{dukaz}
-
 \subsubsection{Apriorní odhad pro nehomogenní rovnici a porovnávací princip}
 
 Ze základního principu maxima plynou dvě užitečná zobecnění pro rovnici s pravou stranou.
@@ -1063,8 +1015,8 @@ Nulový mód $\lambda_0=0$ se netlumí: $u(t)\to\int_0^1u_0$, teplota se vyrovn�
 
 \begin{zkouska}[Shrnutí požadavků k Části II (RVT na omezené oblasti $\Om$)]
 \begin{itemize}[leftmargin=*,nosep]
-  \item Znát formulaci úlohy s Dirichletovou, Neumannovou a Newtonovou podmínkou a umět dokázat jednoznačnost klasického řešení energetickou metodou (oddíl~\ref{veta:heat-unique-omega}; pro Dirichletovu úlohu i principem maxima).
+  \item Znát formulaci úlohy s Dirichletovou, Neumannovou a Newtonovou podmínkou a umět dokázat jednoznačnost klasického řešení energetickou metodou (oddíl~\ref{veta:heat-unique-omega}).
   \item Umět dokázat zpětnou jednoznačnost metodou logaritmické konvexity (oddíl~\ref{veta:heat-backward}; $\ln E$ je konvexní), rozumět její nestabilitě a umět dokázat exponenciální stabilitu v $L^2(\Om)$ pomocí Poincarého nerovnosti (oddíl~\ref{veta:heat-stability}).
-  \item Znát definici parabolické hranice $\partial_p Q$, umět dokázat slabý princip maxima pomocí odříznutí $w^{1+\eps}$ i klasicky (oddíl~\ref{veta:heat-max}), znát formulaci silného principu maxima, apriorní odhad a porovnávací princip (oddíl~\ref{veta:heat-comparison}) a v 1D použít zrcadlení i Greenovu funkci intervalu (zrcadlení / rozvoj jádra).
+  \item Znát definici parabolické hranice $\partial_p Q$, umět dokázat slabý princip maxima pomocí odříznutí $w^{1+\eps}$ i klasicky (oddíl~\ref{veta:heat-max}), znát apriorní odhad a porovnávací princip (oddíl~\ref{veta:heat-comparison}) a v 1D použít zrcadlení i Greenovu funkci intervalu (zrcadlení / rozvoj jádra).
 \end{itemize}
 \end{zkouska}

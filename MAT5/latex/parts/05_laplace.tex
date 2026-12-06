@@ -303,19 +303,6 @@ Rovnice $\Delta u=0$ je infinitezimální verze téhož: $\Delta u(x)$ měří, 
 (hladkost), a porovnávat hodnoty v~různých bodech (princip maxima, Harnack, Liouville). Pro rovnici s~proměnnými koeficienty
 takový přesný vzorec není. Proto je teorie Laplaceovy rovnice tak „čistá`` a slouží jako vzor.
 \end{vysvetleni}
-\begin{veta}[obrácená věta]
-Je-li $u\in C^2(\Om)$ a $u(x)=\frac{1}{|\partial B_r(x)|}\int_{\partial B_r(x)}u\dS$ pro každou kouli $\overline{B_r(x)}\subset\Om$, je $u$ harmonická.
-\end{veta}
-\begin{dukaz}
-Kdyby $\Delta u(x_0)\neq0$, např. $>0$, pak $\Delta u>0$ na nějaké $B_r(x_0)$ a podle výpočtu výše $0=\phi'(r)=\frac rd\frac{1}{|B_r(x_0)|}\int_{B_r(x_0)}\Delta u>0$ -- spor.
-\end{dukaz}
-
-\begin{vysvetleni}[co to znamená a k~čemu to je]
-Vzorec o~střední hodnotě \emph{charakterizuje} harmonické funkce. Harmonicitu tak lze definovat i bez druhých derivací: spojitá funkce je
-harmonická, právě když splňuje vzorec o~střední hodnotě. Přesně toho využívá věta o~hladkosti níže (předpokládá jen $u\in C(\Om)$). Je to také
-nástroj, jak ověřit harmonicitu limit: stejnoměrná limita harmonických funkcí splňuje vzorec o~střední hodnotě (limitu lze prohodit s~integrálem),
-je tedy harmonická.
-\end{vysvetleni}
 \begin{vysvetleni}
 Pro subharmonickou funkci ($\Delta u\ge0$) je $\phi'\ge0$, a tedy $u(x)\le\frac{1}{|\partial B_r(x)|}\int_{\partial B_r(x)}u\dS$, $u(x)\le\frac{1}{|B_r(x)|}\int_{B_r(x)}u\dy$ -- hodnota je nejvýše průměrem okolí.
 To je podstata principu maxima.
@@ -720,7 +707,7 @@ V~$x=0$ dává vzorec o~střední hodnotě a pro $x\neq0$ jeho „vážené`` zo
   \item Koule je „stavební kámen``: Perronova metoda řeší Dirichletovu úlohu na obecných oblastech tak, že opakovaně nahrazuje funkci na malých koulích
   jejím Poissonovým integrálem.
   \item Z~Poissonova vzorce plyne, že harmonické funkce jsou reálně analytické. Jádro je analytické v~$x$, a z~něj plynou i odhady derivací.
-  \item Plyne z~něj obrácená věta o~střední hodnotě pro spojité funkce a Harnackova nerovnost s~explicitními konstantami
+  \item Plyne z~něj Harnackova nerovnost s~explicitními konstantami
   $\frac{r-|x|}{(r+|x|)}\frac{r^{d-2}}{(r+|x|)^{d-2}}\,u(0)\le u(x)\le\frac{r+|x|}{(r-|x|)}\frac{r^{d-2}}{(r-|x|)^{d-2}}\,u(0)$ pro $u\ge0$.
 \end{itemize}
 \end{vysvetleni}

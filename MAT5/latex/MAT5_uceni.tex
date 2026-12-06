@@ -32,6 +32,8 @@
   \end{tcolorbox}}
 \newcommand{\definice}[3]{\polozka{Definice}{defbarva}{#1}{#2}{#3}}
 \newcommand{\veta}[3]{\polozka{Věta}{vetabarva}{#1}{#2}{#3}}
+% subsection numbered as in MAT5.pdf; #1 = číslo, #2 = název, #3 = strana v MAT5.pdf
+\newcommand{\sekce}[3]{\setcounter{subsection}{\numexpr#1-1\relax}\subsection[#2]{#2\hfill{\normalfont\small\color{black!55}MAT5, s.~#3}}}
 \newcommand{\D}{4cm}   % definice
 \newcommand{\V}{6.5cm} % věta (znění)
 \newcommand{\VD}{10cm} % věta + idea důkazu
@@ -44,146 +46,134 @@
 \begin{document}
 \maketitle
 \noindent Ke každé položce doplň přesné znění (předpoklady $\Rightarrow$ tvrzení) a u~vět i hlavní myšlenku důkazu.
-Kurzívou je jen nápověda, o~čem položka je. Plné znění najdeš ve studijním textu \texttt{MAT5.pdf}.
+Kurzívou je jen nápověda, o~čem položka je. Číslování oddílů a jejich pořadí odpovídá studijnímu textu \texttt{MAT5.pdf}; u~každého oddílu je strana, kde ho tam najdeš.
 \tableofcontents
 \newpage
 
 %=====================================================================
 \section{Úvod do parciálních diferenciálních rovnic}
+\sekce{1}{Značení}{3}
 \definice{multiindex}{$\alpha$, $|\alpha|$, $D^\alpha u$}{\D}
-\definice{lineární parciální diferenciální operátor řádu $k$}{obecný tvar, příklady (transport, vlna, teplo, Laplace)}{\D}
+\sekce{2}{Co je parciální diferenciální rovnice}{3}
+\definice{parciální diferenciální rovnice}{obecný tvar $F(x,u,\nabla u,\dots,\nabla^ku)=0$, řád rovnice}{\D}
+\sekce{3}{Lineární diferenciální operátory}{4}
+\definice{lineární parciální diferenciální operátor řádu $k$}{obecný tvar, hlavní část, symbol, konstantní koeficienty}{\D}
 \veta{princip superpozice}{pro lineární operátor}{\D}
-\definice{klasifikace rovnic podle (ne)linearity}{lineární, semilineární, kvazilineární, plně nelineární -- obecný tvar každé třídy a příklady}{\V}
-\definice{typ rovnice 2.~řádu}{eliptická, parabolická, hyperbolická -- podle matice koeficientů u~druhých derivací; příklady}{\V}
-\definice{úlohy pro PDR}{Cauchyho úloha; počáteční a okrajová úloha; okrajová úloha}{\V}
+\definice{klasifikace podle (ne)linearity}{lineární, semilineární, kvazilineární, plně nelineární -- obecný tvar každé třídy a příklady}{\V}
+\sekce{4}{Klasifikace rovnic 2.~řádu}{5}
+\definice{typ rovnice 2.~řádu}{eliptická, parabolická, hyperbolická -- podle vlastních čísel matice koeficientů u~druhých derivací}{\V}
+\sekce{5}{Úlohy pro PDR}{6}
+\definice{počáteční a okrajové podmínky}{Cauchyho úloha; počáteční a okrajová úloha; okrajová úloha}{\V}
 \definice{typy okrajových podmínek}{Dirichletova, Neumannova, Newtonova (Robinova), smíšená}{\V}
 \definice{korektnost podle Hadamarda}{tři požadavky}{\D}
 
 %=====================================================================
 \newpage
 \section{Transportní rovnice a rovnice prvního řádu}
-\subsection{Transportní rovnice s~konstantními koeficienty}
-\veta{homogenní transportní rovnice}{$\partial_tu+b\cdot\nabla u=0$, $u(0)=g$ -- vzorec a jednoznačnost}{\VD}
-
-\subsection{PDR prvního řádu}
-\definice{charakteristika lineární homogenní rovnice}{$\sum a_i\partial_iu=0$}{\D}
+\sekce{1}{Transportní rovnice s~konstantními koeficienty}{8}
+\veta{transportní rovnice}{$\partial_tu+b\cdot\nabla u=0$, $u(0)=g$ -- vzorec, odvození a jednoznačnost}{\VD}
+\sekce{2}{Lineární rovnice prvního řádu -- metoda charakteristik}{8}
+\definice{charakteristika}{homogenní lineární rovnice $\sum a_i\partial_iu=0$}{\D}
 \veta{řešení je konstantní na charakteristikách}{}{\V}
 \definice{charakteristický systém nehomogenní lineární rovnice}{$\sum a_i\partial_iu=c$}{\D}
 \veta{řešení podél charakteristického systému (lineární případ)}{}{\V}
 \definice{charakteristický systém kvazilineární rovnice}{$\sum a_i(x,u)\partial_iu=c(x,u)$}{\D}
 \veta{řešení podél charakteristik (kvazilineární případ)}{}{\V}
-\veta{lokální existence v~$\R^2$}{necharakteristická podmínka}{\VD}
-
-\subsection{Burgersova rovnice}
-\veta{existence klasického řešení Burgersovy rovnice}{$\partial_tu+u\,\partial_xu=0$, $u(0)=g$ -- implicitní vzorec, doba do vzniku rázu}{\VD}
-\definice{slabé řešení}{zákon zachování $\partial_tu+\partial_xF(u)=0$}{\V}
-\veta{kompatibilita}{klasické $\Leftrightarrow$ slabé pro $C^1$ funkce}{\V}
+\veta{lokální existence v~$\R^2$}{necharakteristická podmínka (transverzalita)}{\VD}
+\sekce{3}{Burgersova nelineární rovnice}{12}
+\veta{existence klasického řešení}{$\partial_tu+u\,\partial_xu=0$, $u(0)=u_0$ -- implicitní vzorec, čas zlomu $T^*$}{\VD}
+\definice{slabé řešení}{zákon zachování $\partial_tu+\partial_xf(u)=0$}{\V}
+\veta{kompatibilita}{slabé řešení třídy $C^1$ je klasické}{\V}
 \veta{Rankineova--Hugoniotova podmínka}{rychlost rázu}{\VD}
-\definice{entropický pár}{$(\eta,q)$}{\D}
-\definice{entropické řešení}{entropická nerovnost; zřeďovací vlna vs.\ ráz}{\V}
+\definice{entropický pár}{$(U,Q)$}{\D}
+\definice{entropické řešení}{entropická nerovnost, Kružkovovy entropie}{\V}
 \veta{Kružkovova věta}{existence a jednoznačnost entropického řešení}{\V}
 
 %=====================================================================
 \newpage
 \section{Vlnová rovnice}
-\subsection{Cauchyho úloha v~1D, d'Alembertův vzorec}
-\definice{Cauchyho úloha pro vlnovou rovnici, klasické řešení}{dvojice počátečních podmínek}{\D}
+\sekce{1}{Cauchyho úloha v~jedné dimenzi, d'Alembertův vzorec}{17}
 \veta{obecné řešení 1D vlnové rovnice}{$u(t,x)=F(x+ct)+G(x-ct)$ -- odvození}{\VD}
+\definice{klasické řešení}{Cauchyho úloha s~dvojicí počátečních podmínek}{\D}
 \veta{d'Alembertův vzorec}{elementární vlnová funkce v~1D}{\VD}
-
-\subsection{Vlnový kužel a konečná rychlost šíření informace}
+\sekce{2}{Vlnový kužel a konečná rychlost šíření informace}{18}
 \veta{vlnový kužel a konečná rychlost šíření}{oblast závislosti a oblast vlivu}{\V}
-
-\subsection{Nehomogenní rovnice -- Duhamelův princip}
+\sekce{3}{Nehomogenní rovnice -- princip superpozice a Duhamelův princip}{19}
 \veta{Duhamelův princip}{nehomogenní rovnice}{\V}
-
-\subsection{Cauchyho úloha v~$\R^d$ -- fundamentální řešení}
-\definice{tři základní úlohy pro $e$, $E$, $\mathcal E$}{}{\V}
-\veta{reprezentace řešení pomocí $e$, $E$, $\mathcal E$}{}{\V}
-\veta{vztah $E=\partial_te$, $\mathcal E=e\chi_{\{t>0\}}$}{}{\V}
-\definice{povrchová míra sféry $\sigma_R$}{jako distribuce}{\D}
-\veta{výpočet $e$ v~$d=3$ Fourierovou transformací}{}{\VD}
+\veta{Duhamel + d'Alembert v~1D}{vzorec pro nehomogenní rovnici v~1D}{\V}
+\sekce{5}{Cauchyho úloha v~$\R^d$ -- fundamentální řešení}{21}
+\definice{tři základní úlohy}{úlohy pro $e$, $E$, $\mathcal E$}{\V}
+\veta{lemma -- reprezentace řešení}{pomocí $e$, $E$, $\mathcal E$}{\V}
+\veta{lemma}{$E=\partial_te$, $\mathcal E=e\chi_{\{t>0\}}$}{\V}
+\definice{povrchová míra sféry $\sigma_R$}{jako distribuce; výpočet $e$ v~$d=3$ Fourierovou transformací}{\VD}
 \veta{Kirchhoffův vzorec ($d=3$)}{}{\VD}
 \veta{Poissonův vzorec ($d=2$)}{metoda sestupu}{\VD}
-
-\subsection{Energetická rovnost a nerovnost, jednoznačnost}
+\sekce{7}{Energetická rovnost a nerovnost, jednoznačnost}{30}
 \definice{energie}{kinetická + potenciální}{\D}
 \veta{zachování energie}{}{\VD}
 \veta{jednoznačnost počátečně-okrajové úlohy}{energetická metoda}{\VD}
-\veta{energetická nerovnost (energie v~kuželu)}{konečná rychlost šíření}{\VD}
+\veta{energetická nerovnost}{}{\V}
+\veta{konečná rychlost šíření -- energie v~kuželu}{}{\VD}
 
 %=====================================================================
 \newpage
 \section{Rovnice vedení tepla}
-\subsection{Gaussovo tepelné jádro a fundamentální řešení}
+\sekce{1}{Fyzikální odvození rovnice vedení tepla}{32}
 \definice{Cauchyova úloha pro rovnici vedení tepla v~$\R^d$}{}{\D}
-\definice{Gaussovo jádro $G$}{úloha, kterou řeší}{\D}
+\sekce{2}{Gaussovo tepelné jádro $G$ a fundamentální řešení $\mathcal G$}{33}
+\definice{Gaussovo jádro $G$}{úloha, kterou řeší; odvození Fourierovou transformací}{\V}
 \definice{fundamentální řešení $\mathcal G$}{úloha, kterou řeší}{\D}
-\veta{odvození a vlastnosti Gaussova jádra}{výpočet Fourierovou transformací}{\VD}
+\veta{vlastnosti Gaussova jádra}{}{\VD}
 \veta{fundamentální řešení operátoru vedení tepla}{$\mathcal G=G\chi_{\{t>0\}}$}{\V}
-
-\subsection{Homogenní úloha a vlastnosti řešení na $\R^d$}
+\sekce{3}{Homogenní úloha ($f\equiv0$) a kvalitativní vlastnosti na $\R^d$}{36}
 \veta{řešení homogenní úlohy v~$\R^d$}{existence, hladkost, nabývání počáteční podmínky}{\VD}
 \veta{zhlazující vlastnost}{}{\D}
 \veta{nekonečná rychlost šíření tepla}{}{\D}
-
-\subsection{Nehomogenní úloha a jednoznačnost na $\R^d$}
-\veta{Duhamelův princip}{nehomogenní úloha}{\V}
-\veta{jednoznačnost Cauchyovy úlohy v~$\mathcal S'$}{a Tichonovův protipříklad}{\VD}
-\veta{princip maxima na $\R^d$}{Tichonovova podmínka růstu}{\VD}
-\veta{jednoznačnost a stabilita klasických řešení Cauchyovy úlohy}{}{\V}
-
-\subsection{Počáteční a okrajová úloha na omezené oblasti}
-\definice{okrajové podmínky pro rovnici vedení tepla}{Dirichletova, Neumannova, smíšená}{\D}
-
-\subsection{Energetická metoda: jednoznačnost a zpětná jednoznačnost}
-\veta{jednoznačnost počátečně-okrajové úlohy}{energetická metoda}{\VD}
+\sekce{4}{Nehomogenní úloha, jednoznačnost v~$\mathcal S'$ a Tichonovův protipříklad}{39}
+\veta{řešení nehomogenní úlohy -- Duhamelův princip}{}{\VD}
+\veta{jednoznačnost řešení Cauchyovy úlohy v~$\mathcal S'$}{a Tichonovův protipříklad}{\VD}
+\sekce{5}{Počáteční a okrajová úloha na omezené oblasti}{41}
+\definice{tři základní typy okrajových podmínek}{Dirichletova, Neumannova, smíšená}{\D}
+\sekce{6}{Energetická metoda: jednoznačnost, zpětná jednoznačnost a stabilita}{41}
+\veta{jednoznačnost řešení na omezené oblasti}{energetická metoda}{\VD}
 \veta{zpětná jednoznačnost}{Dirichlet/Neumann/smíšené podmínky, logaritmická konvexita}{\VD}
-\veta{Poincarého nerovnost}{}{\D}
-
-\subsection{Principy maxima na omezené oblasti}
+\veta{lemma: Poincarého nerovnost}{}{\D}
+\sekce{7}{Principy maxima, minima a porovnávání na omezené oblasti}{44}
 \definice{parabolická hranice}{}{\D}
-\veta{slabý princip maxima a minima}{omezená oblast}{\VD}
-\veta{silný princip maxima}{}{\V}
-\veta{jednoznačnost Dirichletovy úlohy}{pomocí principu maxima}{\V}
+\veta{slabý princip maxima a minima}{}{\VD}
 \veta{apriorní odhad pro nehomogenní rovnici}{}{\V}
 \veta{porovnávací princip}{}{\V}
 
 %=====================================================================
 \newpage
 \section{Laplaceova--Poissonova rovnice}
-\subsection{Řešení na celém prostoru}
+\sekce{1}{Fundamentální řešení a řešení na celém prostoru}{50}
 \definice{harmonická, subharmonická, superharmonická funkce}{}{\D}
 \definice{fundamentální řešení Laplaceovy rovnice $\Phi$}{$d=2$ a $d\ge3$}{\D}
 \veta{$\Phi$ je fundamentální řešení}{$-\Delta\Phi=\delta_0$}{\VD}
 \veta{řešení Poissonovy rovnice na celém prostoru}{Newtonův potenciál}{\VD}
 \veta{jednoznačnost na $\R^d$, $d\ge3$}{}{\VD}
-
-\subsection{Vlastnosti harmonických funkcí}
-\veta{vzorce o střední hodnotě}{průměr přes sféru a přes kouli}{\VD}
-\veta{obrácená věta o střední hodnotě}{}{\V}
+\sekce{2}{Vzorce o~střední hodnotě a jejich důsledky}{54}
+\veta{vzorce o~střední hodnotě}{průměr přes sféru a přes kouli}{\VD}
 \veta{princip maxima pro harmonické funkce}{slabý a silný}{\VD}
-\veta{důsledky principu maxima}{pozitivita a stabilita}{\V}
+\veta{důsledky: pozitivita a stabilita}{}{\V}
 \veta{hladkost harmonických funkcí}{}{\V}
 \veta{odhady derivací}{}{\VD}
 \veta{Liouvilleova věta}{}{\VD}
 \veta{Harnackova nerovnost}{}{\VD}
-
-\subsection{Greenovy funkce}
+\sekce{3}{Greenovy funkce}{59}
 \veta{věta o~třech potenciálech}{Greenova reprezentační formule}{\VD}
-\definice{Greenova funkce a korektor}{}{\V}
-\veta{reprezentace řešení Greenovou funkcí}{}{\V}
+\definice{Greenova funkce}{a korektor}{\V}
+\veta{reprezentace Greenovou funkcí}{}{\V}
 \veta{symetrie Greenovy funkce}{}{\V}
 \veta{Greenova funkce poloprostoru}{metoda zrcadlení}{\VD}
 \veta{Greenova funkce koule}{inverze vůči sféře}{\VD}
 \veta{Poissonův vzorec pro kouli}{}{\V}
-
-\subsection{Okrajové úlohy}
+\sekce{4}{Okrajové úlohy}{63}
 \veta{Dirichletova úloha na poloprostoru}{Poissonův vzorec pro poloprostor}{\VD}
 \veta{jednoznačnost Dirichletovy úlohy}{omezená oblast}{\V}
 \veta{Neumannova a Newtonova úloha}{jednoznačnost}{\V}
-
-\subsection{Souvislost s~variačním počtem}
+\sekce{5}{Souvislost s~variačním počtem}{65}
 \definice{Dirichletův funkcionál}{}{\D}
 \veta{Dirichletův princip}{}{\VD}
 

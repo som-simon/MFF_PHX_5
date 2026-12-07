@@ -1,0 +1,571 @@
+% ======================================================================
+% Účinný průřez, průchod svazku hmotou, Rutherfordův rozptyl
+% ======================================================================
+\clearpage
+\section{Účinný průřez a průchod svazku látkou}
+
+\begin{vzorce}[základ -- platí pro všechny typy S1--S6]
+\textbf{Veličiny svazku:} hustota toku $j$ [m$^{-2}$s$^{-1}$] = částic na jednotku plochy za sekundu; intenzita $I_0=jS$ [s$^{-1}$]
+= částic za sekundu na celou plochu $S$ terče. Účinný průřez $\sigma$ [m$^2$] = „plocha“, do které se musí částice trefit;
+$1\,\mathrm b=10^{-28}\,\mathrm m^2=100\,\mathrm{fm}^2$, $1\,\mathrm{mb}=10^{-31}\,\mathrm m^2$, $1\,\mathrm{fm}^2=10^{-30}\,\mathrm m^2$.
+
+\textbf{Hustota terčových center} (kolik \emph{čeho} na m$^3$ -- podle toho, s~čím částice interaguje):
+\[
+\vzorec{n=k\,\frac{\rho N_A}{M}},\qquad k=\text{počet terčových částic v~jedné molekule.}
+\]
+Typické $k$: kapalný H$_2$ -- 2 protony; voda H$_2$O -- 2 \emph{volné} protony (jádra H), 18 nukleonů; propan C$_3$H$_8$ -- 44 nukleonů;
+LAB C$_{20}$H$_{34}$ -- 34 volných protonů; $\nu_e+n$ v~MoS$_2$ -- $A-Z=98-42=56$ neutronů v~$^{98}_{42}$Mo;
+„nukleonová látka“ $M=1\,$kg/kmol $\Rightarrow$ $n=\rho N_A/(10^{-3}\,\mathrm{kg/mol})$ = počet nukleonů. Pozor: $M$ v~kg/mol (kg/kmol $=$ g/mol).
+
+\textbf{Útlum svazku a pravděpodobnost interakce} ($\mathrm dI=-I\sigma n\,\mathrm dx$):
+\[
+I(x)=I_0e^{-\sigma nx},\qquad P_{\mathrm{int}}(x)=1-e^{-\sigma nx},\qquad
+\vzorec{\ell=\frac1{\sigma n}},\qquad x_{1/2}=\frac{\ln2}{\sigma n}=\ell\ln2 .
+\]
+$\ell$ = střední volná dráha (střední hodnota $x$ s~hustotou pravděpodobnosti interakce $\sigma ne^{-\sigma nx}$), $x_{1/2}$ = polotloušťka.
+Analogie s~rozpadem: $\sigma n\leftrightarrow\lambda$, $x\leftrightarrow t$, $\ell\leftrightarrow\tau$, $x_{1/2}\leftrightarrow T_{1/2}$.
+
+\textbf{Tenký terč} ($\sigma nd\ll1$, tj. $d\ll\ell$; vždy u~neutrin): $P_{\mathrm{int}}\approx\sigma nd$ a četnost interakcí
+\[
+\vzorec{R=I_0\sigma nd=j\,\sigma\,N_T},\qquad N_T=nV=k\,\frac{m}{M}N_A
+\]
+($N_T$ = počet terčových částic -- stačí hmotnost terče, tvar ani hustota nejsou potřeba).
+Počet interakcí za čas $t$: $N=Rt$; při proměnném toku $N=\sigma N_T\int j\,\mathrm dt$.\\
+\textbf{Bodový izotropní zdroj} vyzařující $\dot N$ částic za sekundu ve vzdálenosti $r$: $\vzorec{j=\dfrac{\dot N}{4\pi r^2}}$.
+\end{vzorce}
+
+% ----------------------------------------------------------------------
+\typ{S1}{Útlum svazku: podíl interakcí, potřebná tloušťka, počet částic}{svazek (protony, neutrony, neutrina) prochází
+\emph{silnou} vrstvou látky se zadaným $\sigma$, $\rho$, $M$; ptají se, jaká část svazku zainteraguje / se pohltí, jak tlustá má být
+vrstva (komora), aby zainteragovalo daných $x\,\%$, nebo kolik částic musí přiletět, aby jich zainteragovalo $N$.}
+
+\begin{postup}
+\begin{enumerate}
+  \item \textbf{Urči, na čem částice interaguje}, a spočti $n=k\rho N_A/M$ (pro p--p v~H$_2$ je $k=2$, pro jádra prvku $k=1$).
+    Převeď $\sigma$ na m$^2$ a $M$ na kg/mol. Nejčastější chyba: zapomenutý faktor $k$ nebo $M$ v~g/mol.
+  \item \textbf{Rozhodni, zda je terč tenký}: spočti $\sigma nd$. Je-li $\gtrsim0{,}01$, používej plnou exponenciálu; u~hadronů
+    v~komorách ($\ell\sim$\,m) vždy, u~neutrin stačí lineární přiblížení (typ S2).
+  \item \textbf{Zainteroval podíl $f$ na tloušťce $d$}: $f=1-e^{-\sigma nd}$; prošel bez interakce podíl $1-f=e^{-\sigma nd}$.
+  \item \textbf{Tloušťka pro daný podíl}: zlogaritmuj $1-f=e^{-\sigma nd}$ $\Rightarrow$ $\vzorec{d=-\dfrac{\ln(1-f)}{\sigma n}=\dfrac{1}{\sigma n}\ln\dfrac1{1-f}}$.
+    Kontrola: $f=\frac12$ dává $d=x_{1/2}$; malé $f$ dává $d\approx f\ell$.
+  \item \textbf{Počet přiletivších částic} pro $N_{\mathrm{int}}$ interakcí: $N_{\mathrm{int}}=N_0(1-e^{-\sigma nd})$ $\Rightarrow$
+    $N_0=\dfrac{N_{\mathrm{int}}}{1-e^{-\sigma nd}}$. Pro další vrstvu (stěnu) použij \emph{stejné} $N_0$ s~jejím $\sigma$, $n$, $d$
+    (zanedbej úbytek svazku v~první vrstvě, pokud není velký).
+  \item \textbf{Maximální pravděpodobnost} (průlet Zemí, hvězdou): vezmi nejdelší dráhu (průměr $2R$), $P=1-e^{-2\sigma nR}$.
+\end{enumerate}
+\end{postup}
+
+\begin{priklad}[Bublinová komora -- Písemka 2020/21, termín 3 (6 b)]
+\zadani Chceme naprojektovat bublinovou komoru tvořenou kapalným vodíkem.
+a) (3 b) Jakou délku komory $d$ musíme zvolit, aby v~ní pružným rozptylem zainteragovalo právě 20\,\% ze svazku protonů,
+je-li odpovídající účinný průřez interakce $\sigma_{pp}=2{,}5\,\mathrm{fm}^2$?
+b) (3 b) Experiment se nachází ve vzdálenosti $\ell=5\,$km od jaderné elektrárny, která emituje $10^{21}$ $\bar\nu_e$ za sekundu.
+Kolik interakcí $\bar\nu_e$ na protonu o účinném průřezu $\sigma_{\bar\nu_ep}=4\cdot10^{-46}\,\mathrm m^2$ budeme pozorovat v~bublinové
+komoře za 1 rok, pokud tato bude mít tvar krychle o~hraně délky $a=2\,$m?
+Kilomolová hmotnost a hustota vodíku jsou $M_{\mathrm H_2}=2\,\mathrm{kg\,kmol^{-1}}$, $\rho_{\mathrm H_2}=63\,\mathrm{kg\,m^{-3}}$,
+$N_A=6{,}022\cdot10^{23}\,\mathrm{mol^{-1}}$. Oscilace neutrin neuvažujte. (Část b je typ S2.)
+
+\reseni
+a) Má zainteragovat 20\,\%, tedy bez interakce musí projít $\frac45$ protonů:
+\[
+\frac45=e^{-\sigma_{pp}n_pd},\qquad n_p=2\,\frac{\rho_{\mathrm H_2}N_A}{M_{\mathrm H_2}}=2\cdot\frac{63\cdot6{,}022\cdot10^{23}}{2\cdot10^{-3}}\,\mathrm m^{-3}=3{,}79\cdot10^{28}\,\mathrm m^{-3}
+\]
+(faktor 2 -- dva protony v~molekule H$_2$). Zlogaritmováním:
+\[
+d=\frac{M_{\mathrm H_2}}{2\rho_{\mathrm H_2}N_A\sigma_{pp}}\ln\frac54=\frac{\ln1{,}25}{2{,}5\cdot10^{-30}\cdot3{,}79\cdot10^{28}}\,\mathrm m=\frac{0{,}223}{0{,}0948}\,\mathrm m=\vzorec{d=2{,}35\,\mathrm m}.
+\]
+b) Hustota toku antineutrin v~místě experimentu (izotropní bodový zdroj):
+$j=\dfrac{\dot N}{4\pi\ell^2}=\dfrac{10^{21}}{4\pi(5\cdot10^3)^2}\,\mathrm{m^{-2}s^{-1}}=3{,}18\cdot10^{12}\,\mathrm{m^{-2}s^{-1}}$.
+Tenký terč: střední volná dráha protonu z~a) je řádově metry, $\sigma_{\bar\nu p}$ je o~15 řádů menší, takže $\ell_\nu\sim10^{16}\,$m $\gg a$.
+Počet protonů v~krychli: $N_p=2\dfrac{\rho a^3N_A}{M}=2\cdot\dfrac{63\cdot8\cdot6{,}022\cdot10^{23}}{2\cdot10^{-3}}=3{,}0\cdot10^{29}$.
+Za $t=1\,\mathrm y=3{,}15\cdot10^7\,$s:
+\[
+N=N_pj\sigma_{\bar\nu p}t=\frac{a^3\rho N_A\dot N\sigma t}{2\pi\ell^2M}=3{,}0\cdot10^{29}\cdot3{,}18\cdot10^{12}\cdot4\cdot10^{-46}\cdot3{,}15\cdot10^7=\vzorec{N\approx1{,}2\cdot10^4}.
+\]
+\end{priklad}
+
+\begin{priklad}[Protony v~komoře a v~železné stěně -- Sbírka]
+\zadani Jaký počet protonů musí být vpuštěn do vodíkové bublinové komory dlouhé $L_{\mathrm H_2}=1\,$m, aby bylo vidět
+$N^{\mathrm{int}}=5$ nepružných interakcí? $\rho_{\mathrm H_2}=63\,\mathrm{kg\,m^{-3}}$, $M_{\mathrm H_2}=2{,}016\,\mathrm{kg\,kmol^{-1}}$,
+účinný průřez nepružné interakce $\sigma_{pp}=3{,}2\,\mathrm{fm}^2$. Kolik protonů ze stejného svazku by nepružně interagovalo
+v~železné ($^{56}$Fe) stěně komory tlusté $L_{\mathrm{Fe}}=5\,$cm, je-li $\sigma_{p\mathrm{Fe}}=50\,\mathrm{fm}^2$,
+$\rho_{\mathrm{Fe}}=7800\,\mathrm{kg\,m^{-3}}$, $M_{\mathrm{Fe}}=56\,\mathrm{kg\,kmol^{-1}}$?
+
+\reseni $n_p=2\rho N_A/M=3{,}75\cdot10^{28}\,\mathrm m^{-3}$, $\sigma_{pp}n_pL=3{,}2\cdot10^{-30}\cdot3{,}75\cdot10^{28}\cdot1=0{,}12$ -- terč
+\emph{není} tenký, použij exponenciálu:
+\[
+N^{\mathrm{int}}=N_0\big(1-e^{-\sigma_{pp}n_pL}\big)\ \Rightarrow\ N_0=\frac{5}{1-e^{-0{,}12}}=\vzorec{N_0\approx44\ \text{protonů}}.
+\]
+Stěna: $n_{\mathrm{Fe}}=\rho_{\mathrm{Fe}}N_A/M_{\mathrm{Fe}}=8{,}4\cdot10^{28}\,\mathrm m^{-3}$ (jádra Fe, $k=1$),
+$\sigma_{p\mathrm{Fe}}n_{\mathrm{Fe}}L_{\mathrm{Fe}}=5\cdot10^{-29}\cdot8{,}4\cdot10^{28}\cdot0{,}05=0{,}21$,
+$N^{\mathrm{int}}_{\mathrm{Fe}}=44\,(1-e^{-0{,}21})=\mathbf{8{,}3}$, tj. asi 8 protonů.
+\end{priklad}
+
+\begin{priklad}[Bórový absorbátor -- Sbírka]
+\zadani Hustota bóru $^{10}$B je $\rho_B=2500\,\mathrm{kg\,m^{-3}}$, kilomolová hmotnost $M_B=10{,}811\,\mathrm{kg\,kmol^{-1}}$, účinný
+průřez pro záchyt tepelných neutronů $\sigma=4\cdot10^{-26}\,\mathrm m^2$. Jak tlustá vrstva bóru pohltí 99\,\% dopadajících tepelných neutronů?
+
+\reseni $n_B=\rho_BN_A/M_B=1{,}39\cdot10^{29}\,\mathrm m^{-3}$; $f=1-e^{-\sigma n_Bd}$ $\Rightarrow$
+$d=-\dfrac{\ln(1-0{,}99)}{\sigma n_B}=\dfrac{4{,}61}{4\cdot10^{-26}\cdot1{,}39\cdot10^{29}}\,\mathrm m=\mathbf{0{,}83\,mm}$.
+\end{priklad}
+
+\begin{priklad}[Neutrino skrz Zemi; rozptyl v~H$_2$ terči -- Sbírka]
+\zadani 1) Jaká je maximální pravděpodobnost interakce neutrina o~energii $10\,$GeV při průletu Zemí, je-li $\sigma=10^{-42}\,\mathrm m^2$
+(na nukleon), $\rho=5500\,\mathrm{kg\,m^{-3}}$, $R_Z=6378\,$km a $M=1\,\mathrm{kg\,kmol^{-1}}$ (nukleonová látka)?
+2) $\sigma_{pp}=40\,$mb; jaká část protonů se rozptýlí v~kapalném H$_2$ terči tloušťky $d=0{,}3\,$m ($\rho=63\,\mathrm{kg\,m^{-3}}$, $M=2{,}016\,\mathrm{kg\,kmol^{-1}}$)?
+
+\reseni 1) Nejdelší dráha je průměr: $n=\rho N_A/M=3{,}3\cdot10^{30}\,\mathrm m^{-3}$,
+$P=1-e^{-2\sigma nR_Z}\approx2\sigma nR_Z=2\cdot10^{-42}\cdot3{,}3\cdot10^{30}\cdot6{,}378\cdot10^6=\mathbf{4{,}2\cdot10^{-5}}$ (Země je pro $\nu$ průhledná).
+2) $n_p=3{,}75\cdot10^{28}\,\mathrm m^{-3}$, $f=1-e^{-4\cdot10^{-30}\cdot3{,}75\cdot10^{28}\cdot0{,}3}=1-e^{-0{,}045}=\mathbf{0{,}044}$ (4,4\,\%).
+\end{priklad}
+
+% ----------------------------------------------------------------------
+\typ{S2}{Četnost interakcí v~detektoru (neutrina, tenký terč)}{detektor zadaný \emph{hmotností} (tuny vody, LAB, rudy) a
+proud neutrin (zadané $j$, nebo zdroj -- elektrárna, Slunce, supernova -- ve vzdálenosti $r$); ptají se na počet interakcí za čas,
+nebo naopak z~naměřeného počtu událostí na tok, výkon elektrárny či počet vyzářených neutrin.}
+
+\begin{postup}
+\begin{enumerate}
+  \item \textbf{Ověř tenký terč}: $\ell=1/(\sigma n)$ vyjde u~neutrin $10^{11}$--$10^{16}\,$m $\gg$ rozměr detektoru, tedy
+    $1-e^{-\sigma nd}\approx\sigma nd$. Napiš to jako předpoklad (bývá za to bod).
+  \item \textbf{Počet terčových částic z~hmotnosti}: $N_T=k\frac{m}{M}N_A$ ($k$ podle reakce: $\bar\nu_e+p$ $\to$ volné protony =
+    vodíky; $\nu_e+n$ $\to$ neutrony v~jádře; $\nu+N$ $\to$ nukleony). Neznámá hustota a tvar se vykrátí:
+    $R=I_0\sigma nd=jS\sigma nd=j\sigma nV=j\sigma\frac{\rho V}{M}kN_A=j\sigma N_T$. Tuto úvahu napiš, je to „předpoklad“, který chtějí.
+  \item \textbf{Tok}: zadaný, nebo z~bodového zdroje $j=\dot N/(4\pi r^2)$. Elektrárna: $\dot N_\nu=6P_{\mathrm{tep}}/(200\,\mathrm{MeV})$
+    (6 $\bar\nu_e$ a 200 MeV na štěpení $^{235}$U); Slunce: $\dot N_\nu=2P_\odot/(26{,}7\,\mathrm{MeV})$ ($4p\to{}^4$He$+2e^++2\nu_e$).
+    Pozor na převod $P$ [W] $\to$ MeV/s ($1\,\mathrm W=6{,}24\cdot10^{12}\,\mathrm{MeV/s}$).
+  \item \textbf{Přímý směr}: $R=j\sigma N_T$, počet za čas $t$: $N=Rt$ (rok $=3{,}15\cdot10^7\,$s, den $=86\,400\,$s).
+  \item \textbf{Obrácený směr} (z~naměřených událostí): $j=\dfrac{N}{\sigma tN_T}$ $\to$ zdroj $\dot N=4\pi r^2j$ $\to$ výkon
+    $P=\dot N\cdot E_{\text{na 1 }\nu}$. U~krátkého záblesku (supernova) neznáš $j(t)$ -- použij integrovaný tok
+    $J=\int j\,\mathrm dt=\frac{N}{\sigma N_T}$ a celkový počet $N_\nu=4\pi L^2J$.
+  \item \textbf{Více detekovaných částic na interakci}: $\pi^-p\to\pi^0n$, $\pi^0\to2\gamma$ $\Rightarrow$ $R_\gamma=2R$.
+    Svazek ve shlucích: četnost „na shluk“, $I_0$ = částic ve shluku.
+  \item \textbf{Kontrola}: neutrinové četnosti v~tunových detektorech jsou malé (od $10^{-7}\,\mathrm s^{-1}$ po $10^4$ za rok).
+\end{enumerate}
+\end{postup}
+
+\begin{priklad}[Produkce technecia -- Písemka 2020/21, termín 1 (6 b)]
+\zadani Uvažujme zemskou rudu obsahující $m=13\,$t molybdenitu MoS$_2$. Interakcí $\nu_e+{}^{98}_{42}\mathrm{Mo}\to{}^{98}_{43}\mathrm{Tc}+e^-$
+se slunečními elektronovými neutriny z~Be--B větve pp-cyklu, jejichž hustota toku na Zemi je $j_\nu=6\cdot10^{10}\,\mathrm{m^{-2}s^{-1}}$,
+vzniká technecium. Účinný průřez interakce elektronového neutrina s~neutronem je $\sigma_{\nu n}=10^{-48}\,\mathrm m^2$.
+$M(\mathrm{MoS_2})=164\,\mathrm{kg\,kmol^{-1}}$, $N_A=6\cdot10^{23}\,\mathrm{mol^{-1}}$; $m_ec^2=0{,}511\,$MeV,
+$m_{\mathrm{Mo}}c^2=91{,}17760\,$GeV, $m_{\mathrm{Tc}}c^2=91{,}17880\,$GeV.
+a) (4 b) Určete četnost produkce technecia.
+b) (2 b) Určete prahovou energii slunečních $\nu_e$ potřebnou k~produkci technecia (neutrina nehmotná).
+Nápověda: hustota $\rho(\mathrm{MoS_2})$ se může objevit ve výpočtu; potřebovat ji nebudete, přejdete-li k~veličině ze zadání. Diskutujte předpoklady.
+
+\reseni
+a) Protonové číslo vzroste o~1 $\Rightarrow$ ve skutečnosti jde o~$\nu_e+n\to p+e^-$ na neutronu v~jádře Mo; v~$^{98}_{42}$Mo je $98-42=56$
+neutronů (neutrony v~síře nepočítáme -- reakce je zadána jen na Mo). Hustota neutronů
+$n_n=56\,\rho N_A/M$. Pro objem rudy s~rozměrem $d$ ve směru toku a plochou $S$:
+\[
+R=I_0\big(1-e^{-\sigma n_nd}\big)\approx I_0\sigma n_nd=j_\nu S\sigma n_nd=j_\nu\sigma n_nV=56\,j_\nu\sigma\frac{\rho V}{M}N_A=56\,j_\nu\sigma\frac mMN_A ,
+\]
+kde jsme předpokládali tenký terč $\sigma n_nd\ll1$ (při $\sigma=10^{-48}\,\mathrm m^2$ zcela jistě) a $\rho V=m$. Dosazení:
+\[
+R=56\cdot6\cdot10^{10}\cdot10^{-48}\cdot\frac{1{,}3\cdot10^4}{0{,}164}\cdot6\cdot10^{23}\,\mathrm s^{-1}=\vzorec{R=1{,}6\cdot10^{-7}\,\mathrm s^{-1}=0{,}014\,\mathrm{d^{-1}}}
+\]
+(jedno jádro Tc za asi 70 dní).
+b) Prahová energie -- typ K5 (relativistická kinematika): $P^2=(E_\nu+m_{\mathrm{Mo}})^2-E_\nu^2=(m_{\mathrm{Tc}}+m_e)^2$
+$\Rightarrow$ $E_\nu=\frac{(m_{\mathrm{Tc}}+m_e)^2-m_{\mathrm{Mo}}^2}{2m_{\mathrm{Mo}}}=1{,}71\,$MeV.
+\end{priklad}
+
+\begin{priklad}[Termální výkon jaderné elektrárny -- Písemka 2020/21, termín 4 (6 b)]
+\zadani Ve vzdálenosti $\ell=5\,$km od jaderné elektrárny je neutrinový detektor tvořený 6,5 tunami lineárního alkylbenzenu
+(LAB, sumární vzorec C$_{20}$H$_{34}$). Denně bylo zaznamenáno 10 interakcí neutrina na volném protonu (na jádře vodíku).
+Určete termální výkon elektrárny (v GW), je-li účinný průřez interakce $\sigma_{\bar\nu_ep}=4\cdot10^{-46}\,\mathrm m^2$ a při štěpení
+jednoho atomu $^{235}$U se uvolní 200 MeV tepelné energie a 6 elektronových antineutrin. $N_A=6{,}022\cdot10^{23}\,\mathrm{mol^{-1}}$,
+$M_{\mathrm H}=1\,\mathrm{g\,mol^{-1}}$, $M_{\mathrm C}=12\,\mathrm{g\,mol^{-1}}$. Oscilace neutrin ani štěpení jiných izotopů neuvažujte.
+
+\reseni
+\emph{1. Počet protonů.} $M_{\mathrm{LAB}}=20\cdot12+34\cdot1=274\,\mathrm{g\,mol^{-1}}$, v~molekule 34 atomů H:
+\[
+N_p=34\,\frac{m_{\mathrm{LAB}}}{M_{\mathrm{LAB}}}N_A=34\cdot\frac{6{,}5\cdot10^6\,\mathrm g}{274\,\mathrm{g\,mol^{-1}}}\cdot6{,}022\cdot10^{23}=4{,}86\cdot10^{29}.
+\]
+\emph{2. Tok z~počtu událostí.} Tenký terč ($\ell_\nu$ obrovská vůči detektoru): $N_{\mathrm{int}}=\sigma j\,t\,N_p$, $t=1\,\mathrm d=86\,400\,$s:
+\[
+j=\frac{N_{\mathrm{int}}}{\sigma tN_p}=\frac{10}{4\cdot10^{-46}\cdot86\,400\cdot4{,}86\cdot10^{29}}\,\mathrm{m^{-2}s^{-1}}=5{,}96\cdot10^{11}\,\mathrm{m^{-2}s^{-1}}.
+\]
+\emph{3. Počet antineutrin ze zdroje.} Izotropně: $\dot N_\nu=4\pi\ell^2j=4\pi(5\cdot10^3)^2\cdot5{,}96\cdot10^{11}\,\mathrm s^{-1}=1{,}87\cdot10^{20}\,\mathrm s^{-1}$.\\
+\emph{4. Výkon.} Na jedno antineutrino připadá $E_1=200/6=33{,}3\,$MeV tepla:
+\[
+P=E_1\dot N_\nu=\frac{2\pi\ell^2E_1N_{\mathrm{int}}M_{\mathrm{LAB}}}{17\,m_{\mathrm{LAB}}N_A\sigma t}=33{,}3\cdot1{,}87\cdot10^{20}\,\mathrm{MeV\,s^{-1}}
+=6{,}24\cdot10^{21}\,\mathrm{MeV\,s^{-1}}=\vzorec{P=1\,\mathrm{GW}}.
+\]
+\end{priklad}
+
+\begin{priklad}[Antineutrina ze supernovy SN1987A -- Domácí úkol C.5, části a, b]
+\zadani 23.\,2.\,1987 detekoval experiment Kamiokande II dvanáct $\bar\nu_e$ v~intervalu $\Delta t=12\,$s s~energiemi od
+$E_{\min}=7\,$MeV do $E_{\max}=40\,$MeV. Zdrojem byl výbuch supernovy SN1987A ve vzdálenosti $L=170\,000$ světelných let, který trval
+$t_0=4\,$s. Antineutrina se detekovala v~procesu $\bar\nu_e+p\to n+e^+$ na všech dostupných protonech vodního detektoru o~hmotnosti
+$m_{\mathrm{det}}=2200\,$t. $\sigma_{\bar\nu p}=10^{-45}\,\mathrm m^2$, $M_{\mathrm{H_2O}}=18\,\mathrm{kg\,kmol^{-1}}$, $N_A=6\cdot10^{23}\,\mathrm{mol^{-1}}$, $c=3\cdot10^8\,\mathrm{m\,s^{-1}}$.
+a) Kolik $\bar\nu_e$ bylo celkem uvolněno při výbuchu?
+b) Jakou celkovou energii odnesla $\bar\nu_e$, byla-li jejich střední energie 12 MeV?
+c) Odhadněte klidovou energii $\bar\nu_e$, kdyby výbuch i vyzáření proběhly v~jednom okamžiku.
+d) Určete horní a dolní odhad klidové energie, trval-li výbuch $t_0=4\,$s.
+(Části c, d -- hmotnost neutrina z~doby letu -- jsou v~typu K8.)
+
+\reseni Převody: $m_{\mathrm{det}}=2{,}2\cdot10^6\,$kg, $M=1{,}8\cdot10^{-2}\,\mathrm{kg\,mol^{-1}}$,
+$L=1{,}7\cdot10^5\cdot3\cdot10^8\cdot(365\cdot86\,400)\,\mathrm m=1{,}6\cdot10^{21}\,$m.\\
+a) \emph{Tenký terč}: volné protony ve vodě 2 na molekulu, $\ell_\nu=\frac{M}{2\sigma\rho N_A}=\frac{0{,}018}{2\cdot10^{-45}\cdot10^3\cdot6\cdot10^{23}}\,\mathrm m=1{,}5\cdot10^{16}\,\mathrm m\gg$ detektor.
+Časový průběh toku neznáme $\Rightarrow$ integrovaný tok $J=\int j\,\mathrm dt$ [m$^{-2}$]: $N_{\mathrm{int}}=N_pJ\sigma$, $N_p=2\frac{m_{\mathrm{det}}}{M}N_A$:
+\begin{gather*}
+J=\frac{N_{\mathrm{int}}M}{2m_{\mathrm{det}}N_A\sigma},\qquad
+N_\nu=4\pi L^2J=2\pi L^2\frac{N_{\mathrm{int}}M}{m_{\mathrm{det}}N_A\sigma},\\
+N_\nu=2\pi(1{,}6\cdot10^{21})^2\frac{12\cdot0{,}018}{2{,}2\cdot10^6\cdot6\cdot10^{23}\cdot10^{-45}}=\vzorec{N_\nu=2{,}6\cdot10^{57}}
+\end{gather*}
+(předpoklad: izotropní emise).
+b) $E=N_\nu\bar E=2{,}64\cdot10^{57}\cdot12\,\mathrm{MeV}=3{,}2\cdot10^{58}\,\mathrm{MeV}=\mathbf{5\cdot10^{45}\,J}$.
+c, d) (K8) $t=\frac Lc\big(1+\frac{m^2}{2E^2}\big)$ $\Rightarrow$ $m_\nu c^2=E_{\min}E_{\max}\sqrt{\frac{2c\Delta t}{L(E_{\max}^2-E_{\min}^2)}}=15\,$eV;
+s~$\Delta t\mp t_0$: 12 eV a 17 eV.
+\end{priklad}
+
+\begin{priklad}[Neutrina ve shlucích v~propanové komoře -- Sbírka]
+\zadani Bublinová komora o~příčném průřezu $S=1\,\mathrm m^2$ obsahuje $m=100\,$kg propanu C$_3$H$_8$. Mionová neutrina $10\,$GeV ve shlucích
+z~urychlovače dopadají kolmo na průřez komory, která expanduje synchronně se shlukem. Kolik $\nu_\mu$ musí být v~jednom shluku, aby byla
+pozorována 1 interakce na 100 expanzí, je-li $\sigma_{\nu N}=7\cdot10^{-42}\,\mathrm m^2$? Jaká je střední volná dráha $\nu_\mu$ v~komoře,
+je-li $\rho=300\,\mathrm{kg\,m^{-3}}$, $M=44\,\mathrm{kg\,kmol^{-1}}$?
+
+\reseni C$_3$H$_8$ má $3\cdot12+8=44$ nukleonů: $n_N=44\rho N_A/M=1{,}8\cdot10^{29}\,\mathrm m^{-3}$. Délka komory $d=\frac{m}{\rho S}=0{,}33\,$m.
+Tenký terč, $R=I_0\sigma n_Nd$ s~$R=\frac1{100}$ na shluk:
+\begin{gather*}
+I_0=\frac{R}{\sigma n_Nd}=\frac{R\rho S}{\sigma n_Nm}=\frac{0{,}01\cdot300\cdot1}{7\cdot10^{-42}\cdot1{,}8\cdot10^{29}\cdot100}=\mathbf{2{,}4\cdot10^{10}}\ \text{neutrin na shluk},\\
+\ell=\frac1{\sigma n_N}=\mathbf{7{,}9\cdot10^{11}\,m}.
+\end{gather*}
+\end{priklad}
+
+\begin{priklad}[Tok potřebný pro 1 událost za hodinu; atmosférická neutrina -- Sbírka]
+\zadani 1) Odhadněte hustotu toku neutrin ($1\,$GeV) nutnou k~pozorování jedné interakce s~nukleonem za hodinu v~detektoru o~hmotnosti
+$m=10\,$t; $\sigma=4\cdot10^{-43}\,\mathrm m^2$, $M=1\,\mathrm{kg\,kmol^{-1}}$. 2) Tok atmosférických neutrin je $j=10^5\,\mathrm{m^{-2}s^{-1}}$;
+kolik událostí uvidí detektor $m=1\,$t za rok (stejné $\sigma$, $M$)?
+
+\reseni Tenký terč, $N_T=mN_A/M$, $R=j\sigma mN_A/M$.
+1) $j=\frac{RM}{\sigma mN_A}=\frac{(1/3600)\cdot10^{-3}}{4\cdot10^{-43}\cdot10^4\cdot6\cdot10^{23}}=\mathbf{1{,}16\cdot10^8\,m^{-2}s^{-1}}$.
+2) $R=\frac{10^5\cdot4\cdot10^{-43}\cdot10^3\cdot6\cdot10^{23}}{10^{-3}}=2{,}4\cdot10^{-8}\,\mathrm s^{-1}$, za rok $N=R\cdot3{,}15\cdot10^7=\mathbf{0{,}76}$.
+\end{priklad}
+
+\begin{priklad}[Četnost $\gamma$ z~$\pi^-p\to\pi^0n$ -- Sbírka]
+\zadani Terčem z~kapalného vodíku ($V=10^{-4}\,\mathrm m^3$, $\rho=63\,\mathrm{kg\,m^{-3}}$, $M=2{,}016\,\mathrm{kg\,kmol^{-1}}$) prochází
+široký svazek $\pi^-$ s~$j=10^7\,\mathrm{m^{-2}s^{-1}}$; reakce $\pi^-+p\to\pi^0+n$ má $\sigma=45\,$mb. Jakou četnost $\gamma$ z~$\pi^0\to2\gamma$ lze pozorovat?
+
+\reseni $n_p=3{,}75\cdot10^{28}\,\mathrm m^{-3}$, $\sigma n_pd\approx4{,}5\cdot10^{-30}\cdot3{,}75\cdot10^{28}\cdot0{,}046\approx0{,}008\ll1$ (krychle $d=4{,}6\,$cm).
+Každá interakce dá 2 fotony: $R_\gamma=2j\sigma n_pV=4j\sigma\frac{\rho N_A}{M}V=\mathbf{338\,s^{-1}}$.
+\end{priklad}
+
+% ----------------------------------------------------------------------
+\typ{S3}{Střední volná dráha, hustota jádra, náhodná procházka}{ptají se na střední volnou dráhu v~prostředí zadaném hustotou
+(nukleonů na cm$^3$, „hustota jaderné hmoty“, neutronová hvězda) a případně na dobu, za kterou se částice mnohonásobným izotropním
+rozptylem dostane ven (z~hvězdy).}
+
+\begin{postup}
+\begin{enumerate}
+  \item \textbf{Hustota terčových center}: zadaná přímo ($1\,\mathrm{cm^{-3}}=10^6\,\mathrm m^{-3}$), z~$\rho$ a $M$, nebo z~hustoty jádra.
+  \item \textbf{Hustota jaderné hmoty}: jádro = $A$ nukleonů v~kouli $R=r_0A^{1/3}$, vazebnou energii zanedbej. $A$ se vykrátí:
+    $\rho_N=\frac{Am_N}{\frac43\pi r_0^3A}=\frac{3m_N}{4\pi r_0^3}$, hustota nukleonů $n_N=\rho_N/m_N=\frac{3}{4\pi r_0^3}$.
+    Převod $m_N=1\,\mathrm{GeV}/c^2=1{,}78\cdot10^{-27}\,$kg. Alternativa ze cvičení: $n_N=\rho_NN_A/(10^{-3}\,\mathrm{kg/mol})$ (o~pár \% jiné).
+  \item \textbf{Střední volná dráha}: $\ell=1/(\sigma n)$. Uveď ji i v~astronomických jednotkách, je-li velká ($1\,\mathrm{pc}=3{,}1\cdot10^{16}\,$m).
+    Konečná velikost tělesa nehraje roli, je-li $R\gg\ell$ (oprava $\sim e^{-R/\ell}$).
+  \item \textbf{Náhodná procházka} (izotropní rozptyl, kroky nezávislé, $\langle\vec r_i\rangle=0$, $\langle r_i^2\rangle=2\ell^2$ pro exponenciálně rozdělenou
+    délku kroku): $\langle R^2\rangle=\sum_{i,k}\langle\vec r_i\cdot\vec r_k\rangle=2N\ell^2$. Na vzdálenost $R$ tedy
+    $N=\frac{R^2}{2\ell^2}$ kroků, celková dráha $L=N\ell=\frac{R^2}{2\ell}$, čas $t=L/c$ (neutrino nehmotné, $v=c$).
+  \item \textbf{Kontrola}: $t$ musí být mnohem delší než přímý průlet $R/c$ (poměr $R/(2\ell)$).
+\end{enumerate}
+\end{postup}
+
+\begin{vzorce}
+\begin{gather*}
+\rho_N=\frac{3m_N}{4\pi r_0^3}\approx2{,}5\cdot10^{17}\,\mathrm{kg\,m^{-3}},\qquad n_N=\frac{3}{4\pi r_0^3}=1{,}4\cdot10^{44}\,\mathrm m^{-3},\\
+\vzorec{N=\frac{R^2}{2\ell^2},\quad L=\frac{R^2}{2\ell},\quad t=\frac{R^2}{2\ell c}}
+\end{gather*}
+\end{vzorce}
+
+\begin{priklad}[Neutronová hvězda -- Domácí úkol C.1]
+\zadani Uvažujme homogenní sférickou neutronovou hvězdu o~poloměru $R=10\,$km, jejíž hustota je rovna hustotě $\rho_N$ atomového jádra.
+Účinný průřez rozptylu neutrina na nukleonu je $\sigma_{\nu N}=10^{-45}\,\mathrm m^2$, $c=3\cdot10^8\,\mathrm{m\,s^{-1}}$.
+a) Určete hustotu hmotnosti atomového jádra ($m_pc^2\approx m_nc^2=1\,$GeV).
+b) Určete střední volnou dráhu neutrina v~neutronové hvězdě.
+c) Určete dobu, za kterou neutrino doputuje z~centra na povrch. Neutrino je nehmotné ($v=c$), rozptyl na nukleonu izotropní.
+Nápověda: zkuste se náhodně projít.
+
+\reseni
+a) Jádro $^A_ZX$ = koule z~$A$ nukleonů, hmotnost $Am_N$ (vazebnou energii zanedbáme), poloměr $r=r_0A^{1/3}$, $r_0=1{,}2\,$fm:
+\[
+\rho_N=\frac{Am_N}{\frac43\pi r_0^3A}=\frac{3m_N}{4\pi r_0^3}=\frac{3\cdot1{,}78\cdot10^{-27}}{4\pi(1{,}2\cdot10^{-15})^3}\,\mathrm{kg\,m^{-3}}=\vzorec{\rho_N=2{,}5\cdot10^{17}\,\mathrm{kg\,m^{-3}}}
+\]
+-- nezávisí na $A$, všechna jádra mají stejnou hustotu.\\
+b) Hustota nukleonů $n_N=\frac{\rho_N}{m_N}=\frac3{4\pi r_0^3}=1{,}4\cdot10^{44}\,\mathrm m^{-3}$ (hmotnost hvězdy $=N m_N$, tedy $N/V=\rho_N/m_N$),
+\[
+\ell=\frac1{\sigma n_N}=\frac{4\pi r_0^3}{3\sigma}=\frac{4\pi\cdot1{,}73\cdot10^{-45}}{3\cdot10^{-45}}\,\mathrm m=\vzorec{\ell\approx7\,\mathrm m}
+\]
+(7,2 m; vzorové řešení 7,1 m se zaokrouhleným $n_N$; přes $n_N=\rho_NN_A/M$ s~$M=1\,$kg/kmol vyjde 6,7 m). Protože $\ell\ll R$, konečná
+velikost hvězdy nevadí.\\
+c) Neutrino uletí v~průměru $\ell$, rozptýlí se do náhodného směru, znovu uletí $\ell$\dots{} -- náhodná procházka. Po $N$ krocích
+$\sqrt{\langle R^2\rangle}=\sqrt{2N}\,\ell$; má dosáhnout $R$:
+\[
+N=\Big(\frac{R}{\sqrt2\,\ell}\Big)^2=\frac{(10^4)^2}{2\cdot7{,}24^2}=9{,}5\cdot10^5\ \text{rozptylů},\qquad
+L=N\ell=\frac{R^2}{2\ell}=\frac{3\sigma R^2}{8\pi r_0^3}=6{,}9\cdot10^6\,\mathrm m,
+\]
+\[
+t=\frac Lc=\frac{3\sigma R^2}{8\pi cr_0^3}=\frac{6{,}9\cdot10^6}{3\cdot10^8}\,\mathrm s=\vzorec{t\approx0{,}023\,\mathrm s}
+\quad(\text{přímý průlet by trval }R/c=3{,}3\cdot10^{-5}\,\mathrm s).
+\]
+\end{priklad}
+
+\begin{priklad}[Kosmické záření I -- starší zápočtová úloha D.2 (část b; a je typ K5, c je typ K8)]
+\zadani Uvažujme protony kosmického záření.
+a) Odvoďte prahovou energii protonu, při níž může nepružně interagovat s~fotonem reliktního záření: $p+\gamma\to p+\pi^0$.
+$m_pc^2=938\,$MeV, $m_\pi c^2=135\,$MeV, teplota reliktního záření $2{,}7\,$K, $k_B=1{,}38\cdot10^{-23}\,\mathrm{J\,K^{-1}}$.
+b) Jaká je střední volná dráha protonu z~a) v~naší galaxii, kde je průměrně jeden nukleon na každý centimetr krychlový a kde proton
+interaguje pouze s~nukleony s~účinným průřezem 100 b?
+c) Určete Larmorův poloměr protonu z~a) v~galaktickém magnetickém poli $B=2\cdot10^{-10}\,$T.
+
+\reseni
+a) (K5) Čelná srážka, $E_\gamma\approx k_BT=2{,}3\cdot10^{-4}\,$eV, $P^2=m_p^2+2E_\gamma(E_p+p_p)=(m_p+m_\pi)^2$ $\Rightarrow$
+$E_p\approx\frac{m_\pi(m_p+m_\pi/2)}{2E_\gamma}=3\cdot10^{20}\,$eV (GZK mez).\\
+b) Interaguje s~nukleony mezihvězdného plynu (ne s~fotony): $n=1\,\mathrm{cm^{-3}}=10^6\,\mathrm m^{-3}$, $\sigma=100\,\mathrm b=10^{-26}\,\mathrm m^2$,
+\[
+\ell=\frac1{\sigma n}=\frac1{10^{-26}\cdot10^6}\,\mathrm m=\vzorec{\ell=10^{20}\,\mathrm m=3{,}2\cdot10^3\,\mathrm{pc}}
+\]
+(srovnatelné s~rozměrem galaktického disku).\\
+c) (K8) $R=\frac{p}{eB}=\frac{E_p}{ecB}=\frac{3\cdot10^{20}\,\mathrm V}{3\cdot10^8\cdot2\cdot10^{-10}}\,\mathrm m=5\cdot10^{21}\,\mathrm m=1{,}6\cdot10^5\,$pc.
+(Vzorové řešení uvádí $5{,}4\cdot10^4\,$pc; z~jeho vzorce $E/(ecB)$ ale vychází $1{,}6\cdot10^5\,$pc.)
+\end{priklad}
+
+% ----------------------------------------------------------------------
+\typ{S4}{Počet interakcí na dráze (Poisson), proměnná hustota}{ptají se na pravděpodobnost, že na dráze $L$ dojde právě
+k~$k$ srážkám (dráha s~$k$ rozptyly v~bublinové komoře), nebo je hustota terče zadaná jako funkce hloubky $n(x)$ a chtějí polotloušťku
+a střední hloubku vniknutí.}
+
+\begin{postup}
+\begin{enumerate}
+  \item \textbf{Poisson}: rozptyly na malé úhly $\Rightarrow$ dráha zůstává přímka délky $L$; interakce jsou nezávislé se „četností na metr“
+    $\sigma n=1/\ell$. Rozděl $L$ na $m\to\infty$ úseků $\mathrm dx$; v~$k$ z~nich interakce ($\sigma n\,\mathrm dx$), v~ostatních ne:
+    $P_k=\lim\binom mk\big(\frac{\sigma nL}m\big)^k\big(1-\frac{\sigma nL}m\big)^{m-k}=\frac{(\sigma nL)^k}{k!}e^{-\sigma nL}$.
+    Parametr rozdělení je střední počet interakcí $\mu=L/\ell$. Stejné jako počet rozpadů za čas $t$ (R6) se záměnou $\lambda t\to L/\ell$.
+  \item Postup výpočtu: spočti $n$, pak $\ell=1/(\sigma n)$, pak $\mu=L/\ell$, dosaď do $P_k$. Kontrola: $P_0=e^{-\mu}$ je útlum svazku;
+    pro $\mu\ll1$ je $P_k\approx\mu^k/k!$.
+  \item \textbf{Proměnná hustota $n(x)$}: v~$\mathrm dI=-I\sigma n(x)\,\mathrm dx$ nahraď $nx$ „plošnou hustotou do hloubky $x$“
+    $\mu(x)=\int_0^xn(x')\,\mathrm dx'$: $I(x)=I_0e^{-\sigma\mu(x)}$.
+  \item \textbf{Polotloušťka}: řeš $\sigma\mu(x_{1/2})=\ln2$. Pozor: pokud $\sigma\mu(d)<\ln2$, polovina svazku terčem projde a $x_{1/2}$ v~terči neexistuje.
+  \item \textbf{Střední hloubka vniknutí}: hustota pravděpodobnosti interakce v~hloubce $x$ = (prošel do $x$)$\times$(zainteroval v~$\mathrm dx$):
+    $\rho(x)=\sigma n(x)e^{-\sigma\mu(x)}$, $\ell'=\int x\rho(x)\,\mathrm dx$, integruj jen přes terč $\langle0,d\rangle$ (mimo terč $n=0$).
+    Chceš-li průměr jen přes \emph{zainteragované} částice, vyděl $P_{\mathrm{int}}=1-e^{-\sigma\mu(d)}$.
+\end{enumerate}
+\end{postup}
+
+\begin{vzorce}
+\begin{gather*}
+\vzorec{P_k(L)=\frac{(L/\ell)^k}{k!}e^{-L/\ell}},\qquad I(x)=I_0e^{-\sigma\mu(x)},\quad \mu(x)=\int_0^xn\,\mathrm dx',\\
+\sigma\mu(x_{1/2})=\ln2,\qquad \ell'=\int_0^d x\,\sigma n(x)e^{-\sigma\mu(x)}\,\mathrm dx .
+\end{gather*}
+\end{vzorce}
+
+\begin{priklad}[Dvě pružné srážky v~bublinové komoře -- Sbírka]
+\zadani Jaká je střední vzdálenost mezi dvěma pružnými srážkami protonů ve vodíkové bublinové komoře, je-li $\sigma_{pp}=0{,}7\,\mathrm{fm}^2$,
+$\rho_{\mathrm H_2}=63\,\mathrm{kg\,m^{-3}}$, $M_{\mathrm H_2}=2{,}016\,\mathrm{kg\,kmol^{-1}}$? Jaká je pravděpodobnost, že v~komoře délky $L=1\,$m
+je vidět dráha s~právě dvěma pružnými srážkami, jestliže rozptýlený proton vylétá pod malým úhlem?
+
+\reseni
+\emph{1. Hustota protonů.} $\sigma_{pp}=7\cdot10^{-31}\,\mathrm m^2$, $M=2{,}016\cdot10^{-3}\,\mathrm{kg\,mol^{-1}}$, dva protony v~H$_2$:
+$n_p=2\frac{\rho N_A}{M}=2\cdot\frac{63\cdot6{,}022\cdot10^{23}}{2{,}016\cdot10^{-3}}=3{,}76\cdot10^{28}\,\mathrm m^{-3}$.\\
+\emph{2. Střední volná dráha.} $\ell=\frac1{\sigma_{pp}n_p}=\frac1{7\cdot10^{-31}\cdot3{,}76\cdot10^{28}}\,\mathrm m=\vzorec{\ell=38\,\mathrm m}$.\\
+\emph{3. Poisson.} Malé úhly $\Rightarrow$ dráha přímá, $\mu=L/\ell=1/38=0{,}0263$, $k=2$:
+\[
+P_2=\frac12\Big(\frac L\ell\Big)^2e^{-L/\ell}=\frac12\cdot0{,}0263^2\cdot e^{-0{,}0263}=\vzorec{P_2=3{,}4\cdot10^{-4}}=0{,}034\,\%.
+\]
+\end{priklad}
+
+\begin{priklad}[Poissonovo rozdělení počtu rozptylů -- Sbírka (odvození)]
+\zadani Jaká je pravděpodobnost, že při elastickém rozptylu na malé úhly v~homogenním médiu s~hustotou $n$ terčíkových center
+interaguje částice na dráze $L$ právě $k$-krát? Účinný průřez je $\sigma$.
+
+\reseni Body interakcí $0<x_1<\dots<x_k<L$. Pravděpodobnost „bez interakce do $x_1$, interakce v~$\mathrm dx_1$, bez interakce do $x_2$, \dots,
+bez interakce od $x_k$ do $L$“ je součin
+$\sigma n\,e^{-\sigma nx_1}\,\mathrm dx_1\cdot\sigma n\,e^{-\sigma n(x_2-x_1)}\,\mathrm dx_2\cdots e^{-\sigma n(L-x_k)}$; exponenty se sečtou na $-\sigma nL$. Tedy
+\[
+P_k=(\sigma n)^ke^{-\sigma nL}\int_0^L\!\!\mathrm dx_1\int_{x_1}^L\!\!\mathrm dx_2\cdots\int_{x_{k-1}}^L\!\!\mathrm dx_k
+=(\sigma n)^ke^{-\sigma nL}\,\frac{L^k}{k!}=\vzorec{\frac{(\sigma nL)^k}{k!}e^{-\sigma nL}}
+\]
+(objem uspořádaného simplexu je $L^k/k!$). Alternativně limitou binomického rozdělení, viz postup, bod 1.
+\end{priklad}
+
+\begin{priklad}[Terč s~hustotou klesající s~hloubkou -- Sbírka]
+\zadani Jaká je střední hloubka vniknutí částice do terčíku a jeho polotloušťka, ubývá-li hustota terčíkových center ve směru svazku
+jako $n(x)=\dfrac{1}{\sigma(2d-x)}$ pro $x\in\langle0,d\rangle$, kde $d$ je tloušťka terčíku a $\sigma$ účinný průřez?
+
+\reseni
+\emph{1. Plošná hustota do hloubky $x$:}
+$\mu(x)=\frac1\sigma\int_0^x\frac{\mathrm dx'}{2d-x'}=\frac1\sigma\big[-\ln(2d-x')\big]_0^x=\frac1\sigma\ln\frac{2d}{2d-x}$, tedy $e^{-\sigma\mu(x)}=\frac{2d-x}{2d}$.\\
+\emph{2. Hustota pravděpodobnosti interakce:} $\rho(x)=\sigma n(x)e^{-\sigma\mu(x)}=\frac{1}{2d-x}\cdot\frac{2d-x}{2d}=\frac1{2d}$ -- rovnoměrná na $\langle0,d\rangle$.\\
+\emph{3. Střední hloubka:} $\ell'=\int_0^dx\,\frac{1}{2d}\,\mathrm dx=\frac{1}{2d}\cdot\frac{d^2}{2}=\vzorec{\ell'=\frac d4}$ (vzorové řešení).
+Poznámka: v~terči zainteraguje jen $\int_0^d\rho\,\mathrm dx=\frac12$ částic; střední hloubka \emph{zainteragovaných} částic je $\frac{d/4}{1/2}=\frac d2$.\\
+\emph{4. Polotloušťka:} $\sigma\mu(x_{1/2})=\ln2$ $\Rightarrow$ $\ln\frac{2d}{2d-x_{1/2}}=\ln2$ $\Rightarrow$ $2d-x_{1/2}=d$ $\Rightarrow$ $\vzorec{x_{1/2}=d}$
+(polovina svazku projde celým terčem).
+\end{priklad}
+
+% ----------------------------------------------------------------------
+\typ{S5}{Rutherfordův rozptyl}{$\alpha$-částice (proton) o~kinetické energii $T$ se rozptyluje na jádře ($Z$ zadané); ptají se
+na diferenciální účinný průřez pod daným úhlem, účinný průřez do úhlů větších (menších) než $\vartheta_0$, podíl částic rozptýlených
+na fólii, energii potřebnou k~dosažení povrchu jádra, nebo na $Z$ z~poměru počtů při výměně fólie.}
+
+\begin{postup}
+\begin{enumerate}
+  \item \textbf{Konstanta}: spočti $A\equiv\dfrac{Z_1Z_2\,\alpha\hbar c}{4T}$ (fm; $\alpha\hbar c=1{,}44\,$MeV\,fm, $T$ v~MeV) a $A^2$ (fm$^2$).
+    Sbírka značí $\frac{K}{2\pi}\equiv A^2$, tj. $K=2\pi A^2$. Převody: $1\,\mathrm b=100\,\mathrm{fm}^2$.
+  \item \textbf{Diferenciální průřez}: $\frac{\mathrm d\sigma}{\mathrm d\Omega}=A^2/\sin^4\frac\vartheta2$; výsledek v~fm$^2$/sr nebo b/sr.
+  \item \textbf{Průřez do úhlů $\vartheta>\vartheta_0$}: integruj přes $\mathrm d\Omega=\sin\vartheta\,\mathrm d\vartheta\,\mathrm d\varphi$ (přes $\varphi$ dá $2\pi$),
+    použij $\sin\vartheta=2\sin\frac\vartheta2\cos\frac\vartheta2$ a substituci $t=\sin\frac\vartheta2$, $\mathrm dt=\frac12\cos\frac\vartheta2\,\mathrm d\vartheta$:
+    \begin{gather*}
+    \sigma=2\pi A^2\!\int_{\vartheta_0}^\pi\!\frac{\sin\vartheta\,\mathrm d\vartheta}{\sin^4\frac\vartheta2}=4\pi A^2\!\int_{\vartheta_0}^\pi\!\frac{\cos\frac\vartheta2\,\mathrm d\vartheta}{\sin^3\frac\vartheta2}
+    =8\pi A^2\!\int_{\sin\frac{\vartheta_0}2}^1\!\frac{\mathrm dt}{t^3},\\
+    \sigma=4\pi A^2\Big(\frac1{\sin^2\frac{\vartheta_0}2}-1\Big)=4\pi A^2\cot^2\frac{\vartheta_0}2 .
+    \end{gather*}
+    Do intervalu $\langle\vartheta_1,\vartheta_2\rangle$: rozdíl $4\pi A^2(\cot^2\frac{\vartheta_1}2-\cot^2\frac{\vartheta_2}2)$.
+  \item \textbf{Do malých úhlů} ($\vartheta<\vartheta_0$) průřez diverguje (dolní mez $t=0$; nekonečný dosah Coulombovy síly) -- počítej přes
+    doplněk: nerozptýleno do $\vartheta>\vartheta_0$ je $e^{-\sigma(\vartheta>\vartheta_0)\,nd}$, a to je podíl částic s~úhlem $<\vartheta_0$
+    ($nd$ = plošná hustota center, často zadaná v~cm$^{-2}$). Pro tenkou fólii $\approx1-\sigma nd$.
+  \item \textbf{Počet rozptýlených do detektoru} $\Delta\Omega$: $\Delta N=N_0\,(nd)\,\frac{\mathrm d\sigma}{\mathrm d\Omega}\Delta\Omega$.
+  \item \textbf{Výměna fólie} (stejné $d$, $T$, $\vartheta$, svazek): $\Delta N\propto Z^2n=Z^2\rho/M$, vše ostatní se vykrátí.
+  \item \textbf{Dosah jaderných sil}: kinetická energie = Coulombova energie na povrchu jádra $T=\frac{Z_1Z_2\alpha\hbar c}{R}$, $R=r_0A^{1/3}$
+    (čelná srážka, terč nehybný). Nejmenší vzdálenost při čelní srážce $d_0=Z_1Z_2\alpha\hbar c/T=4A$.
+\end{enumerate}
+\end{postup}
+
+\begin{vzorce}
+\[
+\vzorec{\frac{\mathrm d\sigma}{\mathrm d\Omega}=\Big(\frac{Z_1Z_2\alpha\hbar c}{4T}\Big)^2\frac1{\sin^4\frac\vartheta2}},\qquad
+\vzorec{\sigma(\vartheta>\vartheta_0)=\pi\Big(\frac{Z_1Z_2\alpha\hbar c}{2T}\Big)^2\cot^2\frac{\vartheta_0}2=\pi b(\vartheta_0)^2},
+\]
+$b(\vartheta)=\frac{Z_1Z_2\alpha\hbar c}{2T}\cot\frac\vartheta2$ = záměrná vzdálenost (částice s~$b<b(\vartheta_0)$ se rozptýlí o~více než $\vartheta_0$).
+Platí pro bodový terč bez spinu, nerelativistický projektil, zanedbaný odraz jádra.
+\end{vzorce}
+
+\begin{priklad}[Rutherfordův rozptyl -- Písemka 2020/21, termín 5 (7 b)]
+\zadani Uvažujme Rutherfordův rozptyl $\alpha$-částice o~kinetické energii $T_\alpha=12\,$MeV na jádře stříbra $_{47}$Ag, které je v~klidu.
+a) (3 b) Určete diferenciální účinný průřez rozptylu pro úhel rozptylu $\vartheta=20^\circ$.
+b) (4 b) Určete účinný průřez rozptylu do úhlů větších než $20^\circ$.
+
+\reseni
+a) $Z_\alpha=2$, $Z_{\mathrm{Ag}}=47$, $\alpha=\frac1{137}$, $\hbar c=197\,$MeV\,fm:
+\[
+\frac{K}{2\pi}\equiv\Big(\frac{\alpha\hbar cZ_\alpha Z_{\mathrm{Ag}}}{4T_\alpha}\Big)^2=\Big(\frac{1{,}44\cdot2\cdot47}{4\cdot12}\Big)^2\mathrm{fm}^2=2{,}82^2\,\mathrm{fm}^2=7{,}9\,\mathrm{fm}^2,
+\]
+\[
+\frac{\mathrm d\sigma}{\mathrm d\Omega}(20^\circ)=\frac{K}{2\pi}\,\frac1{\sin^410^\circ}=\frac{7{,}9}{0{,}1736^4}\,\mathrm{fm}^2=8{,}7\cdot10^3\,\mathrm{fm}^2=\vzorec{87\,\mathrm{b/sr}}.
+\]
+b) Integrace přes $\mathrm d\Omega=\sin\vartheta\,\mathrm d\vartheta\,\mathrm d\varphi$, $\vartheta\in(\frac\pi9,\pi\rangle$, $\varphi\in\langle0,2\pi)$:
+\[
+\sigma=\frac{K}{2\pi}\int_0^{2\pi}\!\!\mathrm d\varphi\int_{\pi/9}^{\pi}\frac{\sin\vartheta\,\mathrm d\vartheta}{\sin^4\frac\vartheta2}
+=2K\int_{\pi/9}^{\pi}\frac{\cos\frac\vartheta2}{\sin^3\frac\vartheta2}\,\mathrm d\vartheta
+\overset{t=\sin\frac\vartheta2}{=}4K\int_{\sin\frac\pi{18}}^{1}\frac{\mathrm dt}{t^3}=-2K\Big[\frac1{t^2}\Big]_{\sin\frac\pi{18}}^1,
+\]
+\[
+\sigma=2K\Big(\frac1{\sin^210^\circ}-1\Big)=2K\cot^210^\circ=4\pi\cdot7{,}9\,\mathrm{fm}^2\cdot32{,}2=3{,}2\cdot10^3\,\mathrm{fm}^2=\vzorec{\sigma\approx32\,\mathrm b}.
+\]
+\end{priklad}
+
+\begin{priklad}[Podíl částic rozptýlených do malých úhlů -- Sbírka]
+\zadani Kolik procent nalétajících částic se pružně rozptýlí do úhlů menších než $\vartheta_x=20^\circ$, je-li
+$\frac{\mathrm d\sigma}{\mathrm d\Omega}=\frac{K}{2\pi}\sin^{-4}\frac\vartheta2$ s~$K=3{,}2\cdot10^{-23}\,\mathrm{cm}^2$ a plošná hustota rozptylových
+center v~terčíku je $m=6\cdot10^{19}\,\mathrm{cm^{-2}}$?
+
+\reseni Průřez do $\vartheta<\vartheta_x$ diverguje, proto přes doplněk. Podíl rozptýlený do $\langle\vartheta_x,\pi\rangle$ je $1-e^{-\sigma_{>}m}$
+(útlum svazku, $m=nd$), podíl do $\langle0,\vartheta_x)$ je
+\[
+f=\frac{I_0-R_{>}}{I_0}=e^{-\sigma_{>}m},\qquad
+\sigma_>=2K\cot^2\frac{\vartheta_x}2=2\cdot3{,}2\cdot10^{-23}\cdot32{,}2\,\mathrm{cm}^2=2{,}06\cdot10^{-21}\,\mathrm{cm}^2
+\]
+(integrál jako v~T5 b). $\sigma_>m=2{,}06\cdot10^{-21}\cdot6\cdot10^{19}=0{,}124$, $f=e^{-0{,}124}=\vzorec{0{,}88=88\,\%}$.
+\end{priklad}
+
+\begin{priklad}[Protonové číslo stříbra z~výměny fólie -- Sbírka]
+\zadani Při záměně zlaté fólie stříbrnou o~stejné tloušťce $d$ se počet zaregistrovaných pružně rozptýlených $\alpha$-částic o~energii $T_\alpha$
+pod úhlem $\vartheta$ zmenšil $P=2{,}84$-krát. Určete $Z_{\mathrm{Ag}}$, je-li $Z_{\mathrm{Au}}=79$, $\rho_{\mathrm{Ag}}=10\,500\,\mathrm{kg\,m^{-3}}$,
+$\rho_{\mathrm{Au}}=19\,320\,\mathrm{kg\,m^{-3}}$, $M_{\mathrm{Ag}}=107{,}9\,\mathrm{kg\,kmol^{-1}}$, $M_{\mathrm{Au}}=197{,}2\,\mathrm{kg\,kmol^{-1}}$.
+
+\reseni Počet do detektoru $\Delta N=I_0t\,nd\,\frac{\mathrm d\sigma}{\mathrm d\Omega}\Delta\Omega$; $I_0$, $t$, $d$, $T$, $\vartheta$, $\Delta\Omega$ stejné, z~průřezu zbude jen $Z^2$, $n=\rho N_A/M$:
+\[
+P=\frac{Z_{\mathrm{Au}}^2n_{\mathrm{Au}}}{Z_{\mathrm{Ag}}^2n_{\mathrm{Ag}}}=\frac{Z_{\mathrm{Au}}^2\rho_{\mathrm{Au}}M_{\mathrm{Ag}}}{Z_{\mathrm{Ag}}^2\rho_{\mathrm{Ag}}M_{\mathrm{Au}}}
+\ \Rightarrow\ Z_{\mathrm{Ag}}=Z_{\mathrm{Au}}\sqrt{\frac{\rho_{\mathrm{Au}}M_{\mathrm{Ag}}}{\rho_{\mathrm{Ag}}M_{\mathrm{Au}}P}}
+=79\sqrt{\frac{19\,320\cdot107{,}9}{10\,500\cdot197{,}2\cdot2{,}84}}=\vzorec{47}.
+\]
+\end{priklad}
+
+\begin{priklad}[Energie na dosah jaderných sil; integrální průřez -- Sbírka]
+\zadani 1) Odhadněte kinetickou energii, kterou potřebuje $\alpha$-částice, aby se přiblížila na hranici jádra stříbra
+($A=107$, $Z=47$, $R=R_0A^{1/3}$, $R_0=1{,}2\,$fm). 2) Jaký je integrální účinný průřez Rutherfordova rozptylu?
+
+\reseni 1) $T_\alpha=V(R)=\frac{Z_\alpha Z_{\mathrm{Ag}}\alpha\hbar c}{R_0A^{1/3}}=\frac{2\cdot47\cdot1{,}44}{1{,}2\cdot107^{1/3}}\,\mathrm{MeV}=\frac{135{,}4}{5{,}70}\,\mathrm{MeV}=\mathbf{23{,}7\,MeV}$.
+2) Bod 3 postupu s~$\vartheta_0\to0$: $\sigma=-2K\big[t^{-2}\big]_0^1=\infty$ -- diverguje kvůli nekonečnému dosahu Coulombovy síly
+(ve skutečnosti ji omezí stínění elektronovým obalem).
+\end{priklad}
+
+% ----------------------------------------------------------------------
+\typ{S6}{Formfaktor}{zadaná (sféricky symetrická) hustota náboje jádra $\rho(r)$; chtějí formfaktor $F(q)$, jeho tvar pro malé
+předané hybnosti (malé úhly) nebo pro homogenní kouli, případně poloměr jádra z~polohy difrakčního minima.}
+
+\begin{postup}
+\begin{enumerate}
+  \item \textbf{Definice}: $\frac{\mathrm d\sigma}{\mathrm d\Omega}=\big(\frac{\mathrm d\sigma}{\mathrm d\Omega}\big)_{\!R}|F(q)|^2$,
+    $F(q)=\frac1{Ze}\int\rho(\vec r)e^{i\vec q\cdot\vec r/\hbar}\,\mathrm dV$ (Fourierova transformace hustoty, normovaná $F(0)=1$).
+    Předaná hybnost při pružném rozptylu $q=2p\sin\frac\vartheta2$.
+  \item \textbf{Sférické souřadnice s~osou podél $\vec q$}: $\vec q\cdot\vec r=qr\cos\vartheta$, $\mathrm dV=r^2\sin\vartheta\,\mathrm d\vartheta\,\mathrm d\varphi\,\mathrm dr$;
+    $\varphi$ dá $2\pi$. Úhlový integrál substitucí $t=\cos\vartheta$ s~$a=qr/\hbar$:
+    $\int_0^\pi e^{ia\cos\vartheta}\sin\vartheta\,\mathrm d\vartheta=\int_{-1}^1e^{iat}\mathrm dt=\frac{e^{ia}-e^{-ia}}{ia}=\frac{2\sin a}{a}$.
+  \item \textbf{Malé $q$}: rozviň $\frac{\sin a}{a}=1-\frac{a^2}6+\dots$; první člen dá $\frac{4\pi}{Ze}\int\rho r^2\mathrm dr=1$ (celkový náboj),
+    druhý dá $\langle r^2\rangle=\frac{4\pi}{Ze}\int\rho r^4\,\mathrm dr$ (střední kvadratický poloměr, normovaný na náboj).
+  \item \textbf{Homogenní koule}: $\rho_N$ z~normalizace $Ze=\frac43\pi R^3\rho_N$, integruj jen do $R$, substituce $t=qr/\hbar$, per partes
+    $\int_0^xt\sin t\,\mathrm dt=\sin x-x\cos x$.
+  \item \textbf{Kontroly}: $F(0)=1$; rozvoj homogenní koule musí souhlasit s~obecným $1-\frac{q^2\langle r^2\rangle}{6\hbar^2}$ s~$\langle r^2\rangle=\frac35R^2$.
+    Nuly $F$ (minima průřezu) pro $\tan x=x$, první $x=4{,}49$ $\Rightarrow$ z~úhlu minima: $R=4{,}49\,\hbar/q_{\min}$.
+\end{enumerate}
+\end{postup}
+
+\begin{vzorce}
+\begin{gather*}
+F(q)=\frac{4\pi}{Ze}\int_0^\infty\frac{\hbar}{qr}\sin\frac{qr}{\hbar}\,\rho(r)\,r^2\,\mathrm dr\ \xrightarrow{\ q\to0\ }\ \vzorec{F(q)\approx1-\frac{q^2\langle r^2\rangle}{6\hbar^2}},\\
+\vzorec{F_{\text{koule}}=3\,\frac{\sin x-x\cos x}{x^3}},\quad x=\frac{qR}{\hbar}.
+\end{gather*}
+\end{vzorce}
+
+\begin{priklad}[Formfaktor sféricky symetrického náboje -- Sbírka]
+\zadani Určete formfaktor pro pružný rozptyl částic na jádře o~celkovém náboji $Ze$, popsaném sféricky symetrickou hustotou náboje
+$\rho(\vec r)=\rho(r)$. Diskutujte výsledek v~limitě malých úhlů rozptylu.
+
+\reseni
+\emph{1. Souřadnice.} Polární osa podél $\vec q$: $\vec q\cdot\vec r=qr\cos\vartheta$, $\mathrm dV=r^2\sin\vartheta\,\mathrm d\vartheta\,\mathrm d\varphi\,\mathrm dr$:
+\[
+F(q)=\frac1{Ze}\int_0^\infty\!\!\int_0^{2\pi}\!\!\int_0^\pi\rho(r)e^{iqr\cos\vartheta/\hbar}r^2\sin\vartheta\,\mathrm d\vartheta\,\mathrm d\varphi\,\mathrm dr
+=\frac{2\pi}{Ze}\int_0^\infty\rho(r)r^2\,I_1\,\mathrm dr .
+\]
+\emph{2. Úhlový integrál} ($a=qr/\hbar$, $t=\cos\vartheta$, $\mathrm dt=-\sin\vartheta\,\mathrm d\vartheta$):
+$I_1=\int_{-1}^{1}e^{iat}\,\mathrm dt=\frac{e^{ia}-e^{-ia}}{ia}=\frac2a\sin a=\frac{2\hbar}{qr}\sin\frac{qr}\hbar$. Tedy
+\[
+\vzorec{F(q)=\frac{4\pi}{Ze}\int_0^\infty\frac{\hbar}{qr}\sin\Big(\frac{qr}{\hbar}\Big)\rho(r)\,r^2\,\mathrm dr}.
+\]
+\emph{3. Malé úhly} $\Rightarrow$ malé $q$: $\frac\hbar{qr}\sin\frac{qr}\hbar=1-\frac16\frac{q^2r^2}{\hbar^2}+O(q^4)$:
+\[
+F(q)=\underbrace{\frac{4\pi}{Ze}\int_0^\infty\rho r^2\,\mathrm dr}_{=1\ (Ze=\int\rho\,\mathrm dV=4\pi\int\rho r^2\mathrm dr)}
+-\frac{q^2}{6\hbar^2}\underbrace{\frac{4\pi}{Ze}\int_0^\infty\rho r^4\,\mathrm dr}_{=\langle r^2\rangle}
+=\vzorec{1-\frac{q^2}{6\hbar^2}\langle r^2\rangle}.
+\]
+Při malých $q$ je rozptyl citlivý jen na střední kvadratický poloměr, ne na tvar rozdělení; $q\to0$ dává bodový (Rutherfordův) rozptyl.
+\end{priklad}
+
+\begin{priklad}[Formfaktor homogenně nabité koule -- Sbírka]
+\zadani Určete formfaktor pro pružný rozptyl částic na jádře o~celkovém náboji $Ze$ s~hustotou náboje $\rho(r)=\rho_N$ pro $r\le R$ a $\rho(r)=0$ pro $r>R$.
+
+\reseni
+\emph{1. Normalizace:} $Ze=4\pi\rho_N\int_0^Rr^2\,\mathrm dr=\frac{4\pi}3\rho_NR^3$ $\Rightarrow$ $\frac{4\pi\rho_N}{Ze}=\frac3{R^3}$.\\
+\emph{2. Dosazení do obecného vzorce} (integrál jen do $R$), substituce $t=qr/\hbar$, $r=\hbar t/q$, $\mathrm dr=\hbar\,\mathrm dt/q$:
+\[
+F(q)=\frac3{R^3}\int_0^R\frac\hbar{qr}\sin\frac{qr}\hbar\,r^2\,\mathrm dr=\frac3{R^3}\Big(\frac\hbar q\Big)^3\int_0^{qR/\hbar}t\sin t\,\mathrm dt .
+\]
+\emph{3. Per partes} ($u=t$, $v'=\sin t$): $\int_0^xt\sin t\,\mathrm dt=\big[-t\cos t\big]_0^x+\int_0^x\cos t\,\mathrm dt=\sin x-x\cos x$. S~$x=qR/\hbar$:
+\[
+\vzorec{F(q)=3\,\frac{\sin x-x\cos x}{x^3}}=\frac{3j_1(x)}{x},\qquad x=\frac{qR}{\hbar}.
+\]
+Vzorové řešení píše $F=j_1(qR/\hbar)$; správně je $3j_1(x)/x$ ($j_1(x)=\frac{\sin x}{x^2}-\frac{\cos x}{x}$ je sférická Besselova funkce).
+\emph{Kontrola:} $\sin x-x\cos x=\frac{x^3}3-\frac{x^5}{30}+\dots$ $\Rightarrow$ $F\approx1-\frac{x^2}{10}$, což je $1-\frac{q^2\langle r^2\rangle}{6\hbar^2}$
+s~$\langle r^2\rangle=\frac{4\pi\rho_N}{Ze}\int_0^Rr^4\mathrm dr=\frac35R^2$. První nula: $\tan x=x$, $x=4{,}49$.
+\end{priklad}

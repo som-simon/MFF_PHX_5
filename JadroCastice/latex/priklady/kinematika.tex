@@ -1,0 +1,1093 @@
+% ======================================================================
+% Relativistická kinematika
+% ======================================================================
+\clearpage
+\section{Relativistická kinematika}
+
+\subsection{Tahák: vztahy, které potřebuje každá úloha}
+
+\begin{vzorce}[jedna částice ($c=1$)]
+\[
+E=\gamma m,\quad p=\gamma\beta m,\quad \beta=\frac pE,\quad \gamma=\frac Em,\quad \beta\gamma=\frac pm,\quad
+\vzorec{E^2=p^2+m^2},\quad E=m+T .
+\]
+\[
+p=\sqrt{E^2-m^2}=\sqrt{T(T+2m)},\qquad \beta=\sqrt{1-\frac{m^2}{E^2}},\qquad
+m=0:\ E=p,\ \beta=1 .
+\]
+Nerelativisticky ($T\ll m$): $T=\frac{p^2}{2m}$, $v=c\sqrt{2T/(mc^2)}$. \quad
+Ultrarelativisticky ($E\gg m$): $E\approx p$, $\beta\approx1-\frac1{2\gamma^2}$.\\
+\textbf{Energie reakce:} $Q=\sum m_{\text{poč}}-\sum m_{\text{kon}}$ ($Q>0$ exotermní, rozpad musí mít $Q\ge0$).
+\end{vzorce}
+
+\begin{vzorce}[čtyřhybnost a invarianty]
+\[
+P=(E,\vec p),\qquad P^2=E^2-\vec p^{\,2}=m^2,\qquad
+P_1\cdot P_2=E_1E_2-\vec p_1\cdot\vec p_2=E_1E_2-p_1p_2\cos\vartheta_{12},
+\]
+\[
+\vzorec{(P_1+P_2)^2=m_1^2+m_2^2+2(E_1E_2-p_1p_2\cos\vartheta_{12})}
+\]
+a pro dvě nehmotné částice $(P_1+P_2)^2=2E_1E_2(1-\cos\vartheta_{12})$.
+\textbf{Invariantní hmota (těžišťová energie)} $\sqrt s$: $s=\big(\sum P_i\big)^2$ je stejné ve všech soustavách;
+$\sqrt s$ = celková energie v~těžišťové soustavě (CMS).
+\begin{itemize}
+  \item terč $b$ v~klidu: $s=m_a^2+m_b^2+2E_am_b$;
+  \item čelní srážka: $s=m_a^2+m_b^2+2(E_aE_b+p_ap_b)$; \ vstřícné svazky se stejnou energií: $s=4E^2$;
+  \item foton čelně na částici $(E,p)$: $s=m^2+2E_\gamma(E+p)$; \ foton na klidný terč $m_X$: $s=m_X^2+2E_\gamma m_X$.
+\end{itemize}
+\textbf{Energie částice $a$ v~klidové soustavě částice $b$:} \ $E_a^{(b)}=\dfrac{P_a\cdot P_b}{m_b}$
+\ (čelně: $\frac{E_aE_b+p_ap_b}{m_b}$); \ relativní $\gamma_{\mathrm{rel}}=\dfrac{P_a\cdot P_b}{m_am_b}$.
+\end{vzorce}
+
+\begin{vzorce}[Lorentzova transformace, těžišťová soustava, dilatace]
+Soustava $S'$ letí rychlostí $\beta$ podél osy $x$:
+\[
+E'=\gamma(E-\beta p_x),\qquad p_x'=\gamma(p_x-\beta E),\qquad p_\perp'=p_\perp .
+\]
+Z~klidové soustavy mateřské částice (veličiny s~hvězdičkou) do laboratoře:
+\ $\vzorec{E=\gamma\,(E^*+\beta p^*\cos\vartheta^*)}$, \ $p_\parallel=\gamma(p^*\cos\vartheta^*+\beta E^*)$, \ $p_\perp=p^*\sin\vartheta^*$.\\[2pt]
+\textbf{Rychlost těžišťové soustavy:} $\vec\beta_{\mathrm{cm}}=\dfrac{\sum\vec p_i}{\sum E_i}$, \quad $\gamma_{\mathrm{cm}}=\dfrac{\sum E_i}{\sqrt s}$.\\[2pt]
+\textbf{Dilatace:} $\tau_{\mathrm{lab}}=\gamma\tau$; střední dolet $\vzorec{L=\beta\gamma c\tau=\frac pm\,c\tau}$;
+přežití na dráze $\ell$: $e^{-\ell/L}$, rozpad na dráze $\ell$: $1-e^{-\ell/L}$.
+\end{vzorce}
+
+\begin{postup}[univerzální postup pro každou kinematickou úlohu]
+\begin{enumerate}
+  \item \textbf{Polož $c=1$} a napiš to do řešení. Hmotnosti, energie i hybnosti jsou pak v~MeV (GeV); $c$ vrátíš až na
+    konci ($v=\beta c$, $L=\frac pm\,c\tau$).
+  \item Napiš reakci a čtyřhybnosti všech částic \textbf{ve vhodné soustavě}: kde něco stojí (terč, rozpadající se částice),
+    nebo těžišťovou (u~prahu a u~rozpadu v~klidu je tam celková hybnost nulová). Neznámé veličiny pojmenuj
+    ($E_x$, $p_x$, úhel $\alpha$) a zapiš, co je dané.
+  \item Zákon zachování $\sum P_{\text{poč}}=\sum P_{\text{kon}}$. Částici, o~které nic nevíš / která tě nezajímá
+    (neutrino, „zbytek“), \textbf{nech samotnou na jedné straně} a umocni: např. $(P_a-P_b)^2=P_c^2=m_c^2$ -- její
+    neznámá energie a směr zmizí.
+  \item Kvadráty rozepiš pomocí $P^2=m^2$ a $P_1\cdot P_2=E_1E_2-p_1p_2\cos\vartheta$. Hledaný úhel ať je v~součinu,
+    který rozepisuješ; hledaná energie ať je v~součinu s~něčím známým (pak je rovnice lineární).
+  \item Úhlovou závislost energie v~laboratoři dostaneš Lorentzovou transformací z~klidové soustavy
+    ($E=\gamma(E^*+\beta p^*\cos\vartheta^*)$); maximum/minimum pro $\cos\vartheta^*=\pm1$.
+  \item Rychlost vždy jako $\beta=p/E$, $\gamma=E/m$ -- nikdy neskládej rychlosti po newtonovsku.
+  \item \textbf{Kontrola:} $\beta<1$, $E\ge m$, $|\cos\vartheta|\le1$, energie se sčítají ($E_{\text{mateř}}=\sum E_{\text{prod}}$),
+    v~limitě $m\to0$ nebo $\beta\to0$ dostaneš známý výsledek.
+\end{enumerate}
+\end{postup}
+
+% ----------------------------------------------------------------------
+\subsection{Příklad 5: obecný dvoučásticový rozpad -- vzor pro celou kinematiku}
+{\small\color{black!60}\textit{Výsledky tohoto příkladu se v~písemkách používají pořád: rozpad v~klidu (K-záchyt, rozpad protonu,
+$J/\psi\to e^+e^-$, $\mathrm H\to\gamma\gamma$), rozpad za letu ($\pi\to\mu\nu$, $\pi^0\to\gamma\gamma$) a každý dvoučásticový
+koncový stav reakce (stačí nahradit $m_a\to\sqrt s$).}}
+
+\begin{priklad}[Příklad 5 ze sbírky -- obecný rozpad $a\to b+c$]
+\zadani Uvažujme částice $a,b,c$ o~klidových energiích $m_ac^2$, $m_bc^2$, $m_cc^2$.
+\begin{enumerate}[label=\alph*)]
+  \item Částice $a$ v~klidu se rozpadá na dvě relativistické částice $b$ a $c$. Určete energie a velikosti hybností
+    vyletujících částic. Diskutujte případ jedné nehmotné vyletující částice a případ, kdy obě vyletující částice jsou totožné.
+  \item Částice $a$ v~klidu se rozpadá na dvě relativistické částice $b$ a $c$. Jaká je jejich relativní rychlost?
+  \item Částice $a$ o~celkové energii $E_a''$ se rozpadá za letu na dvě částice $b$ a $c$. Jaké jsou maximální energie
+    vyletujících částic $b$ a $c$ v~soustavě, kde rozpad pozorujeme?
+\end{enumerate}
+\end{priklad}
+
+\begin{priklad}[Příklad 5a -- řešení]
+V~klidové soustavě $a$: $P_a=(m_a,\vec 0)$, $P_b=(E_b,\vec p_b)$, $P_c=(E_c,\vec p_c)$. Zachování:
+$E_b+E_c=m_a$ (odtud podmínka $m_a\ge m_b+m_c$) a $\vec p_b+\vec p_c=\vec 0$, tj. $p_b=p_c\equiv p^*$ -- produkty letí \textbf{proti sobě}.
+Nezajímá-li nás $c$, nechme ho samotného: $(P_a-P_b)^2=P_c^2$:
+\[
+(m_a-E_b)^2-p_b^2=m_a^2-2m_aE_b+\underbrace{E_b^2-p_b^2}_{m_b^2}=m_c^2
+\ \Rightarrow\
+\vzorec{E_b=\frac{m_a^2+m_b^2-m_c^2}{2m_a}},\quad E_c=\frac{m_a^2+m_c^2-m_b^2}{2m_a}.
+\]
+Hybnost z~$p^{*2}=E_b^2-m_b^2$:
+\[
+\vzorec{p^*=\frac{\sqrt{\lk(m_a^2,m_b^2,m_c^2)}}{2m_a}},\qquad
+\lk(x,y,z)=x^2+y^2+z^2-2xy-2xz-2yz
+\]
+(Källénova funkce; $\lk(x,y,0)=(x-y)^2$, \ $\lk(x,y,y)=x^2-4xy$), \ rychlosti $\beta_b=p^*/E_b$, $\beta_c=p^*/E_c$,
+kinetická energie $T_b=E_b-m_b=\dfrac{(m_a-m_b)^2-m_c^2}{2m_a}$.
+
+\smallskip
+\textbf{Jedna nehmotná} ($m_c=0$, např. $\pi\to\mu\bar\nu$, $\mathrm{K}$-záchyt, $\pi^0\to\gamma\gamma$):
+\[
+E_b=\frac{m_a^2+m_b^2}{2m_a},\quad E_c=p^*=\frac{m_a^2-m_b^2}{2m_a},\quad \beta_b=\frac{m_a^2-m_b^2}{m_a^2+m_b^2},\quad\beta_c=1,
+\quad T_b=\frac{(m_a-m_b)^2}{2m_a}=\frac{Q^2}{2m_a}.
+\]
+\textbf{Dvě stejné} ($m_b=m_c=m$, např. $J/\psi\to e^+e^-$, $\mathrm H\to\gamma\gamma$):
+\ $E_b=E_c=\dfrac{m_a}2$, \ $p^*=\sqrt{\dfrac{m_a^2}4-m^2}$, \ $\beta=\sqrt{1-\Big(\dfrac{2m}{m_a}\Big)^2}$.
+
+\smallskip
+\textbf{Použití:} kdykoli se v~zadání něco rozpadá \emph{v~klidu} na dvě částice (typ K2), nebo potřebuješ $E^*$, $p^*$ produktu
+v~klidové soustavě před transformací do laboratoře (typ K3). Pro dvoučásticový koncový stav reakce $a+b\to c+d$ v~CMS
+dosaď $m_a\to\sqrt s$ (typ K6). Tříčásticový rozpad: maximum energie $b$ dostaneš záměnou $m_c\to m_c+m_d$ (typ K2).
+\end{priklad}
+
+\begin{priklad}[Příklad 5b -- relativní rychlost]
+Relativní rychlost = rychlost $c$ v~klidové soustavě $b$. Nejrychleji přes invariant: $P_b\cdot P_c=E_bE_c+p^{*2}$ (letí proti sobě), takže
+\[
+E_c^{(b)}=\frac{P_b\cdot P_c}{m_b}=\frac{E_bE_c+p^{*2}}{m_b},\qquad
+p_c^{(b)}=\gamma_b(p^*+\beta_bE_c)=\frac{p^*(E_b+E_c)}{m_b}=\frac{p^*m_a}{m_b},
+\]
+\[
+\vzorec{\beta_{\mathrm r}=\frac{p_c^{(b)}}{E_c^{(b)}}=\frac{p^*+\beta_bE_c}{E_c+\beta_bp^*}=\frac{p^*m_a}{E_bE_c+p^{*2}}=\frac{\sqrt{\lk(m_a^2,m_b^2,m_c^2)}}{m_a^2-m_b^2-m_c^2}}
+\]
+(použito $E_bE_c+p^{*2}=P_b\cdot P_c=\frac12(m_a^2-m_b^2-m_c^2)$). Je-li $c$ nehmotná, $\beta_{\mathrm r}=1$.
+Pro dvě částice letící proti sobě rychlostmi $\beta_a,\beta_b$: $\beta_{\mathrm r}=\dfrac{\beta_a+\beta_b}{1+\beta_a\beta_b}$.
+
+\smallskip
+\textbf{Použití:} otázky „jakou rychlost/energii má částice $a$ v~soustavě, kde stojí $b$“ -- vždy přes invariant
+$P_a\cdot P_b=m_bE_a^{(b)}$. Stejný trik je v~písemce „Proton s~neutronem“ (typ K7, část b).
+\end{priklad}
+
+\begin{priklad}[Příklad 5c -- rozpad za letu, maximální energie]
+Laboratoř: $a$ má $E_a''$, $p_a''=\sqrt{E_a''^2-m_a^2}$, tj. $\gamma=E_a''/m_a$, $\beta=p_a''/E_a''$.
+Z~klidové soustavy $a$ transformujeme ($\vartheta_b$ = úhel výletu $b$ v~klidové soustavě $a$ vůči směru letu $a$):
+\[
+E_b''=\gamma\,(E_b+\beta\,p^*\cos\vartheta_b)=\frac{E_b}{m_a}\big(E_a''+p_a''\beta_b\cos\vartheta_b\big).
+\]
+\[
+\vzorec{E_b''^{\,(\max)}=\gamma(E_b+\beta p^*)},\qquad E_b''^{\,(\min)}=\gamma(E_b-\beta p^*),
+\]
+\[
+E_c''^{\,(\max)}=E_a''-E_b''^{\,(\min)},\qquad E_c''^{\,(\min)}=E_a''-E_b''^{\,(\max)}.
+\]
+Maximum $b$ = $b$ letí dopředu (ve směru $a$) a $c$ dozadu, a naopak.
+
+\smallskip
+\textbf{Použití:} „maximální/minimální energie produktu“, „produkt letí ve směru (proti směru) mateřské částice“,
+Dopplerův posun fotonu z~$\pi^0$ (typ K3). Je-li produkt nehmotný a letí dozadu, $E''=\frac{m_a}2\gamma(1-\beta)
+=\frac{m_a}2\sqrt{\frac{1-\beta}{1+\beta}}$.
+\end{priklad}
+
+% ----------------------------------------------------------------------
+\typ{K1}{Jedna částice: energie, hybnost, rychlost, doba života, dolet}{v~zadání je jedna nestabilní částice
+(mion, pion, neutron) se zadanou energií, hybností nebo kinetickou energií a vlastní dobou života $\tau$; ptají se na
+$T$, $v$, dobu života v~laboratoři, střední dolet, „doletí většina?“ nebo vzdálenost, na které se rozpadne polovina.}
+
+\begin{postup}
+\begin{enumerate}
+  \item \textbf{Doplň kinematiku.} Ze zadaných dvou veličin (např. $p$ a $m$, nebo $T$ a $m$, nebo $E$ a $m$) dopočti
+    $E=\sqrt{p^2+m^2}$ nebo $E=T+m$, pak $p=\sqrt{E^2-m^2}$, $\beta=p/E$, $\gamma=E/m$.
+    Pozor, co je zadáno: „energie“ = celková energie, „kinetická energie“ = $T$. Pro $E\gg m$ je $\beta\approx1$,
+    nepočítej zbytečně $\sqrt{1-1/\gamma^2}$ (ztráta přesnosti).
+  \item \textbf{Doba života v~laboratoři:} $\tau_{\mathrm{lab}}=\gamma\tau$ (pohybující se hodiny jdou pomaleji, $\tau$ je
+    \emph{vlastní} doba života).
+  \item \textbf{Střední dolet:} $L=v\,\tau_{\mathrm{lab}}=\beta\gamma c\tau=\dfrac pm\,c\tau$ -- stačí poměr $p/m$ v~libovolných
+    stejných jednotkách, žádné $\beta$ ani $\gamma$ zvlášť.
+  \item \textbf{Pravděpodobnost rozpadu na dráze $\ell$:} čas letu $t=\ell/v$, rozpadový zákon v~laboratoři
+    \[
+    P_\ell=1-\exp\Big(-\frac{t}{\gamma\tau}\Big)=1-\exp\Big(-\frac{\ell}{L}\Big)=1-\exp\Big(-\frac{\ell\,m}{p\,c\tau}\Big).
+    \]
+    Vzdálenost, na které se rozpadne polovina: $\ell_{1/2}=L\ln2=\frac pm c\tau\ln2$.
+    „Doletí většina na vzdálenost $d$?“ $\Leftrightarrow$ $\ell_{1/2}>d$. „Rozpadne se v~detektoru velikosti $d$?“
+    $\Leftrightarrow$ $L\lesssim d$.
+  \item \textbf{Ionizační ztráty} (miony v~atmosféře): atmosféra $\approx$ sloupec $10\,$m vody,
+    $\mathrm dE/\mathrm dx\approx2\,\mathrm{MeV\,cm^{-1}}$ $\Rightarrow$ $\Delta E\approx2\,$GeV. Hrubý (pesimistický)
+    odhad: odečti $\Delta E$ hned na začátku a dolet spočti znovu.
+  \item \textbf{Kontrola:} $\beta<1$; dolet řádově: $\pi^0$ nm, $\pi^\pm$ m, mion km, neutron $10^{11}\,$m při GeV.
+\end{enumerate}
+\end{postup}
+
+\begin{vzorce}
+\[
+E=\sqrt{p^2+m^2},\quad T=E-m,\quad \beta=\frac pE,\quad \gamma=\frac Em,\quad
+\tau_{\mathrm{lab}}=\gamma\tau,\quad \vzorec{L=\frac pm\,c\tau},\quad \ell_{1/2}=L\ln2 .
+\]
+Pro $E\gg m$: $\beta\approx1-\frac1{2\gamma^2}$, $p\approx E$, $L\approx\frac Em c\tau$.
+\end{vzorce}
+
+\begin{priklad}[Kosmické záření II (starší zápočtová úloha)]
+\zadani Ve srážkách kosmického záření s~vnějšími vrstvami atmosféry vznikají ve výšce $d=12\,$km miony $\mu^-$ o~energii
+$E=6\,$GeV. Ověřte výpočtem, doletí-li většina mionů na úroveň mořské hladiny. Předpokládejte, že letí kolmo k~Zemi.
+Dále diskutujte vliv ionizačních ztrát v~atmosféře (nápověda: vrstvu atmosféry aproximujte vhodnou výškou vodního
+sloupce; pro jistotu uvažujte, že mion prolétává celou atmosférou). Klidová energie a vlastní doba života mionu jsou
+$m_\mu c^2=105{,}7\,$MeV a $\tau_{\mu,0}=2{,}2\cdot10^{-6}\,$s.
+
+\reseni \emph{Bez ztrát.} „Většina doletí“ $\Leftrightarrow$ $N(t)>\frac12N_0$, tj. čas letu $t<t_{1/2}=\tau_\mu\ln2$, kde
+$\tau_\mu=\gamma\tau_{\mu,0}$ je doba života v~soustavě Země. Za $t_{1/2}$ mion uletí
+\[
+\ell=\beta c\,t_{1/2}=\beta\gamma\,c\tau_{\mu,0}\ln2 .
+\]
+$\gamma=E/m_\mu=6000/105{,}7=56{,}8$, \ $\beta\approx1-\frac1{2\gamma^2}\approx1$:
+\ $\ell=56{,}8\cdot3\cdot10^8\cdot2{,}2\cdot10^{-6}\cdot0{,}693\,\mathrm m=\mathbf{26\,km}>12\,$km $\Rightarrow$ většina doletí.
+
+\emph{Se ztrátami.} Atmosféra $\approx10\,$m vody, mion ztrácí $\approx2\,\mathrm{MeV\,cm^{-1}}=200\,\mathrm{MeV\,m^{-1}}$
+$\Rightarrow$ $\Delta E\approx2\,$GeV. Pesimisticky ji odečteme hned: $E'=4\,$GeV, $\gamma'=37{,}8$,
+$\ell=\beta'\gamma'c\tau_{\mu,0}\ln2=\mathbf{17\,km}>12\,$km -- i se ztrátami doletí většina.
+\end{priklad}
+
+\begin{priklad}[Další výskyty typu K1 v~písemkách]
+Typ K1 bývá „dojezdová“ část větší úlohy: \textbf{Rozpad neutrálního pionu} (části a--c: $T_\pi$, $v_\pi$, střední dráha,
+vyřešeno v~typu K3), \textbf{Srážka protonu s~elektronem} (části b, c: doba života a vzdálenost poloviční pravděpodobnosti
+rozpadu neutronu, vyřešeno v~typu K6), \textbf{Produkce neznámé částice} (část c: dolet mionu s~$p_\mu=60\,$GeV,
+vyřešeno v~typu K5).
+\end{priklad}
+
+% ----------------------------------------------------------------------
+\typ{K2}{Rozpad částice v~klidu (aplikace př.\,5a)}{v~zadání se nějaká částice nebo jádro rozpadá \emph{v~klidu}
+(rozpad protonu, K-záchyt, $\beta$-rozpad, $J/\psi\to\ell^+\ell^-$); ptají se na energie, hybnosti, rychlosti nebo
+zpětný ráz produktů, případně na maximální energii jednoho produktu ve tříčásticovém rozpadu.}
+
+\begin{postup}
+\begin{enumerate}
+  \item \textbf{Dvoučásticový rozpad $a\to b+c$:} v~klidové soustavě $a$ mají produkty stejně velké opačné hybnosti
+    a jejich energie jsou \emph{jednoznačně} dány hmotnostmi. Použij vzorce př.\,5a s~$m_a$ = hmotnost rozpadající se
+    částice. V~písemce je \emph{odvoď} (body!): $(P_a-P_b)^2=P_c^2$ $\Rightarrow$ $m_a^2-2m_aE_b+m_b^2=m_c^2$.
+  \item Rychlost produktu: $\beta_b=p^*/E_b$ s~$p^*=\sqrt{\lk}/(2m_a)$; lehký produkt (elektron) je prakticky
+    $\beta=1$, ale piš $\beta=1-\varepsilon$, když se ptají na Čerenkovovo záření (stačí $\beta>1/n$).
+  \item \textbf{Zpětný ráz jádra} (nehmotné neutrino nebo foton, $Q\ll m$): energie se zachovává jako
+    $Q=T_{\text{jádra}}+E_\nu$ a hybnosti jsou stejné:
+    $p=\dfrac{m_a^2-m_b^2}{2m_a}\approx Q-\dfrac{Q^2}{2m}$, \ $T_{\text{jádra}}=\dfrac{p^2}{2m}\approx\dfrac{Q^2}{2m}$
+    (eV!), neutrino odnese $E_\nu\approx Q$.
+    \pozor{Pozor:} člen $Q^2$ nezanedbat, jinak vyjde $T_{\text{jádra}}=Q-p=0$.
+  \item \textbf{Tři částice} $a\to b+c+d$: energie $b$ už není jednoznačná (spojité spektrum). Maximum nastane, když $c$,
+    $d$ letí \emph{společně} (stejnou rychlostí) opačně než $b$: pak $(P_c+P_d)^2=(m_c+m_d)^2$ je minimální a stačí v~př.\,5a
+    nahradit $m_c\to m_c+m_d$:
+    \[
+    E_b^{(\max)}=\frac{m_a^2+m_b^2-(m_c+m_d)^2}{2m_a},\qquad T_b^{(\max)}=\frac{(m_a-m_b)^2-(m_c+m_d)^2}{2m_a}.
+    \]
+    Obecně platí $(P_c+P_d)^2\ge(m_c+m_d)^2$ (rovnost $\Leftrightarrow$ $c,d$ v~klidu vůči sobě).
+  \item \textbf{Kontrola:} $E_b+E_c=m_a$; produkt s~menší hmotností má větší energii i rychlost.
+\end{enumerate}
+\end{postup}
+
+\begin{vzorce}
+\[
+E_b=\frac{m_a^2+m_b^2-m_c^2}{2m_a},\quad p^*=\frac{\sqrt{\lk(m_a^2,m_b^2,m_c^2)}}{2m_a},\quad
+\beta_b=\frac{\sqrt{\lk(m_a^2,m_b^2,m_c^2)}}{m_a^2+m_b^2-m_c^2},\quad
+T_{\text{ráz}}\approx\frac{Q^2}{2m_{\text{jádra}}} .
+\]
+\end{vzorce}
+
+\begin{priklad}[Rozpad protonu (starší zápočtová úloha)]
+\zadani Při studiích potenciálních rozpadů protonu (s~uvažovaným poločasem rozpadu $\tau_{1/2}>10^{30}$ let) se uvažuje
+rozpad $p\to e^++\pi^0$. Klidové energie protonu, pozitronu a pionu jsou $m_pc^2=938\,$MeV, $m_ec^2=511\,$keV a
+$m_\pi c^2=135\,$MeV.
+\begin{enumerate}[label=\alph*)]
+  \item Určete celkové energie produkovaného pozitronu a neutrálního pionu v~tomto rozpadu za předpokladu, že se proton
+    rozpadá v~klidu. Postupujte relativisticky.
+  \item Mohou pozitron a pion emitovat Čerenkovovo záření ve vodě o~indexu lomu $n=1{,}33$? Pokud ano, určete, pod kterým
+    úhlem vzhledem k~jejich směru letu k~emisi Čerenkovova záření dochází.
+\end{enumerate}
+
+\reseni a) $c=1$, klidová soustava protonu: $P_p=(m_p,\vec0)$, $P_e=(E_e,\vec p_e)$, $P_\pi=(E_\pi,\vec p_\pi)$,
+$\vec p_e=-\vec p_\pi$. Pion necháme samotný: $(P_p-P_e)^2=P_\pi^2$:
+\[
+(m_p-E_e)^2-p_e^2=m_\pi^2\ \Rightarrow\ m_p^2-2m_pE_e+m_e^2=m_\pi^2\ \Rightarrow\
+E_e=\frac{m_p^2+m_e^2-m_\pi^2}{2m_p}=\mathbf{459\,MeV},
+\]
+\[
+E_\pi=m_p-E_e=\frac{m_p^2+m_\pi^2-m_e^2}{2m_p}=\mathbf{479\,MeV}.
+\]
+b) Pion je neutrální $\Rightarrow$ Čerenkovovo záření \textbf{nevyzařuje}. Pozitron:
+$p_e=\sqrt{E_e^2-m_e^2}=\dfrac{\sqrt{\lk(m_p^2,m_e^2,m_\pi^2)}}{2m_p}$,
+\[
+\beta_e=\frac{p_e}{E_e}=\frac{\sqrt{\lk(m_p^2,m_e^2,m_\pi^2)}}{m_p^2+m_e^2-m_\pi^2}\approx1-6\cdot10^{-7}>\frac1n=0{,}75
+\]
+$\Rightarrow$ pozitron září, pod úhlem $\cos\vartheta_C=\dfrac1{n\beta_e}$: \ $\vartheta_C=\arccos\frac1{1{,}33}=\mathbf{41{,}2^\circ}$.
+\end{priklad}
+
+\begin{priklad}[K-záchyt v~${}^7\mathrm{Be}$ (sbírka)]
+\zadani Izotop ${}^7_4\mathrm{Be}$ ($m_{\mathrm{Be}}c^2\approx7m_Nc^2$, kde $m_Nc^2\approx940\,$MeV je klidová energie nukleonu)
+přechází K-záchytem do základního stavu jádra ${}^7_3\mathrm{Li}$ ($m_{\mathrm{Li}}c^2\approx7m_Nc^2$). Určete velikost
+hybnosti a kinetickou energii odraženého jádra ${}^7_3\mathrm{Li}$ v~soustavě, kde mateřské jádro ${}^7_4\mathrm{Be}$ je před
+svou přeměnou v~klidu, je-li energie reakce $Q=0{,}87\,$MeV. Neutrino považujte za nehmotné.
+
+\reseni Reakce $e^-+{}^7\mathrm{Be}\to{}^7\mathrm{Li}+\nu_e$; kinetickou energii elektronu z~K-slupky (eV) zanedbáme.
+Zachování energie: $Q=m_e+m_{\mathrm{Be}}-m_{\mathrm{Li}}=T_{\mathrm{Li}}+E_\nu$. Hybnosti: $p_{\mathrm{Li}}=p_\nu\equiv p$,
+lithium nerelativistické, neutrino $E_\nu=p$:
+\[
+Q=\frac{p^2}{2m_{\mathrm{Li}}}+p\ \Rightarrow\ p^2+2m_{\mathrm{Li}}p-2m_{\mathrm{Li}}Q=0\ \Rightarrow\
+p=m_{\mathrm{Li}}\Big(\sqrt{1+\tfrac{2Q}{m_{\mathrm{Li}}}}-1\Big)\approx Q-\frac{Q^2}{2m_{\mathrm{Li}}}=\mathbf{0{,}87\,MeV}
+\]
+(Taylor $\sqrt{1+x}\approx1+\frac x2-\frac{x^2}8$, $x=2{,}6\cdot10^{-4}$). Kinetická energie jádra
+$T_{\mathrm{Li}}=Q-p=\dfrac{Q^2}{2m_{\mathrm{Li}}}=\dfrac{0{,}87^2}{2\cdot6580}\,\mathrm{MeV}=\mathbf{57{,}5\,eV}$.
+\end{priklad}
+
+\begin{priklad}[$\beta$-rozpad neutronu -- tři částice (sbírka)]
+\zadani Jaká je maximální celková a kinetická energie a rychlost protonu při $\beta$-rozpadu neutronu v~klidu?
+($m_nc^2=939{,}6\,$MeV, $m_pc^2=938{,}3\,$MeV, $m_ec^2=0{,}511\,$MeV, neutrino nehmotné.)
+
+\reseni $n\to p+e^-+\bar\nu_e$; maximum, když $e^-$ a $\bar\nu$ letí spolu proti protonu ($m_c+m_d=m_e$):
+\[
+E_p^{(\max)}=\frac{m_n^2+m_p^2-m_e^2}{2m_n}=938{,}3\,\mathrm{MeV},\qquad
+T_p^{(\max)}=\frac{(m_n-m_p)^2-m_e^2}{2m_n}=\mathbf{0{,}76\,keV}.
+\]
+Proton je nerelativistický: $\beta_p=\sqrt{2T_p/m_p}=1{,}27\cdot10^{-3}$, $v_p=\mathbf{382\,km\,s^{-1}}$.
+\end{priklad}
+
+% ----------------------------------------------------------------------
+\typ{K3}{Rozpad za letu: energie a úhly produktů v~laboratoři}{v~zadání se částice ($\pi^0$, $\pi^\pm$, $J/\psi$, Higgs)
+rozpadá \emph{za letu} se zadanou energií nebo hybností; ptají se na maximální/minimální energii produktu, na energii
+produktu v~závislosti na úhlu, na úhel mezi produkty nebo vůči mateřské částici, nebo naopak ze změřených fotonů na
+rychlost mateřské částice.}
+
+\begin{postup}
+\begin{enumerate}
+  \item \textbf{Rozhodni, co je dané a co hledané}, a podle toho zvol rovnici:
+    \begin{itemize}
+      \item max./min. energie produktu $\to$ Lorentzova transformace z~klidové soustavy (bod 2);
+      \item energie produktu v~závislosti na laboratorním úhlu, nebo úhel ze známé energie $\to$ invariant s~mateřskou
+        částicí (bod 3);
+      \item úhel mezi dvěma produkty / hmotnost / energie mateřské částice ze dvou produktů $\to$ $(P_1+P_2)^2=m^2$ (bod 4).
+    \end{itemize}
+  \item \textbf{Max./min. energie:} spočti $E^*$, $p^*$ produktu v~klidové soustavě (př.\,5a), $\gamma=E/m$, $\beta=p/E$
+    mateřské částice v~laboratoři; pak $E_{\max/\min}=\gamma(E^*\pm\beta p^*)$. Maximum = produkt letí v~klidové
+    soustavě dopředu. Energii druhého produktu dopočti ze zachování energie $E_2=E-E_1$ (nepočítej znovu).
+  \item \textbf{Energie produktu podle laboratorního úhlu $\vartheta$} vůči směru letu mateřské částice $a$:
+    nech \emph{druhý} produkt samotný, $(P_a-P_1)^2=m_2^2$:
+    \[
+    m_a^2+m_1^2-2(E_aE_1-p_ap_1\cos\vartheta)=m_2^2 .
+    \]
+    Pro nehmotný produkt ($E_1=p_1$) je to lineární v~$E_1$:
+    \[
+    \vzorec{E_1=\frac{m_a^2-m_2^2}{2\,(E_a-p_a\cos\vartheta)}}\qquad(\pi^0\to\gamma\gamma:\ E_\gamma=\tfrac{m_\pi^2}{2(E_\pi-p_\pi\cos\vartheta)}).
+    \]
+    Max. pro $\vartheta=0$ (vpřed), min. pro $\vartheta=\pi$. Ze známé $E_1$ naopak
+    $\cos\vartheta=\dfrac{2E_aE_1-(m_a^2-m_2^2)}{2p_aE_1}$.
+  \item \textbf{Dva fotony se stejnou energií} (symetrický rozpad): $E_\gamma=E_a/2$ (zachování energie), symetricky
+    kolem směru $a$ pod úhlem $\alpha$; z~$m_a^2=(P_1+P_2)^2=2E_\gamma^2(1-\cos2\alpha)=4E_\gamma^2\sin^2\alpha$:
+    \[
+    \vzorec{\sin\alpha=\frac{m_a}{E_a}=\frac1{\gamma}}
+    \]
+    Úhel mezi fotony je $2\alpha$ -- zároveň nejmenší možný úhel mezi fotony.
+    Podélná a příčná hybnost fotonu: $p_\parallel=p_\gamma\cos\alpha=p_a/2$, $p_\perp=p_\gamma\sin\alpha=m_a/2$.
+    \textbf{Obráceně} (známý úhel $\theta_{12}$ mezi fotony stejné energie): $E_\gamma=\dfrac{m_a}{\sqrt{2(1-\cos\theta_{12})}}$,
+    $E_a=2E_\gamma$, $\beta=\sqrt{1-m_a^2/E_a^2}$.
+  \item \textbf{Foton letí přesně dopředu/dozadu} (Doppler): $E_\gamma=\dfrac{m}{2}\sqrt{\dfrac{1\pm\beta}{1\mp\beta}}$; ze změřené
+    energie fotonu letícího dozadu: $\beta=\dfrac{m^2-4E_\gamma^2}{m^2+4E_\gamma^2}$.
+  \item \textbf{Kontrola:} $E_{\min}\le E_1\le E_{\max}$, $|\cos\vartheta|\le1$, součet energií produktů = energie mateřské částice.
+\end{enumerate}
+\end{postup}
+
+\begin{priklad}[Rozpad neutrálního pionu (písemka 2020/21, termín 4, 8\,b)]
+\zadani Uvažujme neutrální pion $\pi^0$ o~velikosti hybnosti $p_\pi c=250\,$MeV, klidové energii $m_\pi c^2=135\,$MeV a vlastní
+střední době života $\tau_\pi=8{,}4\cdot10^{-17}\,$s, který se rozpadá za letu na dvě $\gamma$-kvanta, přičemž obě mají
+stejnou energii $E_\gamma$. V~soustavě, ve které rozpad pozorujeme, určete:
+\begin{enumerate}[label=\alph*)]
+  \item (1\,b) kinetickou energii pionu,
+  \item (1\,b) velikost rychlosti pionu,
+  \item (2\,b) střední dráhu, kterou pion uletí,
+  \item (1\,b) velikost hybnosti každého $\gamma$-kvanta,
+  \item (3\,b) pod jakým úhlem vylétá $\gamma$-kvantum vzhledem ke směru letu pionu.
+\end{enumerate}
+
+\reseni Položme $c=1$. (Části a--c jsou typ K1.)
+
+a) $E_\pi=\sqrt{m_\pi^2+p_\pi^2}=\sqrt{135^2+250^2}\,\mathrm{MeV}=284{,}1\,$MeV, \
+$T_\pi=E_\pi-m_\pi=\sqrt{m_\pi^2+p_\pi^2}-m_\pi=\mathbf{149\,MeV}$.
+
+b) $\beta_\pi=\dfrac{p_\pi}{E_\pi}=\dfrac{p_\pi}{\sqrt{m_\pi^2+p_\pi^2}}=\dfrac{250}{284{,}1}=\mathbf{0{,}88}$, \
+$v_\pi=\beta_\pi c=\mathbf{2{,}64\cdot10^8\,m\,s^{-1}}$.
+
+c) Doba života v~laboratoři $t_\pi=\gamma_\pi\tau_\pi$, dráha
+$\ell=v_\pi t_\pi=\beta_\pi\gamma_\pi c\tau_\pi=\dfrac{p_\pi}{m_\pi}c\tau_\pi=\dfrac{250}{135}\cdot3\cdot10^8\cdot8{,}4\cdot10^{-17}\,\mathrm m
+=\mathbf{47\,nm}$.
+
+d) Zachování energie: $E_\pi=2E_\gamma$, foton nehmotný $\Rightarrow$ $p_\gamma=E_\gamma=\dfrac{E_\pi}2=\dfrac{\sqrt{m_\pi^2+p_\pi^2}}2=\mathbf{142\,MeV}$.
+
+e) Stejné energie $\Rightarrow$ fotony letí symetricky, každý pod úhlem $\alpha$ ke směru pionu, mezi sebou $2\alpha$.
+$P_\pi=(E_\pi,\vec p_\pi)$, $P_{1,2}=(E_\gamma,\vec p_{1,2})$, $|\vec p_1|=|\vec p_2|=p_\gamma=E_\gamma$. Zachování: $P_\pi^2=(P_1+P_2)^2$:
+\[
+m_\pi^2=4E_\gamma^2-(\vec p_1+\vec p_2)^2=4E_\gamma^2-\big(2p_\gamma^2+2p_\gamma^2\cos2\alpha\big)=2E_\gamma^2(1-\cos2\alpha).
+\]
+S~$E_\gamma^2=\frac14(m_\pi^2+p_\pi^2)$:
+\[
+\cos2\alpha=1-\frac{m_\pi^2}{2E_\gamma^2}=1-\frac{2m_\pi^2}{m_\pi^2+p_\pi^2}=1-\frac{2\cdot135^2}{135^2+250^2}=0{,}549
+\ \Rightarrow\ \alpha=\tfrac12\arccos0{,}549=\mathbf{28{,}4^\circ}.
+\]
+Rychlá kontrola: $\sin\alpha=m_\pi/E_\pi=135/284{,}1=0{,}475$ $\Rightarrow$ $\alpha=28{,}4^\circ$.
+\end{priklad}
+
+\begin{priklad}[Rozpad pionu (písemka 2020/21, termín 5, 6\,b)]
+\zadani Uvažujme neutrální pion $\pi^0$, rozpadající se za letu na dvě $\gamma$-kvanta, která mají v~laboratorním systému
+stejnou celkovou energii $E_\gamma$ a rozlétají se pod úhlem $\alpha=\frac\pi2$. V~této soustavě určete:
+\begin{enumerate}[label=\alph*)]
+  \item (2\,b) celkovou energii pionu,
+  \item (2\,b) velikost rychlosti pionu,
+  \item (2\,b) velikost příčné (transverzální) a podélné (longitudinální) hybnosti $\gamma$-kvanta.
+\end{enumerate}
+
+\reseni $c=1$. $P_\pi=(E_\pi,\vec p_\pi)$, $P_{1,2}=(E_\gamma,\vec p_{1,2})$, $|\vec p_1|=|\vec p_2|=p_\gamma=E_\gamma$ (nehmotné).
+
+a) $P_\pi^2=(P_1+P_2)^2$:
+\[
+m_\pi^2=(2E_\gamma)^2-(\vec p_1+\vec p_2)^2=4E_\gamma^2-2p_\gamma^2-2p_\gamma^2\cos\alpha
+=2E_\gamma^2+2\underbrace{(E_\gamma^2-p_\gamma^2)}_{0}-2E_\gamma^2\underbrace{\cos\tfrac\pi2}_{0}=2E_\gamma^2
+\]
+$\Rightarrow$ $E_\gamma=\dfrac{m_\pi}{\sqrt2}$; zachování energie $E_\pi=2E_\gamma$ $\Rightarrow$
+$\vzorec{E_\pi=\sqrt2\,m_\pi}$ ($=191\,$MeV pro $m_\pi=135\,$MeV).
+
+b) $\beta_\pi=\dfrac{p_\pi}{E_\pi}=\sqrt{1-\Big(\dfrac{m_\pi}{E_\pi}\Big)^2}=\sqrt{1-\tfrac12}=\mathbf{\tfrac1{\sqrt2}}$, \
+$v_\pi=\mathbf{2{,}12\cdot10^8\,m\,s^{-1}}$.
+
+c) Fotony letí symetricky, každý svírá se směrem pionu úhel $\alpha/2=\pi/4$:
+\[
+p_\gamma^\perp=p_\gamma\sin\tfrac\pi4=\frac{p_\gamma}{\sqrt2},\qquad p_\gamma^\parallel=p_\gamma\cos\tfrac\pi4=\frac{p_\gamma}{\sqrt2}
+\ \Rightarrow\ \vzorec{p_\gamma^\perp=p_\gamma^\parallel=\frac{E_\gamma}{\sqrt2}=\frac{m_\pi}2}\ (=67{,}5\,\mathrm{MeV}).
+\]
+Kontrola: $2p_\gamma^\parallel=m_\pi=p_\pi$ a opravdu $p_\pi=\beta E_\pi=\frac1{\sqrt2}\sqrt2m_\pi=m_\pi$.
+\end{priklad}
+
+\begin{priklad}[Rozpad neutrálního pionu -- foton dozadu (starší zápočtová úloha)]
+\zadani Neutrální pion $\pi^0$ o~klidové energii $m_\pi c^2=135\,$MeV se za letu rozpadá na dvojici fotonů, $\pi^0\to2\gamma$,
+přičemž pozorovatel detekoval foton, který letěl proti směru pohybu pionu, o~energii $E_\gamma=10\,$MeV.
+Určete rychlost pionu.
+
+\reseni $c=1$. V~klidové soustavě pionu letí fotony proti sobě se stejnou energií $E_a=E_b=\frac{m_\pi}2$. Foton letící
+dozadu ($\cos\vartheta^*=-1$, $p_a=E_a$) má v~laboratoři
+\[
+E_\gamma=\gamma(E_a-\beta p_a)=E_a\gamma(1-\beta)=\frac{m_\pi}2\sqrt{\frac{1-\beta}{1+\beta}} .
+\]
+Umocníme: $\dfrac{1-\beta}{1+\beta}=\dfrac{4E_\gamma^2}{m_\pi^2}$ $\Rightarrow$
+\[
+\vzorec{\beta=\frac{m_\pi^2-4E_\gamma^2}{m_\pi^2+4E_\gamma^2}}=\frac{135^2-400}{135^2+400}=\mathbf{0{,}96},\qquad
+v=\mathbf{2{,}9\cdot10^8\,m\,s^{-1}}.
+\]
+\end{priklad}
+
+\begin{priklad}[Rozpad $\pi^-$ za letu -- úhlová závislost (sbírka)]
+\zadani Mezon $\pi^-$ o~kinetické energii $T_\pi=5{,}47\,$MeV se rozpadá za letu na mion a mionové antineutrino. Jak závisí
+energie vyletujícího antineutrina na jeho úhlu výletu vzhledem ke směru letu rozpadajícího se pionu? Jaká je maximální
+energie vyletujícího mionu a maximální energie vyletujícího antineutrina? $m_\pi c^2=139{,}6\,$MeV,
+$m_\mu c^2=105{,}6\,$MeV, antineutrino nehmotné.
+
+\reseni Mion necháme samotný: $(P_\pi-P_\nu)^2=m_\mu^2$, $E_\nu=p_\nu$:
+\[
+m_\pi^2-2E_\pi E_\nu+2p_\pi E_\nu\cos\vartheta=m_\mu^2\ \Rightarrow\
+E_\nu(\vartheta)=\frac{m_\pi^2-m_\mu^2}{2(E_\pi-p_\pi\cos\vartheta)} .
+\]
+$E_\pi=m_\pi+T_\pi=145{,}1\,$MeV, $p_\pi=\sqrt{E_\pi^2-m_\pi^2}=39{,}5\,$MeV.
+\begin{itemize}
+  \item $\vartheta=\pi$: $E_\nu^{\min}=\dfrac{m_\pi^2-m_\mu^2}{2(E_\pi+p_\pi)}=22{,}6\,$MeV, mion letí dopředu:
+    $E_\mu^{\max}=E_\pi-E_\nu^{\min}=\mathbf{122{,}5\,MeV}$.
+  \item $\vartheta=0$: $E_\nu^{\max}=\dfrac{m_\pi^2-m_\mu^2}{2(E_\pi-p_\pi)}=\mathbf{39{,}5\,MeV}$, \ $E_\mu^{\min}=105{,}6\,$MeV
+    -- mion v~laboratoři stojí.
+\end{itemize}
+\end{priklad}
+
+\begin{priklad}[Rozpad $\pi^-$ za letu -- mion ve směru pionu (sbírka)]
+\zadani Pion $\pi^-$ o~celkové energii $E_\pi''=1\,$GeV se rozpadá za letu na mion, který se pohybuje ve směru letu pionu,
+a mionové antineutrino. Jaká je celková energie a rychlost vyletujícího mionu v~soustavě, kde rozpad pozorujeme? Určete
+střední dolet mionu po rozpadu, je-li vlastní střední doba života mionu $\tau_{\mu,0}=2{,}2\cdot10^{-6}\,$s.
+$m_\pi c^2=139{,}6\,$MeV, $m_\mu c^2=105{,}6\,$MeV, antineutrino nehmotné.
+
+\reseni Klidová soustava pionu (př.\,5a): $E_\mu=\frac{m_\pi^2+m_\mu^2}{2m_\pi}=109{,}7\,$MeV, $p^*=\frac{m_\pi^2-m_\mu^2}{2m_\pi}=29{,}9\,$MeV.
+Pion: $\gamma=E_\pi''/m_\pi=7{,}16$, $\beta=0{,}990$. Mion letí ve směru pionu, ale v~klidové soustavě pionu mohl letět
+dopředu ($+$) i dozadu ($-$):
+\[
+E_\mu''=\gamma(E_\mu\pm\beta p^*)=\frac{(m_\pi^2+m_\mu^2)E_\pi''\pm(m_\pi^2-m_\mu^2)p_\pi''}{2m_\pi^2}
+=\mathbf{998\,MeV}\ \text{resp.}\ \mathbf{574\,MeV}.
+\]
+$p_\mu''=992$ resp. $565\,$MeV, $\beta_\mu=p/E=0{,}994$ resp. $0{,}983$; dolet $L=\frac{p_\mu''}{m_\mu}c\tau_{\mu,0}=\mathbf{6{,}2\,km}$
+resp. $\mathbf{3{,}5\,km}$ (sbírka uvádí $6{,}18$ a $3{,}58\,$km; přepočet dává $6{,}20$ a $3{,}53\,$km).
+\end{priklad}
+
+\begin{priklad}[Rozpad Higgsova bosonu za letu -- úhel fotonu (sbírka, části a--d)]
+\zadani Higgsův boson ($m_{\mathrm H}=125{,}1\,$GeV) má v~laboratoři energii $200{,}0\,$GeV a rozpadá se $\mathrm H\to\gamma\gamma$.
+a) Jaká je jeho hybnost (v~GeV)? b) Jaká je jeho rychlost (v~$\mathrm{m\,s^{-1}}$)? c) Jaká je energie každého fotonu
+v~těžišťové soustavě Higgsova bosonu? d) V~detektoru byl detekován foton s~energií $120{,}0\,$GeV z~tohoto rozpadu. Jaký úhel
+svírá se směrem Higgsova bosonu? (Část e je v~typu K4.)
+
+\reseni a) $p=\sqrt{E^2-m_{\mathrm H}^2}=156{,}0\,$GeV; b) $\beta=p/E=0{,}78$, $v=2{,}34\cdot10^8\,\mathrm{m\,s^{-1}}$;
+c) $E^*=m_{\mathrm H}/2=62{,}55\,$GeV; d) $(P_{\mathrm H}-P_1)^2=P_2^2=0$: $m_{\mathrm H}^2-2(EE_1-pE_1\cos\omega)=0$,
+\[
+\cos\omega=\frac{2EE_1-m_{\mathrm H}^2}{2pE_1}=\frac{2\cdot200\cdot120-125{,}1^2}{2\cdot156{,}0\cdot120}\ \Rightarrow\ \omega=\mathbf{30{,}3^\circ}.
+\]
+\end{priklad}
+
+% ----------------------------------------------------------------------
+\typ{K4}{Invariantní hmota z~produktů a pohyb mateřské částice}{v~zadání jsou změřené energie nebo hybnosti dvou
+produktů rozpadu a úhel mezi nimi; ptají se na hmotnost (klidovou energii) neznámé mateřské částice, její rychlost
+a kinetickou energii, na úhel mezi produkty, nebo zda produkty mohou pocházet z~rozpadu dané částice. Patří sem i
+rezonance ve dvou krocích.}
+
+\begin{postup}
+\begin{enumerate}
+  \item \textbf{Hmotnost mateřské částice:} $P_X=P_1+P_2$ a $P_X^2=m_X^2$ (invariant -- nezáleží na tom, v~jaké soustavě
+    produkty měříš):
+    \[
+    \vzorec{m_X=\sqrt{m_1^2+m_2^2+2\big(E_1E_2-p_1p_2\cos\vartheta_{12}\big)}},\qquad E_i=\sqrt{p_i^2+m_i^2}.
+    \]
+    \pozor{Pozor:} $\vartheta_{12}$ je úhel \emph{mezi produkty}; je-li zadán úhel každého produktu vůči ose, sečti je.
+    Dvě nehmotné: $m_X^2=2E_1E_2(1-\cos\vartheta_{12})$.
+  \item \textbf{Pohyb $X$:} zachování energie a hybnosti zvlášť: $E_X=E_1+E_2$,
+    $p_X^2=|\vec p_1+\vec p_2|^2=p_1^2+p_2^2+2p_1p_2\cos\vartheta_{12}$, \ $\beta_X=p_X/E_X$, $T_X=E_X-m_X$.
+    Kontrola: $E_X^2-p_X^2$ musí dát $m_X^2$ z~bodu 1.
+  \item \textbf{„Mohou produkty pocházet z~rozpadu $X$?“} Spočti $\sqrt{(P_1+P_2)^2}$ a porovnej s~$m_X$
+    (při dokonalém detektoru musí vyjít přesně). Jiná hodnota $\Rightarrow$ ne.
+  \item \textbf{Úhel mezi produkty ze známých energií:} z~bodu 1 vyjádři
+    $\cos\vartheta_{12}=\dfrac{m_1^2+m_2^2+2E_1E_2-m_X^2}{2p_1p_2}$. Rychlost $X$ pak stačí z~$E_X=E_1+E_2$:
+    $\beta_X=\sqrt{1-m_X^2/E_X^2}$.
+  \item \textbf{Rezonance ve dvou krocích} ($a+b\to Y+c$, $Y\to d+e$; zadána kinetická energie $c$ v~CMS):
+    \begin{itemize}
+      \item $\sqrt s$ počátečního stavu (terč v~klidu: $s=m_a^2+m_b^2+2E_am_b$);
+      \item v~CMS: $E_Y^*=\sqrt s-E_c^*$, $p_Y^*=p_c^*=\sqrt{T_c^*(T_c^*+2m_c)}$ (opačné hybnosti);
+      \item $m_Y=\sqrt{E_Y^{*2}-p_Y^{*2}}$, energie rozpadu $Q=m_Y-m_d-m_e$.
+    \end{itemize}
+\end{enumerate}
+\end{postup}
+
+\begin{priklad}[Rozpad částice X (písemka 2020/21, termín 3, 8\,b)]
+\zadani Neznámá částice $X$ se za letu rozpadá na proton a záporně nabitý pion, $X\to p+\pi^-$, které vyletují symetricky,
+přičemž směry jejich letů svírají úhel $\vartheta=\frac\pi2$ a jejich velikosti hybností jsou $p_pc=p_\pi c=118\,$MeV.
+Klidové energie protonu a pionu jsou $m_pc^2=938{,}3\,$MeV a $m_\pi c^2=139{,}6\,$MeV.
+\begin{enumerate}[label=\alph*)]
+  \item (3\,b) Určete klidovou energii částice $X$.
+  \item (2\,b) Určete rychlost částice $X$.
+  \item (2\,b) Určete kinetickou energii částice $X$.
+\end{enumerate}
+Uvažujme urychlovač, na kterém se v~režimu vstřícných svazků srážejí elektrony s~pozitrony (tj. hybnosti mají stejnou
+velikost, ale opačný směr). Klidová energie elektronu (pozitronu) je $m_ec^2=0{,}511\,$MeV.
+\begin{enumerate}[label=\alph*),start=4]
+  \item (1\,b) Určete kinetickou energii elektronu (pozitronu) potřebnou k~uskutečnění prahového procesu
+    $e^++e^-\to X+\bar X$.
+\end{enumerate}
+
+\reseni $c=1$. $P_X=(E_X,\vec p_X)$, $P_p=(E_p,\vec p_p)$, $P_\pi=(E_\pi,\vec p_\pi)$, $\vec p_p\perp\vec p_\pi$.
+
+a) $P_X^2=(P_p+P_\pi)^2$; levá strana $m_X^2$, pravá
+\[
+(E_p+E_\pi)^2-(\vec p_p+\vec p_\pi)^2=\underbrace{(E_p^2-p_p^2)}_{m_p^2}+\underbrace{(E_\pi^2-p_\pi^2)}_{m_\pi^2}+2E_pE_\pi-2p_pp_\pi\underbrace{\cos\vartheta}_{0}.
+\]
+Energie z~hybností: $E_p=\sqrt{m_p^2+p_p^2}=945{,}7\,$MeV, $E_\pi=\sqrt{m_\pi^2+p_\pi^2}=182{,}8\,$MeV:
+\[
+m_X=\sqrt{m_p^2+m_\pi^2+2\sqrt{m_p^2+p_p^2}\sqrt{m_\pi^2+p_\pi^2}}=\sqrt{880\,407+19\,488+345\,727}\,\mathrm{MeV}=\mathbf{1116{,}1\,MeV}
+\]
+(je to $\Lambda$ baryon).
+
+b) Zachování hybnosti $\vec p_X=\vec p_p+\vec p_\pi$, kolmé $\Rightarrow$ $p_X^2=p_p^2+p_\pi^2$, $p_X=166{,}9\,$MeV;
+$E_X=\sqrt{m_X^2+p_X^2}=1128{,}5\,$MeV ($=E_p+E_\pi$ \checkmark):
+\[
+\beta_X=\frac{p_X}{E_X}=\frac{\sqrt{p_p^2+p_\pi^2}}{\sqrt{m_X^2+p_p^2+p_\pi^2}}=\mathbf{0{,}15},\qquad v_X=\mathbf{4{,}4\cdot10^7\,m\,s^{-1}}
+\]
+(vzorové řešení zaokrouhlí na $\beta=0{,}15$ a uvádí $4{,}5\cdot10^7\,\mathrm{m\,s^{-1}}$).
+
+c) $T_X=E_X-m_X=\sqrt{m_X^2+p_p^2+p_\pi^2}-m_X=\mathbf{12{,}4\,MeV}$.
+
+d) (typ K5) Vstřícné svazky stejných hmotností a hybností $\Rightarrow$ stejné energie, celková hybnost nulová:
+$P_i=(2E_{e},\vec0)$. Na prahu $X\bar X$ v~CMS stojí: $P_f=(2m_X,\vec0)$. $P_i^2=P_f^2$ $\Rightarrow$ $E_e=m_X$,
+\ $T_e=m_X-m_e=\mathbf{1115{,}6\,MeV}$.
+\end{priklad}
+
+\begin{priklad}[Rezonance ve dvou krocích, $K^-p\to Y\pi^+\to\Lambda\pi^-\pi^+$ (sbírka)]
+\zadani Při studiu interakce $K^-+p\to\Lambda+\pi^-+\pi^+$, která byla vyvolána $K^-$ mezony o~kinetické energii
+$T_K=790\,$MeV na terčíkovém protonu v~klidu, bylo zjištěno, že interakce probíhá přes vázaný rezonanční stav
+$Y\to\Lambda+\pi^-$ ve dvou etapách: $K^-+p\to Y+\pi^+\to\Lambda+\pi^-+\pi^+$. Přitom vznikají $\pi^+$ mezony, které mají
+v~těžišťové soustavě kinetickou energii $T_\pi'=300\,$MeV. Určete klidovou energii rezonance $Y$ a její energii rozpadu.
+$m_pc^2=938{,}3\,$MeV, $m_Kc^2=493{,}7\,$MeV, $m_\pi c^2=139{,}6\,$MeV, $m_\Lambda c^2=1115{,}7\,$MeV.
+
+\reseni \emph{Etapa 1} ($K^-p\to Y\pi^+$). Počáteční stav v~soustavě terče: $P=(E_K+m_p,\vec p_K)$. Koncový stav
+v~těžišťové soustavě páru $Y\pi^+$: $P'=(E_Y'+E_\pi',\vec0)=(E_Y'+T_\pi'+m_\pi,\vec0)$. Invariant $P^2=P'^2$:
+\[
+P^2=(E_K+m_p)^2-p_K^2=m_K^2+2E_Km_p+m_p^2=m_K^2+2(T_K+m_K)m_p+m_p^2=3{,}533\cdot10^6\,\mathrm{MeV}^2,
+\]
+\[
+\sqrt s=1879{,}7\,\mathrm{MeV}\ \Rightarrow\ E_Y'=\sqrt{m_K^2+2(T_K+m_K)m_p+m_p^2}-(T_\pi'+m_\pi),
+\]
+\[
+E_Y'=(1879{,}7-439{,}6)\,\mathrm{MeV}=1440{,}1\,\mathrm{MeV}.
+\]
+V~CMS mají $Y$ a $\pi^+$ stejně velké hybnosti:
+\[
+p_Y'=p_\pi'=\sqrt{(T_\pi'+m_\pi)^2-m_\pi^2}=\sqrt{T_\pi'(T_\pi'+2m_\pi)}=\sqrt{300\cdot579{,}2}\,\mathrm{MeV}=416{,}8\,\mathrm{MeV}.
+\]
+Klidová energie rezonance:
+\[
+\vzorec{m_Y=\sqrt{E_Y'^2-p_Y'^2}}=\sqrt{1440{,}1^2-416{,}8^2}\,\mathrm{MeV}=\mathbf{1378{,}4\,MeV}.
+\]
+\emph{Etapa 2} ($Y\to\Lambda\pi^-$): energie rozpadu $Q=m_Y-(m_\Lambda+m_\pi)=1378{,}4-1255{,}3=\mathbf{123{,}1\,MeV}$.
+\end{priklad}
+
+\begin{priklad}[Higgsův boson na FCC-ee (sbírka)]
+\zadani FCC-ee bude srážet vstřícné svazky elektronů a pozitronů se stejnou energií; uvažujeme proces $e^-+e^+\to\mathrm Z+\mathrm H$.
+$m_{\mathrm Z}=91\,$GeV, $m_\mu=105\,$MeV, $m_e=0{,}5\,$MeV.
+a) Jaká je minimální energie elektronů ve svazku, aby proces mohl probíhat ($m_{\mathrm H}=125\,$GeV)?
+b) $\mathrm Z\to\mu^-\mu^+$. Jaký je úhel mezi mionem a antimionem v~laboratoři, je-li jejich energie $60\,$GeV a $45\,$GeV?
+c) Určete rychlost $\beta_{\mathrm Z}$ Z-bosonu v~laboratoři pro tytéž energie mionů.
+
+\reseni a) (práh, K5) $(P_{e^-}+P_{e^+})^2=4E_e^2=(m_{\mathrm Z}+m_{\mathrm H})^2$ $\Rightarrow$ $E_e=\frac{m_{\mathrm Z}+m_{\mathrm H}}2=\mathbf{108\,GeV}$.\\
+b) $m_{\mathrm Z}^2=2m_\mu^2+2E_1E_2-2p_1p_2\cos\alpha$ $\Rightarrow$
+$\cos\alpha=\dfrac{m_\mu^2+E_1E_2-m_{\mathrm Z}^2/2}{p_1p_2}$, \ $\alpha=\mathbf{122^\circ}$.\\
+c) $E_{\mathrm Z}=E_1+E_2=105\,$GeV, \ $\beta_{\mathrm Z}=\sqrt{1-\dfrac{m_{\mathrm Z}^2}{(E_1+E_2)^2}}=\mathbf{0{,}50}$.
+\end{priklad}
+
+\begin{priklad}[Mohou fotony pocházet z~rozpadu Higgsova bosonu? (sbírka, část e)]
+\zadani V~detektoru byly detekovány dva fotony s~energiemi $141{,}0\,$GeV a $59{,}0\,$GeV, úhel mezi nimi je $\alpha=60^\circ$.
+Mohou pocházet z~rozpadu $\mathrm H\to\gamma\gamma$ ($m_{\mathrm H}=125{,}1\,$GeV)? Detektor je dokonale přesný.
+
+\reseni $\sqrt s=\sqrt{(P_1+P_2)^2}=\sqrt{2E_1E_2(1-\cos\alpha)}=\sqrt{2\cdot141\cdot59\cdot0{,}5}\,\mathrm{GeV}=91{,}2\,\mathrm{GeV}\ne m_{\mathrm H}$
+$\Rightarrow$ \textbf{ne} (je to hmotnost Z bosonu).
+\end{priklad}
+
+% ----------------------------------------------------------------------
+\typ{K5}{Prahová energie reakce, nejtěžší vyrobitelná částice}{v~zadání je reakce, ve které vznikají nové (těžší) částice
+(produkce antiprotonu, $J/\psi$, páru v~poli jádra, pionu na reliktním fotonu, neutrinová reakce na jádře); ptají se
+na minimální (prahovou) energii nalétající částice, nebo naopak na nejtěžší částici, kterou lze při dané energii vyrobit.}
+
+\begin{postup}
+\begin{enumerate}
+  \item \textbf{Fyzika prahu:} při minimální energii mají všechny produkty v~CMS nulovou kinetickou energii (letí spolu).
+    Koncový stav v~CMS: $P'=(M,\vec0)$, $M=\sum m_{\text{kon}}$, tj. $P'^2=M^2$.
+    \pozor{Pozor:} na prahu \emph{nemají} produkty v~laboratoři nulovou energii -- celková hybnost se zachovává.
+  \item \textbf{Počáteční stav} napiš v~laboratoři ($P=P_a+P_b$) a polož $P^2=M^2$ (invariant). Rozepiš $P^2$ pomocí
+    $E^2-p^2=m^2$; neznámá energie se objeví lineárně.
+  \item \textbf{Pevný terč $b$} (ostřelující $a$):
+    \[
+    \vzorec{E_a^{\mathrm{th}}=\frac{M^2-m_a^2-m_b^2}{2m_b}},\qquad
+    T_a^{\mathrm{th}}=\frac{M^2-(m_a+m_b)^2}{2m_b}=-Q\,\frac{M+m_a+m_b}{2m_b}
+    \]
+    a nerelativisticky ($|Q|\ll m$) $T_a^{\mathrm{th}}\approx-Q\,\frac{m_a+m_b}{m_b}$. Těžký terč ($m_b\gg|Q|,m_a$):
+    $T_a^{\mathrm{th}}\approx-Q$.
+    Foton (neutrino) na terči ($m_a=0$): $E^{\mathrm{th}}=\dfrac{M^2-m_X^2}{2m_X}$; páry $e^+e^-$ v~poli jádra:
+    $E_\gamma^{\mathrm{th}}=2m_e\big(1+\frac{m_e}{m_X}\big)$.
+  \item \textbf{Vstřícné svazky se stejnou energií} (stejné částice): laboratoř = CMS, $s=(2E)^2$ $\Rightarrow$
+    $E^{\mathrm{th}}=M/2$ na každý svazek. Vstřícné svazky jsou energeticky mnohem výhodnější než pevný terč.
+  \item \textbf{Čelní srážka fotonu s~rychlou částicí} (kosmické záření na reliktním záření):
+    $s=m^2+2E_\gamma(E+p)=M^2$, \ $E\approx p$ $\Rightarrow$ $E\approx\dfrac{M^2-m^2}{4E_\gamma}$. Energie reliktního
+    fotonu $E_\gamma\approx k_BT$. (Čelní srážka dává největší $s$, proto nejnižší práh.)
+  \item \textbf{Nejtěžší částice, kterou lze vyrobit} při dané energii: práh obráceně, $\sqrt s=\sum m_{\text{kon}}$.
+    Např. $pp\to ppX\bar X$ ve vstřícných svazcích: $2E=2m_p+2m_X$, $m_X^{\max}=E-m_p$.
+  \item \textbf{Kontrola:} $T^{\mathrm{th}}>0$ a $T^{\mathrm{th}}>-Q$ (část energie jde na pohyb těžiště).
+\end{enumerate}
+\end{postup}
+
+\begin{priklad}[Produkce technecia, část b (písemka 2020/21, termín 1, 2\,b ze 6\,b)]
+\zadani Uvažujme zemskou rudu obsahující $13\,$t molybdenitu $\mathrm{MoS_2}$. Interakcí $\nu_e+{}^{98}_{42}\mathrm{Mo}\to{}^{98}_{43}\mathrm{Tc}+e^-$
+molybdenu se slunečními elektronovými neutriny vzniká technecium. Klidové energie elektronu, molybdenu a technecia jsou
+popořadě $m_ec^2=0{,}511\,$MeV, $m_{\mathrm{Mo}}c^2=91{,}177\,60\,$GeV a $m_{\mathrm{Tc}}c^2=91{,}178\,80\,$GeV.
+(Část a, 4\,b: četnost produkce technecia -- viz kapitola o~účinném průřezu.)
+\begin{enumerate}[label=\alph*),start=2]
+  \item (2\,b) Určete prahovou energii elektronových neutrin ze Slunce potřebnou k~produkci technecia. Neutrina považujte za nehmotná.
+\end{enumerate}
+
+\reseni $c=1$. Soustava jádra Mo: $P=(E_\nu+m_{\mathrm{Mo}},\vec p_\nu)$, $E_\nu=p_\nu$. Na prahu v~CMS produktů
+$P'=(m_{\mathrm{Tc}}+m_e,\vec0)$. $P^2=P'^2$:
+\[
+(E_\nu+m_{\mathrm{Mo}})^2-p_\nu^2=\underbrace{(E_\nu^2-p_\nu^2)}_{0}+2E_\nu m_{\mathrm{Mo}}+m_{\mathrm{Mo}}^2=(m_{\mathrm{Tc}}+m_e)^2
+\]
+\[
+\Rightarrow\ \vzorec{E_\nu=\frac{(m_{\mathrm{Tc}}+m_e)^2-m_{\mathrm{Mo}}^2}{2m_{\mathrm{Mo}}}}=\mathbf{1{,}71\,MeV}.
+\]
+Těžký terč: prakticky $E_\nu\approx m_{\mathrm{Tc}}+m_e-m_{\mathrm{Mo}}=-Q=1{,}20+0{,}511$. \pozor{Pozor} na zaokrouhlování: hmotnosti
+dosazuj se všemi platnými ciframi (rozdíl je $10^{-5}$ hmotnosti), nebo rovnou použij $(M^2-m^2)/(2m)=(M-m)\frac{M+m}{2m}$.
+\end{priklad}
+
+\begin{priklad}[Kosmické záření I (starší zápočtová úloha), části a, c]
+\zadani Uvažujme protony kosmického záření.
+\begin{enumerate}[label=\alph*)]
+  \item Studujte hraniční energii kosmických protonů, pro které již vesmír není průhledný. Jinými slovy, odvoďte prahovou
+    energii protonu, při níž může nepružně interagovat s~fotonem reliktního záření za vzniku neutrálního pionu:
+    $p+\gamma\to p+\pi^0$. Klidové energie protonu a neutrálního pionu jsou $m_pc^2=938\,$MeV a $m_\pi c^2=135\,$MeV.
+    Současná teplota reliktního záření je $2{,}7\,$K. Boltzmannova konstanta je $k_B=1{,}38\cdot10^{-23}\,\mathrm{J\,K^{-1}}$.
+  \item Jaká je střední volná dráha protonu z~a) v~naší galaxii, kde je průměrně jeden nukleon na každý $\mathrm{cm}^3$
+    a proton interaguje pouze s~nukleony s~účinným průřezem $100\,$b? (Kapitola o~účinném průřezu: $\ell=1/(\sigma n)=10^{20}\,$m.)
+  \item Určete Larmorův poloměr protonu kosmického záření z~a) v~galaktickém magnetickém poli o~velikosti magnetické
+    indukce $B=2\cdot10^{-10}\,$T.
+\end{enumerate}
+
+\reseni a) Práh je nejnižší při \emph{čelní} srážce ($\vartheta=\pi$). Počáteční stav $P=(E_p+E_\gamma,\vec p_p+\vec p_\gamma)$,
+na prahu $P'=(m_p+m_\pi,\vec0)$:
+\[
+P^2=E_p^2+E_\gamma^2+2E_pE_\gamma-\big(p_p^2+p_\gamma^2-2p_pp_\gamma\big)=m_p^2+2E_\gamma(E_p+p_p)=(m_p+m_\pi)^2
+\]
+\[
+\Rightarrow\ E_p+p_p=\frac{m_\pi}{E_\gamma}\Big(m_p+\frac{m_\pi}2\Big).
+\]
+$E_\gamma\approx k_BT=8{,}62\cdot10^{-5}\cdot2{,}7\,\mathrm{eV}=2{,}3\cdot10^{-4}\,$eV $\Rightarrow$ pravá strana
+$\approx6\cdot10^{20}\,$eV, tedy $E_p\gg m_p$, $p_p\approx E_p$:
+\[
+\vzorec{E_p\approx\frac{m_\pi(2m_p+m_\pi)}{4E_\gamma}}=\frac{135\cdot10^6\cdot(2\cdot938+135)\cdot10^6}{4\cdot2{,}3\cdot10^{-4}}\,\mathrm{eV}
+=\mathbf{3\cdot10^{20}\,eV}\quad(\text{GZK mez}).
+\]
+c) (typ K8) Kruhová dráha v~poli: $p=qBR$, $E\approx pc$:
+$R=\dfrac{E}{ecB}=\dfrac{3\cdot10^{20}\,\mathrm{eV}}{e\cdot3\cdot10^8\cdot2\cdot10^{-10}}=\dfrac{3\cdot10^{20}}{0{,}06}\,\mathrm m=\mathbf{5\cdot10^{21}\,m}\approx1{,}6\cdot10^5\,$pc.
+\pozor{Pozn.:} vzorové řešení uvádí $5{,}4\cdot10^4\,$pc $=1{,}7\cdot10^{21}\,$m, což odpovídá $E=10^{20}\,$eV, ne $3\cdot10^{20}\,$eV.
+\end{priklad}
+
+\begin{priklad}[Objev částice $J/\psi$ (sbírka)]
+\zadani Mezon $J/\psi$ byl objeven mj. v~experimentu se svazkem protonů na pevném terči, s~následným rozpadem na $e^+e^-$.
+$m_p=0{,}94\,$GeV, $m_{J/\psi}=3{,}1\,$GeV, $m_e=0{,}51\,$MeV, $m_\mu=0{,}11\,$GeV.
+\begin{enumerate}[label=\alph*)]
+  \item Proton o~energii $E_p$ se sráží se stojícím protonem v~terči, $p+p\to p+p+J/\psi$. Jaká je prahová energie protonu?
+  \item Uvažujte rozpady $J/\psi\to e^-e^+$ a $J/\psi\to\mu^-\mu^+$ v~klidové soustavě $J/\psi$. Jaký je poměr energií
+    $E_{e^-}/E_{\mu^-}$ a poměr velikostí hybností $p_{e^-}/p_{\mu^-}$?
+  \item Částice $J/\psi$ má v~laboratoři energii $E_{J/\psi}=4\,$GeV a rozpadá se na $e^-e^+$. Jaká je maximální energie
+    vylétávajícího elektronu?
+\end{enumerate}
+
+\reseni a) $P_{\mathrm{lab}}=(E_p+m_p,\vec p_p)$, na prahu $P_{\mathrm{cms}}=(2m_p+m_J,\vec0)$. $P_{\mathrm{lab}}^2=P_{\mathrm{cms}}^2$:
+\[
+2m_p^2+2E_pm_p=(2m_p+m_J)^2=4m_p^2+4m_pm_J+m_J^2\ \Rightarrow\
+\vzorec{E_p=m_p+2m_J+\frac{m_J^2}{2m_p}},
+\]
+\[
+E_p=(0{,}94+6{,}2+5{,}11)\,\mathrm{GeV}=\mathbf{12{,}25\,GeV}.
+\]
+b) (typ K2) Dvě stejné částice: $E=m_J/2$ pro elektron i mion $\Rightarrow$ $E_{e}/E_\mu=\mathbf1$;
+$\dfrac{p_e}{p_\mu}=\dfrac{\sqrt{E^2-m_e^2}}{\sqrt{E^2-m_\mu^2}}=\dfrac{1{,}5500}{1{,}5461}=\mathbf{1{,}003}$.\\
+c) (typ K3) $\gamma=E_J/m_J=1{,}29$, $\beta=\sqrt{1-1/\gamma^2}=0{,}632$, v~klidové soustavě $E^*=1{,}55\,$GeV,
+$p^*\approx E^*$. Maximum, když elektron letí dopředu:
+$E_e^{\max}=\gamma(E^*+\beta p^*)=1{,}29\cdot(1{,}55+0{,}632\cdot1{,}55)\,\mathrm{GeV}=\mathbf{3{,}26\,GeV}$
+(kontrola: pro $m_e\to0$ je $E^{\max}=\frac{E_J+p_J}2=\frac{4+2{,}53}2$).
+\end{priklad}
+
+\begin{priklad}[Produkce neznámé částice na urychlovači (sbírka)]
+\zadani Na urychlovači se srážejí vstřícné svazky protonů se stejnou energií. Mohou vznikat v~páru nové částice $X$,
+například v~reakci $p+p\to p+p+X+\bar X$. $m_p=1\,$GeV, $m_{W^\pm}=80\,$GeV, $m_\mu=105{,}6\,$MeV.
+\begin{enumerate}[label=\alph*)]
+  \item Jaká je nejvyšší hmotnost částice $m_X$, kterou je možné vytvořit, když je energie protonu ve svazku $E=800\,$GeV?
+  \item Nově vytvořená částice $X$ (ne nutně ta ze zadání a) se za letu rozpadla na dva W bosony, $X\to W^++W^-$, jejichž
+    energie byly změřeny na $E_{W^+}=150\,$GeV, $E_{W^-}=200\,$GeV a směry výletu svírají úhel $90^\circ$. Jaká je hmotnost
+    neznámé částice?
+  \item $W^-$ se může rozpadnout na mion a mionové antineutrino. Jaký je střední dolet mionu z~rozpadu, když byla jeho
+    hybnost určena na $p_\mu=60\,$GeV a střední klidová doba života mionu je $\tau_\mu=2{,}2\,\mu$s? Stačí se mion
+    rozpadnout v~detektoru o~typickém rozměru $10\,$m?
+\end{enumerate}
+
+\reseni a) Laboratoř = CMS (stejné energie, opačné hybnosti): $P_1+P_2=(2E,\vec0)$. Koncový stav v~CMS:
+$(\sum E_i^{\mathrm{cms}},\vec0)$, $\sum E_i^{\mathrm{cms}}=2m_p+2m_X+\sum T$. Invariant:
+\[
+(2E)^2=\Big(2m_p+2m_X+\sum T\Big)^2\ \Rightarrow\ m_X=E-m_p-\tfrac12\sum T .
+\]
+Nejvyšší $m_X$ pro $\sum T=0$ (práh): $\vzorec{m_X^{\max}=E-m_p}=\mathbf{799\,GeV}$.
+
+b) (typ K4) $m_X^2=(P_{W^+}+P_{W^-})^2=2m_W^2+2E_{W^+}E_{W^-}-2p_{W^+}p_{W^-}\cos90^\circ$:
+\[
+m_X=\sqrt{2m_W^2+2E_{W^+}E_{W^-}}=\sqrt{2\cdot80^2+2\cdot150\cdot200}\,\mathrm{GeV}=\mathbf{270\,GeV}.
+\]
+c) (typ K1) $L=\beta\gamma c\tau=\dfrac{p_\mu}{m_\mu}c\tau_\mu=\dfrac{60}{0{,}1056}\cdot3\cdot10^8\cdot2{,}2\cdot10^{-6}\,\mathrm m
+=\mathbf{375\,km}\gg10\,$m $\Rightarrow$ mion se v~detektoru (s~velkou pravděpodobností) \textbf{nerozpadne}.
+\end{priklad}
+
+\begin{priklad}[Produkce antiprotonu; páry v~poli jádra (sbírka)]
+\zadani 1) Určete počáteční energie protonů pro prahový proces $p+p\to p+p+p+\bar p$ a) ve vstřícných svazcích,
+b) na pevném terči. \ 2) Jaká je prahová energie $\gamma$-kvanta pro produkci páru $e^-e^+$ v~poli jádra $X$ ($m_X$) v~klidu?
+Srovnejte pro proton ($938{,}3\,$MeV) a deuteron ($1875{,}6\,$MeV); $m_e=0{,}511\,$MeV.
+
+\reseni 1) $M=4m_p$. a) $(2E)^2=16m_p^2$ $\Rightarrow$ $E=2m_p$, $T=\mathbf{m_p}$ na každý proton.
+b) $2m_p(E+m_p)=16m_p^2$ $\Rightarrow$ $E=7m_p$, $T=\mathbf{6m_p}=5{,}6\,$GeV (vstřícné svazky jsou výhodnější).\\
+2) $\gamma+X\to e^-e^++X$: $m_X^2+2E_\gamma m_X=(m_X+2m_e)^2$ $\Rightarrow$
+$E_\gamma=2m_e\big(1+\frac{m_e}{m_X}\big)$: proton $\mathbf{1{,}0226\,MeV}$, deuteron $\mathbf{1{,}0223\,MeV}$ (těžší jádro $\to$ práh
+blíž $2m_e$; volný foton pár vytvořit nemůže, jádro musí převzít hybnost).
+\end{priklad}
+
+% ----------------------------------------------------------------------
+\typ{K6}{Reakce: energie produktů, neznámá částice, těžišťová soustava, nemožné procesy}{v~zadání je srážka dvou částic
+(vstřícné svazky, terč, foton na elektronu) se zadanými energiemi nebo hybnostmi; ptají se na energii jednoho produktu,
+když druhý (neutrino) nepozorujeme, na rychlost těžišťové soustavy, na energie v~CMS, na Comptonův rozptyl, nebo
+zda je daný proces vůbec možný.}
+
+\begin{postup}
+\begin{enumerate}
+  \item \textbf{Zvol soustavu.} Vstřícné svazky se stejnou \emph{hybností}: celková hybnost $=0$ $\Rightarrow$ laboratoř je CMS
+    a $\sqrt s=E_a+E_b$ (energie ale stejné nejsou, jsou-li různé hmotnosti!). Terč v~klidu: $s=m_a^2+m_b^2+2E_am_b$.
+  \item \textbf{Neznámou / nezajímavou částici} dej samotnou a umocni: $(P_a+P_b-P_c)^2=m_d^2$ (u~nehmotného neutrina $=0$).
+    V~CMS ($\sum\vec p=0$) to dá rovnou
+    \[
+    (\sqrt s-E_c)^2-p_c^2=m_d^2\ \Rightarrow\ \vzorec{E_c^*=\frac{s+m_c^2-m_d^2}{2\sqrt s}},\qquad
+    p^*=\frac{\sqrt{\lk(s,m_c^2,m_d^2)}}{2\sqrt s}
+    \]
+    (to je př.\,5a s~$m_a\to\sqrt s$). Totéž pro počáteční částice v~CMS: $E_a^*=\dfrac{s+m_a^2-m_b^2}{2\sqrt s}$.
+  \item \textbf{Rychlost CMS}: $\beta=\dfrac{|\sum\vec p|}{\sum E}$ (vektorově! proti sobě se hybnosti odečítají);
+    terč v~klidu: $\beta=\dfrac{p_a}{E_a+m_b}$; stejné hmotnosti: $\beta=\sqrt{\dfrac{T_a}{T_a+2m}}$.
+  \item \textbf{Kinetická energie v~CMS vs. v~laboratoři}: $s=(m_a+m_b+T')^2=m_a^2+m_b^2+2E_am_b$ $\Rightarrow$
+    $T_a=\dfrac{T'\big(T'+2(m_a+m_b)\big)}{2m_b}$; obráceně pro stejné hmotnosti
+    $T'=2m\Big(\sqrt{1+\dfrac{T_a}{2m}}-1\Big)$, $p^*=\sqrt{\dfrac{mT_a}2}$.
+  \item \textbf{Přechod do klidové soustavy jedné z~částic}: $E_a'=\dfrac{P_a\cdot P_b}{m_b}$, $p_a'=\sqrt{E_a'^2-m_a^2}$,
+    nebo explicitně $E_a'=\gamma_b(E_a-\vec\beta_b\cdot\vec p_a)$ (letí-li proti sobě, je to $+$).
+  \item \textbf{Je proces možný?} Spočti $s$ ve vhodné soustavě (klidová soustava jedné částice nebo CMS) a ukaž spor
+    se zachováním: vyjde $E_\gamma=0$, záporná energie nebo $s<(\sum m)^2$. Volný elektron foton nepohltí ani nevyzáří,
+    foton se sám nerozpadne na pár, pár neanihiluje na jeden foton.
+  \item \textbf{Comptonův rozptyl} ($\gamma e\to\gamma e$, elektron v~klidu): nech elektron samotný,
+    $(P_{\gamma0}+P_e-P_\gamma)^2=m_e^2$ $\Rightarrow$ $m_e(E_0-E_\gamma)=E_0E_\gamma(1-\cos\vartheta)$.
+  \item \textbf{Kontrola:} $E_c^*\ge m_c$, $\beta_{\mathrm{cm}}<1$, energie produktů se sčítají na $\sqrt s$ (v~CMS).
+\end{enumerate}
+\end{postup}
+
+\begin{priklad}[Srážka protonu s~elektronem (písemka 2020/21, termín 2, 8\,b)]
+\zadani V~urychlovači srážíme vstřícné svazky protonů a elektronů se stejnou velikostí hybnosti $pc=1\,$GeV (protony
+a elektrony letí proti sobě). Při srážce dochází k~interakci $p+e\to n+\nu_e$. Klidové energie jsou $m_pc^2=938\,$MeV,
+$m_ec^2=511\,$keV a $m_nc^2=939\,$MeV. Neutrino považujme za nehmotné. $c=3\cdot10^8\,\mathrm{m\,s^{-1}}$.
+\begin{enumerate}[label=\alph*)]
+  \item (3\,b) Spočítejte celkovou energii neutronu.
+\end{enumerate}
+Neutron, s~vlastní střední dobou života $\tau_n=879\,$s, odlétá z~místa interakce a rozpadá se.
+\begin{enumerate}[label=\alph*),start=2]
+  \item (2\,b) Určete střední dobu života neutronu, kterou bude měřit experimentátor pozorující neutrony vylétající z~výše
+    uvedené interakce.
+  \item (3\,b) Označme $P_\ell$ pravděpodobnost, že se tento neutron rozpadne na dráze délky $\ell$. Určete vzdálenost, pro
+    kterou bude tato pravděpodobnost právě $P_\ell=50\,\%$.
+\end{enumerate}
+
+\reseni $c=1$. Laboratoř: $P_p=(E_p,\vec p)$, $P_e=(E_e,-\vec p)$, $P_n=(E_n,\vec p_n)$, $P_\nu=(E_\nu,\vec p_\nu)$.
+
+a) Neutrino nás nezajímá: $(P_p+P_e-P_n)^2=P_\nu^2=0$. Levá strana (celková hybnost $\vec p-\vec p=\vec0$):
+\[
+(E_p+E_e-E_n)^2-p_n^2=(E_p+E_e)^2-2E_n(E_p+E_e)+\underbrace{E_n^2-p_n^2}_{m_n^2}=0
+\]
+\[
+\Rightarrow\ \vzorec{E_n=\frac{(E_p+E_e)^2+m_n^2}{2(E_p+E_e)}},\qquad E_p=\sqrt{m_p^2+p^2}=1371{,}1\,\mathrm{MeV},\
+E_e=\sqrt{m_e^2+p^2}=1000{,}0\,\mathrm{MeV},
+\]
+\[
+E_n=\frac{2371{,}1^2+939^2}{2\cdot2371{,}1}\,\mathrm{MeV}=\mathbf{1371\,MeV}\qquad(p_n=\sqrt{E_n^2-m_n^2}=999{,}6\,\mathrm{MeV}).
+\]
+b) (typ K1) Dilatace: $\tau_n^{(\mathrm{exp})}=\gamma_n\tau_n=\dfrac{E_n}{m_nc^2}\tau_n=\dfrac{1371}{939}\cdot879\,\mathrm s=\mathbf{1284\,s}$.
+
+c) (typ K1) Čas letu na dráhu $\ell$: $t=\dfrac\ell{v_n}=\dfrac{\ell}{c}\dfrac{E_n}{p_nc}$, pravděpodobnost rozpadu
+\[
+P_\ell=1-\exp\Big(-\frac t{\tau_n^{(\mathrm{exp})}}\Big)=1-\exp\Big(-\frac{\ell}{c\tau_n}\frac{m_nc^2}{\sqrt{E_n^2-(m_nc^2)^2}}\Big).
+\]
+$P_\ell=\frac12$ $\Rightarrow$
+\[
+\ell=\frac{\sqrt{E_n^2-(m_nc^2)^2}}{m_nc^2}\,c\tau_n\ln2=\frac{999{,}6}{939}\cdot3\cdot10^8\cdot879\cdot0{,}693\,\mathrm m=\mathbf{2\cdot10^{11}\,m}.
+\]
+\end{priklad}
+
+\begin{priklad}[Comptonův rozptyl (sbírka) -- plné řešení]
+\zadani Kvantum $\gamma$ o~energii $E_{\gamma,0}$ se rozptyluje na elektronu v~klidu pod úhlem $\vartheta$. Určete závislost
+kinetické energie a velikosti hybnosti vyletujícího kvanta $\gamma$ a odraženého elektronu na úhlu rozptylu kvanta $\gamma$.
+Diskutujte extremální případy.
+
+\reseni Soustava elektronu: $P_{\gamma,0}=(E_0,\vec p_0)$, $P_{e,0}=(m_e,\vec0)$, $P_\gamma=(E_\gamma,\vec p_\gamma)$, $P_e=(E_e,\vec p_e)$.
+Rozptýlený elektron nás nezajímá: $(P_{\gamma,0}+P_{e,0}-P_\gamma)^2=P_e^2=m_e^2$. Levá strana:
+\[
+(E_0+m_e-E_\gamma)^2-(\vec p_0-\vec p_\gamma)^2
+=\underbrace{(E_0^2-p_0^2)}_0+2E_0m_e+m_e^2-2(E_0+m_e)E_\gamma+\underbrace{(E_\gamma^2-p_\gamma^2)}_0+2E_0E_\gamma\cos\vartheta
+\]
+\[
+=2m_e(E_0-E_\gamma)+m_e^2-2E_0E_\gamma(1-\cos\vartheta)=m_e^2
+\ \Rightarrow\ m_e(E_0-E_\gamma)=E_0E_\gamma(1-\cos\vartheta),
+\]
+\[
+\vzorec{E_\gamma=\frac{E_0}{1+\frac{E_0}{m_e}(1-\cos\vartheta)}}=\frac{E_0}{1+\frac{2E_0}{m_e}\sin^2\frac\vartheta2}.
+\]
+Elektron: $T_e=E_0-E_\gamma$ (zachování energie),
+\[
+T_e=\frac{\frac{E_0^2}{m_e}(1-\cos\vartheta)}{1+\frac{E_0}{m_e}(1-\cos\vartheta)},\qquad
+p_e=\sqrt{T_e(T_e+2m_e)}=\frac{2E_0\sin\frac\vartheta2}{1+\frac{2E_0}{m_e}\sin^2\frac\vartheta2}
+\sqrt{1+\frac{E_0}{m_e}\Big(2+\frac{E_0}{m_e}\Big)\sin^2\frac\vartheta2}.
+\]
+\textbf{Extrémy:} $\vartheta=0$: $E_\gamma=E_0$, $T_e=0$; \ $\vartheta=\pi$ (zpětný rozptyl): $E_\gamma^{\min}=\dfrac{E_0}{1+2E_0/m_e}$,
+$T_e^{\max}=\dfrac{2E_0^2}{m_e+2E_0}$ (Comptonova hrana). Limity: $E_0\ll m_e$: $E_\gamma\to E_0$, $T_e\to0$,
+$p_e\to2E_0\sin\frac\vartheta2$ (pružný odraz od těžké stěny); $E_0\gg m_e$: $E_\gamma/E_0\to0$, $T_e/E_0\to1$, $p_e/E_0\to1$.
+\end{priklad}
+
+\begin{priklad}[Částice na stejně těžkém terči: CMS (sbírka) -- plné řešení]
+\zadani Relativistická částice $a$ o~kinetické energii $T_a$ a klidové energii $mc^2$ nalétá na částici $b$ téže klidové
+energie v~klidu. Nalezněte jejich kinetickou energii v~těžišťové soustavě, hybnost každé částice v~těžišťové soustavě a
+rychlost těžišťové soustavy obou částic v~soustavě, kde je částice $b$ v~klidu.
+
+\reseni Laboratoř: $E_a=T_a+m$, celkem $E=T_a+2m$, $P=(T_a+2m,\vec p_a)$. CMS: stejné hmotnosti a stejné hybnosti
+$\Rightarrow$ $T_a'=T_b'$, celkem $E'=T'+2m$ s~$T'=2T_a'$, $P'=(T'+2m,\vec0)$. Invariant $P^2=P'^2$:
+\[
+P^2=(E_a+m)^2-p_a^2=\underbrace{E_a^2-p_a^2}_{m^2}+2E_am+m^2=2m(E_a+m)=2m(T_a+2m)=(T'+2m)^2
+\]
+\[
+\Rightarrow\ \vzorec{T'=2m\Big(\sqrt{1+\frac{T_a}{2m}}-1\Big)}.
+\]
+Hybnost v~CMS: $p'=\sqrt{T_a'(T_a'+2m)}$ s~$T_a'=m\big(\sqrt{1+\frac{T_a}{2m}}-1\big)$, $T_a'+2m=m\big(\sqrt{1+\frac{T_a}{2m}}+1\big)$:
+\[
+p'^2=m^2\Big(1+\frac{T_a}{2m}-1\Big)=\frac{mT_a}2\ \Rightarrow\ \vzorec{p_a'=p_b'=\sqrt{\frac{mT_a}2}}.
+\]
+Rychlost CMS: $\beta=\dfrac{p_a}{E_a+m}=\dfrac{\sqrt{(T_a+m)^2-m^2}}{T_a+2m}=\dfrac{\sqrt{T_a(T_a+2m)}}{T_a+2m}$, tj.
+$\vzorec{\beta=\sqrt{\dfrac{T_a}{T_a+2m}}}$. Nerelativisticky ($T_a\ll m$): $T'=T_a/2$, $\beta=v_a/2$ \checkmark.
+\end{priklad}
+
+\begin{priklad}[Nemožné procesy (sbírka)]
+\zadani Výpočtem dokažte, zdalipak může a) volný elektron absorbovat nebo vyzářit $\gamma$-kvantum? b) volné $\gamma$-kvantum
+vytvořit elektron-pozitronový pár? c) elektron-pozitronový pár anihilovat za vzniku jednoho $\gamma$-kvanta?
+
+\reseni a) Klidová soustava počátečního elektronu. Absorpce $\gamma e\to e$: $(P_\gamma+P_{e,0})^2=2E_\gamma m_e+m_e^2=m_e^2$
+$\Rightarrow$ $E_\gamma=0$. Emise $e\to e\gamma$: $(P_{e,0}-P_\gamma)^2=m_e^2-2E_\gamma m_e=m_e^2$ $\Rightarrow$ $E_\gamma=0$. \textbf{Nemůže.}\\
+b) CMS páru: $P_\gamma^2=0$, ale $(P_{e^-}+P_{e^+})^2=(2E_e')^2\ge4m_e^2>0$ $\Rightarrow$ \textbf{nemůže} (potřebuje jádro, typ K5).\\
+c) Soustava elektronu: $(P_{e^-}+P_{e^+})^2=2m_e(m_e+E_e)=P_\gamma^2=0$ $\Rightarrow$ $E_e=-m_e$ \textbf{nefyzikální}.
+\end{priklad}
+
+\begin{priklad}[Obecné vztahy pro dvě částice (sbírka, krátké úlohy)]
+\begin{itemize}
+  \item \zadani Částice $a$, $b$ s~rychlostmi $\beta_a$, $\beta_b$ letí proti sobě; relativní rychlost?
+    \reseni $\beta_{\mathrm r}=\dfrac{\beta_a+\beta_b}{1+\beta_a\beta_b}$.
+  \item \zadani Částice s~hybnostmi $p_a$, $p_b$ letí stejným směrem; rychlost CMS?
+    \reseni $\beta=\dfrac{p_a+p_b}{\sqrt{m_a^2+p_a^2}+\sqrt{m_b^2+p_b^2}}$.
+  \item \zadani Celková kinetická energie v~CMS je $T'$; jaká je kinetická energie $T_a$ částice $a$ na klidném terči $b$?
+    \reseni $T_a=\dfrac{T'\big(T'+2(m_a+m_b)\big)}{2m_b}$.
+  \item \zadani $a$ (energie $E_a$) na klidné $b$; energie v~CMS? \reseni $s=m_a^2+m_b^2+2E_am_b$,
+    $E_a^*=\dfrac{s+m_a^2-m_b^2}{2\sqrt s}$, $E_b^*=\dfrac{s+m_b^2-m_a^2}{2\sqrt s}=\dfrac{m_b(E_a+m_b)}{\sqrt s}$.
+  \item \zadani Foton má v~CMS s~elektronem energii $E_\gamma'$; rychlost CMS v~soustavě klidného elektronu?
+    \reseni $=$ rychlost elektronu v~CMS: $p_e'=E_\gamma'$, $\beta=\dfrac{E_\gamma'}{\sqrt{E_\gamma'^2+m_e^2}}$.
+  \item \zadani Dvě částice letí společně stejnou rychlostí; jak se dělí energie a hybnost?
+    \reseni $E_a:E_b=p_a:p_b=m_a:m_b$ (oba mají stejné $\gamma$, $\beta$).
+\end{itemize}
+\end{priklad}
+
+% ----------------------------------------------------------------------
+\typ{K7}{Pružný rozptyl: maximální předaná hybnost / energie}{v~zadání je pružná srážka ($n+p\to n+p$, $\gamma+e\to\gamma+e$),
+často s~předchozím přechodem do klidové soustavy terčové částice; ptají se na maximální hybnost nebo kinetickou energii
+odražené (terčové) částice.}
+
+\begin{postup}
+\begin{enumerate}
+  \item \textbf{Přejdi do soustavy, kde terč $b$ stojí} (typ K6, bod 5): $E_a'=\dfrac{P_a\cdot P_b}{m_b}$ (čelně
+    $\frac{E_aE_b+p_ap_b}{m_b}$), $p_a'=\sqrt{E_a'^2-m_a^2}$. Projektil má v~ní $(E,p)$.
+  \item \textbf{Zachování s~vyloučením projektilu:} nezajímá nás rozptýlený projektil, tedy $(P_a+P_b-P_b')^2=P_a'^2=m_a^2$.
+    Rozepiš s~úhlem $\alpha$ výletu odražené terčové částice ($E_b'$, $p_b'$) vůči směru projektilu:
+    \[
+    m_b(E+m_b)-E_b'(E+m_b)+pp_b'\cos\alpha=0,\qquad E_b'=\sqrt{m_b^2+p_b'^2}.
+    \]
+  \item \textbf{Osamostatni odmocninu a umocni:} $\sqrt{m_b^2+p_b'^2}\,A=m_bA+pp_b'\cos\alpha$, $A=E+m_b$ $\Rightarrow$
+    $p_b'^2(A^2-p^2\cos^2\alpha)=2m_bAp\,p_b'\cos\alpha$:
+    \[
+    p_b'(\alpha)=\frac{2m_bAp\cos\alpha}{A^2-p^2\cos^2\alpha}\quad\text{roste s~}\cos\alpha\ \Rightarrow\ \text{maximum pro }\alpha=0
+    \]
+    (terčová částice letí dopředu, čelní srážka). Protože $A^2-p^2=s$:
+    \[
+    \vzorec{p_b^{\max}=\frac{2p\,m_b(E+m_b)}{s}},\qquad T_b^{\max}=\frac{2m_bp^2}{s},\qquad s=m_a^2+m_b^2+2Em_b .
+    \]
+  \item Compton ($m_a=0$, $E=p=E_\gamma$): $T_e^{\max}=\dfrac{2E_\gamma^2}{m_e+2E_\gamma}$ (Comptonova hrana).
+    Nerelativisticky: $T_b^{\max}=\dfrac{4m_am_b}{(m_a+m_b)^2}T_a$.
+  \item \textbf{Kontrola:} $p_b^{\max}\le2p$ (odraz od zdi); pro $m_a=m_b$ a $E\gg m$ je $p_b^{\max}\approx p$ -- terč
+    převezme skoro celou hybnost.
+\end{enumerate}
+\end{postup}
+
+\begin{priklad}[Proton s~neutronem (písemka 2020/21, termín 1, 8\,b)]
+\zadani V~laboratorní soustavě pozorujeme proton s~neutronem, jak letí přímo proti sobě s~kinetickými energiemi
+$T_n=180\,$MeV a $T_p=2\,$GeV. Klidové energie jsou $m_nc^2=939\,$MeV a $m_pc^2=938\,$MeV. $c=3\cdot10^8\,\mathrm{m\,s^{-1}}$.
+\begin{enumerate}[label=\alph*)]
+  \item (1,5\,b) Určete rychlost těžišťové soustavy neutronu s~protonem vůči laboratorní soustavě.
+\end{enumerate}
+Pro další výpočty se přesuňme do soustavy, ve které je proton v~klidu.
+\begin{enumerate}[label=\alph*),start=2]
+  \item (2,5\,b) Určete energii a velikost hybnosti neutronu v~soustavě, kde je proton v~klidu.
+  \item (4\,b) Proton s~neutronem se pružně rozptýlí, $n+p\to n+p$. Určete maximální hybnost rozptýleného protonu
+    v~soustavě, kde byl na začátku proton v~klidu.
+\end{enumerate}
+
+\reseni $c=1$. $E_n=T_n+m_n=1119\,$MeV, $E_p=T_p+m_p=2938\,$MeV,
+$p_n=\sqrt{E_n^2-m_n^2}=608{,}6\,$MeV, $p_p=\sqrt{E_p^2-m_p^2}=2784{,}2\,$MeV.
+
+a) (typ K6) Letí proti sobě, hybnosti se odečítají:
+\[
+\beta=\frac{|\vec p_n+\vec p_p|}{E_n+E_p}=\frac{\sqrt{(T_p+m_p)^2-m_p^2}-\sqrt{(T_n+m_n)^2-m_n^2}}{m_n+m_p+T_n+T_p}
+=\frac{2784{,}2-608{,}6}{4057}=\mathbf{0{,}54},
+\]
+$v=\mathbf{1{,}6\cdot10^8\,m\,s^{-1}}$ (ve směru protonu).
+
+b) (typ K6) Klidová soustava protonu letí rychlostí $\beta_p=p_p/E_p=0{,}948$, $\gamma_p=E_p/m_p=3{,}132$. Neutron letí proti
+směru protonu, proto $-\vec\beta_p\cdot\vec p_n=+\beta_pp_n$:
+\[
+E_n'=\gamma_p(E_n+\beta_pp_n)=\frac{E_nE_p+p_np_p}{m_p}=\frac{1119\cdot2938+608{,}6\cdot2784{,}2}{938}\,\mathrm{MeV}=\mathbf{5312\,MeV},
+\]
+\[
+p_n'=\sqrt{E_n'^2-m_n^2}=\mathbf{5228\,MeV}.
+\]
+c) Soustava, kde proton na začátku stál: $P_{n1}=(E_n',\vec p_n')$, $P_{p1}=(m_p,\vec0)$, po rozptylu
+$P_{p2}=(E,\vec p)$, $P_{n2}$. Rozptýlený neutron nás nezajímá: $(P_{p1}+P_{n1}-P_{p2})^2=P_{n2}^2=m_n^2$.
+Levá strana ($\alpha$ = úhel mezi $\vec p_n'$ a $\vec p$):
+\[
+(E_n'+m_p-E)^2-(\vec p_n'-\vec p)^2=(E_n'+m_p)^2+\underbrace{E^2-p^2}_{m_p^2}-2E(E_n'+m_p)-p_n'^2+2p_n'p\cos\alpha .
+\]
+S~$(E_n'+m_p)^2-p_n'^2=m_n^2+2E_n'm_p+m_p^2$ a porovnáním s~$m_n^2$:
+\[
+0=2m_p(E_n'+m_p)-2\sqrt{m_p^2+p^2}\,(E_n'+m_p)+2p_n'p\cos\alpha .
+\]
+Osamostatněním odmocniny a umocněním (postup bod 3) je $p$ maximální pro $\cos\alpha=1$ (proton letí ve směru
+přilétajícího neutronu):
+\[
+\vzorec{p_p^{\max}=\frac{2p_n'm_p(m_p+E_n')}{m_p^2+m_n^2+2E_n'm_p}}
+=\frac{2\cdot5228\cdot938\cdot6250}{1{,}1726\cdot10^7}\,\mathrm{MeV}=\mathbf{5227\,MeV}
+\]
+-- proton odnese téměř celou počáteční hybnost neutronu. (Jmenovatel je $s$; kontrola: $s$ spočtené v~laboratoři
+$(E_n+E_p)^2-(p_p-p_n)^2=1{,}1726\cdot10^7\,\mathrm{MeV}^2$ vyjde stejně.)
+\end{priklad}
+
+% ----------------------------------------------------------------------
+\typ{K8}{Další: magnetické pole, Čerenkovovo záření, hmotnost neutrina z~doby letu, rapidita, jednotky}{v~zadání je
+pohyb nabité částice v~magnetickém poli (urychlovač, galaktické pole), průlet prostředím s~indexem lomu, příchod
+neutrin různých energií ze vzdáleného zdroje v~časovém intervalu, rapidita, nebo převod jednotek do $\hbar=c=1$.}
+
+\begin{postup}
+\begin{enumerate}
+  \item \textbf{Magnetické pole:} Lorentzova síla je kolmá na rychlost, $\gamma$ se nemění; rovnováha
+    $qvB=\gamma m v^2/R$ $\Rightarrow$ $\vzorec{p=qBR}$ ($p$ = složka kolmá na $\vec B$; s~podélnou složkou je to šroubovice).
+    Praktický tvar pro náboj $Ze$: $p\,[\mathrm{GeV}/c]=0{,}3\,Z\,B\,[\mathrm T]\,R\,[\mathrm m]$ (z~$1\,\mathrm{GeV}/c=\frac{1{,}6\cdot10^{-19}}{0{,}3}\,\mathrm{kg\,m\,s^{-1}}$).
+    Pro $E\gg m$ je $p=E$; v~SI $R=\dfrac{E}{ecB}$ s~$E$ v~eV.
+  \item \textbf{Čerenkovovo záření:} vzniká jen pro \emph{nabitou} částici rychlejší než světlo v~prostředí, $\beta>\dfrac1n$;
+    úhel kužele $\cos\vartheta_C=\dfrac1{n\beta}$; práh $\gamma_{\mathrm{th}}=\dfrac1{\sqrt{1-1/n^2}}$. Neutrální částice
+    nezáří nikdy.
+  \item \textbf{Hmotnost neutrina z~doby letu:} $E\gg m$ $\Rightarrow$ $v=c\sqrt{1-m^2/E^2}\approx c\big(1-\frac{m^2}{2E^2}\big)$,
+    doba letu $t=\frac Lv\approx\frac Lc\big(1+\frac{m^2}{2E^2}\big)$. Pomalejší (méně energetické) neutrino přiletí později;
+    rozdíl dob pro $E_{\min}$ a $E_{\max}$:
+    \[
+    \Delta t=\frac{L\,m^2}{2c}\Big(\frac1{E_{\min}^2}-\frac1{E_{\max}^2}\Big)\ \Rightarrow\
+    \vzorec{m_\nu c^2=E_{\min}E_{\max}\sqrt{\frac{2c\,\Delta t}{L(E_{\max}^2-E_{\min}^2)}}}
+    \]
+    Trvá-li emise $t_0$: dolní odhad $\Delta t\to\Delta t-t_0$ (rychlé neutrino vyletělo první, pomalé poslední),
+    horní odhad $\Delta t\to\Delta t+t_0$.
+  \item \textbf{Rapidita:} $y=\frac12\ln\frac{E+p_\parallel}{E-p_\parallel}$; s~$p_\pm=E\pm p_\parallel$ je $p_+p_-=m_\perp^2$, tedy
+    $E=m_\perp\cosh y$, $p_\parallel=m_\perp\sinh y$, $m_\perp^2=m^2+p_\perp^2$. Pro $E\gg m$ pseudorapidita
+    $\eta=\frac12\ln\frac{1+\cos\vartheta}{1-\cos\vartheta}=-\ln\tan\frac\vartheta2$.
+  \item \textbf{Přirozené jednotky} $\hbar=c=k_B=1$: $\hbar c=1{,}974\cdot10^{-7}\,$eV\,m $\Rightarrow$
+    $1\,\mathrm m=5{,}07\cdot10^6\,\mathrm{eV^{-1}}$, $1\,\mathrm{fm}=5{,}07\,\mathrm{GeV^{-1}}$; $\hbar=6{,}58\cdot10^{-16}\,$eV\,s $\Rightarrow$
+    $1\,\mathrm s=1{,}52\cdot10^{15}\,\mathrm{eV^{-1}}$; $1\,\mathrm{kg}=5{,}61\cdot10^{26}\,$GeV; $1\,\mathrm K=8{,}62\cdot10^{-5}\,$eV.
+    Náboj je v~násobcích $e$ bezrozměrný.
+\end{enumerate}
+\end{postup}
+
+\begin{priklad}[Urychlovač (starší zápočtová úloha)]
+\zadani Odhadněte rozměry hypotetického kruhového urychlovače, který by dokázal urychlit protony na energie, které jsou
+v~současnosti pozorovatelné pouze v~kosmickém záření, tj. energie řádu $10^{20}\,$eV, a to za předpokladu, že magnetické
+pole tohoto urychlovače by bylo stejné jako na LHC v~CERN, tj. $B=8{,}33\,$T. Klidová energie protonu je $m_pc^2=938\,$MeV.
+
+\reseni Kruhová dráha: $qvB=\gamma m\frac{v^2}R$ $\Rightarrow$ $p=qBR$. Převod jednotek:
+$1\,\mathrm{GeV}/c=\frac{1{,}6\cdot10^{-19}\cdot10^9}{3\cdot10^8}\,\mathrm{kg\,m\,s^{-1}}=\frac{1{,}6\cdot10^{-19}}{0{,}3}\,\mathrm{kg\,m\,s^{-1}}$,
+tedy pro jednotkový náboj $p\,[\mathrm{GeV}/c]=0{,}3\,B\,[\mathrm T]\,R\,[\mathrm m]$. $E=10^{11}\,\mathrm{GeV}\gg m_p$ $\Rightarrow$ $p=E$:
+\[
+R=\frac{E\,[\mathrm{GeV}]}{0{,}3\,B\,[\mathrm T]}\,\mathrm m=\frac{10^{11}}{0{,}3\cdot8{,}33}\,\mathrm m=4\cdot10^{10}\,\mathrm m=\mathbf{4\cdot10^7\,km}
+\]
+(obvod $2{,}5\cdot10^8\,$km, asi čtvrtina vzdálenosti Země--Slunce v~poloměru).
+\end{priklad}
+
+\begin{priklad}[Antineutrina ze supernovy SN1987A (domácí úkol), kinematické části c, d]
+\zadani Dne 23. února 1987 detekoval experiment Kamiokande II dvanáct elektronových antineutrin v~intervalu $\Delta t=12\,$s,
+s~energiemi od $E_{\min}=7\,$MeV do $E_{\max}=40\,$MeV. Zdrojem byl výbuch supernovy SN1987A, vzdálené od Země
+$170$ tisíc světelných let, který trval po dobu $t_0=4\,$s. $c=3\cdot10^8\,\mathrm{m\,s^{-1}}$. (Části a, b -- počet
+antineutrin a odnesená energie -- jsou v~kapitole o~účinném průřezu.)
+\begin{enumerate}[label=\alph*),start=3]
+  \item Určete odhad klidové energie elektronového antineutrina za předpokladu, že ve sporu se zadáním došlo k~výbuchu
+    supernovy i vyzáření všech antineutrin v~jednom okamžiku.
+  \item Určete horní a dolní odhad klidové energie elektronového antineutrina, když výbuch ve skutečnosti trval $t_0=4\,$s
+    a k~vyzařování antineutrin docházelo po celou tuto dobu.
+\end{enumerate}
+Nápověda: pro $|x|\ll1$ platí $(1-x)^a=1-ax+O(x^2)$.
+
+\reseni $L=1{,}7\cdot10^5\cdot3\cdot10^8\cdot365\cdot86\,400\,\mathrm m=1{,}6\cdot10^{21}\,$m.
+
+c) $m_\nu\ll E_\nu$ ($<1\,$eV vs. MeV). Z~$E=\gamma m$: $v=c\sqrt{1-(mc^2/E)^2}\approx c\big(1-\frac12\frac{(mc^2)^2}{E^2}\big)$,
+\[
+t=\frac Lv\approx\frac Lc\Big(1+\frac12\frac{(mc^2)^2}{E^2}\Big)\quad\text{(Taylor }(1-x)^{-1}\approx1+x).
+\]
+Nejrychlejší je antineutrino s~$E_{\max}$ (doba $t_1$), nejpomalejší s~$E_{\min}$ ($t_2$):
+\[
+\Delta t=t_2-t_1=\frac{L}{2c}(mc^2)^2\Big(\frac1{E_{\min}^2}-\frac1{E_{\max}^2}\Big)
+\ \Rightarrow\ mc^2=E_{\min}E_{\max}\sqrt{\frac{2c\Delta t}{L(E_{\max}^2-E_{\min}^2)}}=\mathbf{15\,eV}.
+\]
+d) Dolní odhad: nejenergetičtější vyletělo na začátku, nejméně energetické na konci výbuchu -- na letu se nastřádalo jen
+$\Delta t-t_0=8\,$s $\Rightarrow$ $mc^2=\mathbf{12\,eV}$. Horní odhad: obráceně, $\Delta t+t_0=16\,$s $\Rightarrow$
+$mc^2=\mathbf{17\,eV}$.
+\end{priklad}
+
+\begin{priklad}[Rapidita (sbírka)]
+\zadani Jaký je vztah mezi celkovou energií částice a její rapiditou, je-li zadána transverzální energie
+$m_\perp c^2=\sqrt{(mc^2)^2+(p_\perp c)^2}$? Nalezněte vztah pro rapiditu v~limitě $E\gg mc^2$.
+
+\reseni $p_\pm=E\pm p_\parallel$, $p_+p_-=E^2-p_\parallel^2=m^2+p_\perp^2=m_\perp^2$, \ $y=\frac12\ln\frac{p_+}{p_-}=\ln\frac{p_+}{m_\perp}$
+$\Rightarrow$ $p_\pm=m_\perp e^{\pm y}$, \ $\vzorec{E=m_\perp\cosh y}$, $p_\parallel=m_\perp\sinh y$. Pro $E\approx p$:
+$p_\parallel/p=\cos\vartheta$, $\eta=\frac12\ln\frac{1+\cos\vartheta}{1-\cos\vartheta}=\ln\cot\frac\vartheta2$.
+\end{priklad}
+
+\begin{priklad}[Další výskyty typu K8 v~písemkách]
+Čerenkovovo záření: viz \textbf{Rozpad protonu} (typ K2, část b). Larmorův poloměr v~galaktickém poli: viz \textbf{Kosmické
+záření I} (typ K5, část c).
+\end{priklad}

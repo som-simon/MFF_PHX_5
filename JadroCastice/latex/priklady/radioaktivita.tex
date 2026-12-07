@@ -1,0 +1,813 @@
+% ======================================================================
+% Radioaktivita
+% ======================================================================
+\clearpage
+\section{Radioaktivita}
+
+\begin{vzorce}[základ -- platí ve všech typech R1--R9]
+\[
+N(t)=N_0e^{-\lambda t}=N_0\,2^{-t/T_{1/2}},\qquad
+\vzorec{\lambda=\frac{\ln2}{T_{1/2}}=\frac1\tau},\qquad
+\vzorec{A=-\frac{\mathrm dN}{\mathrm dt}=\lambda N},\qquad A(t)=A_0e^{-\lambda t}.
+\]
+\begin{itemize}
+  \item $A=\lambda N$ platí \emph{vždy} pro okamžitý počet nestabilních jader; $A=-\dot N$ jen když jádra nepřibývají
+    (u~řad a produkce je $\dot N_b=\text{přírůstek}-\lambda_bN_b$, aktivita je pořád $\lambda_bN_b$).
+  \item Počet jader z~hmotnosti: $N=\dfrac{m}{M}N_A\cdot k$, $k$ = počet atomů daného izotopu v~molekule
+    ($M$ v~g/mol = kg/kmol). Měrná aktivita čisté látky $a=\dfrac Am=\dfrac{\lambda N_A}{M}$.
+  \item Jádro se rozpadne do času $t$ s~pravděpodobností $1-e^{-\lambda t}$, v~intervalu $(t_1,t_2)$ s~$e^{-\lambda t_1}-e^{-\lambda t_2}$.
+  \item $\tau=1/\lambda$ = střední doba života, $T_{1/2}=\tau\ln2\approx0{,}693\,\tau$. Pokles $2^p$-krát trvá $p\,T_{1/2}$.
+  \item Jednotky: $1\,\mathrm{Bq}=1\,\mathrm s^{-1}$, $1\,\mathrm{Ci}=3{,}7\cdot10^{10}\,$Bq (sbírka: $3{,}66\cdot10^{10}$),
+    $1\,\mathrm y=3{,}156\cdot10^7\,$s, $1\,\mathrm W=6{,}24\cdot10^{18}\,\mathrm{eV/s}$, $1\,\mathrm{Gy}=1\,\mathrm{Sv}=1\,\mathrm{J/kg}$.
+    \pozor{Poločas vždy převeď na sekundy}, jinak aktivita nevyjde v~Bq.
+\end{itemize}
+\end{vzorce}
+
+% ----------------------------------------------------------------------
+\typ{R1}{Aktivita $\leftrightarrow$ počet jader $\leftrightarrow$ hmotnost $\leftrightarrow$ poločas}{v~zadání je hmotnost
+vzorku (nebo molekul, které izotop obsahují), aktivita, výkon/teplo z~rozpadů nebo poločas a ptají se na zbývající veličinu
+(kolik atomů, jaká hmotnost, jaký poločas, jaká aktivita). Bývá to část a) úlohy, na kterou navazuje časový vývoj (R2).}
+
+\begin{postup}
+\begin{enumerate}
+  \item \textbf{Ujasni si, čeho počítáš jádra.} $N=\frac mMN_A\cdot k$ s~$M$ \emph{molekuly}, $k$ = kolik atomů izotopu je v~molekule.
+    Příklady: $^{14}$CO$_2$ má $M=14+2\cdot16=46\,$g/mol a $k=1$; glukóza C$_6$H$_{12}$O$_6$ ($180\,$g/mol) má $k=6$ atomů C;
+    voda má 2 volné protony (jádra H). Je-li dáno zastoupení izotopu (počtem atomů) $f$, násob ještě $f$.
+  \item \textbf{Spoj aktivitu s~počtem:} $A=\lambda N=\dfrac{N\ln2}{T_{1/2}}$. Z~toho kterákoli neznámá:
+    $N=\dfrac{AT_{1/2}}{\ln2}$, \ $T_{1/2}=\dfrac{N\ln2}{A}$, \ $m=\dfrac{NM}{N_A}=\dfrac{A\,T_{1/2}\,M}{N_A\ln2}$.
+  \item \textbf{Je-li dán výkon} (kalorimetr, teplo, odpařování dusíku): každý rozpad uvolní $E_1$, tedy
+    $A=P/E_1$. Watt převeď na eV/s ($1\,\mathrm W=6{,}24\cdot10^{18}\,$eV/s). Pokud se do tepla mění jen část
+    (např. uniká neutrino), použij jen tu část $E_1$.
+  \item \textbf{Jednotky:} poločas v~sekundách, $M$ v~g/mol a $m$ v~g (nebo obojí v~kg/kmol a kg). Curie: $1\,\mathrm{Ci}=3{,}7\cdot10^{10}\,$Bq.
+  \item \textbf{Kontrola řádu:} 1 g látky s~poločasem $10^3\,$y má $A\sim10^{10}\,$Bq (definice curie). Kratší poločas $\Rightarrow$ úměrně větší aktivita.
+\end{enumerate}
+\textbf{Varianta „aktivita se nemění“:} je-li $T_{1/2}$ mnohem delší než doba pozorování ($^{239}$Pu, $^{232}$Th, rozpad protonu),
+je $A$ prakticky konstantní a $A=N/\tau$ dává přímo potřebný počet jader (viz R4, rozpad protonu).
+\end{postup}
+
+\begin{priklad}[Sféra z~$^{239}$Pu -- Písemka 2020/21, termín 4 (6 b); části R1 + R2]
+\zadani Radionuklid $^{239}$Pu je $\alpha$-radioaktivní. Částice $\alpha$ jsou emitovány s~kinetickou energií $E_\alpha=5{,}144\,$MeV.
+Když je sféra z~$^{239}$Pu o~hmotnosti $m=120{,}06\,$g vložena do kalorimetru s~tekutým dusíkem, molekuly dusíku se začnou
+vypařovat. Za jednotku času se vypaří stejné množství dusíku, jako kdybychom systému dodali elektrickou energii o~výkonu
+$0{,}231\,$W. Kilomolová hmotnost $M(^{239}\mathrm{Pu})=239\,$kg/kmol, $N_A=6{,}022\cdot10^{23}\,\mathrm{mol^{-1}}$.
+\begin{enumerate}[label=\alph*)]
+  \item (3 b) Určete poločas rozpadu $^{239}$Pu.
+  \item (3 b) Určete, za jak dlouho klesne množství vypařeného dusíku za jednotku času natolik, že bude odpovídat
+    dodání elektrické energie o~výkonu $0{,}1\,$W.
+\end{enumerate}
+\reseni
+a) Výkon rozpadů: $P=0{,}231\,\mathrm{J/s}=\dfrac{0{,}231}{1{,}602\cdot10^{-19}}\,\mathrm{eV/s}=1{,}44\cdot10^{18}\,\mathrm{eV/s}$.
+Každý rozpad odevzdá $E_\alpha$, takže aktivita
+\[
+A=\frac{P}{E_\alpha}=\frac{1{,}44\cdot10^{18}\,\mathrm{eV/s}}{5{,}144\cdot10^{6}\,\mathrm{eV}}=2{,}81\cdot10^{11}\,\mathrm{Bq}.
+\]
+Počet jader: $N=\dfrac{m}{M}N_A=\dfrac{120{,}06}{239}\cdot6{,}022\cdot10^{23}=3{,}03\cdot10^{23}$. Z~$A=\lambda N=N\ln2/T_{1/2}$:
+\[
+\vzorec{T_{1/2}=\frac{N\ln2}{A}}=\frac{3{,}03\cdot10^{23}\cdot0{,}693}{2{,}81\cdot10^{11}\,\mathrm{s^{-1}}}=7{,}48\cdot10^{11}\,\mathrm s
+=\mathbf{23\,700\,y}.
+\]
+b) Výkon je úměrný aktivitě, $P(t)=E_\alpha A(t)=P_0e^{-\lambda t}$. Klesne na $P'=0{,}1\,$W za
+\[
+t'=\frac{T_{1/2}}{\ln2}\ln\frac{P_0}{P'}=\frac{23\,700\,\mathrm y}{0{,}693}\ln\frac{0{,}231}{0{,}1}=34\,200\,\mathrm y\cdot0{,}837=\mathbf{29\,000\,y}
+\]
+(ekvivalentně přes aktivity $A'=P'/E_\alpha=1{,}21\cdot10^{11}\,$Bq a $t'=\frac{T_{1/2}}{\ln2}\ln\frac{A}{A'}$).
+\end{priklad}
+
+\begin{priklad}[Sušené houby, jedinečný ročník 1986 -- Písemka 2020/21, termín 2 (6 b); části R1 + R2 + R4]
+\zadani Babička v~létě 1986 nasbírala a nasušila houby. Když se pak doslechla, že mohou být radioaktivní, dala je do skříně,
+aby aspoň hřály. Sušených hub byl $m=1\,$kg, jejich aktivita v~roce 1986 byla $A_{1986}=2{,}4\,$kBq a byla dána čistě
+radioizotopem $^{137}$Cs o~poločasu rozpadu $T_{1/2}=30\,$y a molární hmotnosti $M=137\,$g/mol; $N_A=6{,}022\cdot10^{23}\,\mathrm{mol^{-1}}$.
+\begin{enumerate}[label=\alph*)]
+  \item (2 b) Kolik atomů $^{137}$Cs bylo na počátku v~sušených houbách? Jaké to odpovídá hmotnosti $^{137}$Cs?
+  \item (1 b) Jaká je aktivita sušených hub v~roce 2020?
+  \item (2 b) Kolik radiogenního tepla (v~joulech) houby do roku 2020 vyprodukovaly, jestliže se z~jednoho rozpadu
+    $^{137}$Cs přeměnilo $750\,$keV na teplo?
+  \item (1 b) Houby sníte, až jejich měrná aktivita klesne na přípustných $600\,\mathrm{Bq/kg}$. Ve kterém roce to nastane?
+\end{enumerate}
+\reseni
+a) $T_{1/2}=30\cdot3{,}156\cdot10^7\,\mathrm s=9{,}47\cdot10^8\,$s.
+\[
+N_{1986}=\frac{A_{1986}T_{1/2}}{\ln2}=\frac{2400\cdot9{,}47\cdot10^8}{0{,}693}=\mathbf{3{,}3\cdot10^{12}},
+\]
+\[
+m=\frac{N_{1986}M}{N_A}=\frac{3{,}3\cdot10^{12}\cdot137\,\mathrm{g/mol}}{6{,}022\cdot10^{23}\,\mathrm{mol^{-1}}}=\mathbf{7{,}5\cdot10^{-10}\,g}.
+\]
+b) (R2) $t=2020-1986=34\,$y: \ $A_{2020}=A_{1986}\,2^{-t/T_{1/2}}=2{,}4\,\mathrm{kBq}\cdot2^{-34/30}=2{,}4\cdot0{,}456\,\mathrm{kBq}=\mathbf{1{,}1\,kBq}$.\\
+c) (R4) Počet rozpadů = úbytek jader:
+\[
+N_R=N_{1986}-N_{2020}=N_{1986}\big(1-2^{-t/T_{1/2}}\big)=3{,}3\cdot10^{12}\cdot0{,}544=1{,}8\cdot10^{12},
+\]
+$E=N_RE_R=1{,}8\cdot10^{12}\cdot750\cdot10^3\cdot1{,}602\cdot10^{-19}\,\mathrm J=\mathbf{0{,}2\,J}$ (babička se neohřála).\\
+d) (R2) Přípustná aktivita $600\,$Bq (1 kg hub) $=\frac14A_{1986}$ $\Rightarrow$ dva poločasy, $t=\frac{T_{1/2}}{\ln2}\ln\frac{2400}{600}=2T_{1/2}=60\,$y
+$\Rightarrow$ rok \textbf{2046}.
+\end{priklad}
+
+\begin{priklad}[Definice jednotky curie -- Sbírka]
+\zadani Stará jednotka aktivity 1 Ci je definována jako aktivita 1 g radia $^{226}$Ra. Jaká je velikost této jednotky,
+je-li poločas $^{226}$Ra roven $T_{1/2}=1600\,$let? $M_{\mathrm{Ra}}=226\,$kg/kmol.
+\reseni $T_{1/2}=1600\cdot3{,}15\cdot10^7\,\mathrm s=5\cdot10^{10}\,$s, \ $N=\frac{1}{226}\cdot6{,}022\cdot10^{23}=2{,}66\cdot10^{21}$,
+\ $A=\frac{N\ln2}{T_{1/2}}=\mathbf{3{,}66\cdot10^{10}\,Bq}$ (tabulková hodnota $3{,}7\cdot10^{10}\,$Bq).
+\end{priklad}
+
+% ----------------------------------------------------------------------
+\typ{R2}{Pokles aktivity v~čase, doba do poklesu, „kdy klesne na \dots“}{v~zadání je počáteční aktivita (výkon, počet jader)
+a poločas a ptají se na aktivitu po čase $t$, nebo naopak za jak dlouho klesne na danou hodnotu / $q$-krát.
+Skoro vždy jako část b), c), d) navazující na R1 nebo R4.}
+
+\begin{postup}
+\begin{enumerate}
+  \item Napiš rozpadový zákon pro veličinu, kterou máš: $A$, $N$, měrná aktivita $a$, výkon $P=E_1A$ i četnost detekce
+    (při stálé účinnosti) -- všechny klesají stejně, $X(t)=X_0e^{-\lambda t}=X_02^{-t/T_{1/2}}$.
+  \item \textbf{Dopředu} (hodnota po čase $t$): dosaď $t$ ve stejných jednotkách jako $T_{1/2}$ do $2^{-t/T_{1/2}}$ -- tady
+    sekundy nejsou potřeba, stačí stejné jednotky.
+  \item \textbf{Zpátky} (čas): zlogaritmuj, $t=\frac{T_{1/2}}{\ln2}\ln\frac{X_0}{X(t)}$. Je-li poměr mocnina dvou, $q=2^p$, je $t=pT_{1/2}$
+    (rychlá kontrola).
+  \item Pozor na \textbf{měrné} veličiny: $a=A/m$ -- je-li $m$ dané (1 kg), nic se nemění; měříš-li jiný kus téhož materiálu,
+    porovnávej měrné aktivity.
+  \item Je-li dán \emph{letopočet}, převeď na dobu od počátku a výsledek zase na letopočet.
+\end{enumerate}
+\end{postup}
+
+\begin{vzorce}
+\[
+A(t)=A_0\,2^{-t/T_{1/2}},\qquad \vzorec{t=\frac{T_{1/2}}{\ln2}\ln\frac{A_0}{A(t)}=\frac{\ln q}{\lambda}}\qquad(\text{pokles }q\text{-krát};\ q=2^p\Rightarrow t=pT_{1/2}).
+\]
+\end{vzorce}
+
+\begin{priklad}[Pokles aktivity $q$-krát -- Sbírka]
+\zadani Za jak dlouho klesne aktivita vzorku o~poločasu $T_{1/2}$ právě $q$-krát?
+\reseni $q=\frac{A_0}{A(t)}=e^{\lambda t}$ $\Rightarrow$ $t=\frac{\ln q}{\lambda}=T_{1/2}\frac{\ln q}{\ln2}$; pro $q=2^p$ je $t=pT_{1/2}$
+(2-krát za $T_{1/2}$, 4-krát za $2T_{1/2}$, 8-krát za $3T_{1/2}$).
+\end{priklad}
+
+\textbf{Další vzorové úlohy tohoto typu:} houby b), d) a $^{239}$Pu b) v~R1, $^{210}$At b) v~R4; radiokarbonové stáří je R3.
+
+% ----------------------------------------------------------------------
+\typ{R3}{Radiouhlíkové datování}{v~zadání je uhlík / dřevo / organismus, izotop $^{14}$C (poločas 5730 y), přirozené zastoupení
+$f=1{,}3\cdot10^{-12}$ a ptají se na měrnou aktivitu nebo na stáří vzorku; varianta: do organismu bylo uměle dodáno $^{14}$C
+a máš rozlišit přirozenou a dodanou aktivitu.}
+
+\begin{postup}
+\begin{enumerate}
+  \item \textbf{Měrná aktivita živého uhlíku:} 1 kg uhlíku má $\frac{N_A}{M_C}$ atomů C, z~toho $f$-krát $^{14}$C:
+    \[
+    \vzorec{a_0=\frac{f\,N_A\ln2}{M_C\,T_{1/2}}}=\frac{1{,}3\cdot10^{-12}\cdot6{,}022\cdot10^{26}\,\mathrm{kg^{-1}}\cdot0{,}693}{12{,}01\cdot1{,}81\cdot10^{11}\,\mathrm s}
+    =249\,\mathrm{Bq/kg}\ (\text{uhlíku}).
+    \]
+    Je-li dána hmotnost \emph{látky} (glukóza, dřevo), spočti nejdřív počet atomů uhlíku: $N_C=k\,\frac mMN_A$ ($k=6$ pro glukózu).
+  \item \textbf{Stáří:} vzorek byl při smrti „živý“, pak už $^{14}$C nedoplňoval. Porovnej naměřenou měrnou aktivitu s~$a_0$:
+    $t=\frac{T_{1/2}}{\ln2}\ln\frac{a_0}{a}$. Je-li dána celková aktivita vzorku a hmotnost uhlíku, $a=A/m_C$.
+  \item \textbf{Směs zdrojů} (dodané $^{14}$C): naměřená aktivita = přirozená ($a_0$ krát množství uhlíku) + dodaná.
+    Přirozenou spočti a odečti. Při „chybném datování“ (někdo předpokládá přirozenou počáteční koncentraci) dosaď do
+    vzorce pro stáří \emph{předpokládanou} počáteční aktivitu a \emph{skutečnou} dnešní.
+  \item Kontrola: stáří vychází kladné jen pro $a<a_0$; $a/a_0=1/2$ $\leftrightarrow$ $5730\,$y.
+\end{enumerate}
+\end{postup}
+
+\begin{priklad}[Solidarita stromů -- Písemka 2020/21, termín 1 (6 b); části R1 + R3]
+\zadani Zkoumáte, zda si stromy vypomáhají výměnou živin přes podhoubí. Stromek č.\,1 jste „krmili“ CO$_2$ nabohaceným
+radioaktivním $^{14}$C, stromek č.\,2 jste pouze zastínili. Během experimentu strom č.\,1 přijal $5\,\mu$g radioaktivního CO$_2$.
+\begin{enumerate}[label=\alph*)]
+  \item (1 b) Kolik atomů radioaktivního $^{14}$C stromek č.\,1 přijal? Jaké to odpovídá aktivitě?
+\end{enumerate}
+Po skončení vegetačního období jste stromy vytrhli: stromek č.\,1 vážil 15 kg s~aktivitou $100\,$kBq, stromek č.\,2 vážil 10 kg
+s~aktivitou $3\,$kBq.
+\begin{enumerate}[label=\alph*),resume]
+  \item (2 b) Jakou část $^{14}$C přijatou během experimentu předal stromek č.\,1 stromku č.\,2? Před experimentem
+    stromky obsahovaly přirozenou koncentraci $1{,}3\cdot10^{-12}$ atomů $^{14}$C na 1 atom uhlíku, úbytek rozpadem během
+    experimentu zanedbejte. Za chemické složení stromků berte glukózu C$_6$H$_{12}$O$_6$.
+  \item (3 b) Ze stromku č.\,1 jste nechali vyřezat sošku. O~38\,000 let později ji naleznou mimozemšťané a určí její stáří
+    radiokarbonovou metodou. K~jakému výsledku dospějí? $^{14}$C byl v~dřevu rozptýlen homogenně a mimozemšťané mylně
+    předpokládají, že při výrobě sošky byla koncentrace $^{14}$C rovna $1{,}3\cdot10^{-12}$.
+\end{enumerate}
+$T_{1/2}(^{14}\mathrm C)=5730\,$y, $M(^{14}\mathrm C)=14\,$g/mol, $M(\mathrm O)=16\,$g/mol, $M(\mathrm{C_6H_{12}O_6})=180\,$g/mol,
+$N_A=6{,}022\cdot10^{23}\,\mathrm{mol^{-1}}$.
+\reseni
+a) Molekula $^{14}$CO$_2$: $M=14+2\cdot16=46\,$g/mol, jeden $^{14}$C na molekulu.
+\[
+N(^{14}\mathrm C)=\frac{m}{M}N_A=\frac{5\cdot10^{-6}\,\mathrm g}{46\,\mathrm{g/mol}}\,6{,}022\cdot10^{23}=\mathbf{6{,}55\cdot10^{16}},
+\]
+$T_{1/2}=5730\cdot3{,}156\cdot10^7\,\mathrm s=1{,}81\cdot10^{11}\,$s, \
+$A=\dfrac{N\ln2}{T_{1/2}}=\dfrac{6{,}55\cdot10^{16}\cdot0{,}693}{1{,}81\cdot10^{11}}\,\mathrm{Bq}=\mathbf{250\,kBq}$.
+
+b) Přirozená aktivita stromku č.\,2 ($m_2=10\,$kg glukózy, 6 atomů C na molekulu, $f=1{,}3\cdot10^{-12}$):
+\[
+A_2^{(n)}=6\,\frac{m_2N_A}{M_{\mathrm{gl}}}\,f\,\frac{\ln2}{T_{1/2}}
+=6\cdot\frac{10^4\,\mathrm g}{180\,\mathrm{g/mol}}\cdot6{,}022\cdot10^{23}\cdot1{,}3\cdot10^{-12}\cdot\frac{0{,}693}{1{,}81\cdot10^{11}\,\mathrm s}=1{,}0\,\mathrm{kBq}.
+\]
+Z~experimentu tedy pochází $A_2^{(e)}=3-1=2{,}0\,$kBq, tj. $\dfrac{2{,}0}{250}=\mathbf{0{,}8\,\%}$ přijatého $^{14}$C.
+
+c) Aktivita stromku č.\,1 (a úměrně i sošky) po $t=38\,000\,$y:
+$A_1^{(m)}=100\,\mathrm{kBq}\cdot2^{-38000/5730}=100\cdot2^{-6{,}63}\,\mathrm{kBq}=1{,}0\,$kBq.
+Mimozemšťané předpokládají, že v~okamžiku výroby měl strom jen přirozenou aktivitu; pro 15 kg glukózy (úměra s~b)):
+$A_1^{(n)}=1{,}5\,$kBq. Z~$A_1^{(m)}=A_1^{(n)}e^{-t_m\ln2/T_{1/2}}$ (na velikosti sošky nezáleží, jde o~poměr):
+\[
+t_m=\frac{T_{1/2}}{\ln2}\ln\frac{A_1^{(n)}}{A_1^{(m)}}=\frac{5730\,\mathrm y}{0{,}693}\ln\frac{1{,}5}{1{,}0}=\mathbf{3\,300\,y}
+\]
+-- díky dodanému $^{14}$C vypadá soška více než desetkrát mladší.
+\end{priklad}
+
+\begin{priklad}[Měrná aktivita živého uhlíku a stáří vzorku -- Sbírka]
+\zadani (i) V~uhlíku živých organismů je relativní zastoupení počtu atomů $^{14}$C $f=1{,}3\cdot10^{-12}$. Stanovte měrnou
+aktivitu uhlíku v~živém organismu ($T_{1/2}=5730\,$y, $M_C=12{,}01\,$kg/kmol).
+(ii) Vzorek s~$m_C=10\,$g uhlíku vykazuje 30 rozpadů za minutu. Určete jeho stáří.
+(iii) Určete stáří dřevěných předmětů, jejichž měrná aktivita $^{14}$C je $3/5$ měrné aktivity právě pokáceného dřeva.
+\reseni
+(i) $a_0=\frac{fN_A\ln2}{M_CT_{1/2}}=\mathbf{249\,Bq/kg}$ (viz postup).
+(ii) $a=\frac{30/60\,\mathrm s^{-1}}{0{,}01\,\mathrm{kg}}=50\,\mathrm{Bq/kg}$, \ $t=\frac{5730}{0{,}693}\ln\frac{249}{50}\,\mathrm y=8267\cdot1{,}606\,\mathrm y=\mathbf{13\,300\,y}$.
+(iii) $t=\frac{5730}{0{,}693}\ln\frac53\,\mathrm y=\mathbf{4\,220\,y}$.
+\end{priklad}
+
+% ----------------------------------------------------------------------
+\typ{R4}{Počet rozpadů, produkty, teplo, výkon, dávka; elektrárna a Slunce}{ptají se na to, kolik rozpadů (štěpení, cyklů)
+proběhlo za dobu $t$ nebo za sekundu, kolik vzniklo produktu (He z~$\alpha$), kolik se uvolnilo tepla / energie, jaká je
+dávka, kolik paliva elektrárna spálí, jak dlouho svítí Slunce; nebo naopak z~množství produktu zpětně určit aktivitu.}
+
+\begin{postup}
+\begin{enumerate}
+  \item \textbf{Počet rozpadů za dobu $t$} (vzorek se nedoplňuje): úbytek jader,
+    \[
+    \Delta N=N_0\big(1-e^{-\lambda t}\big)=\frac{A_0}{\lambda}\big(1-e^{-\lambda t}\big)=\frac{A_0-A(t)}{\lambda}.
+    \]
+    Všechny rozpady vzorku až do nekonečna: $N_0=A_0/\lambda=A_0\tau=\int_0^\infty A\,\mathrm dt$.
+    \pozor{Nepiš $\Delta N=A_0t$}, to platí jen pro $t\ll T_{1/2}$.
+  \item \textbf{Produkt:} každý rozpad dá jeden produkt (He z~$\alpha$, Hg z~$\beta$ Au, jedno štěpení \dots). Počet atomů He
+    = počet $\alpha$-rozpadů, $m_{\mathrm{He}}=\Delta N\,M_{\mathrm{He}}/N_A$. \textbf{Zpětně} z~hmotnosti produktu:
+    $\Delta N=\frac{m}{M}N_A$ a $A_0=\dfrac{\lambda\,\Delta N}{1-e^{-\lambda t}}$ (je-li $t\gg T_{1/2}$, závorka $=1$ a $A_0=\lambda\Delta N$).
+  \item \textbf{Energie a výkon:} celková energie $E=\Delta N\cdot E_1$; okamžitý výkon $P=A\cdot E_1$.
+    \textbf{Dávka:} $D=E_{\mathrm{abs}}/m$ [Gy = J/kg]; započti jen \emph{pohlcenou} část (fotony, které unikly, nedávají nic).
+    Ekvivalentní dávka $H=w_RD$, pro fotony a elektrony $w_R=1$ $\Rightarrow$ $H\,[\mathrm{Sv}]=D\,[\mathrm{Gy}]$.
+    Přírodní pozadí $\approx1\,$mSv/rok (pro srovnání).
+  \item \textbf{Elektrárna:} počet štěpení za sekundu $\dot N=P_{\mathrm{tep}}/Q$ ($Q\approx200\,$MeV; W převeď na MeV/s).
+    Za rok $\dot N\cdot t$, hmotnost uranu $m=\dot N t\cdot235\,m_N$ ($m_N\approx1\,\mathrm{GeV}/c^2=1{,}78\cdot10^{-27}\,$kg).
+    \emph{Tepelný} výkon = výkon uvolněný štěpením; \emph{elektrický} $P_{\mathrm{el}}=\eta P_{\mathrm{tep}}$. Je-li dán elektrický,
+    $P_{\mathrm{tep}}=P_{\mathrm{el}}/\eta$. Napiš, jak výkon ze zadání chápeš (viz úloha níže). Antineutrin vzniká 6 na štěpení
+    (detekce je typ S2 v~kapitole o~účinném průřezu).
+  \item \textbf{Slunce / fúze} ($4p\to\alpha+2\nu_e$, $Q=26{,}7\,$MeV): cyklů za sekundu $P_\odot/Q$, neutrin $2P_\odot/Q$,
+    tok na Zemi $j_\nu=\dfrac{2P_\odot}{Q\cdot4\pi D^2}$ (izotropní bodový zdroj).
+    Stáří: z~úbytku vodíku $\Delta m_H$ je počet cyklů $\frac{\Delta m_H}{4m_p}$, a protože cyklů je $\frac{P_\odot t}{Q}$,
+    $t=\frac{\Delta m_H}{4m_p}\cdot\frac{Q}{P_\odot}$. Životnost: totéž pro veškerý vodík, který může shořet.
+  \item \textbf{Velmi dlouhý poločas} (rozpad protonu, $\lambda t\ll1$): $A=\lambda N=N/\tau$ $\Rightarrow$ potřebný počet jader
+    pro danou četnost $N=A\tau$, objem vody $V=\frac{N}{2}\frac{M}{\rho N_A}$ (2 volné protony na molekulu H$_2$O).
+\end{enumerate}
+\end{postup}
+
+\begin{priklad}[Radionuklid $^{210}$At -- Písemka 2020/21, termín 3 (6 b); části R4 + R2]
+\zadani Nestabilní radionuklid $^{210}$At má neznámou aktivitu rozpadů na $\alpha$ částice. Radionuklid vložíme do vakuové
+komory o~objemu 1 litru; aktivita se určí měřením množství He, které vznikne, když $\alpha$-částice přitáhnou elektrony.
+Všechny $\alpha$-částice se přemění na He. Po $t=24\,$d se naměřily $m=2\,$mg helia.
+\begin{enumerate}[label=\alph*)]
+  \item (3 b) Vypočítejte původní aktivitu $^{210}$At.
+  \item (3 b) Za jak dlouho klesne původní aktivita na $A_1=100\,$kCi? Jaké množství helia se při tomto poklesu vyprodukuje?
+\end{enumerate}
+$M_{\mathrm{He}}=4\,$g/mol, $N_A=6{,}022\cdot10^{23}\,\mathrm{mol^{-1}}$, $T_{1/2}(^{210}\mathrm{At})=8{,}1\,$h.
+\reseni
+a) Počet rozpadů = počet atomů He:
+$N_R=\dfrac{mN_A}{M_{\mathrm{He}}}=\dfrac{2\cdot10^{-3}\,\mathrm g}{4\,\mathrm{g/mol}}\,6{,}022\cdot10^{23}=3\cdot10^{20}$.
+Zároveň $N_R=N_0-N(t)=N_0(1-e^{-\lambda t})=\frac{A_0}{\lambda}(1-e^{-\lambda t})$, tedy
+\[
+\vzorec{A_0=\frac{N_R\ln2}{T_{1/2}}\Big[1-e^{-t\ln2/T_{1/2}}\Big]^{-1}}.
+\]
+$T_{1/2}=8{,}1\cdot3600\,\mathrm s=2{,}92\cdot10^4\,$s, $\lambda=2{,}38\cdot10^{-5}\,\mathrm s^{-1}$; $t=24\,\mathrm d=71$ poločasů, takže
+$e^{-\lambda t}\approx e^{-49}\approx0$ (rozpadlo se prakticky všechno):
+$A_0=\lambda N_R=2{,}38\cdot10^{-5}\cdot3\cdot10^{20}\,\mathrm{Bq}=\mathbf{7{,}1\cdot10^{15}\,Bq}$.
+
+b) V~curie: $A_0=\frac{7{,}1\cdot10^{15}}{3{,}7\cdot10^{10}}\,\mathrm{Ci}=192\,$kCi. Pokles na $A_1=100\,$kCi trvá
+\[
+t_1=\frac{T_{1/2}}{\ln2}\ln\frac{A_0}{A_1}=\frac{8{,}1\,\mathrm h}{0{,}693}\ln\frac{192}{100}=\mathbf{7{,}6\,h}.
+\]
+Počet rozpadů za tu dobu $N_1=N_0-N(t_1)=\frac{A_0-A_1}{\lambda}=\frac{T_{1/2}}{\ln2}(A_0-A_1)
+=\frac{2{,}92\cdot10^4}{0{,}693}(7{,}1-3{,}7)\cdot10^{15}=1{,}4\cdot10^{20}$, \
+helia $m_1=\frac{N_1}{N_A}M_{\mathrm{He}}=\mathbf{1\,mg}$.
+\end{priklad}
+
+\begin{priklad}[Jaderná elektrárna -- Písemka 2020/21, termín 2 (6 b)]
+\zadani Uvažujme jadernou elektrárnu o~tepelném výkonu $P=1\,$GW a účinnosti $\eta=30\,\%$, která generuje energii štěpením
+uranu $^{235}$U; rozštěpením každého jádra se uvolní $Q=200\,$MeV. Určete, kolik uranu spotřebuje elektrárna za jeden rok
+nepřetržitého provozu. Klidové energie protonu a neutronu berte stejné, $m_pc^2\approx m_nc^2=1\,$GeV.
+\reseni
+\emph{Převod:} $1\,\mathrm W=\frac{1}{1{,}6\cdot10^{-19}}\,\mathrm{eV/s}=6{,}3\cdot10^{18}\,$eV/s, tedy $P=6{,}3\cdot10^{27}\,$eV/s.
+
+\emph{Vzorové řešení} chápe 1 GW jako výkon, který elektrárna dodává, a příkon ze štěpení počítá jako
+\[
+P_0=\frac P\eta=\frac{6{,}3\cdot10^{27}}{0{,}3}\,\mathrm{eV/s}=2{,}1\cdot10^{22}\,\mathrm{MeV/s}.
+\]
+Štěpení za sekundu: $\dot N=\frac{P_0}{Q}=\frac{2{,}1\cdot10^{22}}{200}\,\mathrm s^{-1}=1{,}1\cdot10^{20}\,\mathrm s^{-1}$; za rok
+$N=\dot N\cdot(3600\cdot24\cdot365\,\mathrm s)=3{,}3\cdot10^{27}$.
+Jádro $^{235}$U má $m=235\,m_N=235\,\mathrm{GeV}/c^2=235\cdot1{,}78\cdot10^{-27}\,\mathrm{kg}=4{,}2\cdot10^{-25}\,$kg, takže
+\[
+\vzorec{M_U=\frac{P}{\eta\,Q}\,t\cdot235\,m_N}=3{,}3\cdot10^{27}\cdot4{,}2\cdot10^{-25}\,\mathrm{kg}=\mathbf{1391\,kg}\ (\approx1{,}4\,\mathrm t).
+\]
+\emph{Druhé čtení:} „tepelný výkon“ je doslova výkon uvolněný štěpením, pak se účinností nedělí:
+$M_U=\frac{P}{Q}t\cdot235m_N=0{,}3\cdot1391\,\mathrm{kg}\approx\mathbf{420\,kg}$ (elektrický výkon by byl $0{,}3\,$GW).
+U~písemky napiš, jak výkon chápeš, a uveď vzorec v~obecném tvaru; body se dávaly podle vzorového řešení (1391 kg).
+\end{priklad}
+
+\begin{priklad}[Slunce -- Domácí úkol 2020/21 (C.2); části R4, a) je tok (S2)]
+\zadani Slunce bylo při vzniku složeno ze 70\,\% své hmotnosti z~protonů a ze 30\,\% z~$\alpha$-částic, homogenně v~celém objemu.
+Od vzniku vyzařuje konstantní výkon $P_\odot=3{,}54\cdot10^{26}\,$W generovaný proton-protonovými cykly
+$4p+2e^-\to\alpha+2\nu_e+6\gamma$, každý uvolní $Q_{pp}=26{,}7\,$MeV. Cykly probíhají jen v~centrální části, která tvoří
+10\,\% hmotnosti Slunce a je v~současnosti složena ze 30\,\% z~protonů a ze 70\,\% z~jader helia.
+\begin{enumerate}[label=\alph*)]
+  \item Určete hustotu toku slunečních neutrin z~pp cyklu na povrchu Země (izotropní vyzařování, $D_\odot=149{,}6\cdot10^6\,$km).
+  \item Určete současné stáří Slunce. $M_\odot=2\cdot10^{30}\,$kg, $m_pc^2=938{,}3\,$MeV, $m_\alpha c^2=3727{,}4\,$MeV,
+    ostatní klidové energie zanedbejte, $c=3\cdot10^8\,$m/s.
+  \item Jaká relativní část původní hmotnosti vodíku byla dosud přetavena na helium?
+  \item Určete maximální životnost Slunce.
+\end{enumerate}
+\reseni
+a) $Q_{pp}=26{,}7\cdot1{,}602\cdot10^{-13}\,\mathrm J=4{,}3\cdot10^{-12}\,$J. Cyklů za sekundu $N_{pp}=\frac{P_\odot}{Q_{pp}}=8{,}3\cdot10^{37}\,\mathrm s^{-1}$,
+neutrin dvakrát tolik. Slunce je ze Země bodový zdroj, tok se rozloží na sféru o~poloměru $D_\odot$:
+\[
+\vzorec{j_\nu=\frac{2P_\odot}{Q_{pp}\,4\pi D_\odot^2}}=\frac{1{,}66\cdot10^{38}\,\mathrm s^{-1}}{4\pi(1{,}496\cdot10^{11}\,\mathrm m)^2}
+=\mathbf{5{,}9\cdot10^{14}\,m^{-2}s^{-1}}.
+\]
+b) Bilance v~centrální části ($0{,}1M_\odot$): na počátku $N_p(0)m_p=0{,}07M_\odot$, $N_\alpha(0)m_\alpha=0{,}03M_\odot$; dnes
+$N_p(t_\odot)m_p=0{,}03M_\odot$, $N_\alpha(t_\odot)m_\alpha=0{,}07M_\odot$. Ubylo tedy $N_p(0)-N_p(t_\odot)=\frac{0{,}04M_\odot}{m_p}$ protonů.
+Každý cyklus spálí 4 protony a za dobu $t_\odot$ proběhlo $\frac{P_\odot t_\odot}{Q_{pp}}$ cyklů:
+\[
+\frac14\cdot\frac{0{,}04M_\odot}{m_p}=\frac{P_\odot t_\odot}{Q_{pp}}
+\ \Rightarrow\ \vzorec{t_\odot=\frac{0{,}01M_\odot c^2}{m_pc^2}\cdot\frac{Q_{pp}}{P_\odot}}
+\]
+\[
+t_\odot=\frac{0{,}01\cdot2\cdot10^{30}\cdot9\cdot10^{16}\,\mathrm J\cdot26{,}7}{938{,}3\cdot3{,}54\cdot10^{26}\,\mathrm W}
+=1{,}45\cdot10^{17}\,\mathrm s=\mathbf{4{,}6\cdot10^9\,y}.
+\]
+(Přes helium: $t_\odot=\frac{0{,}04M_\odot Q_{pp}}{m_\alpha P_\odot}$ dá totéž, jen pokud $m_\alpha\approx4m_p$. Vzorové řešení uvádí
+$4{,}4\cdot10^9\,$y; přepočtem ze zadaných čísel vychází $4{,}6\cdot10^9\,$y.)
+
+c) $f_r=\dfrac{N_p(0)-N_p(t_\odot)}{N_p(0)}=\dfrac{0{,}04M_\odot/m_p}{0{,}07M_\odot/m_p}=\dfrac47=\mathbf{57\,\%}$ vodíku v~jádru
+(tj. 5,7\,\% všech protonů Slunce).
+
+d) Slunce dohoří, až shoří všechen vodík v~centrální části: $t_\odot^{\max}=\dfrac{t_\odot}{f_r}=\dfrac74\,t_\odot=\mathbf{8{,}0\cdot10^9\,y}$
+(vzorové řešení s~$4{,}4\cdot10^9\,$y: $7{,}7\cdot10^9\,$y).
+\end{priklad}
+
+\begin{priklad}[Rozpad protonu ve vodě -- Sbírka]
+\zadani Jaký objem vody je třeba pozorovat, aby byl ideálním zařízením zaregistrován jeden rozpad protonu za týden, je-li
+střední doba života volného protonu $\tau_p\approx10^{31}\,$let? $\rho=10^3\,\mathrm{kg/m^3}$, $M_{\mathrm{H_2O}}=18\,$kg/kmol.
+\reseni $\tau_p=3{,}15\cdot10^{38}\,$s, $A=1/\text{týden}=1{,}65\cdot10^{-6}\,\mathrm s^{-1}$. Při $t\ll\tau_p$ je $A=N_p/\tau_p$, tedy
+$N_p=A\tau_p=5{,}2\cdot10^{32}$. Volné protony jsou jen 2 vodíky v~molekule (protony v~kyslíku jsou vázané):
+$N_{\mathrm{H_2O}}=N_p/2=\frac{\rho VN_A}{M}$ $\Rightarrow$
+$V=\dfrac{A\tau_pM}{2\rho N_A}=\mathbf{7\,800\,m^3}$.
+\end{priklad}
+
+\textbf{Další úlohy s~částmi tohoto typu:} houby c) (teplo) v~R1; dávka srdci v~nukleární medicíně (DÚ C.4 c, d) v~R7.
+
+% ----------------------------------------------------------------------
+\typ{R5}{Dva nuklidy, směsi izotopů, poměry počtů a aktivit}{ve vzorku jsou dva izotopy (nebo mateřský nuklid a jeho
+stabilní produkt) s~různými poločasy, zadán je počáteční poměr (stejné látkové množství, obohacení v~\%) a ptají se, kdy bude
+poměr aktivit / počtů roven $q$, nebo jaká je měrná aktivita směsi.}
+
+\begin{postup}
+\begin{enumerate}
+  \item Napiš aktivitu každého nuklidu zvlášť: $A_i(t)=\lambda_iN_{i,0}e^{-\lambda_it}=\frac{\ln2}{T_i}N_{i,0}2^{-t/T_i}$.
+    \pozor{Stejné látkové množství neznamená stejnou aktivitu} -- na počátku $\frac{A_1}{A_2}=\frac{T_2}{T_1}$.
+  \item Vyděl je, $N_{i,0}$ se zkrátí (nebo dosaď daný poměr):
+    $\dfrac{A_2(t)}{A_1(t)}=\dfrac{T_1}{T_2}\exp\Big[t\ln2\Big(\dfrac1{T_1}-\dfrac1{T_2}\Big)\Big]$.
+  \item Polož poměr rovný $q$ a zlogaritmuj -- vzorec níže. Kontrola: čas musí vyjít kladný; nejdřív si rozmysli, který nuklid
+    vymírá rychleji (kratší poločas).
+  \item \textbf{Směs izotopů} (obohacený uran): měrná aktivita $=\sum$ příspěvků, každý $\lambda_ic_iN'$, kde $c_i$ je
+    \emph{počtové} zastoupení a $N'=N_A/\bar M$ je počet atomů v~1 kg ($\bar M\approx$ stejné pro blízké izotopy).
+  \item \textbf{Nuklid $\to$ stabilní produkt}: počet produktu = počáteční počet produktu + rozpadlé mateřské jádra,
+    $N_p(t)=N_{p,0}+N_{n,0}(1-e^{-\lambda t})$.
+\end{enumerate}
+\end{postup}
+
+\begin{vzorce}
+Stejná počáteční množství, $T_1<T_2$; čas, kdy je $A_2/A_1=q$:
+\[
+\vzorec{t_q=\frac{T_1T_2}{(T_2-T_1)\ln2}\,\ln\!\Big(q\,\frac{T_2}{T_1}\Big)},\qquad
+a_{\text{směs}}=\frac{N_A\ln2}{\bar M}\sum_i\frac{c_i}{T_i}.
+\]
+\end{vzorce}
+
+\begin{priklad}[Vzorek z~cesia -- Písemka 2020/21, termín 5 (7 b)]
+\zadani Mějme vzorek tvořený stejným látkovým množstvím izotopu $^{134}$Cs s~poločasem $T_{1/2}(^{134}\mathrm{Cs})=2\,$y
+a $^{137}$Cs s~poločasem $T_{1/2}(^{137}\mathrm{Cs})=30\,$y. Určete, za jakou dobu bude aktivita $^{134}$Cs právě 1000-krát nižší
+než aktivita $^{137}$Cs.
+\reseni Označme $T_4=2\,$y, $T_7=30\,$y, $N_{4,0}=N_{7,0}$. Pro každý izotop
+$A_X(t)=\lambda_XN_{X,0}e^{-\lambda_Xt}=\dfrac{\ln2}{T_X}N_{X,0}\exp\Big(-\dfrac{t\ln2}{T_X}\Big)$. Poměr v~čase $t_q$:
+\[
+q=\frac{A_7(t_q)}{A_4(t_q)}
+=\frac{\frac{\ln2}{T_7}N_{7,0}\exp\big(-\frac{t_q\ln2}{T_7}\big)}{\frac{\ln2}{T_4}N_{4,0}\exp\big(-\frac{t_q\ln2}{T_4}\big)}
+=\frac{T_4}{T_7}\exp\Big[t_q\ln2\,\frac{T_7-T_4}{T_4T_7}\Big].
+\]
+Zlogaritmujeme: $\ln\big(q\frac{T_7}{T_4}\big)=t_q\ln2\,\frac{T_7-T_4}{T_4T_7}$, tedy
+\[
+t_q=\frac{T_4T_7}{(T_7-T_4)\ln2}\ln\Big(q\,\frac{T_7}{T_4}\Big)=\frac{2\cdot30}{28\cdot0{,}693}\ln(1000\cdot15)\,\mathrm y
+=3{,}09\cdot9{,}62\,\mathrm y=\mathbf{29{,}7\,y}.
+\]
+Pozor: na počátku je $A_7/A_4=1/15$, ne 1 -- proto se v~logaritmu objeví $qT_7/T_4$.
+\end{priklad}
+
+\begin{priklad}[Obohacený a ochuzený uran -- Sbírka]
+\zadani Obohacený uran obsahuje $C'=3{,}2\,\%$ izotopu $^{235}$U, ochuzený $C''=0{,}2\,\%$ (zbytek $^{238}$U). Poločasy
+$T_5=7{,}038\cdot10^8\,$y, $T_8=4{,}468\cdot10^9\,$y, $M=235$ a $238\,$kg/kmol. Jaká je měrná aktivita obohaceného uranu?
+Kolikrát je větší než aktivita stejné hmotnosti ochuzeného uranu?
+\reseni Střední molární hmotnost $\bar M=C'M_5+(1-C')M_8\approx0{,}238\,$kg/mol, atomů v~1 kg $N'=N_A/\bar M=2{,}53\cdot10^{24}\,\mathrm{kg^{-1}}$.
+$\lambda_5=\frac{\ln2}{T_5}=3{,}12\cdot10^{-17}\,\mathrm s^{-1}$, $\lambda_8=4{,}92\cdot10^{-18}\,\mathrm s^{-1}$.
+\[
+a'=N'\big[\lambda_5C'+\lambda_8(1-C')\big]=2{,}53\cdot10^{24}\,(9{,}98\cdot10^{-19}+4{,}76\cdot10^{-18})\,\mathrm{Bq/kg}=\mathbf{1{,}5\cdot10^7\,Bq/kg},
+\]
+$a''=N'[\lambda_5C''+\lambda_8(1-C'')]=1{,}26\cdot10^7\,$Bq/kg, \ $a'/a''=\dfrac{C'/T_5+(1-C')/T_8}{C''/T_5+(1-C'')/T_8}=\mathbf{1{,}16}$.
+\end{priklad}
+
+\begin{priklad}[Neutrony a protony -- Sbírka]
+\zadani Systém obsahuje na počátku stejné množství neinteragujících neutronů a protonů. Neutrony se rozpadají
+($n\to p+e^-+\bar\nu_e$) s~konstantou $\lambda_n$. Jaký bude poměr počtu protonů a neutronů v~čase $t$? Za jakou dobu se
+tento poměr zvětší $k$-krát?
+\reseni $N_n=N_0e^{-\lambda_nt}$, $N_p=N_0+N_0(1-e^{-\lambda_nt})=N_0(2-e^{-\lambda_nt})$, \
+$\dfrac{N_p}{N_n}=\mathbf{2e^{\lambda_nt}-1}$. Na počátku je poměr 1, $k$-krát větší je, když $2e^{\lambda_nt_k}-1=k$:
+$t_k=\frac1{\lambda_n}\ln\frac{k+1}2=T_{1/2}\Big(\frac{\ln(k+1)}{\ln2}-1\Big)$.
+\end{priklad}
+
+% ----------------------------------------------------------------------
+\typ{R6}{Statistika rozpadů: binomické a Poissonovo rozdělení, kaskády se stejnou $\lambda$}{ptají se na
+\emph{pravděpodobnost}, že za dobu $t$ nastane právě $k$ rozpadů (žádný, čtyři, \dots), na střední hodnotu a rozptyl počtu
+rozpadů, nebo s~jakou pravděpodobností je jádro v~kaskádě po $k$-tém rozpadu; také „jaká část rozpadů padne do časového okna“.}
+
+\begin{postup}
+\begin{enumerate}
+  \item \textbf{Jedno jádro:} rozpadne se do času $t$ s~$p=1-e^{-\lambda t}$, přežije s~$1-p=e^{-\lambda t}$. Do okna
+    $(t_1,t_2)$ s~$e^{-\lambda t_1}-e^{-\lambda t_2}$ (použití: detektor zaznamená jen páry rozpadů s~odstupem v~okně, R8).
+  \item \textbf{$N_0$ jader, přesně:} jádra jsou nezávislá, počet rozpadlých $M$ je binomický. Kombinační číslo
+    $\binom{N_0}{M}$ počítá, \emph{která} jádra se rozpadla.
+  \item \textbf{Velké $N_0$ a krátký čas} ($\lambda t\ll1$), nebo zdroj s~konstantní aktivitou $A$ (velmi slabý zdroj, dlouhý
+    poločas): Poissonovo rozdělení se střední hodnotou $\mu=N_0\lambda t=At$. Rozptyl = střední hodnota, $\sigma=\sqrt\mu$.
+    Pro počet \emph{nerozpadlých} $N=N_0-M$: $\langle N\rangle=N_0(1-\lambda t)$, rozptyl stejný $N_0\lambda t$.
+  \item \textbf{Kaskáda se stejnou $\lambda$} ($a\to b\to c\to\dots$, každý krok s~$\lambda$): rozpady tvoří Poissonův proces,
+    po čase $T$ je částice po právě $k$ rozpadech s~$P_k(T)$ níže. Má-li kaskáda konec (stabilní stav po $n$ krocích),
+    je pravděpodobnost konečného stavu $1-\sum_{k<n}P_k$.
+  \item Kontrola: $\sum_kP_k=1$, $P_0=e^{-\mu}$; nejpravděpodobnější $k\approx\mu$.
+\end{enumerate}
+\end{postup}
+
+\begin{vzorce}
+\textbf{Binomické} ($N_0$ jader, $p=1-e^{-\lambda t}$):
+\[
+P_M=\binom{N_0}{M}p^M(1-p)^{N_0-M},\qquad\langle M\rangle=N_0p,\qquad\sigma_M^2=\sigma_N^2=N_0p(1-p).
+\]
+\textbf{Poissonovo} ($\mu=N_0\lambda t=At$):
+\[
+\vzorec{P_k=\frac{\mu^k}{k!}e^{-\mu}},\qquad\langle k\rangle=\sigma^2=\mu .
+\]
+\textbf{Kaskáda se stejnými $\lambda$:} $P_k(T)=\frac{(\lambda T)^k}{k!}e^{-\lambda T}$; jádro, které ze vzbuzeného stavu přejde přes mezistav
+do stabilního základního stavu: $P_{\mathrm{gs}}=1-e^{-\lambda T}-\lambda Te^{-\lambda T}$.
+\end{vzorce}
+
+\begin{priklad}[Binomické a Poissonovo rozdělení rozpadů -- Sbírka]
+\zadani Vzorek obsahuje v~čase $t=0$ právě $N_0$ částic s~rozpadovou konstantou $\lambda$. (i) Najděte rozdělení
+pravděpodobnosti pro počet rozpadlých a nerozpadlých částic za dobu $t$, jeho střední hodnotu a rozptyl. (ii) Totéž pro
+krátký čas $t$ a velmi velké $N_0$.
+\reseni (i) Jedno jádro se rozpadne s~$P_A=1-e^{-\lambda t}$, přežije s~$P_N=e^{-\lambda t}$. Konkrétních $M$ jader se rozpadne
+a zbylých $N_0-M$ přežije s~$P_A^MP_N^{N_0-M}$; výběrů $M$ jader z~$N_0$ je $\binom{N_0}M$:
+$P_M=\binom{N_0}{M}P_A^M(1-P_A)^{N_0-M}$. Střední hodnota $\langle M\rangle=N_0P_A$, rozptyl $N_0P_A(1-P_A)$; pro nerozpadlé
+$N=N_0-M$: $\langle N\rangle=N_0e^{-\lambda t}$ (rozpadový zákon jako střední hodnota), rozptyl stejný.
+(ii) Pro $\lambda t\ll1$ je $P_A\approx\lambda t$ a pro $N_0\to\infty$ při pevném $\mu=N_0\lambda t$ přejde binomické rozdělení
+v~Poissonovo: $P_M=\frac{\mu^M}{M!}e^{-\mu}$, $\langle M\rangle=\sigma_M^2=N_0\lambda t$; $\langle N\rangle=N_0(1-\lambda t)$, $\sigma_N^2=N_0\lambda t$.
+\end{priklad}
+
+\begin{priklad}[Slabý zdroj $\alpha$-částic -- Sbírka]
+\zadani Velmi slabý zdroj $\alpha$-částic má aktivitu $1\,\mathrm s^{-1}$. Jaká je pravděpodobnost, že za dobu $t=4\,$s nebude
+v~ideálním detektoru obklopujícím zdroj zaregistrována žádná částice? Že budou zaregistrovány čtyři? Jaký je střední počet
+částic a jeho rozptyl za $4\,$s?
+\reseni Aktivita je za 4 s konstantní a jader je mnoho $\Rightarrow$ Poisson, $\mu=At=4$.
+\[
+P_0=e^{-4}=\mathbf{0{,}018},\qquad P_4=\frac{4^4}{4!}e^{-4}=\frac{256}{24}\cdot0{,}0183=\mathbf{0{,}20},\qquad
+\langle k\rangle=\mathbf 4,\ \ \sigma^2=\mathbf 4\ (\sigma=2).
+\]
+\end{priklad}
+
+\begin{priklad}[Kaskáda rozpadů se stejnou rozpadovou konstantou -- Sbírka]
+\zadani (i) Částice se rozpadá v~kaskádě, všechny rozpady mají stejnou $\lambda$. Jaká je pravděpodobnost, že za dobu $T$ je
+nalezena ve stavu právě po $k$-tém rozpadu? (ii) Jádro se rozpadá ze vzbuzeného stavu přes mezistav do stabilního základního
+stavu, $\lambda_{\mathrm{Ex}}=\lambda_{\mathrm{In}}=\lambda$. S~jakou pravděpodobností je za dobu $T$ v~základním stavu?
+\reseni (i) $P_0(T)=e^{-\lambda T}$. Aby byla po $k$ rozpadech, musela být v~čase $t$ po $k-1$ rozpadech, v~$(t,t+\mathrm dt)$
+se rozpadnout ($\lambda\,\mathrm dt$) a do $T$ se už nerozpadnout ($e^{-\lambda(T-t)}$):
+\[
+P_k(T)=\int_0^TP_{k-1}(t)\,\lambda\,e^{-\lambda(T-t)}\,\mathrm dt
+=\lambda e^{-\lambda T}\int_0^T\frac{(\lambda t)^{k-1}}{(k-1)!}\,\mathrm dt=\mathbf{\frac{(\lambda T)^k}{k!}e^{-\lambda T}}
+\]
+(indukcí; je to Poissonovo rozdělení s~$\mu=\lambda T$).
+(ii) Základní stav je stabilní, takže je v~něm každé jádro, které už prodělalo 2 rozpady:
+$P_{\mathrm{gs}}=1-P_0-P_1=\mathbf{1-e^{-\lambda T}(1+\lambda T)}$.
+\end{priklad}
+
+% ----------------------------------------------------------------------
+\typ{R7}{Rozpadová řada $a\to b\to c$ (mateřský a dceřiný nuklid)}{nuklid $a$ se rozpadá na nestabilní $b$, ten na
+stabilní $c$ (generátor $^{99}$Mo--$^{99m}$Tc, $^{112}$Pd--$^{112}$Ag); ptají se na časový průběh $N_b(t)$ nebo $A_b(t)$,
+kdy je aktivita dceřiného nuklidu maximální a jaká, nebo na rovnováhu mezi aktivitami.}
+
+\begin{postup}
+\begin{enumerate}
+  \item \textbf{Rovnice:} $\dot N_a=-\lambda_aN_a$, \ $\dot N_b=r\lambda_aN_a-\lambda_bN_b$, \ $\dot N_c=\lambda_bN_b$
+    ($r$ = větvení, podíl rozpadů $a$, které vedou na $b$; jinak $r=1$). \textbf{Aktivita} $b$ je $A_b=\lambda_bN_b$,
+    \pozor{ne} $-\dot N_b$ (jádra $b$ přibývají).
+  \item \textbf{Řešení pro $b$} -- integrační faktor: vynásob rovnici $e^{\lambda_bt}$, levá strana je
+    $\frac{\mathrm d}{\mathrm dt}(N_be^{\lambda_bt})=r\lambda_aN_{a0}e^{(\lambda_b-\lambda_a)t}$, integruj od 0 do $t$
+    a použij počáteční podmínku. Výsledek níže; u~písemky stačí napsat rovnice a vzorec, ale postup se boduje.
+  \item \textbf{Maximum $A_b$} (pro $N_{b0}=0$): $\dot N_b=0$ $\Leftrightarrow$ $\lambda_bN_b=r\lambda_aN_a$, tj. \emph{v~maximu
+    je $A_b=rA_a$}. Čas $t_{\max}$ ze vzorce; hodnota $A_b(t_{\max})=rA_a(0)e^{-\lambda_at_{\max}}$ (nejrychlejší výpočet).
+    Maximum aktivity $b$ = maximum počtu jader $b$ (protože $A_b=\lambda_bN_b$).
+  \item \textbf{Rovnováhy:} pro $\lambda_b>\lambda_a$ po několika $T_b$ vymizí $e^{-\lambda_bt}$ a $A_b/A_a\to r\frac{\lambda_b}{\lambda_b-\lambda_a}$
+    (přechodná rovnováha; dceřiná může mít \emph{větší} aktivitu než mateřská). Pro $\lambda_a\ll\lambda_b$ sekulární rovnováha
+    $A_b=A_a$; v~celé řadě pak $A_1=A_2=\dots$ a $N_i\propto T_i$. Pro $\lambda_a>\lambda_b$ rovnováha nenastane.
+  \item \textbf{Graf} (často v~DÚ): $A_a$ je přímka v~log. škále; $A_b$ roste z~nuly, protne $rA_a$ ve svém maximu a pak
+    jde rovnoběžně s~$A_a$.
+\end{enumerate}
+\end{postup}
+
+\begin{vzorce}
+Pro $\lambda_a\ne\lambda_b$:
+\[
+\vzorec{N_b(t)=r\,N_{a0}\frac{\lambda_a}{\lambda_b-\lambda_a}\big(e^{-\lambda_at}-e^{-\lambda_bt}\big)+N_{b0}e^{-\lambda_bt}},
+\]
+\[
+A_b(t)=rA_{a0}\frac{\lambda_b}{\lambda_b-\lambda_a}\big(e^{-\lambda_at}-e^{-\lambda_bt}\big)+A_{b0}e^{-\lambda_bt}.
+\]
+Pro $\lambda_a=\lambda_b=\lambda$: $N_b=(N_{b0}+r\lambda tN_{a0})e^{-\lambda t}$. Stabilní: $N_c=N_{c0}+(N_{a0}-N_a)+(N_{b0}-N_b)$ (pro $r=1$).
+\[
+N_{b0}=0:\quad\vzorec{t_{\max}=\frac{\ln(\lambda_b/\lambda_a)}{\lambda_b-\lambda_a}=\frac{T_aT_b}{(T_a-T_b)\ln2}\ln\frac{T_a}{T_b}},\qquad
+\frac{A_b(t_{\max})}{A_a(0)}=r\,e^{-\lambda_at_{\max}} .
+\]
+Obecně ($N_{b0}\ne0$): $t_{\max}=-\frac1{\lambda_a-\lambda_b}\ln\Big(\frac{(\lambda_a-\lambda_b)A_{b0}}{\lambda_aA_{a0}}+\frac{\lambda_b}{\lambda_a}\Big)$;
+pro $\lambda_a=\lambda_b$: $t_{\max}=\frac{A_{a0}-A_{b0}}{\lambda A_{a0}}$. Maximum v~$t>0$ existuje právě když $A_{a0}>A_{b0}$
+(jinak $A_b$ hned klesá).
+\end{vzorce}
+
+\begin{priklad}[Řada $a\to b\to c$ obecně a maximum dceřiné aktivity -- Sbírka]
+\zadani Vzorek obsahuje v~$t=0$ právě $N_{a0}>0$ jader $a$, $N_{b0}>0$ jader $b$ a $N_{c0}>0$ stabilních jader $c$. Jádra $a$
+se rozpadají s~$\lambda_a$ na $b$, jádra $b$ s~$\lambda_b$ na stabilní $c$. Určete časové závislosti počtů jader a aktivit.
+Za jakých podmínek dosáhne aktivita jader $b$ maxima a kdy je ve vzorku nejvíce jader $b$?
+\reseni \emph{Jádra $a$:} $N_a=N_{a0}e^{-\lambda_at}$, $A_a=\lambda_aN_a$.
+
+\emph{Jádra $b$:} $\dot N_b+\lambda_bN_b=\lambda_aN_{a0}e^{-\lambda_at}$. Vynásobíme $e^{\lambda_bt}$:
+$\frac{\mathrm d}{\mathrm dt}\big(N_be^{\lambda_bt}\big)=\lambda_aN_{a0}e^{(\lambda_b-\lambda_a)t}$. Integrace od 0 do $t$
+($\lambda_a\ne\lambda_b$):
+\[
+N_be^{\lambda_bt}-N_{b0}=\frac{\lambda_aN_{a0}}{\lambda_b-\lambda_a}\big(e^{(\lambda_b-\lambda_a)t}-1\big)
+\ \Rightarrow\
+N_b(t)=N_{b0}e^{-\lambda_bt}+\frac{\lambda_aN_{a0}}{\lambda_b-\lambda_a}\big(e^{-\lambda_at}-e^{-\lambda_bt}\big),
+\]
+$A_b=\lambda_bN_b$. Pro $\lambda_a=\lambda_b=\lambda$ je pravá strana konstantní $\lambda N_{a0}$, tedy $N_b=(N_{b0}+\lambda N_{a0}t)e^{-\lambda t}$.
+
+\emph{Jádra $c$:} každé rozpadlé $b$ dá $c$, a celkový počet jader se zachovává:
+$N_c=N_{a0}+N_{b0}+N_{c0}-N_a-N_b$; aktivita $c$ je nulová.
+
+\emph{Maximum:} $\frac{\mathrm dA_b}{\mathrm dt}=\lambda_b\dot N_b=0$, tedy $\lambda_bN_b=\lambda_aN_a$. Pro $\lambda_a\ne\lambda_b$:
+\[
+-\lambda_bA_{b0}e^{-\lambda_bt}+\frac{\lambda_bA_{a0}}{\lambda_b-\lambda_a}\big(\lambda_be^{-\lambda_bt}-\lambda_ae^{-\lambda_at}\big)=0
+\ \Rightarrow\ t_{\max}=-\frac{1}{\lambda_a-\lambda_b}\ln\Big(\frac{(\lambda_a-\lambda_b)A_{b0}}{\lambda_aA_{a0}}+\frac{\lambda_b}{\lambda_a}\Big).
+\]
+Pro $\lambda_a=\lambda_b$: $\frac{\mathrm dA_b}{\mathrm dt}=\lambda\big[A_{a0}(1-\lambda t)-A_{b0}\big]e^{-\lambda t}=0$ $\Rightarrow$
+$t_{\max}=\frac{A_{a0}-A_{b0}}{\lambda A_{a0}}$. Rozborem znamének (pro $\lambda_a>\lambda_b$ musí být argument logaritmu $<1$, pro
+$\lambda_a<\lambda_b$ větší než 1) vyjde v~každém případě: \textbf{maximum v~$t_{\max}>0$ existuje právě pro $A_{a0}>A_{b0}$}.
+Jader $b$ je nejvíce ve stejném okamžiku, protože $N_b=A_b/\lambda_b$.
+\end{priklad}
+
+\begin{priklad}[$^{112}$Pd $\to{}^{112}$Ag -- Sbírka]
+\zadani V~$\beta$-rozpadu $^{112}$Pd ($T_{\mathrm{Pd}}=21\,$h) vzniká $\beta$-aktivní $^{112}$Ag ($T_{\mathrm{Ag}}=3{,}2\,$h). Určete maximální
+poměr aktivity $^{112}$Ag k~původní aktivitě preparátu, obsahoval-li preparát na začátku jen $^{112}$Pd.
+\reseni $a={}^{112}$Pd, $b={}^{112}$Ag, $A_{b0}=0$, $r=1$.
+\[
+t_{\max}=\frac{T_{\mathrm{Pd}}T_{\mathrm{Ag}}}{(T_{\mathrm{Pd}}-T_{\mathrm{Ag}})\ln2}\ln\frac{T_{\mathrm{Pd}}}{T_{\mathrm{Ag}}}
+=\frac{21\cdot3{,}2}{17{,}8\cdot0{,}693}\ln\frac{21}{3{,}2}\,\mathrm h=5{,}45\cdot1{,}88\,\mathrm h=10{,}2\,\mathrm h,
+\]
+\[
+\frac{A_{\mathrm{Ag}}(t_{\max})}{A_{\mathrm{Pd}}(0)}=\frac{T_{\mathrm{Pd}}}{T_{\mathrm{Pd}}-T_{\mathrm{Ag}}}\big(2^{-t_{\max}/T_{\mathrm{Pd}}}-2^{-t_{\max}/T_{\mathrm{Ag}}}\big)
+=1{,}18\,(0{,}713-0{,}109)=\mathbf{0{,}71}
+\]
+(kontrola: v~maximu $A_{\mathrm{Ag}}=A_{\mathrm{Pd}}(t_{\max})=2^{-10{,}2/21}A_{\mathrm{Pd}}(0)=0{,}713\,A_{\mathrm{Pd}}(0)$).
+\end{priklad}
+
+\begin{priklad}[Radioaktivita v~nukleární medicíně -- Domácí úkol 2020/21 (C.4); části R7 + R4]
+\zadani $^{99m}$Tc (metastabilní stav) se vyrábí v~Mo-Tc generátoru: $^{99}$Mo je absorbovaný v~Al$_2$O$_3$, v~86\,\% případů se
+$\beta$-rozpadem přemění na $^{99m}$Tc, který vyzářením fotonu přejde do stabilního $^{99}$Tc. $T_{1/2}(^{99}\mathrm{Mo})=66\,$h,
+$T_{1/2}(^{99m}\mathrm{Tc})=6\,$h.
+\begin{enumerate}[label=\alph*)]
+  \item Určete časovou závislost aktivit $A_{\mathrm{Mo}}(t)$ a $A_{\mathrm{Tc}}(t)$, jestliže generátor na začátku neobsahoval
+    $^{99m}$Tc a počáteční aktivita $^{99}$Mo byla 1 Ci.
+  \item Označme $A_{\mathrm{Tc},100\,\%}(t)$ aktivitu $^{99m}$Tc, pokud by se $^{99}$Mo na něj rozpadal ve 100\,\% případů. Zakreslete
+    $A_{\mathrm{Mo}}$, $A_{\mathrm{Tc}}$ a $A_{\mathrm{Tc},100\,\%}$ do jednoho grafu (v~Bq, logaritmická škála). Všimněte si vzájemných velikostí.
+\end{enumerate}
+$^{99m}$Tc se vyplaví z~generátoru a naváže na tetrofosmin, který se rychle absorbuje v~srdci; měří se fotony $E=141\,$keV.
+\begin{enumerate}[label=\alph*),resume]
+  \item Jakou absorbovanou dávku $D$ (v~Gy) obdrží srdce, aplikujeme-li $^{99m}$Tc o~aktivitě $120\,$MBq, které se ihned
+    všechno absorbuje v~srdci, a 90\,\% fotonů ze srdce unikne bez interakce (zbylých 10\,\% neunikne)? Hmotnost srdce
+    $m=300\,$g.
+  \item Ekvivalentní dávka (Sv) je pro fotony rovna absorbované. Srovnejte $H$ srdce s~efektivní dávkou 1 mSv celého těla,
+    kterou člověk dostane za rok z~přírodních zdrojů. (Gy = Sv = J/kg; dávka = pohlcená energie / hmotnost.)
+\end{enumerate}
+\reseni
+a) $\dot N_{\mathrm{Mo}}=-\lambda_{\mathrm{Mo}}N_{\mathrm{Mo}}$, \ $\dot N_{\mathrm{Tc}}=-\lambda_{\mathrm{Tc}}N_{\mathrm{Tc}}+0{,}86\,\lambda_{\mathrm{Mo}}N_{\mathrm{Mo}}$.
+První dává $A_{\mathrm{Mo}}(t)=A_{\mathrm{Mo},0}e^{-t\ln2/66\,\mathrm h}=e^{-t\ln2/66}\,$Ci ($t$ v~h). Druhou řešíme variací konstanty
+$N_{\mathrm{Tc}}=C(t)e^{-\lambda_{\mathrm{Tc}}t}$, $C'=0{,}86\lambda_{\mathrm{Mo}}N_{\mathrm{Mo},0}e^{(\lambda_{\mathrm{Tc}}-\lambda_{\mathrm{Mo}})t}$, $C(0)=0$:
+\[
+A_{\mathrm{Tc}}(t)=0{,}86\,A_{\mathrm{Mo},0}\frac{\lambda_{\mathrm{Tc}}}{\lambda_{\mathrm{Tc}}-\lambda_{\mathrm{Mo}}}\big(e^{-\lambda_{\mathrm{Mo}}t}-e^{-\lambda_{\mathrm{Tc}}t}\big)
+\]
+\[
+=0{,}86\frac{T_{\mathrm{Mo}}}{T_{\mathrm{Mo}}-T_{\mathrm{Tc}}}(\dots)
+=\mathbf{0{,}946\big(e^{-t\ln2/66}-e^{-t\ln2/6}\big)\,Ci}.
+\]
+Maximum: $t_{\max}=\frac{66\cdot6}{60\ln2}\ln11\,\mathrm h=22{,}8\,$h, $A_{\mathrm{Tc}}^{\max}=0{,}86\cdot2^{-22{,}8/66}\,\mathrm{Ci}=0{,}68\,$Ci.
+
+b) $1\,\mathrm{Ci}=36{,}6\,$GBq (hodnota ze sbírky): $A_{\mathrm{Mo}}=36{,}6\,e^{-t\ln2/66}\,$GBq,
+$A_{\mathrm{Tc}}=34{,}6\big(e^{-t\ln2/66}-e^{-t\ln2/6}\big)\,$GBq, $A_{\mathrm{Tc},100\,\%}=A_{\mathrm{Tc}}/0{,}86=40{,}3(\dots)\,$GBq.
+Po $\approx20\,$h je $A_{\mathrm{Tc}}\propto A_{\mathrm{Mo}}$ (přechodná rovnováha, v~log. škále rovnoběžné přímky):
+$A_{\mathrm{Tc}}/A_{\mathrm{Mo}}\to0{,}86\cdot\frac{66}{60}=0{,}946<1$, ale $A_{\mathrm{Tc},100\,\%}/A_{\mathrm{Mo}}\to\frac{66}{60}=1{,}1>1$
+-- dceřiný nuklid má větší aktivitu než mateřský.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[jcgraf,ymode=log,xmin=0,xmax=100,ymin=1,ymax=60,xlabel={$t$ [h]},ylabel={$A$ [GBq]},
+  legend pos=south east,domain=0.3:100]
+  \addplot[black] {36.6*exp(-x*ln(2)/66)};
+  \addplot[blue] {34.6*(exp(-x*ln(2)/66)-exp(-x*ln(2)/6))};
+  \addplot[red,dashed] {40.3*(exp(-x*ln(2)/66)-exp(-x*ln(2)/6))};
+  \legend{$A_{\mathrm{Mo}}$,$A_{\mathrm{Tc}}$,$A_{\mathrm{Tc},100\,\%}$}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+c) (R4) Dávka $D=\frac{EN}{m}$, kde $N$ = počet fotonů pohlcených v~srdci = 10\,\% všech rozpadů $^{99m}$Tc. Všech rozpadů
+(technecium už se nedoplňuje):
+\[
+N_{\mathrm{rozp}}=\int_0^\infty A_0e^{-\lambda t}\,\mathrm dt=\frac{A_0}{\lambda}=\frac{A_0T_{1/2}}{\ln2}
+=\frac{1{,}2\cdot10^8\cdot21\,600}{0{,}693}=3{,}74\cdot10^{12},
+\]
+\[
+N=0{,}1\,N_{\mathrm{rozp}}=3{,}74\cdot10^{11}.
+\]
+$E=141\,\mathrm{keV}=2{,}26\cdot10^{-14}\,$J:
+\[
+\vzorec{D=0{,}1\,\frac{E\,A_0\,T_{1/2}}{m\ln2}}=\frac{3{,}74\cdot10^{11}\cdot2{,}26\cdot10^{-14}\,\mathrm J}{0{,}3\,\mathrm{kg}}=\mathbf{28\,mGy}.
+\]
+d) $H=D=\mathbf{28\,mSv}$, tj. asi 28-krát víc než roční přírodní dávka 1 mSv (i když jen pro jeden orgán) -- taková vyšetření
+se nemají zbytečně nadužívat.
+\end{priklad}
+
+% ----------------------------------------------------------------------
+\typ{R8}{Konstantní produkce (aktivace v~reaktoru), dlouhožijící předek}{jádra $b$ vznikají s~\emph{konstantní} četností
+$P$ (jaderná reakce v~reaktoru, ozařování neutrony, nebo rozpad velmi dlouhožijícího předka, např. $^{232}$Th) a rozpadají se;
+ptají se na $N_b(t)$, $A_b(t)$, rovnovážnou (saturační) hodnotu, kolik vzniklo stabilních produktů, nebo co se stane po
+chemickém odstranění části řady.}
+
+\begin{postup}
+\begin{enumerate}
+  \item \textbf{Rovnice:} $\dot N_b=P-\lambda_bN_b$. Řeš integračním faktorem $e^{\lambda_bt}$ (jako R7, jen pravá strana je
+    konstanta): $\frac{\mathrm d}{\mathrm dt}(N_be^{\lambda_bt})=Pe^{\lambda_bt}$.
+  \item \textbf{Saturace:} pro $t\gg T_b$ je $A_b\to P$, $N_b\to P\tau_b$ (rovnováha: kolik vznikne, tolik se rozpadne).
+    Aktivita roste k~$P$ zdola (je-li $A_{b0}<P$), klesá shora ($A_{b0}>P$) nebo je konstantní ($A_{b0}=P$) -- maximum uvnitř
+    intervalu nemá.
+  \item \textbf{Počítání produktů:} vyrobeno celkem $Pt$, nerozpadlých $N_b(t)$, stabilních dceřiných $Pt-N_b(t)+N_{b0}$.
+  \item \textbf{Dlouhožijící předek} ($\lambda_a\approx0$, ale $N_a$ obrovské): $P=\lambda_aN_a=A_a$ = konst. Celá řada
+    v~rovnováze má všude aktivitu $A_a$ a $N_i=A_aT_i/\ln2$, tj. počty jader $\propto$ poločasy (krátkožijící členy mají
+    zanedbatelnou hmotnost). Hmotnost předka z~naměřené aktivity libovolného člena: $m=\frac{A\,T_{1/2}M}{N_A\ln2}$
+    (pozor na větvení: aktivita větve $=r\times$ aktivita člena).
+  \item \textbf{Porušení rovnováhy} (odstraněn člen $b$ řady $a\to b\to c$): napiš rovnice pro $b$ (zdroj $P=A_a$) a $c$
+    (zdroj $\lambda_bN_b$), členy s~poločasem $\ll$ doba pozorování ber jako okamžité ($A$ jejich dcer = $A$ předchůdce).
+    Použij, že před zásahem byla rovnováha: $\lambda_aN_a=\lambda_bN_{b0}^{\mathrm{rovn}}=\lambda_cN_{c0}$.
+\end{enumerate}
+\end{postup}
+
+\begin{vzorce}
+\[
+\vzorec{N_b(t)=\frac P{\lambda_b}\big(1-e^{-\lambda_bt}\big)+N_{b0}e^{-\lambda_bt}},\qquad
+A_b(t)=P\big(1-e^{-\lambda_bt}\big)+A_{b0}e^{-\lambda_bt},\qquad
+N_b(\infty)=P\tau_b .
+\]
+\end{vzorce}
+
+\begin{priklad}[Aktivace zlata $^{198}$Au -- Sbírka]
+\zadani Nestabilní jádra $^{198}$Au ($\tau_{\mathrm{Au}}=3{,}89\,$d) jsou produkována s~konstantní četností $P=10^{10}\,\mathrm s^{-1}$
+v~reakci $n+{}^{197}\mathrm{Au}\to{}^{198}\mathrm{Au}+\gamma$ a rozpadají se $\beta^-$ na stabilní $^{198}$Hg. Kolik jader $^{198}$Au
+bylo celkově vyprodukováno za $t=6\,$d? Kolik jader $^{198}$Hg za tuto dobu vznikne (Hg není ovlivněna neutrony, vzorek před
+začátkem Au neobsahoval)? Určete rovnovážný počet jader $^{198}$Au.
+\reseni $\tau=3{,}89\cdot86\,400\,\mathrm s=3{,}36\cdot10^5\,$s, $t=6\,\mathrm d=5{,}18\cdot10^5\,$s.
+Vyrobeno: $N_P=Pt=10^{10}\cdot5{,}18\cdot10^5=\mathbf{5{,}18\cdot10^{15}}$.
+Nerozpadlé Au ($N_{b0}=0$): $N_{\mathrm{Au}}(t)=P\tau(1-e^{-t/\tau})=3{,}36\cdot10^{15}(1-e^{-1{,}54})=2{,}64\cdot10^{15}$.
+Každý rozpad Au dá jedno Hg:
+\[
+N_{\mathrm{Hg}}=Pt-N_{\mathrm{Au}}(t)=P\big[t-\tau\big(1-e^{-t/\tau}\big)\big]=\mathbf{2{,}54\cdot10^{15}}.
+\]
+Rovnováha ($t\to\infty$): $N_{\mathrm{Au}}=P\tau=\mathbf{3{,}36\cdot10^{15}}$.
+\end{priklad}
+
+\begin{priklad}[Kontaminace neutrinového detektoru -- Domácí úkol 2020/21 (C.3); části R6 + R7 + R8]
+\zadani Detektor reaktorových antineutrin je tvořen 20 t kapalného scintilátoru s~nenulovou koncentrací izotopů z~rozpadové
+řady $^{232}$Th. Součástí řady je sekvence $^{212}$Bi $\xrightarrow{\beta}{}^{212}$Po $\xrightarrow{\alpha}{}^{208}$Pb; rozpady
+následují rychle po sobě ($T(^{212}\mathrm{Po})=0{,}3\,\mu$s), takže je lze snadno identifikovat. Při uvedení do provozu bylo naměřeno
+$4\cdot10^{-3}\,\mathrm s^{-1}$ takových dvojic, zaznamenávány však byly jen ty, kde časový rozdíl mezi $\beta$ a $\alpha$ byl v~intervalu
+$(1\,\mu\mathrm s,3\,\mu\mathrm s)$. (Poločasy z~řady: $^{232}$Th $1{,}4\cdot10^{10}\,$y, $^{228}$Ra $5{,}7\,$y, $^{228}$Th $1{,}9\,$y,
+ostatní kratší než měsíc.)
+\begin{enumerate}[label=\alph*)]
+  \item Jaký zlomek hmotnosti scintilátoru tvoří Th, je-li řada v~rovnováze (všechny členy mají stejnou aktivitu) a víte-li,
+    že 64\,\% jader $^{212}$Bi se rozpadá $\beta$ a 36\,\% $\alpha$? $M(^{228}\mathrm{Th})=228$, $M(^{232}\mathrm{Th})=232\,$g/mol.
+  \item Četnost pozorovaných dvojic v~čase klesá, po 3 letech na 50\,\% počáteční. To lze vysvětlit tím, že krátce před
+    uvedením do provozu byla část Ra chemicky odstraněna (do té doby byla řada v~rovnováze). O~jakou část se muselo jednat?
+    Rozpady s~poločasem kratším než měsíc berte jako okamžité.
+  \item Experiment trvá 10 let. Kdy po uvedení do provozu by byla četnost dvojic nejnižší, kdyby bylo odstraněno 100\,\% Ra?
+    Jaká by byla?
+\end{enumerate}
+Nápověda: rozpadová konstanta $^{232}$Th je zanedbatelná, jeho aktivita je konstantní, $A_{\mathrm{Th}}(t)=A_{\mathrm{Th}}(0)$
+(ale ne zanedbatelná, protože $N_{\mathrm{Th}}$ je obrovské).
+\reseni
+a) (R6) Pravděpodobnost, že se $^{212}$Po rozpadne v~okně: $P=e^{-\lambda t_1}-e^{-\lambda t_2}=2^{-1/0{,}3}-2^{-3/0{,}3}=0{,}099-0{,}001\approx10\,\%$.
+Skutečná aktivita $A(^{212}\mathrm{Po})=\frac{4\cdot10^{-3}}{0{,}1}=4\cdot10^{-2}\,$Bq. Jen 64\,\% Bi jde přes Po:
+$A(^{212}\mathrm{Bi})=\frac{A(^{212}\mathrm{Po})}{0{,}64}=6{,}3\cdot10^{-2}\,$Bq. V~rovnováze $A(^{232}\mathrm{Th})=A(^{228}\mathrm{Th})=A(^{212}\mathrm{Bi})$
+a $N=\frac{AT_{1/2}}{\ln2}\propto T_{1/2}$, takže $^{228}$Th (1,9 y) je proti $^{232}$Th zanedbatelné:
+\[
+m(^{232}\mathrm{Th})=\frac{A\,T_{1/2}\,M}{N_A\ln2}=\frac{6{,}3\cdot10^{-2}\cdot1{,}4\cdot10^{10}\cdot3{,}156\cdot10^7\cdot232}{6{,}022\cdot10^{23}\cdot0{,}693}\,\mathrm g
+=1{,}5\cdot10^{-5}\,\mathrm g,
+\]
+zlomek $\frac{1{,}5\cdot10^{-5}\,\mathrm g}{2\cdot10^7\,\mathrm g}=\mathbf{7{,}5\cdot10^{-13}}$.
+
+b) (R8) Na škále let žijí jen $a={}^{232}$Th, $b={}^{228}$Ra ($T_b=5{,}7\,$y), $c={}^{228}$Th ($T_c=1{,}9\,$y); vše za $c$ je okamžité,
+tedy četnost dvojic $\propto A_c=\lambda_cN_c$. $N_a=N_{a0}$ (konstantní). Rovnice:
+\[
+\dot N_b=\lambda_aN_{a0}-\lambda_bN_b\ \Rightarrow\ N_b=\frac{\lambda_aN_{a0}}{\lambda_b}+\frac{\lambda_bN_{b0}-\lambda_aN_{a0}}{\lambda_b}e^{-\lambda_bt},
+\]
+\[
+\dot N_c=\lambda_bN_b-\lambda_cN_c\ \Rightarrow\ N_c=\frac{\lambda_aN_{a0}}{\lambda_c}+\Big(N_{c0}-\frac{\lambda_aN_{a0}}{\lambda_c}\Big)e^{-\lambda_ct}
++\frac{\lambda_bN_{b0}-\lambda_aN_{a0}}{\lambda_c-\lambda_b}\big(e^{-\lambda_bt}-e^{-\lambda_ct}\big).
+\]
+Před zásahem rovnováha: $\lambda_aN_{a0}=\lambda_cN_{c0}$ (druhý člen vypadne). Zůstala část $f$ radia: $\lambda_bN_{b0}=f\lambda_cN_{c0}$. Pak
+\[
+\vzorec{\frac{N_c(t)}{N_{c0}}=1+\frac{\lambda_c}{\lambda_c-\lambda_b}(f-1)\big(e^{-\lambda_bt}-e^{-\lambda_ct}\big)},\qquad
+\frac{\lambda_c}{\lambda_c-\lambda_b}=\frac{T_b}{T_b-T_c}=\frac1{1-T_c/T_b}.
+\]
+Vyjádříme $f$:
+$1-f=\Big(1-\frac{N_c}{N_{c0}}\Big)\Big(1-\frac{T_c}{T_b}\Big)\Big(2^{-t/T_b}-2^{-t/T_c}\Big)^{-1}$.
+Dosadíme $t=3\,$y, $N_c/N_{c0}=0{,}5$: $2^{-3/5{,}7}=0{,}694$, $2^{-3/1{,}9}=0{,}335$,
+$1-f=\frac{0{,}5\cdot(2/3)}{0{,}359}=0{,}927$ $\Rightarrow$ $f=0{,}073$: odstraněno \textbf{92,7\,\%} radia.
+
+c) $f=0$: $\frac{N_c}{N_{c0}}=1-\frac{\lambda_c}{\lambda_c-\lambda_b}\big(e^{-\lambda_bt}-e^{-\lambda_ct}\big)$. Derivace $=0$:
+$\lambda_be^{-\lambda_bt}=\lambda_ce^{-\lambda_ct}$, tedy
+\[
+t_{\min}=\frac{\ln(\lambda_b/\lambda_c)}{\lambda_b-\lambda_c}=\frac{T_bT_c}{(T_c-T_b)\ln2}\ln\frac{T_c}{T_b}
+=\frac{5{,}7\cdot1{,}9}{-3{,}8\cdot0{,}693}\ln\frac13\,\mathrm y=\mathbf{4{,}5\,y}\ (<10\,\mathrm y).
+\]
+Dosazením $e^{-\lambda_ct}=\frac{\lambda_b}{\lambda_c}e^{-\lambda_bt}$ se výraz zjednoduší na
+$\frac{N_c(t_{\min})}{N_{c0}}=1-e^{-\lambda_bt_{\min}}=1-2^{-4{,}5/5{,}7}=\mathbf{42\,\%}$:
+$A(^{212}\mathrm{Po})_{\min}=0{,}42\cdot4\cdot10^{-2}=1{,}7\cdot10^{-2}\,$Bq, pozorováno (okno 10\,\%) \textbf{$1{,}7\cdot10^{-3}\,\mathrm s^{-1}$} dvojic.
+\end{priklad}
+
+% ----------------------------------------------------------------------
+\typ{R9}{Rozpad za letu (radioaktivita + kinematika)}{nestabilní částice (mion, pion, neutron) letí danou energií či
+hybností a ptají se, jaká část se rozpadne na dráze $\ell$, jakou střední dráhu uletí, na jaké dráze se rozpadne polovina,
+nebo zda doletí na zem. Bývá to poslední část kinematické úlohy (typ K1).}
+
+\begin{postup}
+\begin{enumerate}
+  \item \textbf{Rozhodni o~režimu:} relativistická ($T\gtrsim m$) vs. nerelativistická ($T\ll m$, např. tepelné neutrony
+    $0{,}025\,$eV). V~relativistickém případě: $\gamma=\frac Em$, $\beta=\frac pE$, $\beta\gamma=\frac pm$.
+  \item \textbf{Doba života v~laboratoři} $\tau_{\mathrm{lab}}=\gamma\tau$ (dilatace času; $\tau$ je vlastní doba života).
+  \item \textbf{Střední dráha} $L=\beta c\,\gamma\tau=\dfrac{p}{m}c\tau$. Doba letu na dráze $\ell$: $t=\frac{\ell}{\beta c}$.
+  \item \textbf{Rozpadlý podíl} na dráze $\ell$: $P_\ell=1-e^{-\ell/L}$; pro $\ell\ll L$ je $P_\ell\approx\ell/L$.
+    Dráha, na které se rozpadne polovina: $\ell_{1/2}=L\ln2$. „Doletí většina?“ $\Leftrightarrow$ $\ell<L\ln2$.
+  \item \textbf{Ztráty energie} (miony v~atmosféře): odhadni ztrátu ($\approx2\,$MeV/cm ve vodě, atmosféra $\approx10\,$m vody)
+    a přepočti $\gamma$ pro menší energii -- pro horní odhad ztráty jako by proběhly hned na začátku.
+\end{enumerate}
+\end{postup}
+
+\begin{vzorce}
+\[
+\vzorec{L=\beta\gamma c\tau=\frac{p}{m}\,c\tau},\qquad P_\ell=1-e^{-\ell/L},\qquad \ell_{1/2}=L\ln2;\qquad
+\text{nerel.: } v=c\sqrt{\frac{2T}{mc^2}},\ \ P_\ell\approx\frac{\ell}{v\tau}.
+\]
+\end{vzorce}
+
+\begin{priklad}[Kosmické záření -- miony v~atmosféře -- Starší písemka]
+\zadani Ve srážkách kosmického záření s~atmosférou vznikají ve výšce $d=12\,$km miony $\mu^-$ o~energii $E=6\,$GeV. Ověřte
+výpočtem, zda většina mionů doletí na úroveň mořské hladiny (letí kolmo k~Zemi). Diskutujte vliv ionizačních ztrát (atmosféru
+aproximujte vhodným vodním sloupcem, uvažujte, že mion prolétá celou atmosférou). $m_\mu c^2=105{,}7\,$MeV, $\tau_\mu=2{,}2\cdot10^{-6}\,$s.
+\reseni Většina (více než polovina) doletí, jestliže $N(t)>\frac12N_0$, tj. doba letu $t<t_{1/2}=\gamma\tau_\mu\ln2$, neboli dráha
+za tuto dobu $l=\beta c\gamma\tau_\mu\ln2>d$. $\gamma=\frac{E}{m_\mu c^2}=\frac{6000}{105{,}7}=57$, $\beta\approx1-\frac1{2\gamma^2}\approx1$:
+\[
+l=\beta\gamma c\tau_\mu\ln2=57\cdot3\cdot10^8\cdot2{,}2\cdot10^{-6}\cdot0{,}693\,\mathrm m=\mathbf{26\,km}>12\,\mathrm{km}\ \Rightarrow\ \text{doletí víc než polovina.}
+\]
+Ionizace: atmosféra $\approx10\,$m vody, mion ztrácí $\approx2\,\mathrm{MeV/cm}=200\,$MeV/m, celkem $\Delta E\approx2\,$GeV. Horní odhad:
+ztráta hned na začátku, $E'=4\,$GeV, $\gamma'=38$, $l'=\mathbf{17\,km}>12\,$km -- i tak doletí víc než polovina.
+\end{priklad}
+
+\begin{priklad}[Pomalé neutrony -- Sbírka]
+\zadani Jaká část neutronů o~kinetické energii $E_k=0{,}025\,$eV se rozpadne na dráze $\ell=2\,$m? $\tau_n=925\,$s,
+$m_nc^2=939{,}6\,$MeV.
+\reseni $E_k\ll m_nc^2$ $\Rightarrow$ nerelativisticky: $v=c\sqrt{\frac{2E_k}{m_nc^2}}=3\cdot10^8\sqrt{\frac{0{,}05}{9{,}396\cdot10^8}}\,\mathrm{m/s}=2190\,$m/s,
+$t=\frac\ell v=9{,}1\cdot10^{-4}\,$s ($\gamma\approx1$). $f=1-e^{-t/\tau_n}\approx\frac{t}{\tau_n}=\frac{\ell}{c\tau_n}\sqrt{\frac{m_nc^2}{2E_k}}=\mathbf{10^{-6}}$.
+\end{priklad}
+
+\begin{priklad}[Rozpad za letu v~písemkách -- části kinematických úloh (celé úlohy v~kapitole Kinematika, typ K1)]
+\zadani (i) \emph{Srážka protonu s~elektronem} (písemka 2020/21, termín 2): v~reakci $p+e\to n+\nu_e$ vzniká neutron o~celkové
+energii $E_n=1371\,$MeV (výsledek části a); $m_nc^2=939\,$MeV, $\tau_n=879\,$s. b) (2 b) Jakou střední dobu života neutronu naměří
+experimentátor? c) (3 b) Na jaké dráze $\ell$ je pravděpodobnost rozpadu právě 50\,\%?
+(ii) \emph{Rozpad neutrálního pionu} (písemka 2020/21, termín 4): $p_\pi c=250\,$MeV, $m_\pi c^2=135\,$MeV, $\tau_\pi=8{,}4\cdot10^{-17}\,$s.
+c) (2 b) Jakou střední dráhu pion uletí?
+\reseni (i) b) $\tau^{\mathrm{(exp)}}=\gamma\tau_n=\frac{E_n}{m_nc^2}\tau_n=\frac{1371}{939}\cdot879\,\mathrm s=\mathbf{1284\,s}$.
+c) Doba letu $t=\frac{\ell}{\beta c}=\frac{\ell E_n}{cp_n}$, $P_\ell=1-\exp\big(-\frac{t}{\gamma\tau_n}\big)=1-\exp\big(-\frac{\ell\,m_nc^2}{c\tau_n\,p_nc}\big)=\frac12$:
+\[
+\ell=\frac{p_nc}{m_nc^2}\,c\tau_n\ln2=\frac{\sqrt{1371^2-939^2}}{939}\cdot3\cdot10^8\cdot879\cdot0{,}693\,\mathrm m=\frac{999}{939}\cdot1{,}83\cdot10^{11}\,\mathrm m=\mathbf{2\cdot10^{11}\,m}.
+\]
+(ii) c) $\ell=\beta\gamma c\tau_\pi=\frac{p_\pi c}{m_\pi c^2}c\tau_\pi=\frac{250}{135}\cdot3\cdot10^8\cdot8{,}4\cdot10^{-17}\,\mathrm m=\mathbf{47\,nm}$.
+\end{priklad}

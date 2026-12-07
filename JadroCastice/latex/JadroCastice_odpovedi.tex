@@ -1,0 +1,38 @@
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+
+% Odpověď na jednu otázku: \otazka{název}{odkaz do JadroCastice.pdf}
+% Název části se vysází nad první otázkou části (ne na samostatné stránce)
+\newcommand{\castnazev}{}
+\newcommand{\cast}[1]{\clearpage\phantomsection\addcontentsline{toc}{part}{#1}\gdef\castnazev{#1}}
+\newcommand{\otazka}[2]{\clearpage\ifx\castnazev\empty\else
+  {\noindent\Large\bfseries\color{hlavni}\castnazev\par}\medskip\gdef\castnazev{}\fi
+  \section{#1}%
+  {\small\color{black!55}Podrobně v~\texttt{JadroCastice.pdf}: #2}\par\smallskip}
+% Shrnutí nejdůležitějšího na začátku odpovědi (oranžový rámeček)
+\newtcolorbox{jadro}{enhanced,breakable,colback=vzorbarva!6,colframe=vzorbarva,
+  boxrule=0.6pt,arc=2pt,left=4pt,right=4pt,top=2pt,bottom=2pt,
+  fonttitle=\bfseries\small,coltitle=white,title={V~kostce}}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt}
+
+\title{\color{hlavni}Jaderná a částicová fyzika (NOFY029)\\[2pt]\large odpovědi na zkouškové otázky}
+\date{}
+
+\begin{document}
+\maketitle
+\noindent Stručné odpovědi na otázky ze seznamu \emph{Otázky z~předmětu NOFY029}, sestavené jen z~obsahu
+\texttt{JadroCastice.pdf} (přepis přednášek). Každá odpověď začíná rámečkem \emph{V~kostce} (co je třeba
+říct jako první), pak následují vzorce, odvození v~bodech a čísla. U~každé otázky je odkaz na oddíly
+přepisu, kde je výklad podrobně.
+\tableofcontents
+
+\cast{Jádro a jaderná fyzika}
+\input{odpovedi/jadro}
+
+\cast{Interakce záření a detekce}
+\input{odpovedi/zareni}
+
+\cast{Částicová fyzika}
+\input{odpovedi/castice}
+
+\end{document}

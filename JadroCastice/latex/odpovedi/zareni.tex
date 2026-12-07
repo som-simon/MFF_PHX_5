@@ -1,0 +1,212 @@
+% ======================================================================
+% Odpovědi: interakce záření s látkou, detekce, biologické účinky
+% ======================================================================
+
+% ----------------------------------------------------------------------
+\otazka{Biologické účinky záření, kosmické záření, aplikace}{\S5.3 Kosmické záření, \S6.1 Kosmické záření -- pokračování, \S6.2 Biologické účinky záření (Použití v~medicíně, Dozimetry)}
+
+\begin{jadro}
+Záření škodí tím, že v~tkáni ukládá energii (ionizuje vodu a DNA). Měříme \kw{dávku} [Gy\,=\,J/kg],
+\kw{ekvivalentní dávku} [Sv] (váha podle druhu záření) a \kw{efektivní dávku} [Sv] (váha podle orgánů).
+Účinky jsou \kw{stochastické} (bez prahu) a \kw{deterministické} (nad prahem $\sim100\,$mGy).
+Kosmické záření = hlavně protony; na zem dopadají miony, které doletí díky \kw{dilataci času}.
+Aplikace: PET, rtg, ozařování (${}^{60}$Co, protony s~Braggovým píkem), dozimetrie.
+\end{jadro}
+
+\subsection*{Dávky}
+\begin{itemize}
+  \item \kw{Dávka} (absorbovaná): $\vzorec{1\,\mathrm{Gy}=1\,\mathrm{J/kg}}$ -- čistě fyzikální, energie pohlcená v~1\,kg.
+  \item \kw{Ekvivalentní dávka} $H = w_R\,D$, jednotka Sv; radiační váhový faktor $w_R$:
+    $\gamma,e^\pm$: 1;\quad $p,\pi^\pm$: 2;\quad $\alpha$, štěpné fragmenty, těžké ionty: 20;\quad
+    neutrony: závisí na energii, max.\ $\approx20$ kolem $1\,$MeV.
+  \item Proč: $\gamma$, $e$ ionizují \uv{řídce} (izolovaná poškození DNA, buňka je opraví); těžké pomalé
+    nabité částice ionizují hustě na krátké stopě $\Rightarrow$ vícečetné zlomy DNA. Neutrony ionizují
+    nepřímo (odražené protony, jaderné reakce).
+  \item \kw{Efektivní dávka} $E=\sum_T w_T H_T$ [Sv] -- vážení tkáňovými faktory $w_T$ (citlivost orgánů),
+    celkové riziko při nerovnoměrném ozáření.
+\end{itemize}
+
+\subsection*{Účinky a typické hodnoty}
+\begin{itemize}
+  \item \kw{Stochastické} -- náhodné, bez prahu; s~dávkou roste \emph{pravděpodobnost} (nádor, genetická změna), ne závažnost.
+  \item \kw{Deterministické} -- od $\sim100\,$mGy, nastanou vždy po překročení prahu, závažnost roste s~dávkou (lokální poškození tkáně).
+  \item Pásma: vysoké $>1\,$Gy (hasiči v~Černobylu), střední $0{,}1$--$1\,$Gy (sanace Černobylu),
+    nízké $10$--$100\,$mGy (CT $\sim50$--$70\,$mGy), velmi malé $<10\,$mGy (rtg snímek).
+  \item Přírodní pozadí $3$--$4\,\mathrm{mSv/rok}$; let Paříž--New York $0{,}05\,$mSv.
+  \item Příklad: zdroj ${}^{137}$Cs, $363\,$kBq ($E_\gamma=662\,$keV), člověk $80\,$kg (plocha $1\,\mathrm{m^2}$) ve vzdálenosti $0{,}5\,$m:
+    $D=\frac{1}{4\pi\,0{,}5^2}\cdot A\cdot E_\gamma\cdot t/m\approx4{,}8\,\mathrm{mGy/rok}$ -- srovnatelné s~pozadím.
+    Zeslabení ve vzduchu zanedbatelné ($X_0(\text{vzduch})\approx300\,$m).
+\end{itemize}
+
+\subsection*{Kosmické záření}
+\begin{itemize}
+  \item Primární: převážně vysokoenergetické protony; ve výšce $\sim15\,$km interagují s~jádry vzduchu
+    $\to$ spršky, piony $\to$ miony. Na povrchu: $\langle E_\mu\rangle\approx4\,$GeV, tok $\approx70\,\mathrm{m^{-2}s^{-1}sr^{-1}}$.
+  \item \kw{Ztráta energie mionu} v~atmosféře: ionizace u~minima Bethe--Blocha
+    $\approx2\,\mathrm{MeV\,cm^2/g}$; atmosféra $\approx10\,$m vody ($1000\,\mathrm{g/cm^2}$)
+    $\Rightarrow \Delta E\approx2\,$GeV, mion tedy vznikl s~$\sim6\,$GeV.
+  \item \kw{Dilatace času}: $\tau_\mu=2{,}2\,\mu$s, $c\tau=658\,$m, $m_\mu=106\,$MeV. Střední dráha v~laboratoři
+    \[\vzorec{l=\gamma\beta c\tau=\frac{p}{m}\,c\tau}\approx37{,}4\,\text{km}\quad(p\approx6\,\text{GeV}).\]
+  \item Podíl rozpadlých na $L=15\,$km: $1-e^{-L/l}\approx\frac13$ $\Rightarrow$ \pozor{$\frac23$ mionů doletí}.
+    Bez relativity ($l=658\,$m) by doletěl zlomek $\sim10^{-10}$ -- klasický důkaz dilatace času.
+\end{itemize}
+
+\subsection*{Aplikace v~medicíně}
+\begin{itemize}
+  \item \kw{PET}: $\beta^+$ zářič (${}^{18}$F v~glukóze); $e^+$ anihiluje, dva fotony $511\,$keV opačnými směry určí přímku anihilace.
+  \item \kw{Rtg}: zobrazení díky různé absorpci -- fotoefekt $\sigma_f\sim Z^5$ (kosti vs.\ měkká tkáň).
+  \item \kw{Ozařování} ${}^{60}$Co: ${}^{60}\mathrm{Co}\to{}^{60}\mathrm{Ni}^*+e^-+\bar\nu_e\to{}^{60}\mathrm{Ni}+2\gamma$
+    ($1{,}17$ a $1{,}33\,$MeV), $T_{1/2}\approx5{,}3\,$roku. Fotony: maximum dávky pod povrchem, pak exponenciální pokles.
+  \item \kw{Protonová terapie} (PTC, do $250\,$MeV $\approx35\,$cm ve vodě): $\dd E/\dd x\sim\beta^{-2}$ roste při
+    zpomalování $\Rightarrow$ \kw{Braggův pík} na konci doletu; volbou energie se umístí do nádoru, za píkem
+    je dávka $\approx0$ (šetří zdravou tkáň).
+\end{itemize}
+
+\subsection*{Dozimetry}
+\begin{itemize}
+  \item \kw{filmové} -- zčernání emulze;
+  \item \kw{termoluminiscenční} (LiF, CaF$_2$) -- elektrony v~metastabilních pastech, při zahřátí vyzáří světlo $\propto$ dávce;
+  \item \kw{elektronické} -- Si dioda, Geigerův--Müllerův počítač (okamžitý odečet).
+\end{itemize}
+
+% ----------------------------------------------------------------------
+\otazka{Interakce nabitých částic v~látce a jejich detekce}{\S5.2 Interakce nabitých částic, \S6.2 (Braggův pík), \S9.2 \uv{Velké} experimenty}
+
+\begin{jadro}
+Nabitá částice interaguje coulombovsky s~každým elektronem, kolem kterého letí, a ztrácí energii
+\kw{spojitě po malých kouscích}: \kw{excitace}, \kw{ionizace} (popisuje Bethe--Blochova formule),
+\kw{brzdné záření} (hlavně elektrony). Pro detekci jsou důležité i procesy s~malou ztrátou:
+\kw{Čerenkovovo záření}, \kw{přechodové záření}, \kw{scintilace}. V~magnetickém poli z~křivosti dráhy
+měříme hybnost $p[\mathrm{GeV}]=0{,}3\,qBR$.
+\end{jadro}
+
+\subsection*{Mechanismy ztrát energie}
+\begin{itemize}
+  \item \kw{Excitace} -- elektron atomu na vyšší hladinu, deexcitace s~vyzářením fotonu.
+  \item \kw{Ionizace} -- volné elektrony + kladné ionty (tyto náboje sbírají ionizační detektory).
+  \item \kw{Brzdné záření} -- foton vyzářený při urychlení v~Coulombově poli jádra; významné pro lehké
+    elektrony. Spolu s~tvorbou párů tvoří elmg.\ spršky, charakteristická délka = radiační délka $X_0$.
+\end{itemize}
+
+\subsection*{Bethe--Blochova formule}
+\[
+  -\frac{1}{\rho}\frac{\dd E}{\dd x}=K z^2\frac{Z}{A}\frac{1}{\beta^2}
+  \left[\tfrac12\ln\frac{2m_ec^2\beta^2\gamma^2T_{\max}}{I^2}-\beta^2-\frac{\delta(\beta\gamma)}{2}\right],
+  \quad K=0{,}307\,\mathrm{MeV\,cm^2\,mol^{-1}}
+\]
+\begin{itemize}
+  \item $ze$ náboj částice; $Z,A$ látky; $I$ střední excitační energie (voda $75\,$eV); $T_{\max}$ max.\ energie
+    předaná elektronu; $\delta$ hustotní efekt (polarizace prostředí stíní pole).
+  \item Závisí jen na rychlosti $\beta\gamma=p/(Mc)$, ne na hmotnosti částice; $\propto z^2$.
+  \item Pomalé částice: $\sim1/\beta^2$ $\Rightarrow$ většinu energie uloží na konci dráhy (\kw{Braggův pík}).
+  \item \kw{Minimum ionizace} při $\beta\gamma\approx3$--$4$: $\approx2\,\mathrm{MeV\,cm^2/g}$; nad ním jen
+    logaritmický růst (tlumený hustotním efektem) -- relativistické částice jsou \uv{minimálně ionizující}
+    (mion v~atmosféře ztratí $\approx2\,$GeV).
+\end{itemize}
+
+\subsection*{Čerenkovovo záření}
+\begin{itemize}
+  \item Vzniká, když $v>c/n$, tj.\ $\beta>1/n$ (optický \uv{třesk}); světlo na kuželu
+    \[\vzorec{\cos\theta_c=\frac{1}{\beta n}},\qquad I(\theta_c)\sim\sin^2\theta_c .\]
+  \item Geometrie: částice urazí $\beta ct$, vlna $ct/n$. Ztráty zanedbatelné ($<1\,\%$ ionizačních), ale
+    $\theta_c$ \pozor{měří rychlost} $\beta$.
+  \item \kw{Prahový detektor}: $p$ a $\pi$ se stejnou $p=10\,$GeV mají $\beta_p\approx0{,}9956$,
+    $\beta_\pi\approx0{,}99990$; zvolíme radiátor (plyn, $n$ laditelné tlakem) s~$1/n$ mezi nimi
+    ($1{,}0001\lesssim n\lesssim1{,}0044$) $\Rightarrow$ září jen pion. Detektory RICH měří přímo $\theta_c$.
+  \item Využití: SNO, Super-Kamiokande -- ostrý prstenec mionu vs.\ rozmazaný prstenec elektronu (sprška).
+\end{itemize}
+
+\subsection*{Další procesy důležité pro detekci}
+\begin{itemize}
+  \item \kw{Přechodové záření} -- při průchodu rozhraním dvou prostředí s~různým indexem lomu.
+  \item \kw{Scintilace} -- část excitační energie se vyzáří ve viditelné oblasti, světlo registruje fotonásobič.
+\end{itemize}
+
+\subsection*{Měření hybnosti v~magnetickém poli}
+\begin{itemize}
+  \item Lorentzova síla = dostředivá: $qevB=mv^2/R\Rightarrow p=qeBR$ (platí i relativisticky). Vynásobením $c$:
+    \[\vzorec{p\,[\mathrm{GeV}]=0{,}3\,q\,B[\mathrm{T}]\,R[\mathrm{m}]}\]
+  \item ATLAS ($B=2\,$T): $p=1\,$GeV $\to R\approx1{,}7\,$m; $p=100\,$GeV $\to R\approx170\,$m (téměř rovná).
+  \item Sagita $s\approx L^2/(8R)=0{,}3\,qBL^2/(8p)$ $\Rightarrow$ $\sigma_p/p=\sigma_s/s\propto p/(BL^2)$ -- přesnost se
+    s~hybností zhoršuje, nutné silné pole a velký detektor.
+\end{itemize}
+
+\subsection*{Detektor na srážeči (\uv{cibule}, od středu ven)}
+\begin{itemize}
+  \item \kw{dráhový detektor} v~mag.\ poli (dráhy, hybnost) $\to$ \kw{elmg.\ kalorimetr} ($e^\pm,\gamma$)
+    $\to$ \kw{hadronový kalorimetr} (hadrony, i neutrální) $\to$ \kw{mionové komory} (miony projdou vším:
+    neinteragují silně a jako těžké skoro nevyzařují brzdné záření).
+  \item Dozimetry: film, TLD, Si dioda, GM počítač (viz biologické účinky).
+\end{itemize}
+
+% ----------------------------------------------------------------------
+\otazka{Interakce fotonů a jejich detekce}{\S5.1 Interakce fotonů, \S6.2 (příklad se zdrojem ${}^{137}$Cs), \S9.2 \uv{Velké} experimenty, \S9.4 Objev Higgsova bosonu}
+
+\begin{jadro}
+Foton nemá náboj, neztrácí energii postupně: buď projde beze změny, nebo v~\emph{jediné} interakci
+zmizí či se odkloní $\Rightarrow$ \kw{exponenciální zeslabení} $I=I_0e^{-n\sigma x}$. Mechanismy:
+\kw{fotoefekt} ($\sim Z^5E^{-7/2}$, nízké $E$), \kw{Comptonův rozptyl} ($\sim Z/E$, oblast MeV),
+\kw{tvorba párů} ($\sim Z^2\ln E$, nad $2m_e$, dominantní při vysokých $E$), \kw{Rayleighův rozptyl}
+(pružný, $E<10\,$keV). Detekce = přes nabité částice, které foton vytvoří (elektrony, páry, sprška
+v~elmg.\ kalorimetru).
+\end{jadro}
+
+\subsection*{Zeslabení svazku}
+\[
+  \vzorec{I(x)=I(0)\,e^{-x/\lambda}=I(0)\,e^{-xn\sigma}},\qquad \lambda=\frac{1}{n\sigma}
+\]
+\begin{itemize}
+  \item $n$ -- počet atomů v~jednotce objemu, $\sigma$ -- celkový účinný průřez na atom (součet mechanismů),
+    $\lambda$ -- střední volná dráha (pokles na $1/e$).
+  \item Odvození: na vrstvě $\dd x$ interaguje podíl $n\sigma\,\dd x$, tj.\ $\dd I=-In\sigma\,\dd x$.
+  \item Prakticky hmotnostní součinitel $\mu/\rho$ a tloušťka v~$\mathrm{g/cm^2}$.
+  \item Která interakce převládá, závisí na $E_\gamma$ a $Z$: fotoefekt do stovek keV, Compton $\sim$\,MeV,
+    páry nad několika MeV; u~těžkých látek (Pb) se Comptonova oblast zužuje z~obou stran
+    ($\sim0{,}5$ až $\sim5\,$MeV).
+\end{itemize}
+
+\subsection*{Fotoefekt $\gamma+X\to X^++e^-$}
+\begin{itemize}
+  \item Foton celý pohlcen, energie předána vázanému elektronu (nejčastěji K-slupka): $T_e=E_\gamma-E_{\text{vazby}}$;
+    pak charakteristické rtg záření.
+  \item \pozor{Nejde na volném elektronu} (nelze zachovat $E$ i $\vec p$) -- zpětný ráz převezme atom.
+  \item Absorpční hrany K, L, \dots\ (rezonanční charakter); mezi hranami
+    \[\vzorec{\sigma_f\sim Z^5E_\gamma^{-7/2}}\]
+    $\Rightarrow$ stínění olovem, kontrast kostí na rtg.
+\end{itemize}
+
+\subsection*{Comptonův rozptyl}
+\begin{itemize}
+  \item Rozptyl na kvazivolném elektronu; ze zachování čtyřhybnosti ($k^2=k'^2=0$, $p'=p+k-k'$):
+    \[\vzorec{E'_\gamma=\frac{E_\gamma}{1+\frac{E_\gamma}{m_e}(1-\cos\theta)}},\qquad
+      \lambda'-\lambda=\frac{h}{m_ec}(1-\cos\theta).\]
+  \item $E_\gamma\ll m_e$: $E'\approx E$ (Thomson); $E_\gamma\gg m_e$, $\theta=\pi$: $E'\to m_e/2$.
+  \item Účinný průřez na atom $\sigma_C\sim Z/E$ ($Z$ = počet elektronů); úhlové rozdělení Klein--Nishina,
+    s~rostoucí $E$ dopředný rozptyl; pro $E\to0$: $\frac{r_e^2}{2}(1+\cos^2\theta)$.
+  \item V~detektoru: spojité comptonovské kontinuum ukončené \kw{Comptonovou hranou}
+    $T_{\max}=E_\gamma\frac{2E_\gamma/m_e}{1+2E_\gamma/m_e}$ ($478\,$keV pro ${}^{137}$Cs).
+\end{itemize}
+
+\subsection*{Tvorba párů $\gamma\to e^+e^-$ a Rayleighův rozptyl}
+\begin{itemize}
+  \item Ve vakuu nemožná (zachování $E$, $\vec p$) -- potřeba partnera.
+  \item V~poli jádra (pravděpodobnější; jádro převezme hybnost téměř bez energie):
+    \[\vzorec{\sigma\sim Z^2\ln E_\gamma,\quad E_\gamma>2m_e=1{,}022\,\text{MeV}}\]
+    ($Z^2$: amplituda $\propto Ze$).
+  \item V~poli elektronu: $\sigma\sim Z\ln E_\gamma$, práh $E_\gamma>4m_e$ (z~$s=m_e^2+2m_eE_\gamma\ge(3m_e)^2$).
+  \item Při vysokých $E$ dominantní; s~brzdným zářením tvoří \kw{elmg.\ spršky} (radiační délka $X_0$;
+    stř.\ volná dráha pro páry $\frac97X_0$).
+  \item \kw{Rayleighův} (koherentní, pružný) rozptyl na celém atomu, $\sigma\sim\lambda^{-4}$, pro $E<10\,$keV;
+    nemění energii, nezanechá stopu.
+\end{itemize}
+
+\subsection*{Detekce fotonů}
+\begin{itemize}
+  \item Foton se detekuje jen přes nabité částice: fotoelektron, comptonovský elektron, pár $e^+e^-$
+    (ionizace, scintilace, Čerenkovovo záření).
+  \item \kw{Elektromagnetický kalorimetr} -- foton vytvoří spršku a zcela se pohltí, měří se energie.
+    Příklad: $H\to\gamma\gamma$ -- díky výbornému rozlišení úzký pík v~$m_{\gamma\gamma}$ při $125\,$GeV.
+  \item Příklady z~přednášek: PET (koincidence dvou fotonů $511\,$keV), SNO (fotony $\approx8{,}6\,$MeV ze záchytu
+    neutronu na ${}^{35}$Cl detekované přes Čerenkovovo záření elektronů), Goldhaberův experiment
+    (NaI scintilátor, helicita fotonu z~Comptonova rozptylu na zmagnetovaném železe).
+\end{itemize}

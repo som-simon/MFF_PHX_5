@@ -1,0 +1,685 @@
+% ======================================================================
+% Odpovědi 1–11: Jádro a jaderná fyzika (podle přednášek 1–4)
+% ======================================================================
+
+%----------------------------------------------------------------------
+\otazka{Účinný průřez}{§1.1 Rozptyl tvrdé koule, §1.2 Těžišťová soustava, §2.3 Kvantový popis, §3.2 Příklad účinných průřezů}
+\begin{jadro}
+Účinný průřez převádí \uv{kolik částic odletělo kam} na vlastnost samotné interakce, nezávislou na intenzitě svazku a tloušťce terče.
+Má rozměr plochy (efektivní terčová plocha). Klasicky ho určuje vztah $b(\theta)$ mezi záměrným parametrem a úhlem rozptylu, kvantově $\dv*{\sigma}{\Omega}=|f|^2$.
+\end{jadro}
+
+\subsection*{Definice}
+\begin{itemize}
+  \item Svazek s \kw{hustotou toku} $j$ (částice za jednotku času přes jednotkovou plochu kolmou ke svazku).
+  \item \kw{Diferenciální účinný průřez}: počet částic rozptýlených za jednotku času do $\dd\Omega$ kolem $(\theta,\varphi)$, dělený $j$ a $\dd\Omega$.
+  \item \kw{Celkový účinný průřez} $\sigma=\int\dv*{\sigma}{\Omega}\,\dd\Omega$.
+  \item Jednotka $1\,\mathrm b=10^{-28}\,\mathrm m^2=100\,\mathrm{fm}^2$.
+  \item Střední volná dráha v terči s koncentrací center $n$ je $\lambda=1/(n\sigma)$.
+  \item Pravděpodobnost interakce v tenké vrstvě tloušťky $t$ je $n\,t\,\sigma$.
+\end{itemize}
+
+\subsection*{Klasický výpočet (osová symetrie)}
+Částice se záměrným parametrem v $(b,b+\dd b)$ prolétají mezikružím o ploše $2\pi b\,\dd b$ a rozptýlí se do $(\theta,\theta+\dd\theta)$, tedy do $\dd\Omega=2\pi\sin\theta\,\dd\theta$:
+\[
+  \vzorec{\dv{\sigma}{\Omega}=\frac{b}{\sin\theta}\left|\dv{b}{\theta}\right|}
+\]
+Veškerá informace o síle je ve funkci $b(\theta)$.
+
+\subsection*{Příklad: tvrdé koule}
+\begin{itemize}
+  \item Pro nepohyblivý terč ($m_1\gg m_2$) platí $b=(r_1+r_2)\cos\frac\theta2$, odkud $\dv*{\sigma}{\Omega}=\frac14(r_1+r_2)^2$.
+  \item Rozptyl je tedy \kw{izotropní} a $\sigma=\pi(r_1+r_2)^2$, což je geometrická plocha.
+  \item Pro srovnatelné hmotnosti se počítá v těžišťové soustavě (tam je rozptyl izotropní) a výsledek se převede do laboratoře Jakobiánem $\dd\Omega_c/\dd\Omega$.
+  \item Pro $m_1=m_2$ vyjde $\dv*{\sigma}{\Omega}=(r_1+r_2)^2\cos\theta$, tj. nic neletí dozadu.
+  \item Celkový průřez na volbě soustavy nezávisí, mění se jen úhlové rozdělení.
+\end{itemize}
+
+\subsection*{Kvantově}
+\begin{itemize}
+  \item Asymptotický tvar vlnové funkce je $\psi\sim e^{i\vec k\cdot\vec x}+f(\vec p',\vec p)\,\frac{e^{ikr}}{r}$.
+  \item Pro rovinnou vlnu je hustota toku $|\vec j_{\rm in}|=p/m$ (tok je $\vec j=\frac{-i\hbar}{2m}(\psi^*\nabla\psi-\psi\nabla\psi^*)$, plyne z rovnice kontinuity).
+  \item Pro kulovou vlnu je $\vec j_{\rm out}=\frac pm|f|^2\frac{1}{r^2}\hat r$.
+  \item Z poměru toků $\dd\sigma=\vec j_{\rm out}\cdot\dd\vec S/|\vec j_{\rm in}|$ plyne
+\[
+  \vzorec{\dv{\sigma}{\Omega}=|f(\vec p',\vec p)|^2}
+\]
+  \item V Bornově aproximaci je $f=-\frac{2m}{4\pi\hbar^2}\int e^{-i\vec k'\cdot\vec x}V(\vec x)e^{i\vec k\cdot\vec x}\,\dd^3x$, tedy Fourierova transformace potenciálu v přenesené hybnosti.
+\end{itemize}
+
+\subsection*{Proč $\dv*{\sigma}{\Omega}$, a ne jen $\sigma$}
+\begin{itemize}
+  \item Tvar úhlového rozdělení nese tvar interakce:
+  \begin{itemize}
+    \item izotropní rozdělení odpovídá tvrdé kouli;
+    \item $\sin^{-4}\frac\theta2$ odpovídá bodovému náboji;
+    \item odchylky od něj odpovídají rozloženému náboji (formfaktor).
+  \end{itemize}
+  \item Měřením $\dv*{\sigma}{\Omega}$ bylo objeveno jádro, změřena velikost jader a nalezeny kvarky v protonu.
+\end{itemize}
+
+\subsection*{Čísla: záchyt tepelných neutronů}
+\begin{itemize}
+  \item Průřezy záchytu:
+  \begin{itemize}
+    \item $n+{}^2$H: $5\cdot10^{-4}$\,b;
+    \item $n+{}^{16}$O: $2\cdot10^{-4}$\,b;
+    \item $n+{}^{113}$Cd: $2\cdot10^4$\,b;
+    \item $n+{}^{135}$Xe: $3\cdot10^6$\,b.
+  \end{itemize}
+  Rozpětí je deset řádů, přitom geometricky je $\pi R^2\sim1$\,b.
+  \item Vysvětlení je vlnová délka tepelného neutronu ($E\approx0{,}026$\,eV): $\lambda=2\pi\hbar/\sqrt{2mE}\approx2\cdot10^5$\,fm.
+  \item Horní mez absorpce je $\sim\pi\bar\lambda^2\sim10^7$\,b; skutečná hodnota závisí na tom, zda energie trefí rezonanci složeného jádra.
+  \item Důsledky:
+  \begin{itemize}
+    \item H$_2$O a D$_2$O jsou moderátory;
+    \item Cd se používá v regulačních tyčích;
+    \item Xe způsobuje \uv{xenonovou otravu} reaktoru.
+  \end{itemize}
+\end{itemize}
+
+%----------------------------------------------------------------------
+\otazka{Rutherfordův rozptyl}{§1.3 Rutherfordův experiment, §2.1 Dokončení odvození, §2.2 Nejmenší vzdálenost, §2.4--2.6}
+\begin{jadro}
+Rozptyl bodového náboje na bodovém náboji vede na $\dv*{\sigma}{\Omega}\propto\sin^{-4}(\theta/2)$.
+Souhlas s měřením $\alpha$ na zlaté fólii dokázal, že kladný náboj atomu je soustředěn v malém jádře (Rutherford, Geiger, Marsden 1909--1911).
+\end{jadro}
+
+\subsection*{Experiment}
+\begin{itemize}
+  \item Částice $\alpha$ z radonového zářiče dopadaly na tenkou Au (Ag) fólii.
+  \item Scintilace se pozorovaly na stínítku ZnS pod úhly $5^\circ$--$150^\circ$.
+  \item Thomsonův model (\uv{pudink}) předpovídal jen malé odchylky.
+  \item Pozorovaný počet částic odchýlených o velké úhly byl o mnoho řádů vyšší.
+\end{itemize}
+
+\subsection*{Klasické odvození (terč nepohyblivý, $m_{\rm Au}\gg m_\alpha$)}
+\begin{enumerate}
+  \item Síla je $F=\frac{1}{4\pi\varepsilon_0}\frac{qQe^2}{r^2}$, konzervativní, takže $|\vec p_{\rm in}|=|\vec p_{\rm out}|=mv_0$.
+  \item Z rovnoramenného trojúhelníku hybností plyne $\Delta p=2p\sin\frac\theta2$.
+  \item Ze symetrie hyperboly míří $\Delta\vec p$ podél osy symetrie, takže stačí integrovat průmět síly: $\Delta p=\int F\cos\varphi\,\dd t$, kde $\varphi\in\left(-\frac{\pi-\theta}{2},\frac{\pi-\theta}{2}\right)$.
+  \item Ze zachování momentu hybnosti je $mv_0b=m\omega r^2$, tedy $\dd t=\frac{r^2}{v_0b}\dd\varphi$. Člen $r^2$ se pokrátí s $1/r^2$ v síle, takže tvar dráhy znát nepotřebujeme.
+  \item Integrál vyjde $2p\sin\frac\theta2=\frac{qQe^2}{4\pi\varepsilon_0}\frac{2\cos\frac\theta2}{v_0b}$, odkud
+  \[
+    b=\frac{qQe^2}{4\pi\varepsilon_0mv_0^2}\operatorname{cotg}\frac\theta2 .
+  \]
+  \item Po dosazení do $\dv*{\sigma}{\Omega}=\frac{b}{\sin\theta}\left|\dv*{b}{\theta}\right|$:
+\end{enumerate}
+\[
+  \vzorec{\dv{\sigma}{\Omega}=\left(\frac{qQe^2}{8\pi\varepsilon_0\,mv_0^2}\right)^2\frac{1}{\sin^4\frac\theta2}
+  =\left(\frac{\alpha\hbar c\,Z_1Z_2}{4T_0}\right)^2\frac{1}{\sin^4\frac\theta2}}
+\]
+
+\subsection*{Vlastnosti}
+\begin{itemize}
+  \item Pro $\alpha$ o 7,7\,MeV na Au je prefaktor $\approx0{,}55$\,b. Mezi $5^\circ$ a $150^\circ$ klesne průřez o více než 5 řádů.
+  \item Průřez pro rozptyl nad úhel $\theta_0$:
+  \[
+    \sigma(\theta>\theta_0)=4\pi\left(\frac{qQe^2}{8\pi\varepsilon_0mv_0^2}\right)^2\operatorname{cotg}^2\frac{\theta_0}{2}
+  \]
+  \item Pro $\theta_0\to0$ průřez diverguje: Coulombova síla má nekonečný dosah. Ve skutečnosti jádro stíní elektronový obal.
+  \item V 1\,µm zlaté fólie se o více než $90^\circ$ odchýlí asi 1 částice z 25\,000.
+\end{itemize}
+
+\subsection*{Nejmenší vzdálenost přiblížení (čelní srážka)}
+\begin{itemize}
+  \item Z rovnosti kinetické a potenciální energie v bodě obratu:
+  \[
+    r_{\min}=\frac{qQ\,\alpha\hbar c}{T}=qQ\frac{1}{137}\frac{197\ \mathrm{MeV\,fm}}{T}.
+  \]
+  \item Pro $\alpha$ 7,7\,MeV na Au je $r_{\min}\approx30$\,fm, kdežto $R_{\rm Au}\approx7$\,fm. Částice se jádra nedotkne, proto Rutherford viděl čistý Coulomb.
+  \item Odchylky (jaderné síly, rozměr jádra) se objeví nad $\sim26$\,MeV pro Au a už nad $\sim7$\,MeV pro Al.
+\end{itemize}
+
+\subsection*{Kvantově}
+\begin{itemize}
+  \item V Bornově aproximaci pro Yukawův potenciál $V_0e^{-\mu r}/r$ vyjde $f=-\frac{2m}{\hbar^2}\frac{V_0}{q^2+\mu^2}$.
+  \item S $\hbar q=2p\sin\frac\theta2$ a v limitě $\mu\to0$ dostaneme \emph{přesně} Rutherfordův vzorec. To je šťastná náhoda Coulombova potenciálu: přesné řešení se liší jen fází.
+  \item \kw{Stejné částice}: amplitudy se sčítají jako $f(\theta)\pm f(\pi-\theta)$.
+  \begin{itemize}
+    \item Pro $e^-e^-$ (singlet s vahou $\frac14$, triplet s vahou $\frac34$) vyjde Mottova formule $\dv*{\sigma}{\Omega}=\left(\frac{e^2}{4\pi\varepsilon_0m}\right)^2\frac{4-3\sin^2\theta}{v_0^4\sin^4\theta}$.
+    \item Pro elektrony je v $90^\circ$ průřez poloviční proti klasickému součtu, pro bezspinové bosony dvojnásobný.
+  \end{itemize}
+  \item QED (Møller, dva diagramy s relativním znaménkem $-$) se pro $\beta\to0$ redukuje na tentýž výsledek.
+\end{itemize}
+
+%----------------------------------------------------------------------
+\otazka{Rozměr jádra, formfaktor}{§2.7 Formfaktor, §3.1 Rozptyl na rozloženém náboji, §3.3 Poloměr jádra}
+\begin{jadro}
+Rozptyl na rozloženém náboji je rozptyl na bodovém náboji krát $|F(\vec q)|^2$.
+Formfaktor $F$ je Fourierova transformace hustoty náboje. Z jeho tvaru (sklon u $q=0$, poloha difrakčních minim) se měří poloměr jader: $R\approx1{,}2\,A^{1/3}$\,fm (Hofstadter, rozptyl elektronů, 50.~léta).
+\end{jadro}
+
+\subsection*{Odvození}
+\begin{enumerate}
+  \item Bodové centrum posunuté do $\vec x_i$ mění amplitudu jen fází.
+  \begin{itemize}
+    \item Detektor je daleko ($r\gg x_i$), proto rozvineme $|\vec r-\vec x_i|\approx r-\hat r\cdot\vec x_i$.
+    \item Ve jmenovateli je změna zanedbatelná, v exponentu ne (násobí se velkým $k$).
+  \end{itemize}
+  Výsledek je $f(\vec q)\to f(\vec q)\,e^{-i\vec q\cdot\vec x_i}$, kde $\hbar\vec q=\vec p'-\vec p$.
+  \item Pro spojitě rozložená centra s $\int\rho\,\dd^3x=1$ se amplitudy sčítají \emph{koherentně}:
+\end{enumerate}
+\[
+  \vzorec{\dv{\sigma}{\Omega}=\left|f(\vec q)F(\vec q)\right|^2},\qquad
+  \vzorec{F(\vec q)=\int\rho(\vec x)\,e^{-i\vec q\cdot\vec x}\,\dd^3x}
+\]
+Postup měření:
+\begin{enumerate}
+  \item Změříme $\dv*{\sigma}{\Omega}$.
+  \item Vydělíme bodovým průřezem (Rutherford, resp. Mott $\propto\cos^2\frac\theta2/\sin^4\frac\theta2$ pro relativistické elektrony).
+  \item Dostaneme $|F|^2$.
+  \item Zpětnou Fourierovou transformací získáme $\rho$.
+\end{enumerate}
+
+\subsection*{Sféricky symetrická $\rho(r)$}
+\begin{itemize}
+  \item Formfaktor závisí jen na $q$: $F(q)=\frac{4\pi}{q}\int_0^\infty\rho(r)\,r\sin(qr)\,\dd r$.
+  \item $F(0)=1$ (normování). Dlouhá vlna strukturu nerozliší, terč se jeví bodový.
+  \item Pro malá $q$ rozvineme $\sin x\approx x-x^3/6$:
+  \[
+    \vzorec{F(q)\approx1-\tfrac16q^2\langle r^2\rangle}
+  \]
+  Sklon u nuly dává \kw{střední kvadratický poloměr} nezávisle na tvaru $\rho$.
+  \item Vodivá koule (náboj na povrchu): $F=\frac{\sin qR}{qR}$, nuly v $qR=n\pi$.
+  \item Homogenní koule: $F=\frac{3}{(qR)^3}\left[\sin qR-qR\cos qR\right]$, $\langle r^2\rangle=\frac35R^2$, první nula v $qR\approx4{,}49$.
+  \item Formfaktor má difrakční minima (jako ohyb na kruhovém otvoru); poloha prvního minima dává $R$.
+  \item Reálná jádra mají rozmazaný okraj, takže minima nejsou nulová.
+  \item Na detaily o velikosti $R$ je potřeba $q\gtrsim1/R$, tedy $\hbar q\gtrsim100$\,MeV/$c$. Proto se používají elektrony se stovkami MeV.
+  \item Příklad: elektrony 450\,MeV na $^{40}$Ca.
+\end{itemize}
+
+\subsection*{Výsledky}
+\begin{itemize}
+  \item $\vzorec{R\doteq1{,}2\,A^{1/3}\,\mathrm{fm}}$, tedy $V\propto A$: každý nukleon zabírá stejný objem.
+  \item Hustota je konstantní, $\approx0{,}14$ nukleonu/fm$^3$. Jaderná hmota je nestlačitelná, což motivuje kapkový model.
+  \item Přesnější je \kw{Fermiho (Woods--Saxonovo) rozdělení} $\rho(r)=\rho_0/(1+e^{(r-c)/a})$ s difuzností okraje $a\approx0{,}54$\,fm.
+  \item Rutherfordův rozptyl $\alpha$ dává jen horní mez rozměru ($r_{\min}\approx30$\,fm pro Au).
+  \item Odchylky od Rutherfordova vzorce se objeví, až když se projektil dotkne jádra.
+\end{itemize}
+
+%----------------------------------------------------------------------
+\otazka{Jádro a kvantová čísla}{§3.3 Vlastnosti jader, §3.6 Slupkový model (spin a parita), §3.5 Deuteron}
+\begin{jadro}
+Jádro charakterizují:
+\begin{itemize}
+  \item počty nukleonů $A$, $Z$, $N$;
+  \item izospin $I$, $I_3$;
+  \item hmotnost (vazbová energie) a separační energie;
+  \item spin $J$ a parita $P$, zapisované jako $J^P$;
+  \item magnetický moment a poloměr.
+\end{itemize}
+Základní stav sudo-sudých jader je vždy $0^+$; u lichých jader určuje $J^P$ poslední nepárový nukleon.
+\end{jadro}
+
+\subsection*{Veličiny}
+\begin{itemize}
+  \item \kw{Hmotové číslo} $A$ je počet nukleonů, \kw{protonové číslo} $Z$, počet neutronů $N=A-Z$.
+  \item \kw{Izospin}: $p$ a $n$ jsou dva stavy nukleonu (téměř stejná hmotnost, silná interakce je nerozlišuje), s $I_3(p)=+\frac12$ a $I_3(n)=-\frac12$.
+  \begin{itemize}
+    \item Pro jádro $\vzorec{I_3=\tfrac12Z-\tfrac12(A-Z)}$.
+    \item Celkový $I$ se skládá jako moment hybnosti.
+  \end{itemize}
+  Příklady:
+  \begin{itemize}
+    \item Deuteron má $I_3=0$ a $I=0$ (izosingl). S $I=1$ by musely existovat vázané stavy $pp$ a $nn$, které neexistují.
+    \item $^3$H a $^3$He tvoří izodublet $I=\frac12$; mají téměř stejnou vazbu a liší se jen coulombovsky.
+  \end{itemize}
+  \item \kw{Hmotnost}: $\vzorec{M(A,Z)=Zm_p+(A-Z)m_n-B(A,Z)}$, typicky $B/A\approx8$\,MeV.
+  \item \kw{Separační energie}:
+  \begin{itemize}
+    \item neutronová $S_n=B(A,Z)-B(A-1,Z)$, protonová $S_p=B(A,Z)-B(A-1,Z-1)$;
+    \item skoky ukazují magická čísla.
+  \end{itemize}
+  \item \kw{Spin jádra}: celkový moment hybnosti $\vec J=\sum_i(\vec l_i+\vec s_i)$.
+  \item \kw{Parita} $P=\pm1$ se zapisuje spolu se spinem jako $J^P$. Nukleon na orbitě $l$ přispívá $(-1)^l$.
+  \item \kw{Magnetický moment}: $\vec\mu=X\mu_N\vec J/|\vec J|$, kde $\mu_N=\frac{e\hbar}{2m_p}\approx3{,}15\cdot10^{-8}$\,eV/T je 1836× menší než Bohrův magneton.
+  \begin{itemize}
+    \item Pro $p$ je $X\approx2{,}79$, pro $n$ je $X\approx-1{,}91$.
+    \item To, že se $X$ liší od Diracových hodnot 1 a 0, ukazuje na vnitřní strukturu nukleonu.
+  \end{itemize}
+  \item \kw{Poloměr} $R\approx1{,}2A^{1/3}$\,fm (z formfaktoru).
+\end{itemize}
+
+\subsection*{Spin a parita základního stavu}
+\begin{itemize}
+  \item S--S: $J^P=0^+$. Stejné nukleony se párují do párů s $J=0$ a kladnou paritou.
+  \item L--S a S--L: $J=j$, $P=(-1)^l$ posledního nepárového nukleonu (slupkový model).
+  \begin{itemize}
+    \item Příklad $^{15}_{8}$O: 8 protonů tvoří uzavřené slupky.
+    \item Ze 7 neutronů zaplní $1s_{1/2}$ a $1p_{3/2}$ šest, poslední sedí v $1p_{1/2}$.
+    \item Tedy $J^P=\frac12^-$ (díra v $^{16}$O).
+  \end{itemize}
+\end{itemize}
+
+\subsection*{Deuteron (nejjednodušší jádro)}
+\begin{itemize}
+  \item Separace těžiště vede na $\mu=\frac{m_pm_n}{m_p+m_n}$ v centrálním potenciálu.
+  \item Ansatz $\psi=\frac{u(r)}{r}Y_{lm}$ dává radiální rovnici $-\frac{\hbar^2}{2\mu}u''+\left[V-E+\frac{\hbar^2l(l+1)}{2\mu r^2}\right]u=0$ s podmínkou $u(0)=0$.
+  \item Pravoúhlá jáma, $l=0$:
+  \begin{itemize}
+    \item uvnitř $u=A\sin kr$, vně $u=Ce^{-\varkappa r}$;
+    \item navázání dává $\vzorec{k\operatorname{cotg}kR_0=-\varkappa}$;
+    \item pro $R_0=2{,}1$\,fm a $V_0=34$\,MeV vyjde $E_0=2{,}2$\,MeV.
+  \end{itemize}
+  \item Deuteron je vázán \uv{tak tak} ($kR_0\approx1{,}84\gtrsim\pi/2$). Nemá excitovaný vázaný stav a $1/\varkappa\approx4{,}3$\,fm, takže nukleony jsou často mimo dosah sil.
+\end{itemize}
+
+%----------------------------------------------------------------------
+\otazka{Kapkový model}{§3.3 Vlastnosti jader, §3.4 Kapkový model; grafy údolí stability v §3}
+\begin{jadro}
+Jádro se modeluje jako kapka nestlačitelné kapaliny: jaderné síly mají krátký dosah a saturují (nukleon cítí jen sousedy), hustota je konstantní ($R\propto A^{1/3}$).
+Výsledkem je semiempirická \kw{Weizsäckerova formule} pro vazbovou energii.
+Dobře popisuje průměrný průběh $B/A$, polohu údolí stability, $\alpha$-rozpad, $\beta$-paraboly a štěpení. Nezachytí magická čísla.
+\end{jadro}
+
+\begin{veta}[Weizsäckerova formule]
+\[
+  \vzorec{B(A,Z)=a_VA-a_SA^{2/3}-a_C\frac{Z^2}{A^{1/3}}-a_A\frac{(A-2Z)^2}{A}+\frac{\delta}{A^{3/4}}}
+\]
+$a_V=15{,}75$, $a_S=17{,}8$, $a_C=0{,}71$, $a_A=23{,}7$\,MeV; $\delta=+34$\,MeV (S--S), $0$ (S--L, L--S), $-34$\,MeV (L--L).
+\end{veta}
+
+\subsection*{Význam členů}
+\begin{itemize}
+  \item \kw{Objemový} $+a_VA$: každý nukleon je vázán se sousedy stejně (saturace).
+  \item \kw{Povrchový} $-a_SA^{2/3}$: povrchové nukleony mají méně sousedů; jejich počet je $\propto R^2\propto A^{2/3}$ (povrchové napětí).
+  \item \kw{Coulombovský} $-a_CZ^2/A^{1/3}$: energie homogenně nabité koule $\frac35\frac{(Ze)^2}{4\pi\varepsilon_0R}$.
+  \item \kw{Asymetrický} $-a_A(N-Z)^2/A$: kvantový efekt (Pauliho princip). Přebytečné nukleony jednoho druhu musí obsazovat vyšší hladiny.
+  \item \kw{Párovací} $\pm\delta/A^{3/4}$: páry stejných nukleonů jsou vázány silněji, S--S nejvíc, L--L nejméně.
+\end{itemize}
+Kontrola na $^{56}$Fe: $882-261-125-6{,}8+1{,}7\approx491$\,MeV, tj. $B/A\approx8{,}8$\,MeV (měření dává 492\,MeV).
+
+\subsection*{Důsledky}
+\begin{itemize}
+  \item \kw{Údolí stability}: z podmínky $\partial B/\partial Z=0$ plyne
+  \[
+    \vzorec{Z_0(A)=\frac{A}{2+\frac{a_C}{2a_A}A^{2/3}}\approx\frac{A}{2+0{,}015A^{2/3}}}
+  \]
+  Lehká jádra mají $N\approx Z$, těžká přebytek neutronů (Coulomb).
+  \item \kw{Křivka $B/A$}:
+  \begin{itemize}
+    \item u lehkých jader převládá povrch, u těžkých Coulomb;
+    \item maximum $\approx8{,}8$\,MeV je u Fe a Ni;
+    \item odtud plyne energie ze štěpení (těžká jádra) i z fúze (lehká).
+  \end{itemize}
+  \item \kw{Hranice vazby} (drip lines): $S_{2n}<0$ nebo $S_{2p}<0$. Dvounukleonová separační energie je hladká, protože jednonukleonová skáče kvůli párování.
+  \item \kw{Hmotnostní paraboly}: pro pevné $A$ je $M(Z)$ kvadratická.
+  \begin{itemize}
+    \item Liché $A$: jedna parabola, obvykle jeden stabilní izobar.
+    \item Sudé $A$: dvě paraboly (L--L nad S--S), proto $^{64}$Cu rozpadá $\beta^+$ i $\beta^-$ a mohou existovat dva stabilní S--S izobary.
+  \end{itemize}
+  \item \kw{$\alpha$-rozpad} je energeticky možný pro $A\gtrsim150$; štěpení uvolní $\approx200$\,MeV.
+\end{itemize}
+
+\subsection*{Meze}
+\begin{itemize}
+  \item Selhává u lehkých jader.
+  \item Nevysvětluje píky v $B/A$ a skoky $S_{2n}$ u magických čísel.
+  \item Rozdíl měřené a kapkové vazby (\uv{slupková korekce}) ukazuje právě slupky; fit na měřené hmotnosti dává rms odchylku jen $\sim3$\,MeV, ale strukturovanou: u $^{132}$Sn a $^{208}$Pb je reziduum až $\sim14$\,MeV.
+  \item Nepopisuje spin, paritu ani excitované stavy, na to je slupkový model.
+\end{itemize}
+
+%----------------------------------------------------------------------
+\otazka{Slupkový model}{§3.5 Jednočásticové modely, §3.6 Slupkový model, §4.3 Zpět k potenciálům}
+\begin{jadro}
+Každý nukleon se pohybuje nezávisle ve středním potenciálu ostatních (zvlášť pro $p$ a $n$) a hladiny se zaplňují podle Pauliho principu.
+Harmonický oscilátor dává jen magická čísla 2, 8, 20. Teprve silná \kw{spin-orbitální vazba} (Goeppert-Mayerová, Jensen 1949) dává všechna magická čísla 2, 8, 20, 28, 50, 82, 126.
+Model předpovídá $J^P$ základních stavů.
+\end{jadro}
+
+\subsection*{Motivace}
+\begin{itemize}
+  \item Jádra s magickým $Z$ nebo $N$ jsou výrazně stabilnější: mají skoky v $S_n$, $S_{2n}$ a píky v $B/A$ nad kapkovým modelem.
+  \item Analogie: vzácné plyny se zaplněnými elektronovými slupkami.
+  \item Dvojnásobně magická jádra jsou například $^4$He a $^{208}$Pb ($Z=82$, $N=126$).
+\end{itemize}
+
+\subsection*{Harmonický oscilátor}
+\[
+  \hat H=\frac{\hat p^2}{2m}+\frac12m\omega^2r^2-V_0,\qquad
+  \vzorec{E=\hbar\omega\left(n+\tfrac32\right)-V_0},\quad n=2n_r+l .
+\]
+\begin{itemize}
+  \item $l$ má stejnou paritu jako $n$. Každé $l$ má $2l+1$ projekcí a 2 spinové stavy, celkem $2(2l+1)$ nukleonů.
+  \item Kapacity slupek $n=0,1,2,3,\dots$ jsou $2,6,12,20,\dots$; kumulativně 2, 8, 20, 40, 70, 112.
+  \item 40, 70 a 112 nesouhlasí s experimentem.
+\end{itemize}
+
+\subsection*{Spin-orbitální vazba}
+\[
+  V_{ls}\doteq-20\,\mathrm{MeV}\,A^{-2/3}\,(\vec l\cdot\vec s),\qquad
+  \vec l\cdot\vec s=\tfrac12\left[j(j+1)-l(l+1)-s(s+1)\right]
+\]
+\begin{itemize}
+  \item Pro $j=l+\frac12$ je $\vec l\cdot\vec s=\frac l2$ a hladina jde \emph{dolů}; pro $j=l-\frac12$ je $\vec l\cdot\vec s=-\frac{l+1}2$ a hladina jde nahoru.
+  \item Rozštěpení je $\propto2l+1$. Spodní složka s velkým $l$ klesne do nižší slupky, např. $1f_{7/2}$ (8 nukleonů) vytvoří číslo $20+8=28$.
+  \item Na rozdíl od atomu je vazba silná a má opačné znaménko.
+  \item Realističtější potenciál je Woodsův--Saxonův, $V=-V_0/\left(1+e^{(r-R)/a}\right)$, s $V_0\approx50$\,MeV, $R\approx1{,}2A^{1/3}$\,fm a $a\approx0{,}5$\,fm.
+  \item Kopíruje hustotu nukleonů (krátký dosah sil): uvnitř je plochý, na okraji klesá. Oproti oscilátoru se tím zploští dno ($\propto l^2$).
+\end{itemize}
+\begin{veta}[Magická čísla]
+\[
+  \vzorec{2,\ 8,\ 20,\ 28,\ 50,\ 82,\ 126}
+\]
+\end{veta}
+
+\subsection*{Předpovědi a doklady}
+\begin{itemize}
+  \item $J^P$ základního stavu:
+  \begin{itemize}
+    \item S--S má $0^+$;
+    \item jinak $J=j$, $P=(-1)^l$ posledního nepárového nukleonu, např. $^{15}$O: $\frac12^-$ (díra v $1p_{1/2}$).
+  \end{itemize}
+  \item Slupková korekce (měřená $B$ minus kapková) má maxima na magických číslech.
+  \item $S_{2n}$ podél izotopového řetězce klesá pozvolna a po uzavření slupky skokem spadne, podobně jako ionizační energie po vzácném plynu.
+  \item Uzavřené slupky jsou kulové ($R_{4/2}\lesssim2$); mezi nimi jsou jádra deformovaná.
+\end{itemize}
+
+%----------------------------------------------------------------------
+\otazka{Vlastnosti jádra, kolektivní stavy jádra}{§3.3 Vlastnosti jader, §3.7 Kolektivní stavy, §4.1 Rotační stavy}
+\begin{jadro}
+Vlastnosti jádra jsou $A$, $Z$, izospin, hmotnost a $B$, $J^P$, magnetický moment, poloměr a tvar (podrobně viz otázka 4).
+Kolektivní stavy jsou excitace, na kterých se podílí mnoho nukleonů najednou:
+\begin{itemize}
+  \item \kw{vibrace} povrchu kulových jader s ekvidistantními hladinami;
+  \item \kw{rotace} deformovaných jader s hladinami $\propto J(J+1)$.
+\end{itemize}
+Rozliší je poměr $R_{4/2}=E(4^+)/E(2^+)$, který je 2 pro vibrace a 3,33 pro rotace.
+\end{jadro}
+
+\subsection*{Vlastnosti (stručně)}
+\begin{itemize}
+  \item $M=Zm_p+Nm_n-B$, $B/A\approx8$\,MeV.
+  \item $R\approx1{,}2A^{1/3}$\,fm, konstantní hustota $0{,}14$\,fm$^{-3}$.
+  \item Izospin $I_3=\frac12(Z-N)$.
+  \item Spin $\vec J=\sum(\vec l_i+\vec s_i)$, parita, S--S jádra mají $0^+$.
+  \item $\mu=X\mu_N$, $\mu_N=e\hbar/2m_p$.
+  \item Tvar povrchu: $R(\theta)=R_0\left[1+\beta_\lambda Y_{\lambda0}(\theta)\right]$, kde $\beta_2$ je kvadrupólová deformace.
+\end{itemize}
+
+\subsection*{Vibrační stavy (kulová jádra)}
+\begin{itemize}
+  \item \kw{Kvadrupólové vibrace} ($\lambda=2$): jádro kmitá mezi zploštělým a protáhlým elipsoidem.
+  \item Fonon nese $2^+$:
+  \begin{itemize}
+    \item jednofononový stav je $2^+$;
+    \item dvoufononový triplet je $0^+,2^+,4^+$.
+  \end{itemize}
+  \item Hladiny jsou přibližně ekvidistantní (harmonický oscilátor), takže $E(4^+)/E(2^+)\approx2$.
+  \item U S--S jader je mezera před jednočásticovými excitacemi (rozbití páru), proto jsou pásy dobře vidět.
+  \item \kw{Oktupólové vibrace} ($\lambda=3$, tvar \uv{hrušky}) mají fonon $3^-$ a jsou vzácnější.
+\end{itemize}
+
+\subsection*{Rotační stavy (deformovaná jádra)}
+\begin{itemize}
+  \item Kulově symetrický objekt kvantově rotovat nemůže, protože otočení nic nemění. Rotaci tedy vidíme jen u deformovaných jader (protáhlý \uv{doutník}), a to kolem osy \emph{kolmé} k ose symetrie.
+  \item Z $E=L^2/2I$ a $L^2\to\hbar^2J(J+1)$:
+  \[
+    \vzorec{E_{\rm rot}=\frac{\hbar^2}{2I}J(J+1)}
+  \]
+  \item U S--S jader má pás hladiny $0^+,2^+,4^+,6^+,\dots$. Lichá $J$ vyloučí symetrie vůči otočení o $180^\circ$.
+  \item Hladiny nejsou ekvidistantní: $E(4^+)/E(2^+)=\frac{4\cdot5}{2\cdot3}=3{,}33$.
+  \item Z $E(2^+)$ se určí moment setrvačnosti a z něj deformace. Příklad: rotační pás $^{238}$U.
+\end{itemize}
+
+\subsection*{$R_{4/2}$ jako \uv{teploměr kolektivity}}
+\begin{itemize}
+  \item $R_{4/2}\lesssim2$ u uzavřených slupek (nekolektivní stavy).
+  \item $\approx2$ pro vibrátor.
+  \item $\approx3{,}33$ pro rotor.
+  \item V mapě nuklidů jsou deformovaná jádra uprostřed mezi magickými čísly (vzácné zeminy, aktinoidy).
+\end{itemize}
+
+%----------------------------------------------------------------------
+\otazka{Jaderné reakce}{§4.5 Jaderné reakce, §4.5.1 Štěpné reakce, §4.5.2 Fúzní reakce, §3.2 (neutrony)}
+\begin{jadro}
+Reakce se zapisuje $X(a,b)Y$. Rozlišujeme přímé reakce ($\sim10^{-22}$\,s) a reakce přes složené jádro (Bohr 1936, $10^{-16}$--$10^{-14}$\,s, jádro \uv{zapomene} vznik).
+Energetickou bilanci dává $Q=(m_a+m_X-m_b-m_Y)c^2$; endotermické reakce mají práh. V účinném průřezu jsou rezonance (Breit--Wigner).
+Energeticky důležité jsou štěpení ($\approx200$\,MeV) a fúze (D--T 17,6\,MeV).
+\end{jadro}
+
+\subsection*{Typy a značení}
+\begin{itemize}
+  \item Příklady:
+  \begin{itemize}
+    \item $(n,p)$: $X+n\to Y+p$;
+    \item $(n,\gamma)$, radiační záchyt, např. výroba $^{60}$Co z $^{59}$Co v reaktoru;
+    \item $(\alpha,p)$: první umělá přeměna $^{14}$N$(\alpha,p)^{17}$O (Rutherford 1919).
+  \end{itemize}
+  \item \kw{Přímé reakce}: projektil interaguje s několika povrchovými nukleony během průletu.
+  \item \kw{Složené jádro} $a+X\to C\to Y+b$: energie se rozdělí mezi všechny nukleony a rozpad je statistický, nezávislý na vzniku.
+\end{itemize}
+
+\subsection*{Energetická bilance}
+\begin{itemize}
+  \item $\vzorec{Q=m_a+m_X-m_b-m_Y}$ (krát $c^2$):
+  \begin{itemize}
+    \item $Q>0$: exotermická reakce, probíhá i s pomalými (neutrony);
+    \item $Q<0$: endotermická.
+  \end{itemize}
+  \item Práh v laboratoři (terč v klidu, nerelativisticky): $E_{\rm prah}\approx-Q\left(1+\frac{m_a}{m_X}\right)$. Část energie jde na pohyb těžiště.
+\end{itemize}
+
+\subsection*{Účinný průřez, rezonance}
+\begin{itemize}
+  \item Ostrá maxima vznikají, když $a+X$ trefí hladinu složeného jádra. Šířka hladiny souvisí s dobou života vztahem $\Gamma\tau\approx\hbar$.
+  \item Breitova--Wignerova formule: $\sigma_{n\gamma}=\pi\bar\lambda^2g\frac{\Gamma_n\Gamma_\gamma}{(E-E_0)^2+\Gamma^2/4}$.
+  \item Pod rezonancí je $\sigma\propto1/v$ (protože $\bar\lambda^2\propto1/E$ a $\Gamma_n\propto\sqrt E$).
+  \item Tepelné neutrony ($\lambda\sim2\cdot10^5$\,fm) mají průřezy až $10^6$\,b ($^{135}$Xe).
+\end{itemize}
+
+\subsection*{Štěpení}
+\begin{itemize}
+  \item $B/A$ je $\approx7{,}6$\,MeV u U, ale $\approx8{,}5$\,MeV u středních jader, takže rozdělení energii uvolní.
+  \item $n+{}^{235}\mathrm U\to X+Y+k\,n+m\,\gamma$.
+  \item Fragmenty jsou nesymetrické ($A\approx95$ a $140$) a uvolní se $\bar k\approx2{,}4$ neutronu, což umožňuje \kw{řetězovou reakci}.
+  \item $\vzorec{Q\approx180+20\approx200\,\mathrm{MeV}}$:
+  \begin{itemize}
+    \item 180\,MeV okamžitě (fragmenty, neutrony, $\gamma$);
+    \item 20\,MeV později z $\beta$-rozpadů fragmentů, které mají přebytek $n$.
+  \end{itemize}
+  \item Odhad: $236\cdot0{,}9\approx210$\,MeV. Chemické reakce dávají $\sim$\,eV, tedy $10^8$× méně.
+  \item Temelín: 3\,GW tepelného výkonu odpovídá $3\cdot10^{27}$ štěpení za rok, tj. $\approx1{,}2$\,t $^{235}$U, tj. $\approx27$\,t uranu obohaceného na 4,25\,\%.
+\end{itemize}
+
+\subsection*{Fúze}
+\begin{itemize}
+  \item Sloučení lehkých jader uvolní na nukleon víc energie než štěpení.
+  \item Překážkou je Coulombova bariéra: pro D--T je $V_C\approx1{,}44/3{,}2\approx0{,}45$\,MeV, kdežto $kT\sim$\,keV.
+  \item Je potřeba $10^7$--$10^8$\,K.
+  \item Reakce běží díky součinu Maxwellova rozdělení $e^{-E/kT}$ a tunelování $e^{-\sqrt{E_G/E}}$, který má maximum zvané \kw{Gamowův vrchol}.
+  \item Hlavní reakce:
+  \begin{itemize}
+    \item ITER (tokamak): $^2$H$+^3$H$\to^4$He$+n$, $Q=17{,}6$\,MeV, z toho 14,1\,MeV odnáší neutron;
+    \item $p+{}^7$Li$\to2\,{}^4$He, $Q=17{,}35$\,MeV, první reakce s urychlenými částicemi (Cockcroft, Walton 1932);
+    \item Slunce, p--p a CNO cyklus: $4p\to{}^4$He$+2e^++2\nu_e$, 26,7\,MeV. Ve hmotnějších hvězdách převládá CNO.
+  \end{itemize}
+\end{itemize}
+
+%----------------------------------------------------------------------
+\otazka{Jaderné síly}{§4.2 Jaderné síly -- popis, §4.3 Zpět k potenciálům, §2.4 (Yukawa), §3.5 (deuteron)}
+\begin{jadro}
+Jaderné síly jsou přitažlivé, silné a krátkého dosahu (1--2\,fm), saturují a nezávisí na náboji (izospin).
+Popisují se výměnou hmotné částice, pionu (Yukawa 1935): výměna hmotné částice dává Yukawův potenciál $\propto-e^{-r/r_0}/r$ s dosahem $r_0=\hbar c/m_\pi c^2\approx1{,}4$\,fm.
+Ve výpočtech struktury se používá efektivní střední potenciál (Woods--Saxon + spin-orbita).
+\end{jadro}
+
+\subsection*{Vlastnosti (z přednášek)}
+\begin{itemize}
+  \item \kw{Krátký dosah}: mimo jádro nepůsobí, uvnitř jsou silnější než Coulomb.
+  \item \kw{Saturace}: nukleon cítí jen sousedy, takže $B\propto A$ a hustota je konstantní ($R\propto A^{1/3}$). Na tom stojí kapkový model.
+  \item \kw{Nábojová nezávislost}: $p$ a $n$ jsou pro silnou interakci stejné (izospin), $^3$H a $^3$He mají téměř stejnou vazbu.
+  \item Deuteron je izosingl ($I=0$), vázané $pp$ ani $nn$ neexistují.
+  \item Jen slabě vázaný deuteron: $E_0=2{,}2$\,MeV při $V_0=34$\,MeV a $R_0=2{,}1$\,fm.
+  \item \kw{Silná spin-orbitální složka}, nutná pro magická čísla.
+\end{itemize}
+
+\subsection*{Výměnný obraz}
+\begin{itemize}
+  \item Každou interakci popisujeme výměnou virtuální částice:
+  \begin{itemize}
+    \item foton je nehmotný, proto má Coulomb $1/r$ nekonečný dosah;
+    \item jaderná síla má krátký dosah, takže zprostředkující částice musí být hmotná.
+  \end{itemize}
+  \item Nukleony si vyměňují $\pi^0$ (nukleony se nemění) nebo $\pi^\pm$ (proton se změní v neutron a naopak).
+  \item Odhad z relací neurčitosti:
+  \begin{itemize}
+    \item vypůjčená energie je $\Delta E\approx m_\pi c^2$, takže $\Delta t\approx\hbar/\Delta E$;
+    \item dosah je $c\Delta t=\frac{\hbar c}{m_\pi c^2}=\frac{197{,}3}{140}\approx1{,}4$\,fm (Comptonova vlnová délka pionu).
+  \end{itemize}
+  \item Yukawa (1935) takto z dosahu předpověděl pion s hmotností $\approx140$\,MeV.
+\end{itemize}
+\[
+  \vzorec{V(r)\propto-\frac1re^{-m_\pi r}},\qquad
+  V(r)=\frac{-1}{(2\pi)^3}\int e^{i\vec k\cdot\vec r}\frac{4\pi}{k^2+m^2}\,\dd^3k=-\frac{e^{-mr}}{r}
+\]
+\begin{itemize}
+  \item Potenciál je Fourierova transformace \kw{propagátoru} $\frac{4\pi}{k^2+m^2}$. Úhlový integrál a reziduová věta dávají $\int_0^\infty\frac{k\sin kr}{k^2+m^2}\dd k=\frac\pi2e^{-mr}$.
+  \item Pro $m\to0$ dostaneme Coulomb.
+  \item V rozptylu se to projeví jako Bornova amplituda $f\propto V_0/(q^2+\mu^2)$.
+  \item Stejná myšlenka u slabé interakce: velká hmotnost $W$, $Z$ znamená extrémně krátký dosah.
+\end{itemize}
+
+\subsection*{Efektivní potenciály (pro strukturu jader)}
+\begin{itemize}
+  \item Pravoúhlá jáma: nejjednodušší, s ostrým okrajem (deuteron).
+  \item Harmonický oscilátor: analyticky řešitelný, dává 2, 8, 20.
+  \item Yukawův potenciál $-\frac1re^{-\alpha m_\pi r}$.
+  \item \kw{Woodsův--Saxonův} potenciál $\vzorec{V=\frac{-V_0}{1+\exp\frac{r-R}{a}}}$ s $V_0\approx50$\,MeV, $R\approx1{,}2A^{1/3}$\,fm, $a\approx0{,}5$\,fm.
+  \begin{itemize}
+    \item Kopíruje hustotu nukleonů (Fermiho rozdělení), protože síly mají krátký dosah.
+    \item Spolu se spin-orbitální vazbou dává všechna magická čísla.
+  \end{itemize}
+\end{itemize}
+
+%----------------------------------------------------------------------
+\otazka{Radioaktivita, \texorpdfstring{$\alpha$}{alfa}-rozpady}{§4.4 Radioaktivita, §4.4.1 Rozpad $\alpha$}
+\begin{jadro}
+Rozpad je náhodný s konstantní pravděpodobností za jednotku času $\lambda$, takže $N=N_0e^{-\lambda t}$, $\tau=1/\lambda$, $T_{1/2}=\tau\ln2$, $A=\lambda N$.
+Při $\alpha$-rozpadu jádro vyzáří $^4$He (velmi pevně vázané). Je možný pro $Q_\alpha>0$, tj. pro $A\gtrsim150$.
+Poločasy ($10^{-7}$\,s až $10^{10}$\,let) určuje \kw{tunelování} Coulombovou bariérou (Gamow 1928), což vysvětluje Geigerovo--Nuttallovo pravidlo.
+\end{jadro}
+
+\subsection*{Zákon radioaktivního rozpadu}
+\begin{itemize}
+  \item Z $\dd N=-\lambda N\,\dd t$ plyne $\vzorec{N(t)=N(0)e^{-\lambda t}}$; $\lambda$ nezávisí na \uv{stáří} jádra.
+  \item \kw{Střední doba života} $\tau=\int_0^\infty t\lambda e^{-\lambda t}\dd t=1/\lambda$. Za $\tau$ klesne $N$ na $1/e\approx37\,\%$.
+  \item \kw{Poločas} $\vzorec{T_{1/2}=\tau\ln2}\approx0{,}693\,\tau$.
+  \item \kw{Aktivita} $\vzorec{A=-\dd N/\dd t=\lambda N}$. Jednotka je 1\,Bq = 1 rozpad/s; 1\,Ci $=3{,}7\cdot10^{10}$\,Bq.
+  \item Příklad: lidské tělo obsahuje 200\,g K, z toho 0,012\,\% $^{40}$K ($T_{1/2}=1{,}25\cdot10^9$\,let). To je $N\approx3{,}6\cdot10^{20}$ jader a $A\approx6\cdot10^3$\,Bq.
+  \item Způsob rozpadu podle polohy vůči údolí stability:
+  \begin{itemize}
+    \item přebytek $n$: $\beta^-$;
+    \item přebytek $p$: $\beta^+$ nebo EC;
+    \item těžká jádra: $\alpha$ a spontánní štěpení;
+    \item za hranicemi vazby: emise nukleonů.
+  \end{itemize}
+  \item Rozpad $\alpha$ způsobuje silná a EM interakce, $\beta$ slabá, $\gamma$ elektromagnetická.
+\end{itemize}
+
+\subsection*{Rozpad $\alpha$}
+\begin{itemize}
+  \item ${}^A_ZX\to{}^{A-4}_{Z-2}Y+\alpha$.
+  \item Proč právě $\alpha$: $^4$He je velmi pevně vázané ($B=28{,}3$\,MeV, 7\,MeV/nukleon), takže jeho emise uvolní nejvíc energie.
+  \item Energetická podmínka $\vzorec{M(A,Z)>M(A-4,Z-2)+M(^4\mathrm{He})}$, tj. $Q_\alpha>0$ (stačí atomové hmotnosti).
+  \item Z Weizsäckerovy formule platí pro $A\gtrsim150$. Pozorovatelné je ale hlavně pro $A\gtrsim200$, protože pro malé $Q_\alpha$ je poločas astronomický.
+  \item \kw{Rozpadové řady}: $A$ se mění o 4 (při $\alpha$) nebo o 0 (při $\beta$), takže $A\bmod4$ se zachovává:
+  \begin{itemize}
+    \item $4n$ thoriová: $^{232}$Th$\to{}^{208}$Pb;
+    \item $4n+1$ neptuniová: $^{237}$Np$\to{}^{209}$Bi, v přírodě vymřela ($T_{1/2}=2\cdot10^6$\,let);
+    \item $4n+2$ uranová: $^{238}$U$\to{}^{206}$Pb;
+    \item $4n+3$ aktiniová: $^{235}$U$\to{}^{207}$Pb.
+  \end{itemize}
+\end{itemize}
+
+\subsection*{Tunelový jev}
+\begin{itemize}
+  \item Potenciál: uvnitř je jaderná jáma, vně Coulombova bariéra $2Z_Ye^2/(4\pi\varepsilon_0r)$ vysoká $\sim25$--30\,MeV. Přitom $E_\alpha$ je jen 4--9\,MeV, takže klasicky by částice jádro neopustila.
+  \item Model: jáma $-V_0$ pro $r<a$, bariéra $V_1>E$ pro $a<r<b$, volný prostor pro $r>b$; $\psi=\frac urY_{lm}$, $l=0$. Řešení v oblastech:
+  \begin{itemize}
+    \item jáma: $u=A\sin\left(\sqrt{2m(E+V_0)}\,r/\hbar\right)$, protože $u(0)=0$;
+    \item bariéra: $Be^{\kappa r}+Ce^{-\kappa r}$, $\kappa=\sqrt{2m(V_1-E)}/\hbar$;
+    \item volný prostor: vycházející vlna $De^{ikr}$.
+  \end{itemize}
+  Konstanty se určí ze spojitosti $u$ a $u'$.
+  \item Transmisní koeficient $T_B=|D\ldots|^2/|A\ldots|^2\approx e^{-2\kappa(b-a)}$.
+  \item Pro Coulombovu bariéru (WKB):
+  \[
+    T_B\approx\exp\left(-2\int_a^b\sqrt{\tfrac{2m(V-E)}{\hbar^2}}\,\dd r\right)\approx\exp\left(-\mathrm{konst}\frac{Z}{\sqrt{E_\alpha}}\right)
+  \]
+  To je \kw{Gamowův faktor}.
+  \item Rozpadová konstanta $\lambda=f\,T_B$, kde $f\approx v/2R\sim10^{21}$\,s$^{-1}$ je frekvence nárazů na stěnu. Odtud
+  \[
+    \vzorec{\log T_{1/2}=a_1\frac{Z}{\sqrt{E_\alpha}}+a_2}
+  \]
+  což je \kw{Geigerovo--Nuttallovo pravidlo} (1911).
+  \item Odstředivá bariéra $l(l+1)/r^2$ tunelování dále ztěžuje.
+  \item $E_\alpha$ je v exponentu pod odmocninou, takže změna o několik MeV mění $T_{1/2}$ o mnoho řádů. Srovnání: $^{238}$U ($4{,}27$\,MeV, $T_B\approx6\cdot10^{-39}$, $4{,}5\cdot10^9$\,let) a $^{212}$Po ($8{,}95$\,MeV, $T_B\approx9\cdot10^{-15}$, $0{,}3\,\mu$s), tj. 24 řádů.
+\end{itemize}
+
+%----------------------------------------------------------------------
+\otazka{Rozpady \texorpdfstring{$\beta$}{beta} a \texorpdfstring{$\gamma$}{gama}}{§4.4.2 Rozpad $\beta$, §4.4.3 Přechody $\gamma$, §4.4.4 Vnitřní konverze}
+\begin{jadro}
+\begin{itemize}
+  \item $\beta$-rozpad je slabá přeměna $n\leftrightarrow p$ při stejném $A$. Má tři varianty ($\beta^-$, $\beta^+$, EC), spojité spektrum elektronů (Pauli 1930: neutrino) a $\lambda\propto Q^5$ (Sargent). Stabilitu izobarů popisují hmotnostní paraboly.
+  \item $\gamma$-přechody jsou EM deexcitace jádra; výběrová pravidla pro moment hybnosti fotonu vysvětlují kaskády a izomery.
+  \item Přechod $0\to0$ jde jen vnitřní konverzí.
+\end{itemize}
+\end{jadro}
+
+\subsection*{Rozpad $\beta$}
+\begin{itemize}
+  \item Volný neutron: $n\to p+e^-+\bar\nu_e$ ($Q=0{,}78$\,MeV, $\tau\approx880$\,s). Volný proton se nerozpadá, v jádře to umožní rozdíl vazeb.
+  \item Tři varianty v jádře:
+  \[
+    \beta^-:\ (n)\to(p)+e^-+\bar\nu_e,\qquad
+    \beta^+:\ (p)\to(n)+e^++\nu_e,\qquad
+    \text{EC}:\ (p)+e^-\to(n)+\nu_e
+  \]
+  \item \kw{EC} (K-záchyt): jádro pohltí elektron z obalu a následuje rentgenové záření. EC konkuruje $\beta^+$ a jako jediný je možný pro $0<Q<2m_ec^2$.
+  \item $Q$ z atomových hmotností:
+  \begin{itemize}
+    \item $\beta^-$ a EC: $Q=[M(X)-M(Y)]c^2$ (u EC minus vazba elektronu);
+    \item $\beta^+$: $Q=[M(X)-M(Y)-2m_e]c^2$.
+  \end{itemize}
+  \item \kw{Sargentovo pravidlo} $\vzorec{\lambda\propto Q^5}$ plyne z fázového prostoru tří částic.
+  \item \kw{Spojité spektrum} $e^-$ od 0 do $E_{\max}\approx Q$ (tři částice v koncovém stavu) vedlo k postulátu neutrina. Tvar:
+  \[
+    \frac{\dd N}{\dd T}\propto pE(Q-T)^2F(Z,E)
+  \]
+  kde $F$ je Fermiho funkce. Pro $\beta^-$ je spektrum u 0 nenulové (Coulombovo přitahování), pro $\beta^+$ potlačené.
+  \item \kw{Hmotnostní paraboly} (Weizsäcker, pevné $A$):
+  \begin{itemize}
+    \item liché $A$: jedna parabola, jeden stabilní izobar;
+    \item sudé $A$: dvě paraboly, L--L nad S--S, rozpad přeskakuje mezi nimi.
+  \end{itemize}
+  Důsledky:
+  \begin{itemize}
+    \item $^{64}$Cu se rozpadá $\beta^+$ i $\beta^-$;
+    \item mohou existovat dva stabilní S--S izobary (mezi nimi jen dvojitý $\beta$);
+    \item stabilní L--L jádra jsou jen $^2$H, $^6$Li, $^{10}$B, $^{14}$N.
+  \end{itemize}
+  \item Souvislost s částicovou fyzikou: nezachování parity (Wuová, $^{60}$Co), neutrino.
+\end{itemize}
+
+\subsection*{Přechody $\gamma$}
+\begin{itemize}
+  \item Po $\alpha$ nebo $\beta$ vzniká dceřiné jádro často v excitovaném stavu a deexcituje fotonem; $Z$ ani $A$ se nemění, $E_\gamma\sim0{,}1$ až několik MeV.
+  \item Foton nese moment hybnosti $L\ge1$ a platí $|J_i-J_f|\le L\le J_i+J_f$. Velká změna $\Delta J$ znamená silně potlačený přechod.
+  \item \kw{$^{60}$Co}:
+  \begin{itemize}
+    \item $5^+$ ($T_{1/2}=5{,}27$\,let) se rozpadá $\beta^-$ na $4^+$ v $^{60}$Ni;
+    \item kaskáda $4^+\to2^+\to0^+$ vyzáří fotony 1,17 a 1,33\,MeV;
+    \item přímý přechod do $2^+$ nebo $0^+$ ($\Delta J=3$, 5) je potlačený.
+  \end{itemize}
+  \item \kw{Izomer} $^{60\mathrm m}$Co: stav $2^+$ je 58,6\,keV nad $5^+$. Přechod vyžaduje $L\ge3$, proto je pomalý (10,5\,min) a část izomerů se rozpadne $\beta^-$ přímo.
+\end{itemize}
+
+\subsection*{Vnitřní konverze}
+\begin{itemize}
+  \item Přechod $0\to0$ jedním fotonem nejde (foton má spin 1, $L=0$ je vyloučeno). Příklad: $^{72}$Ge, $0^+$ při 0,69\,MeV.
+  \item Jádro předá energii přímo elektronu z obalu (nejčastěji z K-slupky), jehož vlnová funkce je nenulová v jádře.
+  \item Elektron má \emph{ostrou} energii $E_e=\Delta E-B_K$, na rozdíl od $\beta$. Následuje rentgenové záření a Augerovy elektrony.
+  \item Konkuruje $\gamma$-přechodům obecně, nejvíc u těžkých jader a nízkých energií.
+\end{itemize}

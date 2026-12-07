@@ -1,0 +1,72 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[czech]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\newcommand{\dd}{\mathrm{d}}
+\usepackage{xcolor}
+\usepackage[skins,breakable]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{tikz}
+
+\definecolor{pojembarva}{RGB}{30,100,200}
+\definecolor{odvbarva}{RGB}{190,40,40}
+\definecolor{expbarva}{RGB}{20,130,70}
+\definecolor{cislabarva}{RGB}{200,110,0}
+\definecolor{hlavni}{RGB}{0,70,140}
+
+\newcounter{polozka}[section]
+\renewcommand{\thepolozka}{\thesection.\arabic{polozka}}
+% one unbreakable box per item: title + hint + ruled space; #1 typ, #2 barva, #3 nadpis, #4 nápověda, #5 výška
+\newcommand{\polozka}[5]{\refstepcounter{polozka}%
+  \par\medskip\noindent
+  \begin{tcolorbox}[enhanced,colback=white,colframe=#2,colbacktitle=#2!10,coltitle=#2!80!black,
+    boxrule=0.5pt,arc=1mm,fonttitle=\bfseries,title={#1 \thepolozka\ -- #3},
+    height=#5,valign=top,
+    underlay={\begin{tcbclipinterior}
+      \foreach \y in {1.6,2.4,...,40}{\draw[black!9] ([yshift=-\y cm]interior.north west) -- ([yshift=-\y cm]interior.north east);}
+    \end{tcbclipinterior}}]
+  {\small\itshape\color{black!60}#4}
+  \end{tcolorbox}}
+\newcommand{\pojem}[3]{\polozka{Pojem}{pojembarva}{#1}{#2}{#3}}
+\newcommand{\odvozeni}[3]{\polozka{Vzorec / odvození}{odvbarva}{#1}{#2}{#3}}
+\newcommand{\experiment}[3]{\polozka{Experiment / jev}{expbarva}{#1}{#2}{#3}}
+\newcommand{\cisla}[3]{\polozka{Čísla a příklady}{cislabarva}{#1}{#2}{#3}}
+% otázka; #1 = název, #2 = oddíly v JadroCastice.pdf
+\newcommand{\castnazev}{}
+\newcommand{\cast}[1]{\clearpage\phantomsection\addcontentsline{toc}{part}{#1}\gdef\castnazev{#1}}
+\newcommand{\otazka}[2]{\clearpage\ifx\castnazev\empty\else
+  {\noindent\Large\bfseries\color{hlavni}\castnazev\par}\medskip\gdef\castnazev{}\fi
+  \section[#1]{#1\hfill{\normalfont\small\color{black!55}JC: #2}}
+  \noindent{\small\color{black!60}Shrnutí \uv{v kostce} (2--4 věty):}\par\smallskip
+  \noindent\begin{tcolorbox}[enhanced,colback=white,colframe=cislabarva,boxrule=0.5pt,arc=1mm,height=3.2cm,
+    underlay={\begin{tcbclipinterior}
+      \foreach \y in {0.8,1.6,...,4}{\draw[black!9] ([yshift=-\y cm]interior.north west) -- ([yshift=-\y cm]interior.north east);}
+    \end{tcbclipinterior}}]\end{tcolorbox}}
+\newcommand{\K}{4cm}    % krátký pojem
+\newcommand{\M}{6cm}    % vzorec s komentářem
+\newcommand{\VV}{9cm}   % odvození
+
+\usepackage[hidelinks]{hyperref}
+
+\title{\color{hlavni}Jaderná a částicová fyzika (NOFY029)\\[2pt]\large pracovní list -- zkouškové otázky k~doplnění}
+\date{}
+
+\begin{document}
+\maketitle
+\noindent Ke každé zkouškové otázce nejdřív napiš shrnutí \uv{v~kostce}, pak doplň jednotlivé položky:
+\textcolor{pojembarva}{\textbf{pojmy}} (přesná definice),
+\textcolor{odvbarva}{\textbf{vzorce a odvození}} (výsledek + hlavní kroky),
+\textcolor{expbarva}{\textbf{experimenty a jevy}} (kdo, kdy, co se měřilo a co z~toho plyne) a
+\textcolor{cislabarva}{\textbf{čísla}}. Kurzívou je jen nápověda, o~čem položka je.
+Číslování otázek odpovídá \texttt{JadroCastice\_odpovedi.pdf} (vzorová odpověď), u~každé otázky jsou oddíly
+přepisu \texttt{JadroCastice.pdf} (JC), kde je výklad podrobně.
+\tableofcontents
+\newpage
+
+\input{uceni/jadro}
+\input{uceni/zareni_castice}
+
+\end{document}

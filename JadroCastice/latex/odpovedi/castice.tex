@@ -1,0 +1,693 @@
+% ======================================================================
+% Odpovědi: částicová fyzika, neutrina, urychlovače
+% ======================================================================
+
+% ----------------------------------------------------------------------
+\otazka{Klasifikace částic a kvantová čísla}{\S6.3 Pohádka o~symetriích, \S6.4 Základní členění částic, \S7.1--7.3, \S8.4 Leptony, \S8.12 Shrnutí zákonů zachování}
+
+\begin{jadro}
+Částice třídíme \kw{podle spinu} (fermiony -- poločíselný, bosony -- celočíselný) a \kw{podle interakcí}
+(hadrony = silně interagující: baryony a mezony; leptony = bez silné interakce). Kvantová čísla jsou
+\kw{aditivní} ($Q$, $B$, $L_e$, $L_\mu$, $L_\tau$, podivnost $S$, $I_3$, $Y$) a \kw{multiplikativní}
+(parita $P$, nábojová parita $C$). Zachovávající se veličiny souvisí se symetriemi (Noetherová).
+Hadrony tvoří v~rovině $(I_3,Y)$ multiplety (oktet, dekuplet), $Q=I_3+\frac12Y$.
+\end{jadro}
+
+\subsection*{Symetrie a spin}
+\begin{itemize}
+  \item Veličina $\hat z$ se zachovává, když $[\hat H,\hat z]=0$ (Heisenberg: $\frac{\dd}{\dd t}\langle\hat z\rangle=\frac i\hbar\langle[\hat H,\hat z]\rangle$).
+  \item Hybnost generuje translace: $\psi(\vec x+\vec\varepsilon)=e^{i\vec\varepsilon\cdot\hat{\vec p}/\hbar}\psi(\vec x)$;
+    moment hybnosti generuje rotace, $[\hat G_i,\hat G_j]=i\varepsilon_{ijk}\hat G_k$, $\vec G=(\vec L+\vec S)/\hbar$.
+  \item Spin = jak se složky vlnové funkce míchají při rotaci: skalár (1 složka) -- spin 0;
+    vektor (3) -- spin 1 ($\sum\hat S_i^2=2\hbar^2$); spinor (2) -- spin $\frac12$,
+    $\cos\frac\alpha2\mathbf 1+i\sin\frac\alpha2(\vec\sigma\cdot\vec n)$, po otočení o~$2\pi$ změní znaménko.
+\end{itemize}
+
+\subsection*{Členění}
+\begin{itemize}
+  \item \kw{Fermiony}: $p,n,e,\nu$ (spin $\frac12$), $\Delta^{++},\Omega^-$ ($\frac32$). \kw{Bosony}: $\gamma,\pi,\dots$
+  \item \kw{Hadrony}: \kw{baryony} (fermiony, $B=1$, $qqq$) a \kw{mezony} (bosony, $B=0$, $q\bar q$).
+    \kw{Leptony} ($e,\mu,\tau,\nu$): fermiony spinu $\frac12$, jen slabá (+ elmg.), $L=1$.
+\end{itemize}
+
+\subsection*{Aditivní kvantová čísla}
+\begin{itemize}
+  \item \kw{Baryonové $B$} a \kw{leptonové $L$} číslo -- zachovávají všechny interakce (stabilita protonu).
+    $L$ zvlášť pro každou rodinu: $\mu^-\to e^-\bar\nu_e\nu_\mu$ ($L_\mu$: $1=1$, $L_e$: $0=1-1$);
+    $\mu\to e\gamma$ nepozorován ($\mathrm{BR}<10^{-12}$). Oscilace $L_e,L_\mu,L_\tau$ narušují, celkové $L$ ne.
+  \item \kw{Podivnost $S$} (Gell-Mann, Nishijima): částice $\Lambda^0$, $K$ vznikají silně v~párech
+    ($\pi^-p\to\Lambda^0K^0$, asociovaná produkce), ale rozpadají se pomalu ($\sim10^{-10}\,$s, slabě).
+    $S(\Lambda^0)=-1$, $S(K^0)=+1$; silná a elmg.\ ji zachovávají, slabá ne.
+  \item \kw{Hypernáboj} a \kw{izospin}:
+    \[\vzorec{Y=B+S},\qquad \vzorec{Q=I_3+\tfrac12Y}\quad\text{(Gell-Mann--Nishijima)}\]
+    Izospin: silná interakce nerozliší $p$ a $n$ (dublet $I=\frac12$); zachovává ho jen silná interakce. Deuteron $I=0$.
+\end{itemize}
+
+\subsection*{Multiplikativní kvantová čísla}
+\begin{itemize}
+  \item \kw{Parita} $\hat P:\vec r\to-\vec r$, $\hat P^2=1\Rightarrow\pm1$; celková $=\prod P_i\cdot(-1)^\ell$.
+    Konvence $P(e^-)=P(p)=P(n)=+1$; $P(\pi)=-1$ (z~$\pi^-d\to nn$, stav ${}^3P_1$) -- piony jsou pseudoskaláry $0^-$.
+  \item \kw{C-parita}: $\hat C\ket i=\eta_c\ket{\bar i}$, $\eta_c=\pm1$; vlastní stavy jen pro částice $=$ antičástice.
+    $C(\gamma)=-1$, $\pi^0\to2\gamma\Rightarrow C(\pi^0)=+1$, tedy $\pi^0\to3\gamma$ zakázán.
+\end{itemize}
+
+\subsection*{Multiplety hadronů}
+\begin{itemize}
+  \item \kw{Baryonový oktet} $J^P=\frac12^+$: $n,p$ ($Y=1$), $\Sigma^-,\Sigma^0,\Lambda,\Sigma^+$ ($Y=0$), $\Xi^-,\Xi^0$ ($Y=-1$).
+    Rozpadají se slabě (kromě $p$), $\Sigma^0\to\Lambda\gamma$ elmg.\ ($\tau\sim10^{-19}\,$s); $\Sigma\not\to\pi\Lambda$ kinematicky.
+  \item \kw{Dekuplet} $J^P=\frac32^+$: $\Delta(1232)$, $\Sigma^*(1385)$, $\Xi^*(1530)$, $\Omega^-(1672)$; řady
+    o~$\approx150\,$MeV. $\Omega^-$ ($S=-3$) předpověděl Gell-Mann 1962, objev BNL 1964;
+    $\Omega\not\to K\Xi$ ($1809>1672$), rozpadá se slabě ($\sim10^{-10}\,$s).
+  \item \kw{Rezonance} $\Delta$: pík v~$\pi^-p\to\Delta^0\to\pi^0n$, $\Gamma\approx117\,$MeV,
+    $\vzorec{\tau=\hbar/\Gamma}\approx6\cdot10^{-24}\,$s (silný rozpad); Breit--Wigner
+    $\sigma\propto\frac{\Gamma^2/4}{(W-M)^2+\Gamma^2/4}$.
+\end{itemize}
+
+% ----------------------------------------------------------------------
+\otazka{Kvarkový model}{\S7.4 Kvarkový model, \S7.5 Barva a důkaz její existence, \S8.1 Objev $J/\psi$, \S8.2 Šest kvarků, \S8.3 Hadronizace, \S8.7 Silná interakce}
+
+\begin{jadro}
+Hadrony jsou složeny z~kvarků (Gell-Mann, Zweig 1964): \kw{baryony $qqq$}, \kw{mezony $q\bar q$}. Kvarky mají
+spin $\frac12$, $B=\frac13$ a zlomkové náboje $+\frac23$ ($u,c,t$) a $-\frac13$ ($d,s,b$). Pauliho princip
+pro $\Delta^{++}=uuu$ vyžaduje novou kvantovou vlastnost \kw{barvu} (3 hodnoty); důkaz: $R=2$.
+Kvarky jsou uvězněné, při oddalování vznikají nové páry -- \kw{hadronizace}, \kw{jety}.
+\end{jadro}
+
+\subsection*{Kvarky $u,d,s$}
+\begin{center}
+\begin{tabular}{c|ccc}
+  & $u$ & $d$ & $s$\\ \hline
+  $B$ & $\frac13$ & $\frac13$ & $\frac13$\\
+  $Q$ & $+\frac23$ & $-\frac13$ & $-\frac13$\\
+  $I_3$ & $+\frac12$ & $-\frac12$ & $0$\\
+  $S$ & $0$ & $0$ & $-1$
+\end{tabular}
+\qquad
+\begin{minipage}{0.5\linewidth}\small
+Náboje plynou z~$Q=I_3+\frac12Y$, $Y=B+S$ (např.\ $u$: $Y=\frac13$, $Q=\frac12+\frac16=\frac23$).
+Antikvarky mají vše opačně. V~rovině $(I_3,Y)$ tvoří trojúhelník.
+\end{minipage}
+\end{center}
+
+\subsection*{Složení hadronů}
+\begin{itemize}
+  \item Baryony: $p=uud$, $n=udd$, $\Lambda=\Sigma^0=uds$ (liší se izospinem páru $ud$), $\Sigma^+=uus$, $\Sigma^-=dds$,
+    $\Xi^0=uss$, $\Xi^-=dss$; $\Delta^{++}=uuu$, $\Delta^-=ddd$, $\Omega^-=sss$.
+    Spin $\frac12$: dva spiny antiparalelně; spin $\frac32$: všechny paralelně.
+  \item Mezony $0^-$ ($\ell=0$, spiny antiparalelně, parita $(-1)^{\ell+1}=-1$):
+    $\pi^+=u\bar d$, $\pi^-=d\bar u$, $\pi^0=\frac1{\sqrt2}(u\bar u-d\bar d)$, $K^+=u\bar s$, $K^0=d\bar s$ ($S=+1$).
+  \item Rozdíl hmot řad dekupletu $\approx150\,$MeV $=$ rozdíl efektivních hmot $s$ a $u,d$.
+\end{itemize}
+
+\subsection*{Barva}
+\begin{itemize}
+  \item $\Delta^{++}$, $\Omega^-$: tři stejné fermiony, symetrická prostorová ($\ell=0$), spinová ($J=\frac32$)
+    i vůňová část $\Rightarrow$ \pozor{rozpor s~Pauliho principem}. Řešení: barva (r, g, b), funkce
+    antisymetrická v~barvě; hadrony jsou bezbarvé (barevné singlety).
+  \item \kw{Poměr $R$}: oba procesy přes $e^+e^-\to\gamma^*$, amplituda $\propto$ náboj koncového páru:
+    \[R=\frac{\sigma(e^+e^-\to\text{hadrony})}{\sigma(e^+e^-\to\mu^+\mu^-)}=N_c\sum_qQ_q^2
+      =3\left(\tfrac49+\tfrac19+\tfrac19\right)=\vzorec{2}\]
+    pro $\sqrt s\lesssim3\,$GeV; bez barvy $\frac23$. Měření $R\approx2$ $\Rightarrow$ $N_c=3$.
+    Nad prahem $c\bar c$ $R\to\frac{10}3$, nad $b\bar b$ $R\to\frac{11}3$.
+  \item Nezávislé potvrzení: rozpady $\tau$ (hadrony $\approx65\,\%$, naivně $\frac35$).
+\end{itemize}
+
+\subsection*{Šest kvarků a $J/\psi$}
+\begin{itemize}
+  \item 1974 \uv{listopadová revoluce}: SLAC (Richter, $e^+e^-\to X$, pík v~$\sigma(\sqrt s)$) a BNL (Ting,
+    $p\,\mathrm{Be}\to e^+e^-X$, pík v~invariantní hmotě $m_{ee}$): $m=3{,}1\,$GeV, $\Gamma=93\,$keV.
+  \item $\vzorec{J/\psi=c\bar c}$, $m(J/\psi)<2m(D)\approx3{,}73\,$GeV $\Rightarrow$ rozpad na $D\bar D$ zakázán,
+    jen anihilací $c\bar c$ (OZI potlačení) $\Rightarrow$ úzký ($\tau\approx7\cdot10^{-21}\,$s).
+  \item 1977 $b$ ($\Upsilon=b\bar b$), 1995 $t$ (Fermilab). Tři generace $(u,d)$, $(c,s)$, $(t,b)$;
+    hmoty: $u,d$ jednotky MeV, $s\approx100\,$MeV, $c\approx1{,}3$, $b\approx4{,}2$, $t\approx173\,$GeV.
+\end{itemize}
+
+\subsection*{Uvěznění a hadronizace}
+\begin{itemize}
+  \item QCD: gluony (8, nehmotné, spin 1) nesou barvu $\Rightarrow$ vrcholy $ggg$, $gggg$; $\alpha_s$ roste
+    se vzdáleností (uvěznění), klesá s~přenosem hybnosti (\kw{asymptotická volnost}).
+  \item Cornellův potenciál $V(r)=-\frac43\frac{\alpha_s\hbar c}{r}+\kappa r$, $\kappa\approx0{,}9\,$GeV/fm.
+  \item Struna mezi $q$ a $\bar q$ se při energii $\sim1\,$GeV přetrhne, vznikne pár $q'\bar q'$ \dots\
+    $\to$ bezbarvé hadrony letící ve směru kvarků = \kw{jety}.
+  \item Výměna pionu mezi nukleony je jen zbytkem silné interakce mezi kvarky (přenos $u\bar d$).
+\end{itemize}
+
+% ----------------------------------------------------------------------
+\otazka{Typy interakcí a zákony zachování}{\S8.5--8.8 Interakce, \S8.9 Nezachování parity, \S8.10 Rozpad mionu a CP symetrie, \S8.12 Shrnutí zákonů zachování, \S6.3}
+
+\begin{jadro}
+Interakce = \kw{výměna bosonů} se spinem 1 (Feynmanovy diagramy): elektromagnetická -- foton (nehmotný,
+dosah $\infty$), silná -- 8 gluonů (nesou barvu, samointerakce), slabá -- $W^\pm$, $Z^0$
+($80$, $91\,$GeV, dosah $10^{-3}\,$fm). $B$, $L$, $CPT$ se zachovávají vždy; $S$ (podivnost),
+$P$, $C$ narušuje slabá interakce (maximálně), $CP$ \uv{skoro} se zachovává (kaony).
+\end{jadro}
+
+\subsection*{Výměna bosonu a dosah}
+\begin{itemize}
+  \item Každý vrchol dává faktor vazbové konstanty (elmg.\ $\sqrt\alpha$, $\alpha\approx1/137$).
+  \item Yukawa: virtuální boson hmoty $M$ žije $\Delta t\sim\hbar/Mc^2$ $\Rightarrow$ $\vzorec{R\sim\hbar/(Mc)}$,
+    potenciál $\propto e^{-r/R}/r$. Foton $R=\infty$; pion $1{,}4\,$fm; $W,Z$ $\approx2\cdot10^{-3}\,$fm.
+\end{itemize}
+
+\subsection*{Elektromagnetická interakce}
+\begin{itemize}
+  \item Foton se váže na náboj, sám náboj nenese $\Rightarrow$ \pozor{žádný vrchol $\gamma\gamma\gamma$} (linearita, superpozice).
+  \item Příklad $e^+e^-\to\gamma\to\mu^+\mu^-$; rozptyl světla na světle jen přes elektronovou smyčku ($\sigma\propto\alpha^4$).
+  \item $\alpha$ pomalu roste s~$Q$ ($1/137\to1/128$ při $m_Z$, stínění vakuovými páry).
+\end{itemize}
+
+\subsection*{Silná interakce}
+\begin{itemize}
+  \item QCD, gluony se vážou na barvu a nesou ji (barva--antibarva) $\Rightarrow$ vrcholy $ggg$, $gggg$.
+  \item Důsledky: uvěznění (struna, $\kappa r$) a asymptotická volnost ($\alpha_s(m_Z)=0{,}118$).
+  \item Jaderné síly (výměna pionů) jsou zbytková interakce, analogie van der Waalsových sil.
+\end{itemize}
+
+\subsection*{Slabá interakce}
+\begin{itemize}
+  \item Jediná mění vůni: $n\to pe^-\bar\nu_e$ je na kvarcích $d\to uW^-$, $W^-\to e^-\bar\nu_e$.
+  \item Nabité proudy ($W^\pm$) a neutrální proudy ($Z^0$, vůni nemění; objev CERN 1973).
+  \item \uv{Slabá} jen kvůli hmotě bosonu: propagátor $1/(q^2-M^2)\approx-1/M^2$, $G_F\propto g^2/M_W^2$; vazba sama není menší než elmg.
+\end{itemize}
+
+\subsection*{Narušení $P$ a $C$}
+\begin{itemize}
+  \item Lee, Yang 1956; \kw{Wuová 1957}: polarizované ${}^{60}$Co ($5^+\to4^+$, $0{,}01\,$K, mag.\ pole),
+    elektrony letí \pozor{přednostně proti spinu jader}. $W(\theta)\propto1+AP\frac vc\cos\theta$,
+    $A=-1$; člen $\vec J\cdot\vec p_e$ (axiální $\cdot$ polární) mění při zrcadlení znaménko.
+  \item Vysvětlení: změna spinu o~1 odnese $e^-$ a $\bar\nu_e$ se spiny ve směru $\vec J$; $\bar\nu_e$ je pravotočivé,
+    $e^-$ levotočivý $\Rightarrow$ $e^-$ letí proti spinu.
+  \item Hádanka $\tau$--$\theta$: $K\to2\pi$ ($P=+1$) i $K\to3\pi$ ($P=-1$) -- jedna částice, parita narušena.
+  \item Rozpad mionu: $\hat P$ i $\hat C$ dají neexistující pravotočivé $\nu$ / levotočivé $\bar\nu$; $\hat C\hat P$ dá
+    pozorovaný rozpad $\mu^+$. Interagují jen levotočivé fermiony a pravotočivé antifermiony.
+\end{itemize}
+
+\subsection*{Tabulka zachování}
+\begin{center}
+\begin{tabular}{c|ccc}
+  & silná & elmg. & slabá\\ \hline
+  $B$, $L$ & \checkmark & \checkmark & \checkmark\\
+  $Y$, $S$ & \checkmark & \checkmark & $\times$\\
+  $I$ & \checkmark & $\times$ & $\times$\\
+  $P$, $C$ & \checkmark & \checkmark & $\times$\\
+  $CP$ & \checkmark & \checkmark & \uv{skoro}\\
+  $CPT$ & \checkmark & \checkmark & \checkmark
+\end{tabular}
+\end{center}
+$CPT$ teorém (lokální lorentzovsky invariantní QFT) $\Rightarrow$ stejné hmoty a doby života částic a antičástic.
+Energie, hybnost, moment hybnosti a náboj se zachovávají vždy (Noether: homogenita prostoru $\to$ hybnost, izotropie $\to$ moment hybnosti).
+
+% ----------------------------------------------------------------------
+\otazka{K-mezony}{\S7.2 Vlastnosti částic (podivnost), \S7.4 Kvarkový model, \S8.9 (hádanka $\tau$--$\theta$), \S8.11 Neutrální kaony}
+
+\begin{jadro}
+Kaony jsou pseudoskalární mezony ($0^-$) s~kvarkem $s$: $K^+=u\bar s$, $K^0=d\bar s$, $\bar K^0=s\bar d$.
+Vznikají silně (s~určitou podivností), rozpadají se slabě. Slabá interakce mísí $K^0\leftrightarrow\bar K^0$
+$\Rightarrow$ stavy s~určitou hmotou a dobou života jsou $K_S$ ($CP=+1$, $\to2\pi$, $c\tau\approx3\,$cm) a
+$K_L$ ($CP=-1$, $\to3\pi$, $c\tau\approx15\,$m); kaony \kw{oscilují}. Cronin, Fitch 1964: $K_L\to2\pi$
+$\Rightarrow$ \kw{narušení $CP$}.
+\end{jadro}
+
+\subsection*{Podivnost a historie}
+\begin{itemize}
+  \item Asociovaná produkce $\pi^-p\to\Lambda^0K^0$ (silně, $S$: $0=-1+1$), rozpady $K^0\to\pi^0\pi^0$, $\pi^+\pi^-\pi^0$ pomalé
+    ($\sim10^{-10}\,$s). $S(K^0)=+1$ (antikvark $\bar s$), $S(\bar K^0)=-1$.
+  \item Hádanka $\tau$--$\theta$: $\theta\to2\pi$ ($P=(-1)^2=+1$), $\tau\to3\pi$ ($P=(-1)^3=-1$), stejná hmota i doba
+    života $\Rightarrow$ jedna částice, slabá interakce nezachovává paritu. Skutečně $P(K)=-1$.
+\end{itemize}
+
+\subsection*{Míchání $K^0$--$\bar K^0$}
+\begin{itemize}
+  \item $K^0\to\bar K^0$ slabě (box diagramy, dvojí výměna $W$). Stav $\ket{\psi(t)}=k(t)\ket{K^0}+\bar k(t)\ket{\bar K^0}$:
+    \[i\hbar\pdv{t}\begin{pmatrix}k\\ \bar k\end{pmatrix}=\begin{pmatrix}M&m\\ m^*&M\end{pmatrix}\begin{pmatrix}k\\ \bar k\end{pmatrix}\]
+    Stejné diagonální prvky z~$CPT$; pokud platí $CP$, je $m\in\mathbb R$.
+  \item Vlastní stavy (hmoty $M\mp m$):
+    \[\vzorec{\ket{K_L}=\tfrac1{\sqrt2}\big(\ket{K^0}-\ket{\bar K^0}\big),\qquad \ket{K_S}=\tfrac1{\sqrt2}\big(\ket{K^0}+\ket{\bar K^0}\big)}\]
+  \item Rozpad: $-\frac i2\mathrm{diag}(\Gamma_L,\Gamma_S)$, $\Gamma_{L,S}=\Gamma\mp\gamma$.
+\end{itemize}
+
+\subsection*{$CP$ vlastní stavy a doby života}
+\begin{itemize}
+  \item $\hat P\ket{K^0}=-\ket{K^0}$, $\hat C\ket{K^0}=-\ket{\bar K^0}$ $\Rightarrow$ $\hat C\hat P\ket{K^0}=\ket{\bar K^0}$,
+    tedy $CP\ket{K_S}=+\ket{K_S}$, $CP\ket{K_L}=-\ket{K_L}$.
+  \item $2\pi$ ($\ell=0$) má $CP=+1$, $3\pi$ má $CP=-1$ $\Rightarrow$ $K_S\to2\pi$, $K_L\to3\pi$.
+    Pro $3\pi$ málo fázového prostoru ($m_K-3m_\pi\approx80\,$MeV):
+    \[c\tau(K_S)\doteq3\,\text{cm}\ (\tau_S\approx0{,}9\cdot10^{-10}\,\text{s}),\qquad c\tau(K_L)=15\,\text{m}\ (\tau_L\approx5\cdot10^{-8}\,\text{s}).\]
+    Po desítkách cm zbude čistý svazek $K_L$.
+\end{itemize}
+
+\subsection*{Oscilace}
+\begin{itemize}
+  \item $\Delta m=2|m|\approx3{,}5\cdot10^{-6}\,$eV; pro počáteční $K^0$ ($\hbar=c=1$):
+    \[P_{K^0\to K^0/\bar K^0}(t)=\tfrac14\Big[e^{-\Gamma_St}+e^{-\Gamma_Lt}\pm2e^{-(\Gamma_S+\Gamma_L)t/2}\cos(\Delta m\,t)\Big]\]
+  \item $\tau_L/\tau_S\approx570$, $\Delta m\,\tau_S\approx0{,}47$ -- oscilace silně tlumené; $\bar K^0$ se pozná tvorbou hyperonů $\Lambda$ na terči.
+\end{itemize}
+
+\subsection*{Narušení $CP$ (Cronin, Fitch 1964, NC 1980)}
+\begin{itemize}
+  \item V~čistém svazku $K_L$ asi 2 rozpady na 1000 jsou $K_L\to2\pi$ $\Rightarrow$ \pozor{$CP$ se nezachovává}:
+    \[\vzorec{\ket{K_L}=\tfrac1{\sqrt2}\Big(\ket{K^0}-\ket{\bar K^0}+\varepsilon\big(\ket{K^0}+\ket{\bar K^0}\big)\Big)},\quad|\varepsilon|\approx2{,}2\cdot10^{-3}.\]
+  \item Časový průběh $K\to\pi\pi$: nejprve $e^{-\Gamma_St}$, pak plato $|\eta_{+-}|^2e^{-\Gamma_Lt}$, mezi tím interferenční vlnka ($\varphi\approx43{,}5^\circ$).
+  \item Význam: hmota a antihmota se liší -- Sacharovova podmínka; ve SM komplexní fáze CKM matice (vyžaduje 3 generace -- Kobayashi, Maskawa). Též u~$D^0$, $B^0$.
+\end{itemize}
+
+% ----------------------------------------------------------------------
+\otazka{Intermediální bosony W, Z}{\S8.5 Interakce, \S8.8 Slabá interakce, \S9.2 \uv{Velké} experimenty (objev $W$/$Z$), \S8.13 Standardní model a Higgsovo pole, \S10.1 Interakce neutrin}
+
+\begin{jadro}
+$W^\pm$ a $Z^0$ jsou nositelé slabé interakce, spin 1, $m_W\approx80\,$GeV, $m_Z\approx91\,$GeV. Velká
+hmota $\Rightarrow$ krátký dosah ($\sim10^{-3}\,$fm) a \uv{slabost} za nízkých energií. $W$ zprostředkuje
+\kw{nabité proudy} (mění vůni a náboj), $Z$ \kw{neutrální proudy}. Hmotu získávají interakcí s~Higgsovým
+polem. Objeveny 1983 v~CERN (UA1, UA2) na srážeči $p\bar p$: $Z\to\ell^+\ell^-$ (pík v~$m_{\ell\ell}$),
+$W\to\ell\nu$ (jakobiánový pík v~$p_T$).
+\end{jadro}
+
+\subsection*{Vlastnosti}
+\begin{itemize}
+  \item $\vzorec{m(W^\pm)=80\,\mathrm{GeV},\quad m(Z^0)=91\,\mathrm{GeV}}$, $\Gamma_Z\approx2{,}5\,$GeV.
+  \item Dosah $R=\hbar/(Mc)\approx2\cdot10^{-3}\,$fm $\Rightarrow$ za nízkých energií bodová (Fermiho) interakce.
+  \item Propagátor $\frac{1}{q^2-M^2}\approx-\frac1{M^2}$ pro malé $q$ $\Rightarrow$ $G_F\propto g^2/M_W^2$;
+    samotná vazba není slabší než elmg.
+  \item Kalibrační teorie vyžaduje nehmotné nositele $\Rightarrow$ hmoty $W$, $Z$ ze \kw{spontánního narušení
+    symetrie} (Higgsovo pole, $v\approx246\,$GeV); Goldstoneovy módy se stanou podélnou polarizací $W$, $Z$.
+\end{itemize}
+
+\subsection*{Nabité a neutrální proudy}
+\begin{itemize}
+  \item CC ($W^\pm$): $n\to pe^-\bar\nu_e$ ($d\to uW^-$, $W^-\to e^-\bar\nu_e$); $\nu_e d\to e^-u$ (detekce neutrin);
+    $\tau^-\to\nu_\tau W^-$, $t\to bW^+$. Náboj se zachovává v~každém vrcholu.
+  \item NC ($Z^0$): $\nu_ee^-\to\nu_ee^-$, $\nu q\to\nu q$ -- vůně se nemění.
+    \kw{Objev neutrálních proudů} 1973, Gargamelle (CERN): události \uv{hadrony bez mionu} ve svazku $\nu_\mu$
+    -- první velké potvrzení elektroslabé teorie (Glashow, Weinberg, Salam).
+  \item Poměr NC/CC citlivý na Weinbergův úhel: $R_\nu=\frac12-\sin^2\theta_W+\frac{20}{27}\sin^4\theta_W\approx0{,}31$
+    ($\sin^2\theta_W\approx0{,}23$).
+\end{itemize}
+
+\subsection*{Rozpady $W$}
+\begin{itemize}
+  \item $W\to q\bar q'$ ($ud$, $cs$ ve 3 barvách) a $W\to\ell\nu$ ($e,\mu,\tau$): poměr $6:3$, tj.\ $\frac23$ jety, $\frac13$ leptony.
+  \item V~rozpadu $\tau$: virtuální $W^-\to e\bar\nu_e,\ \mu\bar\nu_\mu,\ d\bar u\times3$ $\Rightarrow$ naivně $20\,\%$ na každý leptonový kanál.
+\end{itemize}
+
+\subsection*{Objev (UA1, UA2, CERN 1983)}
+\begin{itemize}
+  \item $Z\to\ell^+\ell^-$: invariantní hmota páru $m_{\ell\ell}^2=(E_1+E_2)^2-|\vec p_1+\vec p_2|^2$ je rovna $M_Z$
+    nezávisle na pohybu $Z$ $\Rightarrow$ pík (relativistický Breit--Wigner $\propto1/[(m^2-M_Z^2)^2+M_Z^2\Gamma_Z^2]$)
+    nad pozadím Drell--Yan.
+  \item $W\to e\nu$: izolovaný lepton s~velkou $p_T$ + velká \kw{chybějící příčná hybnost} (neutrino).
+    $p_T=\frac{M_W}{2}\sin\theta^*$, $\dd p_T/\dd\theta^*\to0$ u~$90^\circ$ $\Rightarrow$ \kw{jakobiánový pík}
+    (hrana) u~$M_W/2\approx40\,$GeV.
+  \item LEP: z~šířky $Z^0$ počet lehkých neutrin $N_\nu\approx3$.
+\end{itemize}
+
+% ----------------------------------------------------------------------
+\otazka{Top-kvark, Higgsův boson}{\S8.2 Šest kvarků, \S9.3 Objev top-kvarku, \S9.4 Objev Higgsova bosonu, \S8.13 Standardní model a Higgsovo pole}
+
+\begin{jadro}
+\kw{Top}: nejtěžší částice ($m_t\approx173\,$GeV), objeven 1995 na Tevatronu (CDF, D0, $p\bar p$, $1{,}8\,$TeV).
+Rozpadá se ($\approx100\,\%$ $t\to W^+b$) dřív, než vytvoří hadron. Objev v~kanálu
+\uv{lepton + jety}. \kw{Higgs}: kvantum skalárního pole, které spontánním narušením symetrie dává hmotu
+$W$, $Z$ a fermionům; $m_H\approx125\,$GeV, spin 0, objeven 2012 (ATLAS, CMS, LHC) v~kanálech
+$H\to\gamma\gamma$, $ZZ^*\to4\ell$, $WW^*$.
+\end{jadro}
+
+\subsection*{Top-kvark: produkce}
+\begin{itemize}
+  \item Silná interakce zachovává vůni $\Rightarrow$ páry $t\bar t$. Diagramy: (a) $q\bar q\to g\to t\bar t$,
+    (b) $gg\to g\to t\bar t$ (trojgluonový vrchol), (c) $gg\to t\bar t$ ($t$-kanál).
+  \item Tevatron: dominuje (a) $\approx85\,\%$ (valenční antikvarky v~$\bar p$); LHC ($pp$): gluonová fúze.
+  \item $\tau_t\approx5\cdot10^{-25}\,$s -- jediný kvark, který netvoří hadrony.
+\end{itemize}
+
+\subsection*{Top-kvark: rozpadové kanály $t\bar t\to W^+b\,W^-\bar b$}
+Podle rozpadů $W$ ($q\bar q'$: $\frac23$, $\ell\nu$: $\frac13$):
+\begin{itemize}
+  \item \kw{6 jetů}: $(\frac23)^2=\frac49$ -- časté, ale obrovské QCD pozadí;
+  \item \kw{lepton + 4 jety}: $2\cdot\frac23\cdot\frac13=\frac49$ -- izolovaný lepton s~velkou $p_T$, chybějící $p_T$,
+    4 jety (2 $b$-jety); neutrino dopočteno z~chybějící $p_T$ a podmínky $m(\ell\nu)=m_W$ $\Rightarrow$
+    \pozor{rozhodl o~objevu} (kompromis četnost/čistota);
+  \item \kw{2 leptony}: $(\frac13)^2=\frac19$ -- čisté, vzácné, dvě neutrina $\Rightarrow$ hmotu nelze plně rekonstruovat.
+\end{itemize}
+
+\subsection*{Higgsovo pole}
+\begin{itemize}
+  \item Potenciál \uv{mexického klobouku} $V(\varphi)=-\mu^2|\varphi|^2+\lambda|\varphi|^4$: $\varphi=0$ je symetrické, ale
+    nestabilní; vakuum leží na kružnici $|\varphi|=v\approx246\,$GeV $\Rightarrow$ \kw{spontánní narušení symetrie}.
+  \item Hmoty $W$, $Z$ a fermionů $\propto$ vazbě na pole; $\gamma$ a $g$ zůstanou nehmotné.
+    Radiální kmity = Higgsův boson; podél žlábku Goldstoneův mód ($\to$ podélná polarizace $W$, $Z$).
+\end{itemize}
+
+\subsection*{Objev Higgse (2012)}
+\begin{itemize}
+  \item Higgs se váže úměrně hmotě $\Rightarrow$ rozpadá se na nejtěžší dostupné částice: $H\to WW$, $ZZ$
+    (pro $m_H<2m_W$ jeden virtuální), $ZZ^*\to4\ell$ velmi čisté.
+  \item $H\to\gamma\gamma$: foton je nehmotný, Higgs se na něj neváže přímo $\Rightarrow$ \kw{smyčka} $W$ a $t$
+    (destruktivní interference), $\mathrm{BR}\approx0{,}23\,\%$. Výhoda: výborné rozlišení elmg.\ kalorimetru
+    $\Rightarrow$ úzký pík v~$m_{\gamma\gamma}$ ($\sigma\approx1{,}7\,$GeV) nad hladkým pozadím (signál $\sim10\,\%$ pozadí).
+  \item Rozpad na dva fotony vylučuje spin 1 (Landau--Yang).
+\end{itemize}
+
+% ----------------------------------------------------------------------
+\otazka{Standardní model}{\S8.2 Šest kvarků, \S8.4 Leptony, \S8.5--8.8 Interakce, \S8.12 Shrnutí zákonů zachování, \S8.13 Standardní model a Higgsovo pole, \S11.4 Supersymetrie?}
+
+\begin{jadro}
+SM: \kw{6 kvarků a 6 leptonů} (fermiony spinu $\frac12$ ve 3 generacích), \kw{nositelé interakcí} se spinem 1
+($\gamma$ -- elmg., $W^\pm,Z^0$ -- slabá, 8 gluonů -- silná) a \kw{Higgsův boson} (spin 0), který dává hmoty
+přes spontánní narušení symetrie. Interakce plynou z~kalibračních symetrií, popis Feynmanovými diagramy.
+\end{jadro}
+
+\subsection*{Fermiony}
+\begin{center}
+\begin{tabular}{c|ccc|c}
+  & 1.\ gen. & 2.\ gen. & 3.\ gen. & $Q$\\ \hline
+  kvarky & $u$ & $c$ & $t$ & $+\frac23$\\
+         & $d$ & $s$ & $b$ & $-\frac13$\\ \hline
+  leptony & $\nu_e$ & $\nu_\mu$ & $\nu_\tau$ & $0$\\
+          & $e^-$ & $\mu^-$ & $\tau^-$ & $-1$
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item Hmoty rostou s~generací: kvarky od MeV ($u,d$) po $173\,$GeV ($t$); $e,\mu,\tau$: $0{,}511$, $105{,}7$, $1777\,$MeV;
+    neutrina velmi lehká. Ke každému antičástice.
+  \item Kvarky nesou barvu (3), jsou uvězněné v~hadronech; leptony necítí silnou interakci.
+  \item Objevy: $c$ 1974 ($J/\psi$), $b$ 1977 ($\Upsilon$), $t$ 1995, $\nu_\mu$ 1962, $\nu_\tau$ 2000 (DONUT).
+\end{itemize}
+
+\subsection*{Bosony a interakce}
+\begin{itemize}
+  \item $\gamma$: nehmotný, váže se na náboj, bez samointerakce, dosah $\infty$.
+  \item $g$: 8, nehmotné, nesou barvu, samointerakce $\Rightarrow$ uvěznění, asymptotická volnost.
+  \item $W^\pm$ ($80\,$GeV), $Z^0$ ($91\,$GeV): mění vůni (jen $W$), narušují $P$, $C$ maximálně, $CP$ nepatrně
+    (fáze CKM matice, nutné 3 generace). Vždy se zachovává $E$, $\vec p$, $\vec J$, $Q$, $B$, $L$, $CPT$.
+  \item Dosah $R\sim\hbar/Mc$; propagátor $\sim1/M^2$ činí slabou interakci slabou.
+\end{itemize}
+
+\subsection*{Higgsův mechanismus}
+\begin{itemize}
+  \item Kalibrační symetrie vyžaduje nehmotné nositele, ale $W$, $Z$ jsou hmotné $\Rightarrow$ skalární pole s~potenciálem
+    $V=-\mu^2|\varphi|^2+\lambda|\varphi|^4$, vakuum $|\varphi|=v\approx246\,$GeV $\ne0$ (spontánní narušení symetrie).
+  \item Hmota částic $\propto$ síle vazby na pole; foton a gluony nehmotné.
+  \item Higgsův boson $m_H\approx125\,$GeV, objev LHC 2012.
+\end{itemize}
+
+\subsection*{Co SM nevysvětluje (otevřené otázky)}
+\begin{itemize}
+  \item Hmoty neutrin a oscilace (SM původně $m_\nu=0$), hierarchie hmot, CP fáze $\delta$, Dirac vs.\ Majorana.
+  \item Převaha hmoty nad antihmotou (CP narušení v~kvarcích příliš malé).
+  \item \kw{Supersymetrie}: ke každému fermionu skalární partner ($\tilde\mu_L,\tilde\mu_R$, skvarky), k~bosonům partneři
+    spinu $\frac12$ (gluino, neutralina $\tilde\chi^0_{1..4}$, chargina $\tilde\chi^\pm_{1,2}$), 5 Higgsů
+    ($H^\pm,h^0,H^0,A^0$). Motivace: stabilizace $m_H$, sjednocení vazeb ($\sim2\cdot10^{16}\,$GeV),
+    LSP kandidát na temnou hmotu. Hledání: 2 jety + velká chybějící $p_T$; nenalezeno, skvarky $<1$--$2\,$TeV vyloučeny.
+\end{itemize}
+
+% ----------------------------------------------------------------------
+\otazka{Principy měření částic v~moderních experimentech}{\S9.2 \uv{Velké} experimenty, \S9.3, \S9.4, \S5.2 Interakce nabitých částic, \S8.1 Objev $J/\psi$, \S10.3--10.4 (neutrinové detektory)}
+
+\begin{jadro}
+Těžké částice ($W$, $Z$, $t$, $H$) žijí příliš krátce -- měříme jejich \kw{rozpadové produkty} a z~nich je
+\kw{rekonstruujeme} (invariantní hmota, chybějící příčná hybnost). Univerzální detektor je \uv{cibule}:
+\kw{dráhový detektor v~mag.\ poli} (hybnost, $p=0{,}3\,qBR$) $\to$ \kw{elmg.\ kalorimetr} $\to$
+\kw{hadronový kalorimetr} $\to$ \kw{mionové komory}. Identifikace částic: Čerenkovovo záření, tvar spršek.
+\end{jadro}
+
+\subsection*{Vrstvy detektoru (od místa srážky)}
+\begin{itemize}
+  \item \kw{Dráhový detektor} v~magnetickém poli: dráhy nabitých částic, z~křivosti hybnost
+    \[\vzorec{p\,[\mathrm{GeV}]=0{,}3\,q\,B[\mathrm{T}]\,R[\mathrm{m}]}\]
+    (z~$qevB=mv^2/R$, platí i relativisticky). Sagita $s\approx L^2/8R$; $\sigma_p/p\propto p/(BL^2)$.
+    ATLAS $B=2\,$T: $1\,$GeV $\to R\approx1{,}7\,$m, $100\,$GeV $\to170\,$m.
+  \item \kw{Elektromagnetický kalorimetr}: $e^\pm$, $\gamma$ vytvoří spršku (brzdné záření + páry) a pohltí se $\to$ energie.
+  \item \kw{Hadronový kalorimetr}: hadrony včetně neutrálních ($n$, $K^0_L$).
+  \item \kw{Mionové komory} (vně): miony projdou kalorimetry (neinteragují silně, skoro nevyzařují) $\Rightarrow$ co dorazí, je mion.
+  \item \kw{Neutrina}: nepřímo z~\kw{chybějící příčné hybnosti} (svazky nemají příčnou hybnost, $\sum\vec p_T=0$).
+\end{itemize}
+
+\subsection*{Rekonstrukce}
+\begin{itemize}
+  \item \kw{Invariantní hmota}: $m^2=(E_1+E_2)^2-|\vec p_1+\vec p_2|^2$ -- pro produkty rozpadu rovna hmotě mateřské částice
+    $\Rightarrow$ pík nad pozadím ($J/\psi\to e^+e^-$ u~Tinga, $Z\to\ell\ell$, $H\to\gamma\gamma$).
+  \item \kw{Rezonanční pík} v~$\sigma(\sqrt s)$ při $e^+e^-$ (Richter, $J/\psi$); šířka $\Gamma=\hbar/\tau$
+    (je-li $\Gamma$ menší než rozptyl energie svazku, určuje se z~plochy píku).
+  \item \kw{Jakobiánový pík} v~$p_T$ leptonu z~$W\to\ell\nu$ u~$M_W/2$.
+  \item \kw{Jety}: kvarky a gluony se projeví jako svazky hadronů; $b$-jety (top).
+  \item Výběr kanálu = kompromis četnost vs.\ pozadí (top: lepton + jety).
+\end{itemize}
+
+\subsection*{Identifikace částic}
+\begin{itemize}
+  \item Ionizační ztráty $\dd E/\dd x$ závisí jen na $\beta\gamma$ (Bethe--Bloch); spolu s~$p$ dají hmotu.
+  \item \kw{Čerenkovovo záření} $\cos\theta_c=1/(\beta n)$: prahový detektor (při stejné $p$ září $\pi$, ne $p$), RICH měří $\theta_c$.
+  \item Scintilátory + fotonásobiče, přechodové záření.
+\end{itemize}
+
+\subsection*{Neutrinové a speciální detektory}
+\begin{itemize}
+  \item Velké vodní Čerenkovovy detektory (Super-Kamiokande $50\,000\,$t): ostrý prstenec mionu, rozmazaný elektronu;
+    směr leptonu $\to$ směr neutrina. SNO: $\mathrm{D_2O}$, CC a NC kanál.
+  \item Radiochemické: Homestake (${}^{37}$Cl$\to{}^{37}$Ar, počítání atomů Ar).
+  \item Emulze (DONUT): zlom (\uv{kink}) stopy $\tau$ $\sim1\,$mm za vrcholem.
+  \item Jiskrová komora za stíněním (objev $\nu_\mu$, 1962); bublinová komora Gargamelle (neutrální proudy).
+\end{itemize}
+
+% ----------------------------------------------------------------------
+\otazka{Neutrina (vše kromě oscilací)}{\S8.4 Leptony, \S8.8 Slabá interakce, \S9.5 Helicita neutrina, \S9.6 Mionové neutrino, \S9.7 Tauonové neutrino, \S10.1 Interakce neutrin, \S11.3 Dirac $\times$ Majorana}
+
+\begin{jadro}
+Neutrina jsou neutrální leptony spinu $\frac12$ ve třech vůních ($\nu_e,\nu_\mu,\nu_\tau$), cítí jen slabou
+interakci (CC přes $W$, NC přes $Z$). Jsou \kw{levotočivá} ($h=-\frac12$, Goldhaber 1958), antineutrina
+pravotočivá. $\nu_\mu\ne\nu_e$ (Lederman, Schwartz, Steinberger 1962), $\nu_\tau$ pozorováno 2000 (DONUT).
+Otevřená otázka: Dirac nebo Majorana ($0\nu\beta\beta$).
+\end{jadro}
+
+\subsection*{Leptonová čísla a vznik}
+\begin{itemize}
+  \item $L_e(e^-)=L_e(\nu_e)=1$, $L_e(e^+)=L_e(\bar\nu_e)=-1$, analogicky $L_\mu$, $L_\tau$.
+    Proto $n\to pe^-\bar\nu_e$ dává \emph{anti}neutrino; $\beta^+$: ${}^A_ZX\to{}^A_{Z-1}Y+e^++\nu_e$.
+  \item Zdroje: $\beta$-rozpady (reaktory $\bar\nu_e$), Slunce ($\nu_e$), rozpady $\pi$, $K$, $\mu$ (atmosféra, urychlovače).
+\end{itemize}
+
+\subsection*{Interakce neutrin}
+\begin{itemize}
+  \item \kw{CC} ($W^\pm$): $\nu_ed\to e^-u$, $\bar\nu_eu\to e^+d$ ($\nu$ potřebuje $d$, $\bar\nu$ potřebuje $u$) --
+    na nukleonu $\nu_en\to e^-p$ (inverzní $\beta$, detekce). \kw{NC} ($Z^0$): $\nu q\to\nu q$.
+  \item Partonový model: $\sigma_{\nu N}\propto\sigma_{\nu u}+\sigma_{\nu d}$, při vysokých $E$ roste lineárně
+    ($\sigma\sim10^{-38}\,\mathrm{cm^2}\cdot E/\mathrm{GeV}$); při MeV jen $\sim3\cdot10^{-44}\,\mathrm{cm^2}$.
+  \item V~detektoru: CC = sprška + nabitý lepton; NC = jen sprška. Poměry $\sigma^{NC}/\sigma^{CC}$ (Llewellyn-Smith)
+    $\approx0{,}31$ ($\nu$) a $0{,}38$ ($\bar\nu$) $\to$ $\sin^2\theta_W\approx0{,}23$. Gargamelle 1973.
+\end{itemize}
+
+\subsection*{Helicita -- Goldhaberův experiment (1958)}
+\begin{itemize}
+  \item $e^-+{}^{152m}\mathrm{Eu}\,(J=0)\to{}^{152}\mathrm{Sm}^*\,(J=1)+\nu_e$, $\mathrm{Sm}^*\to\mathrm{Sm}\,(J=0)+\gamma$ ($961\,$keV).
+    K-záchyt ($l=0$) $\Rightarrow$ počáteční $J_z=\pm\frac12$.
+  \item Sm$^*$ letí proti $\nu$; bereme fotony letící ve směru Sm$^*$. Bilance $J_z$ (foton má jen $S_z=\pm1$) dává
+    $\vzorec{\operatorname{sign}h_\gamma=\operatorname{sign}h_\nu}$.
+  \item Triky: \kw{rezonanční rozptyl} na $\mathrm{Sm_2O_3}$ jen pro fotony s~Dopplerovým posuvem (letí ve směru Sm$^*$, kompenzace
+    zpětného rázu); \kw{helicita fotonu} z~Comptonova rozptylu na polarizovaných elektronech zmagnetovaného železa
+    (přepólování magnetu), NaI detektor.
+  \item Výsledek $h_\gamma<0$ $\Rightarrow$ $\vzorec{h(\nu_e)=-\tfrac12}$ -- potvrzení $V-A$ struktury.
+\end{itemize}
+
+\subsection*{Mionové a tauonové neutrino}
+\begin{itemize}
+  \item \kw{BNL 1962} (Lederman, Schwartz, Steinberger, NC 1988): $p$ na terč $\to\pi,K\to\mu\nu_\mu$ ($\pi\to e\nu$ potlačeno helicitou,
+    $1{,}2\cdot10^{-4}$); $13\,$m oceli, jiskrová komora. Desítky případů s~$\mu^-$, \pozor{žádné elektronové spršky}
+    $\Rightarrow$ $\nu_\mu\ne\nu_e$, zvlášť $L_e$, $L_\mu$.
+  \item \kw{DONUT 2000} (Fermilab): $p$ $800\,$GeV na W $\to D_s=c\bar s$, $D_s\to\tau\nu_\tau$ (několik \%), $\tau\to\nu_\tau\dots$;
+    v~emulzi $\nu_\tau N\to\tau^-X$, $\tau$ uletí $\sim1\,$mm $\to$ \kw{kink}; 9 případů.
+  \item Lepton $\tau$: $1{,}777\,$GeV, $\tau\approx2{,}9\cdot10^{-13}\,$s, rozpady $e\nu\nu$ ($17{,}8\,\%$), $\mu\nu\nu$ ($17{,}4\,\%$), hadrony ($\approx65\,\%$).
+  \item Počet lehkých neutrin $N_\nu\approx3$ (šířka $Z^0$, LEP).
+\end{itemize}
+
+\subsection*{Hmota a Dirac $\times$ Majorana}
+\begin{itemize}
+  \item Přímá mez z~$\beta$-rozpadu tritia: $m_{\nu_e}<0{,}45\,$eV (KATRIN); oscilace dávají jen rozdíly $\Delta m^2$.
+  \item \kw{Dirac}: $\nu\ne\bar\nu$; \kw{Majorana}: $\nu=\bar\nu$ (liší se jen helicitou).
+  \item \kw{Dvojitý $\beta$}: sudo-sudé jádro $Z$ lehčí než licho-liché $Z+1$ (párovací člen), ale těžší než $Z+2$
+    $\Rightarrow$ jen přímý přechod o~2 (${}^{76}$Ge, ${}^{130}$Te, ${}^{136}$Xe; $T_{1/2}\sim10^{19}$--$10^{24}\,$let).
+    $2\nu\beta\beta$: $X\to Y+2e^-+2\bar\nu_e$ (vždy možný, spojité spektrum $K_1+K_2$);
+    $0\nu\beta\beta$: $X\to Y+2e^-$ (jen Majorana + nenulová hmota, $\Delta L=2$) -- pík na $Q_{\beta\beta}$.
+    Nepozorován, $T_{1/2}\gtrsim10^{26}\,$let (GERDA, KamLAND-Zen).
+\end{itemize}
+
+% ----------------------------------------------------------------------
+\otazka{Oscilace neutrin}{\S10.2 Oscilace neutrin, \S10.3 Sluneční neutrina, \S10.4 Atmosférická neutrina, \S10.5 Popis pro 3 rodiny neutrin, \S11.1 Shrnutí neutrinových experimentů, \S11.2 CP narušení u~neutrin}
+
+\begin{jadro}
+Stavy s~určitou \kw{vůní} ($\nu_e,\nu_\mu$; vznikají ve slabé interakci) nejsou stavy s~určitou
+\kw{hmotou} ($\nu_1,\nu_2$; šíří se prostorem). Jsou svázány rotací o~\kw{směšovací úhel} $\theta$. Různé
+hmoty $\Rightarrow$ různé fáze $\Rightarrow$ vůně se během letu mění:
+$P_{\nu_e\to\nu_\mu}=\sin^22\theta\,\sin^2\frac{\Delta m^2L}{4E\hbar c}$. Důkazy: Super-Kamiokande 1998
+(atmosférická), SNO (sluneční). Důsledek: neutrina mají nenulovou hmotu.
+\end{jadro}
+
+\subsection*{Odvození (2 vůně)}
+\begin{itemize}
+  \item $\begin{pmatrix}\nu_e\\ \nu_\mu\end{pmatrix}=\begin{pmatrix}\cos\theta&\sin\theta\\ -\sin\theta&\cos\theta\end{pmatrix}\begin{pmatrix}\nu_1\\ \nu_2\end{pmatrix}$;
+    v~$t=0$: $\ket{\psi(0)}=\ket{\nu_e}=\cos\theta\ket{\nu_1}+\sin\theta\ket{\nu_2}$.
+  \item Každá hmotová složka získá fázi $e^{-i\varphi_j}$, $\varphi_j=(E_jtc-p_jx)/(\hbar c)$.
+  \item $|\braket{\nu_\mu}{\psi}|^2=\sin^2\theta\cos^2\theta\,|{-e^{-i\varphi_1}}+e^{-i\varphi_2}|^2
+    =\frac12\sin^22\theta(1-\cos\Delta\varphi)=\sin^22\theta\sin^2\frac{\Delta\varphi}2$.
+  \item Fázový rozdíl (stejná $p$ nebo stejná $E$, ultrarelativisticky $\sqrt{p^2+m^2}\approx p+\frac{m^2}{2p}$, $x\approx ct$):
+    $\Delta\varphi=\frac{x(m_2^2-m_1^2)}{2E\hbar c}$.
+\end{itemize}
+\[
+  \vzorec{P_{\nu_e\to\nu_\mu}(L)=\sin^22\theta\,\sin^2\!\left(\frac{\Delta m^2L}{4E\hbar c}\right)
+  \approx\sin^22\theta\,\sin^2\!\left(1{,}27\frac{\Delta m^2[\mathrm{eV^2}]\,L[\mathrm{km}]}{E[\mathrm{GeV}]}\right)}
+\]
+\begin{itemize}
+  \item $\sin^22\theta$ = amplituda (max.\ pro $45^\circ$); oscilace měří jen $\Delta m^2$ a závisí na $L/E$.
+  \item $L_{\mathrm{osc}}=4\pi E\hbar c/\Delta m^2$ $\sim$ tisíce km pro $10^{-3}\,\mathrm{eV^2}$, $1\,$GeV
+    $\Rightarrow$ potřeba přírodních zdrojů. Pro velká $L/E$ průměr $1-\frac12\sin^22\theta$.
+\end{itemize}
+
+\subsection*{Sluneční neutrina ($\nu_e$ z~pp-cyklu)}
+\begin{itemize}
+  \item \kw{Homestake} (Davis, 1970--94): $615\,$t $\mathrm{C_2Cl_4}$, $\nu_e+{}^{37}\mathrm{Cl}\to{}^{37}\mathrm{Ar}+e^-$
+    (práh $0{,}814\,$MeV, nevidí $pp$), Ar ($T_{1/2}=35\,$d) vypláchnut heliem a počítán.
+    Očekáváno $1{,}7$/den, naměřeno $0{,}48$/den $\Rightarrow$ \kw{problém slunečních neutrin} ($\approx\frac13$).
+  \item \kw{SNO} (1999--2006): $1000\,$t $\mathrm{D_2O}$. CC $\nu_ed\to ppe^-$ (jen $\nu_e$, Čerenkov);
+    NC $\nu_xd\to pn\nu_x$ (všechny vůně, práh $2{,}2\,$MeV; $n$ zachycen na ${}^{35}$Cl z~přidané NaCl, $\gamma$ $8{,}6\,$MeV).
+    \pozor{$\nu_e$ jen $\frac13$, celkový tok správně} $\Rightarrow$ $\nu_e\to\nu_{\mu,\tau}$. Třetina: MSW efekt, $\nu$ opouští Slunce jako $\nu_2$, $|U_{e2}|^2\approx0{,}3$.
+\end{itemize}
+
+\subsection*{Atmosférická neutrina (Super-Kamiokande 1998)}
+\begin{itemize}
+  \item $\pi\to\mu\nu_\mu$, $\mu\to e\nu_\mu\nu_e$ $\Rightarrow$ $(\nu_\mu+\bar\nu_\mu)/(\nu_e+\bar\nu_e)\approx2$ při nízkých $E$ (spolehlivě spočitatelné).
+  \item $50\,000\,$t vody, Čerenkov: prstenec $\mu$ ostrý, $e$ rozmazaný; směr $\to$ zenitový úhel.
+    Shora $L\sim15\,$km, zdola $\sim13\,000\,$km; bez oscilací by tok byl stejný.
+  \item $A=\frac{U-D}{U+D}=-0{,}296\pm0{,}048\pm0{,}01$ pro $\nu_\mu$, pro $\nu_e$ nic $\Rightarrow$ $\nu_\mu\to\nu_\tau$
+    (NC 2015 Kajita, McDonald).
+  \item Minimum při $L/E\approx500\,$km/GeV: $\frac\pi2=\frac{\Delta m^2}{4\hbar c}\cdot\frac{500\,\mathrm{km}}{1\,\mathrm{GeV}}$
+    $\Rightarrow$ $\vzorec{\Delta m^2\approx2{,}5\cdot10^{-3}\,\mathrm{eV^2}}$; úbytek maximální $\Rightarrow$ $\theta_{23}=45^\circ$.
+\end{itemize}
+
+\subsection*{Tři vůně, PMNS matice}
+\begin{itemize}
+  \item $\nu_\alpha=\sum_iU_{\alpha i}\nu_i$, unitární $3\times3$: \kw{3 úhly + 1 fáze $\delta$}; parametrizace = součin
+    rotací $\theta_{23}$ (atmosférická), $\theta_{13}$ s~$\delta$ (reaktorová), $\theta_{12}$ (sluneční).
+  \item Hodnoty: $\Delta m^2_{12}\approx-7{,}5\cdot10^{-5}\,\mathrm{eV^2}$ ($m_2>m_1$, ze MSW), $\theta_{12}\approx34^\circ$;
+    $|\Delta m^2_{23}|\approx2{,}5\cdot10^{-3}\,\mathrm{eV^2}$, $\theta_{23}\approx45^\circ$; $\theta_{13}\approx8{,}5^\circ$ (Daya Bay 2012).
+  \item Experimenty: sluneční, reaktorové ($\bar\nu_e$: KamLAND, Daya Bay), atmosférické, urychlovačové (T2K, NOvA, DUNE) --
+    navrženy u~1.\ maxima $1{,}27\,\Delta m^2L/E=\pi/2$.
+\end{itemize}
+
+\subsection*{CP narušení a otevřené otázky}
+\begin{itemize}
+  \item $P_{\nu_\alpha\to\nu_\beta}-P_{\bar\nu_\alpha\to\bar\nu_\beta}\propto\sin\delta$ (rovno i narušení $T$ díky $CPT$); nutné
+    3 vůně a všechny úhly $\ne0$. Měří se svazky $\nu_\mu$/$\bar\nu_\mu$ (přepólování magnetického rohu), pozor na MSW v~Zemi.
+  \item Neznáme: hierarchii hmot (normální/inverzní), absolutní škálu, $\delta$, Dirac/Majorana.
+\end{itemize}
+
+% ----------------------------------------------------------------------
+\otazka{Lineární urychlovače}{\S11.5 Urychlovače částic (Elektrostatické urychlovače, Rezonanční urychlovače), \S12.2 Synchrotronové záření (b) Lineární urychlovač)}
+
+\begin{jadro}
+Urychlovat lze jen nabité částice a jen \kw{elektrickým polem}. Lineární urychlovače jsou
+\kw{elektrostatické} (Van de Graaff, tandem; $E=QeU$, napětí do $\sim25\,$MV, limit průraz) a
+\kw{rezonanční} (malé střídavé RF napětí mnohokrát: Wideröe s~driftovými trubicemi
+$l_i\propto\sqrt i$, dutinové rezonátory). Nutná \kw{fázová stabilita} ($\varphi_0<\pi/2$). Výhoda pro
+elektrony: zanedbatelné synchrotronové záření.
+\end{jadro}
+
+\subsection*{Elektrostatické urychlovače}
+\begin{itemize}
+  \item \kw{Van de Graaff}: zdroj HV nanese kladný náboj na izolační pás, ten ho vynese do duté kopule (náboj přejde na
+    vnější povrch, uvnitř pole nulové). Napětí až $\sim25\,$MV (průraz; tlaková nádoba s~$\mathrm{SF_6}$).
+    Iont získá $\vzorec{E=QeU}$; spojitý svazek, velmi přesná energie.
+  \item \kw{Tandem}: záporné ionty $X^-$ ze země ke kladné kopuli ($+eU$), ve stripperu (fólie/plyn) ztratí elektrony
+    $\to X^{Q+}$, odpuzovány zpět k~zemi ($+QeU$):
+    \[\vzorec{E=(1+Q)\,eU}\]
+    napětí využito dvakrát; zdroj i terč na zemním potenciálu.
+\end{itemize}
+
+\subsection*{Rezonanční urychlovač (Wideröe)}
+\begin{itemize}
+  \item Driftové trubice střídavě připojené k~RF generátoru frekvence $f$; uvnitř trubic pole nulové (Faradayova klec),
+    urychlení v~mezerách. Průlet trubicí trvá $T/2$, mezitím se napětí obrátí.
+  \item V~každé mezeře zisk $QeU_{\max}\sin\varphi_0$, po $i$ mezerách $E_i=iQeU_{\max}\sin\varphi_0=\frac12mv_i^2$. Délka trubice:
+    \[\vzorec{l_i=\frac{v_i}{2f}=\frac1f\sqrt{\frac{iQeU_{\max}\sin\varphi_0}{2m}}}\propto\sqrt i\]
+  \item Relativisticky $l_i=\beta_ic/(2f)\to c/(2f)$; vhodné pro pomalé těžké ionty. Elektrony ($\beta\approx1$ už od MeV):
+    vlnovody, rezonátory s~vysokou frekvencí.
+\end{itemize}
+
+\subsection*{Fázová stabilita (autofázování)}
+\begin{itemize}
+  \item Synchronní částice prochází mezerou ve fázi $\varphi_0$ na \emph{rostoucí} části sinusovky ($\varphi_0<\pi/2$).
+  \item Pomalejší částice přiletí později $\Rightarrow$ větší napětí, víc energie, dožene; rychlejší dostane méně
+    $\Rightarrow$ oscilace kolem $\varphi_0$ (synchrotronové kmity, stabilní oblast ohraničená separatrix).
+  \item $\varphi_0=\pi/2$: max.\ zisk, ale svazek se rozpadne. U~ultrarelativistických částic v~synchrotronech (nad přechodovou
+    energií) je stabilní fáze na klesající části.
+\end{itemize}
+
+\subsection*{Moderní urychlující struktury}
+\begin{itemize}
+  \item \kw{Dutinové rezonátory}: stojatá vlna $\mathrm{TM}_{010}$, $\vec B$ obíhá kolem osy, $\vec E\parallel$ osa;
+    supravodivé $\sim30\,$MV/m.
+  \item \kw{CLIC} (two-beam): intenzivní budicí svazek ve zpomalovacích strukturách vyzáří RF výkon pro hlavní svazek.
+  \item \kw{Laser/plasma-wake field}: puls v~plazmatu vytvoří brázdu s~podélným polem až $\sim100\,$GV/m.
+\end{itemize}
+
+\subsection*{Synchrotronové záření v~lineárním urychlovači}
+\begin{itemize}
+  \item Larmor relativisticky ($\dd\tau=\dd t/\gamma$, čtyřhybnost); pro $\vec F\parallel\vec v$: $(\dv*{E}{t})^2=c^2\beta^2(\dv*{p}{t})^2$,
+    faktor $\gamma^2(1-\beta^2)=1$:
+    \[\vzorec{P_s=\frac{e^2c}{6\pi\varepsilon_0m^2c^4}\left(\dv{E}{x}\right)^2}\]
+    nezávisí na energii, jen na gradientu.
+  \item ILC ($30\,$MV/m): $P_s\approx1{,}6\cdot10^{-16}\,$W, za průlet $\sim0{,}03\,$eV -- zanedbatelné.
+    Proto se budoucí $e^+e^-$ srážeče (ILC, CLIC) plánují jako lineární.
+\end{itemize}
+
+% ----------------------------------------------------------------------
+\otazka{Kruhové urychlovače}{\S11.6 Kruhové urychlovače (Cyklotron), \S12.1 Kruhové urychlovače -- pokračování (Synchrotron), \S12.2 Synchrotronové záření}
+
+\begin{jadro}
+Magnetické pole stáčí dráhu do kruhu, takže částice projde urychlující mezerou mnohokrát.
+\kw{Cyklotron}: konstantní $B$ i $f$, spirála; $f=QeB/(2\pi m)$ nezávisí na poloměru (omezení
+relativitou, $\sim20$--$30\,$MeV pro $p$ $\to$ izochronní cyklotron, synchrocyklotron).
+\kw{Synchrotron}: pevný poloměr, $B$ roste s~energií ($p=0{,}3BR$). Limit pro elektrony:
+\kw{synchrotronové záření} $\Delta E=\frac{e^2\gamma^4}{3\varepsilon_0R}$ za oběh; pro protony síla magnetů.
+\end{jadro}
+
+\subsection*{Cyklotron}
+\begin{itemize}
+  \item Dva duté duanty v~homogenním $\vec B\perp$ rovině, iontový zdroj uprostřed, RF napětí v~mezeře; v~duantu pole nulové
+    (půlkružnice), v~mezeře urychlení $\Rightarrow$ spirála, na okraji výstup.
+  \item $QevB=mv^2/r\Rightarrow v=QeBr/m$ a \kw{cyklotronová podmínka}
+    \[\vzorec{f=\frac{v}{2\pi r}=\frac{QeB}{2\pi m}}\]
+    nezávisí na $r$ $\Rightarrow$ konstantní RF frekvence, kontinuální provoz.
+  \item Maximální energie (poloměr magnetu $R$):
+    \[\vzorec{E_k=\tfrac12m(2\pi Rf)^2=\frac{(QeBR)^2}{2m}}\]
+    Příklad: $p$, $B=1{,}5\,$T, $R=0{,}5\,$m: $f\approx23\,$MHz, $pc=225\,$MeV, $E_k\approx27\,$MeV.
+  \item Poloměry půlkružnic rostou $\propto\sqrt n$ (zhušťují se ven); $E_k\propto R^2$ $\Rightarrow$ drahý magnet.
+\end{itemize}
+
+\subsection*{Relativistické omezení}
+\begin{itemize}
+  \item $m\to\gamma m$: $f=\frac{QeB}{2\pi\gamma m}$ klesá, částice se opožďuje za RF. Při $20\,$MeV $\gamma\approx1{,}02$
+    (fázový skluz se sčítá přes stovky oběhů) $\Rightarrow$ klasický cyklotron pro $p$ do $\sim20$--$30\,$MeV; pro $e$ nepoužitelný.
+  \item a) \kw{Izochronní cyklotron}: $B(r)$ roste tak, aby $\gamma/B$ = konst; rozfokusování řeší azimutálně proměnné pole (sektorový cyklotron).
+  \item b) \kw{Synchrocyklotron}: $f\sim1/\gamma$ se mění $\Rightarrow$ pulsní režim (jeden shluk po druhém).
+\end{itemize}
+
+\subsection*{Synchrotron}
+\begin{itemize}
+  \item Prstenec: dipólové magnety zakřivují dráhu, RF dutiny dodají při každém oběhu malou porci energie.
+  \item Pevné $R$: \[\vzorec{p\,[\mathrm{GeV}]=0{,}3\,B[\mathrm{T}]\,R[\mathrm{m}]}\ \Rightarrow\ \frac EB=\text{konst}\]
+    pole roste úměrně energii; RF frekvence se přizpůsobuje, dokud se mění rychlost.
+  \item LHC: $B\approx8{,}3\,$T, $R\approx2{,}8\,$km $\Rightarrow$ $p\approx7\,$TeV na svazek.
+\end{itemize}
+
+\subsection*{Synchrotronové záření}
+\begin{itemize}
+  \item Larmor $P_s=\frac{e^2}{6\pi\varepsilon_0m^2c^3}\left(\dv{\vec p}{t}\right)^2$, relativisticky $t\to\tau$ a čtyřhybnost.
+  \item Kruh: $\dv*{E}{t}\approx0$, mění se směr, $\dv*{p}{t}=p\omega=pv/R$; s~faktorem $\gamma^2$ z~$\dd\tau$:
+    \[P_s\doteq\frac{e^2\gamma^4c}{6\pi\varepsilon_0R^2},\qquad
+      \Delta E\big|_{\text{oběh}}=P_s\frac{2\pi R}{c}=\vzorec{\frac{e^2\gamma^4}{3\varepsilon_0R}}\]
+  \item $\gamma^4=(E/mc^2)^4$: elektron vyzáří $(m_p/m_e)^4\approx10^{13}\times$ víc než proton; $R$ pomáhá jen lineárně.
+  \item Prakticky pro $e$: $\Delta E[\mathrm{keV}]\approx88{,}5\,E^4[\mathrm{GeV}]/R[\mathrm{m}]$.
+    LEP-1 ($45\,$GeV, $R=3\,$km): $120\,$MeV/oběh; LEP-2 ($100\,$GeV): $2{,}95\,$GeV/oběh ($3\,\%$ energie, limit RF).
+    LHC ($7\,$TeV $p$): jen $6{,}7\,$keV $\Rightarrow$ limit = magnety. Další $e^+e^-$: lineární nebo FCC-ee.
+  \item Záření kolimované do kužele $\sim1/\gamma$, laditelné IR až tvrdé rtg $\Rightarrow$ synchrotronové zdroje
+    (ondulátory, wigglery) pro materiálový výzkum, chemii, biologii.
+\end{itemize}

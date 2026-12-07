@@ -755,6 +755,18 @@ Integrací přes interval $[\tau, t]$ dostáváme $e^{\lambda t}\|w(t)\|_{L^2}^2
 % -------------------------------------------------------------------------
 \subsection{Principy maxima, minima a porovnávání na omezené oblasti}
 
+\begin{vysvetleni}[kam míříme]
+Energetická metoda (oddíl~\ref{veta:heat-unique-omega}) měří řešení v~\emph{průměru} ($L^2$-norma). Principy maxima dávají informaci
+\emph{bod po bodu}: kde může být teplota nejvyšší, jak ji odhadnout shora a zdola bez řešení rovnice, a jak se řešení chová, když změníme data.
+Celá sekce stojí na jediném fyzikálním faktu: \textbf{bez zdrojů tepla se uvnitř tělesa nemůže samo od sebe objevit nové horké ani studené místo},
+protože teplo teče vždy z~teplejšího do studenějšího. Postupně dostaneme:
+\begin{enumerate}[nosep]
+  \item slabý princip maxima a minima -- extrémy se nabývají na parabolické hranici,
+  \item apriorní odhad -- kolik mohou zdroje $f$ teplotu zvednout,
+  \item porovnávací princip -- „více tepla dovnitř $\Rightarrow$ všude tepleji``.
+\end{enumerate}
+\end{vysvetleni}
+
 \subsubsection{Pojem parabolické hranice}
 
 \begin{minipage}[c]{0.62\textwidth}
@@ -843,6 +855,39 @@ V~obou případech $\partial_tv-\Delta v\ge0$ v~$(t_0,x_0)$ -- spor. Maximum se 
 Limitou $\eps\to0^+$ dostaneme tvrzení. (Alternativně $v=u+\eps|x|^2$, pak $\partial_tv-\Delta v\le-2d\eps<0$.)
 \end{dukaz}
 
+\begin{vysvetleni}[co to znamená a k~čemu to je]
+\textbf{Význam podmínek.} Výraz $\partial_tu-\Delta u$ je „zdroj tepla``, který by řešení potřebovalo. Nerovnost $\partial_tu-\Delta u\le0$
+(\kw{podřešení}) tedy popisuje těleso, kde teplo jen \emph{ubývá} nebo se přerozděluje (žádné topení, nanejvýš chlazení);
+$\partial_tu-\Delta u\ge0$ (\kw{nadřešení}) těleso, které se jen \emph{ohřívá}. Pro řešení $\partial_tu-\Delta u=0$ platí obojí.
+
+\textbf{Význam tvrzení.} Maximum teploty na celém válci $\overline Q$ je nejvýše maximum toho, co „přišlo zvenku``: počáteční teploty v~čase $t_1$
+a teploty na hranici $\pOm$ v~průběhu času. Uvnitř tělesa ani později v~čase nemůže vzniknout teplota vyšší, než jakou kdy mělo dno nebo plášť válce.
+
+\textbf{Proč to platí (heuristika z~klasického důkazu).} V~bodě vnitřního maxima je $u$ v~prostoru „kopeček``, tedy $\Delta u\le0$ (průměr okolí je nižší
+než hodnota v~bodě). Rovnice pak dává $\partial_tu=\Delta u\le0$: horké místo může jen chladnout, nikdy se dál neohřívat.
+Perturbace $v=u-\eps t$ v~důkazu jen vyřeší hraniční případ $\Delta u=0$.
+
+\textbf{Proč parabolická hranice a ne celá hranice.} Horní víko $\{t_2\}\times\Om$ v~$\partial_pQ$ není: hodnoty v~koncovém čase nejsou data, ale výsledek.
+Maximum se tam nabýt \emph{může} (např. když se těleso zvenku ohřívá), ale nikdy tam nemůže být vyšší než $M$. Srovnej s~Laplaceovou rovnicí
+(princip maxima pro harmonické funkce v~oddílu~5.2), kde čas není a maximum se nabývá na celé hranici $\pOm$.
+
+\textbf{K~čemu to je.}
+\begin{itemize}[nosep]
+  \item \textbf{Jednoznačnost a stabilita v~$\max$-normě:} dvě řešení s~daty, která se liší nejvýše o~$\delta$, se liší nejvýše o~$\delta$ v~celém $\overline Q$
+  (princip maxima pro $u_1-u_2$ a minima pro $u_1-u_2$). Malá chyba měření dat dá malou chybu řešení -- bod po bodu, ne jen v~průměru.
+  \item \textbf{Zachování znaménka:} je-li $u_0\ge0$ a okrajová teplota $\ge0$, je $u\ge0$ všude (princip minima s~$m\ge0$). Teplota v~kelvinech
+  nikdy nevyjde záporná, koncentrace látky nikdy záporná -- model je fyzikálně konzistentní.
+  \item \textbf{Odhad bez řešení:} $\min_{\partial_pQ}u\le u\le\max_{\partial_pQ}u$ znáš hned z~dat, aniž bys rovnici řešil.
+\end{itemize}
+
+\textbf{Příklad.} Na $\Om=(0,1)$ je $u(t,x)=e^{-\pi^2t}\sin\pi x$ řešením s~nulovou okrajovou podmínkou a $u(0,x)=\sin\pi x$.
+Maximum $1$ se nabývá na dně ($t=0$, $x=\frac12$) a pro $t>0$ je $u(t,x)\le e^{-\pi^2t}<1$ -- přesně podle věty.
+
+\pozor{Pozor:} princip maxima v~této podobě potřebuje \emph{předepsané hodnoty} na plášti (Dirichletova data). Pro Neumannovu podmínku (izolovaná hranice)
+hodnoty na plášti známé nejsou, maximum se tam nabýt může, ale pak platí $\nabla u\cdot n>0$ (Hopfovo lemma) -- tok tepla $-\nabla u$ by mířil dovnitř, teplo by tedy hranicí přitékalo, což izolace nedovolí.
+Pro \emph{zpětný} čas princip maxima neplatí vůbec: proto je zpětná úloha nestabilní (oddíl~\ref{veta:heat-backward}).
+\end{vysvetleni}
+
 \subsubsection{Apriorní odhad pro nehomogenní rovnici a porovnávací princip}
 
 Ze základního principu maxima plynou dvě užitečná zobecnění pro rovnici s pravou stranou.
@@ -873,6 +918,21 @@ Na funkci $v$ tak můžeme aplikovat slabý princip maxima (část a) věty \hyp
 Dosazením $v(t, x) = u(t, x) - M_2 t$ dostáváme $u(t, x) \le M_1 + M_2 t$.
 \end{dukaz}
 
+\begin{vysvetleni}[co to znamená a k~čemu to je]
+\textbf{Význam.} $M_2$ je největší výkon zdroje tepla (na jednotku objemu). Za čas $t$ může zdroj teplotu zvýšit nejvýše o~$M_2t$ -- ani kdyby veškeré
+teplo zůstalo v~jednom místě a nic neodtékalo. Teplota je proto nejvýše „nejvyšší teplota z~dat + to, co mohly zdroje nanejvýš dodat``.
+Odhad je ostrý: pro $f\equiv M_2$ a $u_0\equiv M_1$ na celém $\R^d$ je $u=M_1+M_2t$ přesné řešení.
+
+\textbf{Proč se to jmenuje apriorní.} Odhad platí pro \emph{každé} řešení, ještě než víme, že existuje, a nevyžaduje jeho vzorec.
+Takové odhady jsou základem existenčních důkazů: řešení aproximujeme a apriorní odhad zaručí, že aproximace nevybuchnou.
+
+\textbf{K~čemu to je.} Použitím na $\pm(u-v)$ pro dvě řešení s~daty $(u_0,u_D,f)$ a $(v_0,v_D,g)$ dostaneme stabilitu i vůči zdroji:
+\[
+  \max_{\overline Q}|u-v|\le\max_{\partial_pQ}|u-v|+T\max_{\overline Q}|f-g| .
+\]
+Chyba v~počáteční a okrajové teplotě se přenese 1:1, chyba ve zdroji se násobí nejvýše délkou časového intervalu.
+\end{vysvetleni}
+
 \begin{veta}[Porovnávací princip]\phantomsection\label{veta:heat-comparison}
 \strana{T7/16}Buď $u_1, u_2 \in C(\overline{Q}) \cap C^{1,2}(\overline{Q})$ řešení rovnic $\partial_t u_1 - \Delta u_1 = f_1$ a $\partial_t u_2 - \Delta u_2 = f_2$ v $Q$ splňující
 \[
@@ -884,6 +944,23 @@ Potom $u_1 \le u_2$ v celém $\overline{Q}$.
 \begin{dukaz}
 Položme $w := u_1 - u_2$. Potom $\partial_t w - \Delta w = f_1 - f_2 \le 0$ v $Q$ a na parabolické hranici $\partial_p Q$ platí $w \le 0$ (tedy $\max_{\partial_p Q} w \le 0$). Ze slabého principu maxima (část a)) plyne $w \le 0$ v $\overline{Q}$, neboli $u_1 \le u_2$ v $\overline{Q}$.
 \end{dukaz}
+
+\begin{vysvetleni}[co to znamená a k~čemu to je]
+\textbf{Význam.} Rovnice vedení tepla je \emph{monotónní}: kdo začne tepleji, má tepleji udržovanou hranici a víc topí, je tepleji v~každém bodě
+a v~každém čase. Pořadí dvou teplotních polí se v~čase nikdy nepřehodí. (U~vlnové rovnice nic takového neplatí -- vlny přestřelují a kmitají.)
+
+\textbf{K~čemu to je -- metoda bariér.} Neznámé řešení lze „sevřít`` mezi dvě známé funkce. Stačí najít explicitní podřešení $\underline u$
+($\partial_t\underline u-\Delta\underline u\le f$, $\underline u\le u$ na $\partial_pQ$) a nadřešení $\overline u$ (obrácené nerovnosti); pak
+$\underline u\le u\le\overline u$ v~celém $\overline Q$. Jednoznačnost je speciální případ: $u_1\le u_2$ a $u_2\le u_1$.
+
+\textbf{Příklad.} Tyč $\Om=(0,1)$ s~konci na teplotě $0$, počáteční teplota $0$, zdroj $0\le f\le1$. Zdola $u\ge0$ (porovnání s~$\underline u=0$).
+Shora máme dvě bariéry:
+\begin{itemize}[nosep]
+  \item $\overline u=t$ (apriorní odhad): dobré pro malé časy;
+  \item stacionární $\overline u(x)=\frac{x(1-x)}2$, které řeší $-\overline u''=1\ge f$, je $\ge0$ na dně i na plášti: platí pro \emph{všechny} časy.
+\end{itemize}
+Tedy $0\le u(t,x)\le\min\{t,\ \tfrac{x(1-x)}2\}\le\frac18$: teplota tyče nikdy nepřekročí $\frac18$, ať topíme jakkoli dlouho. Rovnici jsme přitom vůbec neřešili.
+\end{vysvetleni}
 
 % -------------------------------------------------------------------------
 % SEKCE 8

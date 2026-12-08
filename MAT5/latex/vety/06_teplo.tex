@@ -91,6 +91,15 @@ takže lze derivovat pod integrálem: $u\in C^\infty$ a $u_t-\Delta u=\int(G_t-\
 \emph{Omezenost:} $|u|\le\int G|u_0|\le\|u_0\|_\infty$ ($G>0$, $\int G=1$).
 \emph{Spojitost v~$t=0$:} V34.
 \end{dukaz}
+\begin{vysvetleni}
+\pozn{doplněno, v~seznamu není} \textbf{Temperovaná počáteční data.} Vzorec dává smysl i pro $u_0\in\mathcal S'(\R^d)$:
+$G(t)\in\mathcal S$ pro $t>0$, takže $u(t,x)=(G(t)*u_0)(x)=\langle u_0,G(t,x-\cdot)\rangle$ je $C^\infty$ funkce s~nejvýše polynomiálním růstem.
+Je hladká na $(0,\infty)\times\R^d$ a splňuje $u_t-\Delta u=0$ (derivace přejdou na $G$, jako ve V35). Ve Fourierově obraze
+$\FT u(t,\xi)=e^{-4\pi^2t|\xi|^2}\FT{u_0}(\xi)\to\FT{u_0}$ v~$\mathcal S'$, tedy $u(t)\to u_0$ v~$\mathcal S'$ pro $t\downarrow0$ -- počáteční podmínka
+platí jen v~distribučním smyslu, ne bodově. Řešení je jednoznačné ve třídě temperovaných řešení (FT v~$x$ dá ODR
+$\partial_t\FT u=-4\pi^2|\xi|^2\FT u$); bez podmínky na růst jednoznačnost neplatí (Tichonovův příklad).
+Nejde tedy o~omezené klasické řešení ve smyslu V33. Příklad: $u_0=\delta_0$ dává $u=G$, které není spojité až do $t=0$.
+\end{vysvetleni}
 
 \begin{veta}[V34. Nabývání počáteční podmínky]
 Pro $u_0\in C_b(\R^d)$ konverguje $G(t)*u_0\to u_0$ lokálně stejnoměrně pro $t\downarrow0$; je-li $u_0$ navíc stejnoměrně spojitá, pak stejnoměrně na celém $\R^d$.

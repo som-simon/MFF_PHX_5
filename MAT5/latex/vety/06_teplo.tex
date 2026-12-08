@@ -42,14 +42,14 @@ $u\in\mathcal D'(Q)$ je \kw{distribuční řešení} $u_t-\Delta u=f$, jestliže
 
 \skupina{Věty a lemmata}
 \begin{veta}[V30. Konstrukce tepelného jádra pomocí Fourierovy transformace]
-Řešení úlohy $G_t-\Delta G=0$, $G(0)=\delta_0$ má prostorovou FT $\FT G(t,\xi)=e^{-t|\xi|^2}$ a inverzní transformací
+Řešení úlohy $G_t-\Delta G=0$, $G(0)=\delta_0$ má prostorovou FT $\FT G(t,\xi)=e^{-4\pi^2t|\xi|^2}$ a inverzní transformací
 \[ G(t,x)=(4\pi t)^{-d/2}e^{-|x|^2/(4t)} . \]
 \end{veta}
 \zdroj{§4.2}
 \begin{dukaz}
-FT v~$x$ (V12, V14): $\partial_t\FT G=-|\xi|^2\FT G$, $\FT G(0,\xi)=1$ $\Rightarrow$ $\FT G(t,\xi)=e^{-t|\xi|^2}$ (lineární ODR pro každé $\xi$).
-Inverze: $G(t,x)=(2\pi)^{-d}\int e^{ix\cdot\xi}e^{-t|\xi|^2}\dxi=(2\pi)^{-d}\,\mathcal F\big(e^{-t|\cdot|^2}\big)(-x)$ a podle V15 s~$a=t$:
-\[ G(t,x)=(2\pi)^{-d}\Big(\frac\pi t\Big)^{d/2}e^{-|x|^2/(4t)}=(4\pi t)^{-d/2}e^{-|x|^2/(4t)} . \]
+FT v~$x$ (V12, V14): $\partial_t\FT G=-4\pi^2|\xi|^2\FT G$, $\FT G(0,\xi)=1$ $\Rightarrow$ $\FT G(t,\xi)=e^{-4\pi^2t|\xi|^2}$ (lineární ODR pro každé $\xi$).
+Inverze: $G(t,x)=\int e^{2\pi ix\cdot\xi}e^{-4\pi^2t|\xi|^2}\dxi=\mathcal F\big(e^{-4\pi^2t|\cdot|^2}\big)(-x)$ a podle V15 s~$a=4\pi^2t$:
+\[ G(t,x)=\Big(\frac{\pi}{4\pi^2t}\Big)^{d/2}e^{-\pi^2|x|^2/(4\pi^2t)}=(4\pi t)^{-d/2}e^{-|x|^2/(4t)} . \]
 \end{dukaz}
 
 \begin{veta}[V31. Distribuční identita pro retardované fundamentální řešení]
@@ -75,7 +75,7 @@ $G>0$, $G\in C^\infty((0,\infty)\times\R^d)$ a
 Kladnost a hladkost jsou zřejmé. \emph{Rovnice:} $\ln G=-\frac d2\ln(4\pi t)-\frac{|x|^2}{4t}$, tedy
 $G_t=G\big(-\frac d{2t}+\frac{|x|^2}{4t^2}\big)$, $\nabla G=-\frac{x}{2t}G$, $\Delta G=\div(-\frac x{2t}G)=-\frac d{2t}G+\frac{|x|^2}{4t^2}G=G_t$.
 \emph{Integrál:} substituce $x=2\sqrt t\,z$: $\int G=\pi^{-d/2}\int e^{-|z|^2}\dz=1$ (nebo $\FT G(t,0)=1$).
-\emph{Semigrupa:} $\FT{G(t)*G(s)}=e^{-t|\xi|^2}e^{-s|\xi|^2}=\FT{G(t+s)}$ (V13) a FT je prostá.
+\emph{Semigrupa:} $\FT{G(t)*G(s)}=e^{-4\pi^2t|\xi|^2}e^{-4\pi^2s|\xi|^2}=\FT{G(t+s)}$ (V13) a FT je prostá.
 \emph{Koncentrace:} $\int_{|x|>\eps}G(t,x)\dx=\pi^{-d/2}\int_{|z|>\eps/(2\sqrt t)}e^{-|z|^2}\dz\to0$ (chvost konvergentního integrálu).
 \end{dukaz}
 

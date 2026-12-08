@@ -1,6 +1,6 @@
 \clearpage
 \section{Vlnová rovnice}
-\zdroj{§3 (v~MAT5 s~rychlostí $c$; zde $c=1$ a FT bez $2\pi$)}
+\zdroj{§3 (v~MAT5 s~rychlostí $c$; zde $c=1$)}
 
 Značení: $Q=(0,T)\times\Om$, $\Box u=u_{tt}-\Delta u$, $B_r(x)$ koule, $\partial B_r(x)$ sféra, $|S^{d-1}|$ povrch jednotkové sféry ($|S^2|=4\pi$).
 
@@ -58,20 +58,20 @@ $\mathcal E\in\mathcal D'(\R^{1+d})$ splňující $(\partial_{tt}-\Delta)\mathca
 \skupina{Věty a lemmata}
 \begin{veta}[V17. Konstrukce $e$ a $E$ pomocí prostorové Fourierovy transformace]
 Pro prostorovou FT platí
-\[ \vzorec{\FT e(t,\xi)=\frac{\sin(t|\xi|)}{|\xi|}}\ \ (\FT e(t,0)=t),\qquad \vzorec{\FT E(t,\xi)=\cos(t|\xi|)}. \]
+\[ \vzorec{\FT e(t,\xi)=\frac{\sin(2\pi t|\xi|)}{2\pi|\xi|}}\ \ (\FT e(t,0)=t),\qquad \vzorec{\FT E(t,\xi)=\cos(2\pi t|\xi|)}. \]
 \end{veta}
 \zdroj{§3.5 (Výpočet $e$ Fourierovou transformací)}
 \begin{dukaz}
-FT v~$x$ (V12: $\FT{\Delta e}=-|\xi|^2\FT e$, V14: $\FT{\delta_0}=1$) převede úlohu pro $e$ na ODR v~$t$ pro každé $\xi$:
-\[ \partial_{tt}\FT e+|\xi|^2\FT e=0,\qquad\FT e(0,\xi)=0,\qquad\partial_t\FT e(0,\xi)=1 . \]
-Harmonický oscilátor s~frekvencí $|\xi|$: $\FT e=A\cos(t|\xi|)+B\sin(t|\xi|)$, $A=0$, $B|\xi|=1$. Pro $E$: data $\FT E(0)=1$, $\partial_t\FT E(0)=0$ dávají $\cos(t|\xi|)$.
+FT v~$x$ (V12: $\FT{\Delta e}=-4\pi^2|\xi|^2\FT e$, V14: $\FT{\delta_0}=1$) převede úlohu pro $e$ na ODR v~$t$ pro každé $\xi$:
+\[ \partial_{tt}\FT e+4\pi^2|\xi|^2\FT e=0,\qquad\FT e(0,\xi)=0,\qquad\partial_t\FT e(0,\xi)=1 . \]
+Harmonický oscilátor s~frekvencí $\omega=2\pi|\xi|$: $\FT e=A\cos(\omega t)+B\sin(\omega t)$, $A=0$, $B\omega=1$. Pro $E$: data $\FT E(0)=1$, $\partial_t\FT E(0)=0$ dávají $\cos(2\pi t|\xi|)$.
 
-\emph{Rigorózně:} funkce $\frac{\sin(t|\xi|)}{|\xi|}$ a $\cos(t|\xi|)$ jsou hladké v~$(t,\xi)$ (sudé v~$|\xi|$) a omezené se všemi derivacemi polynomiálně, takže jsou to
-$C^\infty(\R;\mathcal S')$; definujeme $e(t):=\mathcal F^{-1}[\sin(t|\xi|)/|\xi|]$. Pro $\psi\in\mathcal S$ je $\langle e(t),\psi\rangle=\langle\FT e(t),\mathcal F^{-1}\psi\rangle$ a derivováním pod integrálem
-$\frac{\dd^2}{\dd t^2}\langle e,\psi\rangle-\langle e,\Delta\psi\rangle=\int(\partial_{tt}\FT e+|\xi|^2\FT e)\,\mathcal F^{-1}\psi=0$; počáteční podmínky stejně. Jednoznačnost: FT je bijekce na $\mathcal S'$ a ODR má jediné řešení.
+\emph{Rigorózně:} funkce $\frac{\sin(2\pi t|\xi|)}{2\pi|\xi|}$ a $\cos(2\pi t|\xi|)$ jsou hladké v~$(t,\xi)$ (sudé v~$|\xi|$) a omezené se všemi derivacemi polynomiálně, takže jsou to
+$C^\infty(\R;\mathcal S')$; definujeme $e(t):=\mathcal F^{-1}\big[\frac{\sin(2\pi t|\xi|)}{2\pi|\xi|}\big]$. Pro $\psi\in\mathcal S$ je $\langle e(t),\psi\rangle=\langle\FT e(t),\mathcal F^{-1}\psi\rangle$ a derivováním pod integrálem
+$\frac{\dd^2}{\dd t^2}\langle e,\psi\rangle-\langle e,\Delta\psi\rangle=\int(\partial_{tt}\FT e+4\pi^2|\xi|^2\FT e)\,\mathcal F^{-1}\psi=0$; počáteční podmínky stejně. Jednoznačnost: FT je bijekce na $\mathcal S'$ a ODR má jediné řešení.
 \end{dukaz}
 \begin{priklad}[explicitní tvar]
-$d=1$: $e(t)=\tfrac12\chi_{[-t,t]}$ (protože $\int_{-t}^te^{-ix\xi}\dx=2\sin(t\xi)/\xi$). \quad
+$d=1$: $e(t)=\tfrac12\chi_{[-t,t]}$ (protože $\int_{-t}^te^{-2\pi ix\xi}\dx=\frac{\sin(2\pi t\xi)}{\pi\xi}$). \quad
 $d=3$: $e(t)=\dfrac{\sigma_t}{4\pi t}$, kde $\langle\sigma_t,\varphi\rangle=\int_{\partial B_t}\varphi\dS$ (V21).
 \end{priklad}
 
@@ -80,7 +80,7 @@ Platí $\vzorec{E=\partial_te}$ a $\vzorec{\mathcal E=H(t)e}$, kde $H(t)e$ zname
 \end{veta}
 \zdroj{§3.5 (Lemma)}
 \begin{dukaz}
-\emph{$E=\partial_te$:} $\partial_t\FT e=\cos(t|\xi|)=\FT E$ (V17), FT je prostá. (Bez FT: $\Box$ komutuje s~$\partial_t$, takže $\Box\partial_te=0$;
+\emph{$E=\partial_te$:} $\partial_t\FT e=\cos(2\pi t|\xi|)=\FT E$ (V17), FT je prostá. (Bez FT: $\Box$ komutuje s~$\partial_t$, takže $\Box\partial_te=0$;
 $\partial_te(0)=\delta_0$ a $\partial_{tt}e(0)=\Delta e(0)=0$.)
 
 \emph{$\mathcal E=H e$:} pro $\varphi\in\mathcal D(\R^{1+d})$
@@ -139,10 +139,10 @@ Pro $u_0\in C^3(\R^3)$, $u_1\in C^2(\R^3)$ je tedy klasické řešení homogenn�
 \end{veta}
 \zdroj{§3.5 (Kirchhoffův vzorec)}
 \begin{dukaz}
-\emph{FT sféry.} $\langle\FT{\sigma_R},\varphi\rangle=\langle\sigma_R,\FT\varphi\rangle=\int\varphi(x)\Big(\int_{\partial B_R}e^{-ix\cdot\xi}\dS(\xi)\Big)\dx$. Vnitřní integrál je rotačně invariantní;
+\emph{FT sféry.} $\langle\FT{\sigma_R},\varphi\rangle=\langle\sigma_R,\FT\varphi\rangle=\int\varphi(x)\Big(\int_{\partial B_R}e^{-2\pi ix\cdot\xi}\dS(\xi)\Big)\dx$. Vnitřní integrál je rotačně invariantní;
 pro $x=|x|e_3$ ve sférických souřadnicích ($\dS=R^2\sin\theta\,\dd\theta\,\dd\phi$, $x\cdot\xi=R|x|\cos\theta$, $s=\cos\theta$):
-\[ \int_{\partial B_R}e^{-ix\cdot\xi}\dS=2\pi R^2\int_{-1}^1e^{-iR|x|s}\ds=2\pi R^2\frac{2\sin(R|x|)}{R|x|}=4\pi R\,\frac{\sin(R|x|)}{|x|}. \]
-\emph{Ztotožnění.} Pro $R=t$: $\FT{\sigma_t/(4\pi t)}(\xi)=\sin(t|\xi|)/|\xi|=\FT e(t,\xi)$ (V17), FT je prostá $\Rightarrow$ $e(t)=\sigma_t/(4\pi t)$.
+\[ \int_{\partial B_R}e^{-2\pi ix\cdot\xi}\dS=2\pi R^2\int_{-1}^1e^{-2\pi iR|x|s}\ds=2\pi R^2\frac{2\sin(2\pi R|x|)}{2\pi R|x|}=2R\,\frac{\sin(2\pi R|x|)}{|x|}. \]
+\emph{Ztotožnění.} Pro $R=t$: $\FT{\sigma_t/(4\pi t)}(\xi)=\frac{2t\sin(2\pi t|\xi|)}{4\pi t|\xi|}=\frac{\sin(2\pi t|\xi|)}{2\pi|\xi|}=\FT e(t,\xi)$ (V17), FT je prostá $\Rightarrow$ $e(t)=\sigma_t/(4\pi t)$.
 
 \emph{Konvoluce.} $(e(t)*g)(x)=\langle e(t),g(x-\cdot)\rangle=\frac1{4\pi t}\int_{\partial B_t(0)}g(x-y)\dS(y)=\frac{t^2}{4\pi t}\int_{S^2}g(x+t\omega)\dS(\omega)=tM_g(t,x)$
 (symetrie sféry, $|S^2|=4\pi$). Podle V19 a V18 ($E=\partial_te$): $u=\partial_t(e*u_0)+e*u_1=\partial_t(tM_{u_0})+tM_{u_1}$.

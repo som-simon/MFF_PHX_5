@@ -15,7 +15,7 @@ parts highlighted, so the notes are easier to read, search and study from.
 | [`GeoMetody/latex`](GeoMetody/latex) | Geometrické metody teoretické fyziky I | done – [`GeoMetody.pdf`](GeoMetody/latex/GeoMetody.pdf) |
 | [`JadroCastice/latex`](JadroCastice/latex) | Jaderná a částicová fyzika (NOFY029) – rozšířený výklad | done – [`JadroCastice.pdf`](JadroCastice/latex/JadroCastice.pdf), exam answers [`JadroCastice_odpovedi.pdf`](JadroCastice/latex/JadroCastice_odpovedi.pdf), worksheet [`JadroCastice_uceni.pdf`](JadroCastice/latex/JadroCastice_uceni.pdf), written-test cheat sheet [`JadroCastice_priklady.pdf`](JadroCastice/latex/JadroCastice_priklady.pdf) |
 | [`Termo_I/latex`](Termo_I/latex) | Termodynamika a statistická fyzika I (NTMF043) – přednáška + cvičení | done – [`Termo_I.pdf`](Termo_I/latex/Termo_I.pdf) |
-| [`MAT5/latex`](MAT5/latex) | Rovnice matematické fyziky (NOFY163) – studijní text podle sylabu + pracovní list k učení | done – [`MAT5.pdf`](MAT5/latex/MAT5.pdf), worksheet [`MAT5_uceni.pdf`](MAT5/latex/MAT5_uceni.pdf) |
+| [`MAT5/latex`](MAT5/latex) | Rovnice matematické fyziky (NOFY163) – studijní text podle sylabu + pracovní list k učení | done – [`MAT5.pdf`](MAT5/latex/MAT5.pdf), worksheet [`MAT5_uceni.pdf`](MAT5/latex/MAT5_uceni.pdf), exam theorems with proofs [`MAT5_vety.pdf`](MAT5/latex/MAT5_vety.pdf) + worksheet [`MAT5_vety_uceni.pdf`](MAT5/latex/MAT5_vety_uceni.pdf) |
 
 ## Structure
 
@@ -52,6 +52,9 @@ Only the `latex/` directories are tracked; the original scans are kept locally
   distributional (kernel) approach instead of separation of variables
 - `MAT5_uceni.tex` is a learning worksheet: every definition and theorem from the syllabus, in the order of `MAT5.pdf`,
   with an empty ruled box to write the statement and proof idea in by hand
+- `MAT5_vety.tex` works through the official exam list (definitions D1–D49, theorems V1–V69) in its order and numbering:
+  precise statement, proof, and a pointer to the section of `MAT5.pdf`; proofs not contained in `MAT5.pdf` are marked
+  *důkaz doplněn*. `MAT5_vety_uceni.tex` is the matching worksheet, one topic per section, boxes titled only with the item names
 - `JadroCastice_odpovedi.tex` answers the exam questions of NOFY029 concisely, using only the content of `JadroCastice.pdf`
   (each answer starts with a "V kostce" summary and points to the sections of the lecture rewrite);
   `JadroCastice_uceni.tex` is the matching worksheet with ruled boxes for handwritten answers

@@ -1,0 +1,122 @@
+\clearpage
+\section{PDR prvního řádu}
+\zdroj{§1.3 (klasifikace), §2.1--2.2 (transportní rovnice, metoda charakteristik)}
+
+Značení: $x\in\Om\subset\R^d$, $u\colon\Om\to\R$, $\nabla u=(\partial_1u,\dots,\partial_du)$, $a\cdot\nabla u=\sum_ia_i\partial_iu$.
+
+\skupina{Definice}
+\begin{definice}[D1. Lineární, semilineární, kvazilineární a nelineární PDR prvního řádu]
+Obecná PDR prvního řádu je $F(x,u,\nabla u)=0$ v~$\Om$. Rovnice je
+\begin{itemize}[nosep]
+  \item \kw{lineární}, má-li tvar $a(x)\cdot\nabla u+b(x)u=f(x)$;
+  \item \kw{semilineární}, má-li tvar $a(x)\cdot\nabla u=b(x,u)$ (koeficienty u~derivací závisí jen na $x$);
+  \item \kw{kvazilineární}, má-li tvar $a(x,u)\cdot\nabla u=b(x,u)$ (rovnice je lineární v~$\nabla u$);
+  \item \kw{plně nelineární}, není-li kvazilineární (např. eikonálová rovnice $|\nabla u|^2=1$).
+\end{itemize}
+Platí lineární $\subset$ semilineární $\subset$ kvazilineární.
+\end{definice}
+
+\begin{definice}[D2. Klasické řešení PDR prvního řádu]
+\kw{Klasickým řešením} na otevřené množině $\Om$ je funkce $u\in C^1(\Om)$, která splňuje rovnici v~každém bodě $\Om$.
+\end{definice}
+
+\begin{definice}[D3. Cauchyova úloha]
+Buď $\Gamma\subset\R^d$ nadplocha (počáteční nadplocha) s~parametrizací $\gamma\colon U\subset\R^{d-1}\to\R^d$, $s\mapsto\gamma(s)$,
+a $g\colon U\to\R$ zadaná data. \kw{Cauchyova úloha} je najít $u$ splňující
+\[
+  a(x,u)\cdot\nabla u=b(x,u)\ \text{v okolí }\Gamma,\qquad u(\gamma(s))=g(s),\ s\in U.
+\]
+Typicky $\Gamma=\{t=0\}$ a $u(0,x)=u_0(x)$.
+\end{definice}
+
+\begin{definice}[D4. Charakteristický systém a charakteristické křivky]
+Pro kvazilineární rovnici $a(x,u)\cdot\nabla u=b(x,u)$ je \kw{charakteristický systém} soustava ODR pro $(X(r),U(r))\in\R^d\times\R$
+\[
+  \vzorec{X'(r)=a\big(X(r),U(r)\big),\qquad U'(r)=b\big(X(r),U(r)\big).}
+\]
+Jeho řešení se nazývají \kw{charakteristiky}, jejich průměty $X(r)$ do $\Om$ \kw{charakteristické křivky}.
+V~lineárním případě $a=a(x)$ je první rovnice nezávislá na $U$: $X'=a(X)$, $U'=f(X)-b(X)U$.
+\end{definice}
+
+\begin{definice}[D5. Charakteristická a necharakteristická počáteční nadplocha]
+Počáteční nadplocha $\Gamma$ s~daty $g$ je \kw{necharakteristická} v~bodě $\gamma(s_0)$, jestliže vektor
+$a(\gamma(s_0),g(s_0))$ \emph{neleží} v~tečném prostoru $T_{\gamma(s_0)}\Gamma=\operatorname{span}\{\partial_{s_1}\gamma,\dots,\partial_{s_{d-1}}\gamma\}$,
+tj.
+\[
+  \det\big(a(\gamma(s_0),g(s_0))\,\big|\,\partial_{s_1}\gamma(s_0)\,\big|\cdots\big|\,\partial_{s_{d-1}}\gamma(s_0)\big)\neq0 .
+\]
+Jinak je v~tomto bodě \kw{charakteristická}. Pro $\Gamma=\{x_d=0\}$: podmínka zní $a_d(x_0,g(x_0))\neq0$.
+\end{definice}
+\begin{vysvetleni}
+Necharakteristická podmínka = charakteristika bodem $\gamma(s_0)$ protíná $\Gamma$ transverzálně, takže charakteristiky vycházející z~$\Gamma$ vyplní okolí bodu.
+Je-li $a$ tečné ke $\Gamma$, rovnice sama určuje derivaci $u$ podél $\Gamma$ a ta může být ve sporu s~daty $g$.
+\end{vysvetleni}
+
+\skupina{Věty a lemmata}
+\begin{veta}[V1. Vztah řešení lineární PDR a charakteristického systému]
+Buď $a,b,f$ spojité, $a$ lokálně lipschitzovské.
+\begin{enumerate}[nosep]
+  \item Je-li $u\in C^1(\Om)$ klasické řešení $a(x)\cdot\nabla u+b(x)u=f(x)$ a $X$ řeší $X'=a(X)$ (v~$\Om$), pak $U(r):=u(X(r))$ splňuje
+  \[ U'+b(X)U=f(X). \]
+  \item Naopak: nechť $(r,s)\mapsto X(r,s)$ (kde $X(\cdot,s)$ jsou charakteristiky startující z~$\gamma(s)\in\Gamma$) je $C^1$ difeomorfismus
+  oblasti parametrů na $\Om$ (charakteristiky pokrývají $\Om$ hladkými lokálními souřadnicemi), a $U(r,s)$ řeší $\partial_rU+b(X)U=f(X)$, $U(0,s)=g(s)$.
+  Pak $u:=U\circ X^{-1}$ je klasické řešení rovnice s~$u(\gamma(s))=g(s)$.
+\end{enumerate}
+\end{veta}
+\zdroj{§2.2}
+\begin{dukaz}
+(1) Řetízkové pravidlo: $U'(r)=\nabla u(X(r))\cdot X'(r)=a(X)\cdot\nabla u(X)=f(X)-b(X)u(X)=f(X)-b(X)U$.
+
+(2) $u=U\circ X^{-1}\in C^1$. Pro pevné $s$ derivujeme $U(r,s)=u(X(r,s))$ podle $r$:
+$\partial_rU=\nabla u(X)\cdot\partial_rX=a(X)\cdot\nabla u(X)$. Dosazením do rovnice pro $U$:
+$a(X)\cdot\nabla u(X)+b(X)u(X)=f(X)$ v~každém bodě $X(r,s)$, a protože $X$ je na $\Om$, platí rovnice všude.
+Konečně $u(\gamma(s))=u(X(0,s))=U(0,s)=g(s)$.
+\end{dukaz}
+
+\begin{veta}[V2. Vztah řešení kvazilineární PDR a charakteristického systému]
+Buď $a,b\in C^1$.
+\begin{enumerate}[nosep]
+  \item Je-li $u\in C^1(\Om)$ klasické řešení $a(x,u)\cdot\nabla u=b(x,u)$ a $X$ řeší $X'=a(X,u(X))$, pak $(X,U)$ s~$U:=u(X)$ řeší charakteristický systém.
+  \item Naopak: nechť $(X(r,s),U(r,s))$ řeší charakteristický systém s~počátkem $X(0,s)=\gamma(s)$, $U(0,s)=g(s)$, a zobrazení $(r,s)\mapsto X(r,s)$
+  je lokální $C^1$ difeomorfismus. Pak funkce $u$ definovaná vztahem $u(X(r,s))=U(r,s)$ řeší rovnici a $u(\gamma(s))=g(s)$.
+\end{enumerate}
+\end{veta}
+\zdroj{§2.2}
+\begin{dukaz}
+(1) $X'=a(X,U)$ platí z~definice a $U'=\nabla u(X)\cdot X'=a(X,u(X))\cdot\nabla u(X)=b(X,u(X))=b(X,U)$.
+
+(2) $u=U\circ X^{-1}\in C^1$. Derivováním $U(r,s)=u(X(r,s))$ podle $r$:
+\[
+  b(X,U)=\partial_rU=\nabla u(X)\cdot\partial_rX=a(X,U)\cdot\nabla u(X)=a(X,u(X))\cdot\nabla u(X),
+\]
+tedy rovnice platí v~každém bodě $X(r,s)$. Počáteční podmínka: $u(\gamma(s))=U(0,s)=g(s)$.
+\end{dukaz}
+
+\begin{veta}[V3. Lokální existence a jednoznačnost řešení Cauchyovy úlohy pro kvazilineární PDR]
+Nechť $a,b,\gamma,g\in C^1$, $\gamma$ je regulární parametrizace nadplochy $\Gamma$ ($\partial_{s_1}\gamma,\dots,\partial_{s_{d-1}}\gamma$ lineárně nezávislé)
+a data jsou necharakteristická v~bodě $x_0=\gamma(s_0)$. Pak existuje okolí $V$ bodu $x_0$ a právě jedno $u\in C^1(V)$ řešící
+$a(x,u)\cdot\nabla u=b(x,u)$ v~$V$ s~$u(\gamma(s))=g(s)$ pro $\gamma(s)\in V$. Jednoznačnost platí ve smyslu germu: dvě řešení se shodují na nějakém okolí $x_0$.
+\end{veta}
+\zdroj{§2.2 (Lokální existence -- necharakteristická podmínka)}
+\begin{dukaz}
+\emph{1. Charakteristiky z~$\Gamma$.} Pro $s$ blízko $s_0$ řešíme $\partial_rX=a(X,U)$, $\partial_rU=b(X,U)$, $X(0,s)=\gamma(s)$, $U(0,s)=g(s)$.
+Podle Picardovy--Lindelöfovy věty (a věty o~$C^1$ závislosti na počáteční podmínce) existuje $\delta>0$ a řešení $X,U\in C^1$ pro $|r|<\delta$, $|s-s_0|<\delta$.
+
+\emph{2. Invertibilita.} Jacobiho matice zobrazení $\Psi(r,s)=X(r,s)$ v~$(0,s_0)$ má sloupce
+\[
+  \partial_r X(0,s_0)=a(\gamma(s_0),g(s_0)),\qquad \partial_{s_j}X(0,s_0)=\partial_{s_j}\gamma(s_0),
+\]
+a její determinant je nenulový právě díky necharakteristické podmínce (D5). Podle věty o~inverzní funkci je $\Psi$ $C^1$ difeomorfismus
+okolí $(0,s_0)$ na okolí $V$ bodu $x_0$.
+
+\emph{3. Existence.} $u:=U\circ\Psi^{-1}$ je podle V2(2) klasické řešení s~$u(\gamma(s))=g(s)$.
+
+\emph{4. Jednoznačnost.} Buď $\tilde u$ jiné $C^1$ řešení na okolí $x_0$. Pro pevné $s$ řešme $\tilde X'=a(\tilde X,\tilde u(\tilde X))$, $\tilde X(0)=\gamma(s)$.
+Podle V2(1) je $(\tilde X,\tilde u(\tilde X))$ řešením charakteristického systému se stejnou počáteční podmínkou $(\gamma(s),g(s))$ jako $(X,U)$.
+Z~jednoznačnosti řešení ODR ($a,b\in C^1$ jsou lokálně lipschitzovské) je $\tilde X=X(\cdot,s)$ a $\tilde u(X(r,s))=U(r,s)=u(X(r,s))$.
+Body $X(r,s)$ vyplňují okolí $x_0$, tedy $\tilde u=u$ na něm.
+\end{dukaz}
+\begin{priklad}[ilustrace]
+$u_x+u_y=u^2$, $u(x,0)=h(x)$: $X=(s+r,r)$, $U=h(s)/(1-rh(s))$, tedy $u(x,y)=\dfrac{h(x-y)}{1-y\,h(x-y)}$ -- existuje jen lokálně (pro $h>0$ blow-up v~$y=1/h$).
+Necharakteristická podmínka: $a=(1,1)\notin T\Gamma=\operatorname{span}\{(1,0)\}$.
+\end{priklad}

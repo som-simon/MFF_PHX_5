@@ -1,0 +1,143 @@
+\clearpage
+\section{Konstrukce řešení Laplaceovy a Poissonovy rovnice}
+\zdroj{§5.1, §5.3}
+
+\skupina{Definice}
+\begin{definice}[D45. Fundamentální řešení Laplaceova operátoru]
+\kw{Fundamentální řešení} operátoru $-\Delta$ je lokálně integrovatelná funkce $\Phi$ splňující
+\[ \int_{\R^d}\Phi\,(-\Delta\varphi)\dx=\varphi(0)\qquad\text{pro každou }\varphi\in C_c^\infty(\R^d), \]
+tj. $-\Delta\Phi=\delta_0$ v~$\mathcal D'(\R^d)$.
+\end{definice}
+
+\begin{definice}[D46. Newtonův a logaritmický potenciál]
+Pro $f\in C_c(\R^d)$ je \kw{Newtonův} ($d\ge3$) resp. \kw{logaritmický} ($d=2$) \kw{potenciál} funkce $f$
+\[ u=\Phi*f,\qquad u(x)=\int_{\R^d}\Phi(x-y)f(y)\dy, \]
+kde $\Phi$ je radiální fundamentální řešení z~V62.
+\end{definice}
+
+\begin{definice}[D47. Greenova funkce pro Dirichletovu úlohu]
+\kw{Dirichletova Greenova funkce} oblasti $\Om$ je
+\[ \vzorec{G_\Om(x,y)=\Phi(y-x)-h_x(y)},\qquad x,y\in\Om,\ x\ne y, \]
+kde \kw{korektor} $h_x$ je harmonický v~$\Om$ (v~proměnné $y$) a na hranici nabývá hodnot $h_x(y)=\Phi(y-x)$, $y\in\pOm$. Tedy $-\Delta_yG_\Om(x,\cdot)=\delta_x$ a $G_\Om(x,\cdot)=0$ na $\pOm$.
+\end{definice}
+
+\begin{definice}[D48. Poissonovo jádro na kouli]
+Poissonovo jádro koule $B_R(a)$ je
+\[ \vzorec{P(x,y)=\frac{R^2-|x-a|^2}{|S^{d-1}|\,R\,|x-y|^d}},\qquad x\in B_R(a),\ y\in\partial B_R(a). \]
+\end{definice}
+
+\begin{definice}[D49. Distribuční řešení Poissonovy rovnice]
+$u\in\mathcal D'(\Om)$ je \kw{distribuční řešení} Poissonovy rovnice, jestliže $\langle u,-\Delta\varphi\rangle=\langle f,\varphi\rangle$ pro všechna $\varphi\in\mathcal D(\Om)$.
+\end{definice}
+
+\skupina{Věty a lemmata}
+\begin{veta}[{V62. Odvození fundamentálního řešení v dimenzích $d=2$ a $d\ge3$}]
+Radiální fundamentální řešení $-\Delta$ je
+\[ \vzorec{\Phi(x)=-\frac1{2\pi}\log|x|\ \ (d=2),\qquad \Phi(x)=\frac{|x|^{2-d}}{(d-2)|S^{d-1}|}\ \ (d\ge3).} \]
+Je harmonické mimo počátek a má jednotkový tok: $\displaystyle-\int_{\partial B_r}\partial_n\Phi\dS=1$ pro každé $r>0$.
+\end{veta}
+\zdroj{§5.1 (Odvození fundamentálního řešení)}
+\begin{dukaz}
+Laplace je invariantní vůči rotacím, hledáme $\Phi(x)=v(r)$, $r=|x|$. Z~$\partial_ir=x_i/r$:
+$\Delta v(|x|)=v''+\frac{d-1}rv'$. Rovnice $v''+\frac{d-1}{r}v'=0$ pro $r>0$ dává $(r^{d-1}v')'=0$, tj. $v'=Cr^{1-d}$ a
+\[ v=C\log r\ (d=2),\qquad v=\frac{C}{2-d}r^{2-d}\ (d\ge3) \]
+(aditivní konstantu volíme nulovou). \emph{Normalizace tokem:} na $\partial B_r$ je $\partial_n\Phi=v'(r)=Cr^{1-d}$ a
+$-\int_{\partial B_r}\partial_n\Phi\dS=-Cr^{1-d}|S^{d-1}|r^{d-1}=-C|S^{d-1}|\overset!=1$, tedy $C=-1/|S^{d-1}|$. Pro $d=2$: $\Phi=-\frac1{2\pi}\log r$; pro $d\ge3$: $\Phi=\frac{r^{2-d}}{(d-2)|S^{d-1}|}$.
+\end{dukaz}
+\begin{vysvetleni}
+Proč tok $=1$: formálně $\int_{B_r}(-\Delta\Phi)=-\int_{\partial B_r}\partial_n\Phi$ a chceme $\int_{B_r}\delta_0=1$. Ve 3D je $\Phi=\frac1{4\pi|x|}$ -- coulombický potenciál jednotkového náboje.
+\end{vysvetleni}
+
+\begin{veta}[{V63. Distribuční identita $-\Delta\Phi=\delta_0$}]
+Pro $\Phi$ z~V62 platí $-\Delta\Phi=\delta_0$ v~$\mathcal D'(\R^d)$.
+\end{veta}
+\zdroj{§5.1 ($\Phi$ je fundamentální řešení)}
+\begin{dukaz}
+$\Phi\in L^1_{loc}$ ($|\log r|r$ resp. $r^{2-d}r^{d-1}=r$ jsou integrovatelné u~nuly). Pro $\varphi\in C_c^\infty$ a $U_\eps=\{|x|>\eps\}$ (dominovaná konvergence):
+$\langle-\Delta\Phi,\varphi\rangle=\int\Phi(-\Delta\varphi)=\lim_{\eps\to0}\int_{U_\eps}\Phi(-\Delta\varphi)$.
+Druhá Greenova identita na $U_\eps$ (normála $\nu=-x/\eps$ míří do počátku; $\Delta\Phi=0$ v~$U_\eps$):
+\[ \int_{U_\eps}\Phi(-\Delta\varphi)\dx=\int_{\partial B_\eps}\big(\varphi\,\partial_\nu\Phi-\Phi\,\partial_\nu\varphi\big)\dS . \]
+\emph{Druhý člen:} $\big|\int_{\partial B_\eps}\Phi\partial_\nu\varphi\big|\le\|\nabla\varphi\|_\infty|\Phi(\eps)||S^{d-1}|\eps^{d-1}\sim\eps|\log\eps|$ resp. $\eps\to0$.
+\emph{První člen:} $\partial_\nu\Phi=-v'(\eps)=\frac{\eps^{1-d}}{|S^{d-1}|}=\frac{1}{|\partial B_\eps|}$, tedy $\int_{\partial B_\eps}\varphi\,\partial_\nu\Phi=\avint_{\partial B_\eps}\varphi\dS\to\varphi(0)$.
+Celkem $\langle-\Delta\Phi,\varphi\rangle=\varphi(0)$.
+\end{dukaz}
+
+\begin{veta}[V64. Konstrukce řešení konvolucí s fundamentálním řešením]
+Pro distribuci $f$ s~kompaktním nosičem je $u=\Phi*f$ distribuční řešení $-\Delta u=f$ v~$\R^d$.
+\end{veta}
+\zdroj{§5.1 (Poissonova rovnice na $\R^d$)}
+\begin{dukaz}
+Konvoluce je definovaná ($\supp f$ kompaktní). Podle V9, V63, V10: $-\Delta(\Phi*f)=(-\Delta\Phi)*f=\delta_0*f=f$ (speciální případ V11).
+\end{dukaz}
+
+\begin{veta}[V65. Podmínky, za nichž je získané řešení klasické]
+Pro $f\in C_c^2(\R^d)$ je $u=\Phi*f$ klasické řešení $-\Delta u=f$ na celém $\R^d$.
+\end{veta}
+\zdroj{§5.1 (řešení Poissonovy rovnice na celém prostoru)}
+\begin{dukaz}
+$u(x)=\int\Phi(y)f(x-y)\dy$. Protože $\Phi\in L^1_{loc}$ a $f\in C_c^2$, lze derivovat pod integrálem (derivace dopadnou na $f$; majoranta $|\Phi(y)|\,\|D^2f\|_\infty\chi_{\{y\in x-\supp f\}}$,
+lokálně stejnoměrně v~$x$): $u\in C^2(\R^d)$ a $\Delta u=\Phi*\Delta f$. Pro $u\in C^2$ splývá klasický a distribuční laplacián (V6), a distribučně $-\Delta u=f$ (V64);
+obě strany jsou spojité funkce, tedy rovnost platí bodově.
+
+\emph{Přímo} (jako v~MAT5): rozdělíme $\int_{B_\eps}+\int_{\R^d\setminus B_\eps}$ v~$\Delta u(x)=\int\Phi(y)\Delta_yf(x-y)\dy$; první člen je $O(\eps^2|\log\eps|)$, ve druhém dvakrát per partes jako ve V63 dostaneme $-f(x)$.
+\end{dukaz}
+
+\begin{veta}[V66. Greenův reprezentační vzorec]
+Pro $u\in C^2(\clOm)$ na omezené hladké oblasti a $x\in\Om$ platí
+\[ \vzorec{u(x)=\int_\Om\Phi(y-x)\big(-\Delta u(y)\big)\dy+\int_{\pOm}\Big(\Phi(y-x)\,\partial_nu(y)-u(y)\,\partial_{n_y}\Phi(y-x)\Big)\dS_y}. \]
+\end{veta}
+\zdroj{§5.3 (Věta o~třech potenciálech)}
+\begin{dukaz}
+Druhá Greenova identita pro $u$ a $\Phi(\cdot-x)$ na $V_\eps=\Om\setminus\overline{B_\eps(x)}$ (kde $\Delta_y\Phi(y-x)=0$):
+\[ \int_{V_\eps}\Phi(y-x)(-\Delta u)\dy=\int_{\partial V_\eps}\big(u\,\partial_n\Phi-\Phi\,\partial_nu\big)\dS . \]
+$\partial V_\eps=\pOm\cup\partial B_\eps(x)$, na $\partial B_\eps(x)$ míří vnější normála $V_\eps$ do $x$. Stejně jako ve V63:
+$\int_{\partial B_\eps(x)}u\,\partial_n\Phi\to u(x)$ a $\int_{\partial B_\eps(x)}\Phi\,\partial_nu\to0$. Levá strana jde k~$\int_\Om\Phi(y-x)(-\Delta u)$ ($\Phi\in L^1_{loc}$). Tedy
+\[ \int_\Om\Phi(y-x)(-\Delta u)\dy=\int_{\pOm}\big(u\,\partial_n\Phi-\Phi\,\partial_nu\big)\dS+u(x), \]
+což je po přeuspořádání tvrzení.
+\end{dukaz}
+\begin{vysvetleni}
+Tři potenciály: objemový ($\Phi*(-\Delta u)$), jednoduchá vrstva (hustota $\partial_nu$) a dvojvrstva (hustota $u$). Na hranici ale nemůžeme předepsat $u$ i $\partial_nu$ zároveň -- proto Greenova funkce.
+\end{vysvetleni}
+
+\begin{veta}[V67. Reprezentace řešení Dirichletovy úlohy pomocí Greenovy funkce]
+Existuje-li Greenova funkce s~potřebnou regularitou až k~hranici ($h_x\in C^2(\clOm)$), pak pro řešení $u\in C^2(\clOm)$ Dirichletovy úlohy $-\Delta u=f$, $u=g$ na $\pOm$ platí
+\[ \vzorec{u(x)=\int_\Om G_\Om(x,y)f(y)\dy-\int_{\pOm}g(y)\,\partial_{n_y}G_\Om(x,y)\dS_y}. \]
+\end{veta}
+\zdroj{§5.3 (reprezentace Greenovou funkcí)}
+\begin{dukaz}
+Druhá Greenova identita pro $u$ a harmonickou $h_x$ (bez singularity): $\int_\Om h_x(-\Delta u)\dy=\int_{\pOm}\big(u\,\partial_nh_x-h_x\,\partial_nu\big)\dS$.
+Odečteme od V66 a použijeme $\Phi(y-x)-h_x(y)=G_\Om(x,y)=0$ na $\pOm$:
+\[ u(x)=\int_\Om G_\Om(x,y)(-\Delta u)\dy+\int_{\pOm}\underbrace{G_\Om\,\partial_nu}_{=0}\dS-\int_{\pOm}u\,\partial_{n_y}G_\Om\dS . \]
+Dosadíme $-\Delta u=f$ a $u=g$ na $\pOm$. (Neznámé $\partial_nu$ z~vzorce vypadlo -- to je účel korektoru.)
+\end{dukaz}
+
+\begin{veta}[V68. Řešení Dirichletovy úlohy na kouli pomocí Poissonova jádra]
+Pro $g\in C(\partial B_R(a))$ je
+\[ \vzorec{u(x)=\int_{\partial B_R(a)}P(x,y)g(y)\dS_y},\quad x\in B_R(a),\qquad u:=g\ \text{na }\partial B_R(a), \]
+jediné harmonické řešení spojité na uzavřené kouli s~hraniční hodnotou $g$.
+\end{veta}
+\zdroj{§5.3 (Greenova funkce koule, Poissonův vzorec pro kouli)}
+\begin{dukaz}
+BÚNO $a=0$. \emph{Greenova funkce koule} (inverze vůči sféře $x\mapsto\tilde x=R^2x/|x|^2$): $G(x,y)=\Phi(y-x)-\Phi\big(\tfrac{|x|}{R}(y-\tilde x)\big)$;
+korektor je harmonický v~$y\in B_R$ ($\tilde x\notin\overline{B_R}$) a pro $|y|=R$ platí $\frac{|x|}R|y-\tilde x|=|y-x|$, tedy $G=0$ na hranici.
+Výpočtem $-\partial_{n_y}G(x,y)=\dfrac{R^2-|x|^2}{|S^{d-1}|R|x-y|^d}=P(x,y)$, takže V67 motivuje vzorec. Dokážeme, že funguje:
+\begin{enumerate}[nosep]
+  \item $P(\cdot,y)$ je harmonická v~$B_R$ (jako $-\partial_nG$, $G$ harmonická v~$x$ díky symetrii $G(x,y)=G(y,x)$, nebo přímým výpočtem), tedy $u\in C^\infty(B_R)$ harmonická (derivace pod integrálem).
+  \item $P>0$ a $\int_{\partial B_R}P(x,y)\dS_y=1$ (V67 pro $u\equiv1$).
+  \item Pro $x_0\in\partial B_R$ a $\delta>0$: $\sup_{|y-x_0|\ge\delta}P(x,y)\to0$ pro $x\to x_0$ (čitatel $R^2-|x|^2\to0$, jmenovatel $\ge(\delta/2)^d$).
+\end{enumerate}
+Pak $|u(x)-g(x_0)|\le\int P|g(y)-g(x_0)|\le\sup_{|y-x_0|<\delta}|g(y)-g(x_0)|+2\|g\|_\infty\int_{|y-x_0|\ge\delta}P\to0$ (stejně jako V34), tedy $u\in C(\overline{B_R})$.
+Jednoznačnost: V59.
+\end{dukaz}
+
+\begin{veta}[V69. Weylovo lemma (pokud bylo probráno)]
+Je-li $u\in\mathcal D'(\Om)$ a $\Delta u=0$ v~$\mathcal D'(\Om)$, je $u$ regulární distribucí určenou hladkou harmonickou funkcí.
+\end{veta}
+\begin{dukaz}
+\pozn{důkaz doplněn, v MAT5 není}
+Buď $\rho$ radiální vyhlazovací jádro. Na $\Om_\eps$ je $u_\eps=\rho_\eps*u$ hladká funkce a $\Delta u_\eps=\rho_\eps*\Delta u=0$ (V9), tedy $u_\eps$ je klasicky harmonická.
+Podle důkazu V54 (vlastnost střední hodnoty) je $u_\eps*\rho_\delta=u_\eps$ na $\Om_{\eps+\delta}$. Konvoluce komutují, takže $u_\eps*\rho_\delta=(u*\rho_\delta)*\rho_\eps=u_\delta*\rho_\eps$, tj.
+\[ u_\eps=u_\delta*\rho_\eps\quad\text{na }\Om_{\eps+\delta}. \]
+Pro $\eps\to0$: levá strana $\rho_\eps*u\to u$ v~$\mathcal D'$, pravá $u_\delta*\rho_\eps\to u_\delta$ (stejnoměrně na kompaktech, $u_\delta$ spojitá). Tedy $u=u_\delta$ na $\Om_\delta$ -- hladká harmonická funkce.
+Protože $\delta>0$ je libovolné, platí to na celém $\Om$.
+\end{dukaz}

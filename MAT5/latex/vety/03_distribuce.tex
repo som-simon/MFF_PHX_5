@@ -1,0 +1,149 @@
+\clearpage
+\section{Distribuce}
+\zdroj{§A.3}
+
+\skupina{Definice}
+\begin{definice}[D9. Prostor testovacích funkcí a konvergence v něm]
+$\mathcal D(\Om):=C_c^\infty(\Om)$ -- hladké funkce s~kompaktním nosičem v~$\Om$.
+Posloupnost $\varphi_n\to\varphi$ v~$\mathcal D(\Om)$, jestliže existuje kompakt $K\subset\Om$ s~$\supp\varphi_n\subset K$ pro všechna $n$
+a $D^\alpha\varphi_n\rightrightarrows D^\alpha\varphi$ (stejnoměrně) pro každý multiindex $\alpha$.
+\end{definice}
+
+\begin{definice}[D10. Distribuce a regulární distribuce]
+\kw{Distribuce} je lineární funkcionál $T\colon\mathcal D(\Om)\to\R$ (nebo $\C$), který je spojitý: $\varphi_n\to\varphi$ v~$\mathcal D$ $\Rightarrow$ $\langle T,\varphi_n\rangle\to\langle T,\varphi\rangle$.
+Prostor distribucí značíme $\mathcal D'(\Om)$.
+Funkce $f\in L^1_{loc}(\Om)$ určuje \kw{regulární distribuci}
+\[ \langle T_f,\varphi\rangle=\int_\Om f\varphi\dx . \]
+(Spojitost: $|\langle T_f,\varphi_n-\varphi\rangle|\le\|f\|_{L^1(K)}\|\varphi_n-\varphi\|_\infty\to0$.)
+\end{definice}
+
+\begin{definice}[D11. Diracova distribuce]
+Pro $a\in\Om$ je \kw{Diracova distribuce} $\langle\delta_a,\varphi\rangle=\varphi(a)$. Není regulární.
+\end{definice}
+
+\begin{definice}[D12. Distribuční derivace]
+Pro $T\in\mathcal D'(\Om)$ a multiindex $\alpha$:
+\[ \vzorec{\langle\partial^\alpha T,\varphi\rangle=(-1)^{|\alpha|}\langle T,\partial^\alpha\varphi\rangle},\qquad\varphi\in\mathcal D(\Om). \]
+Motivace: per partes pro hladké $T=T_f$, hraniční členy jsou nulové díky kompaktnímu nosiči $\varphi$.
+\end{definice}
+
+\begin{definice}[D13. Nosič distribuce]
+$T$ \emph{mizí} na otevřené $U\subset\Om$, je-li $\langle T,\varphi\rangle=0$ pro všechna $\varphi\in\mathcal D(U)$.
+\kw{Nosič} $\supp T$ je doplněk (v~$\Om$) největší otevřené množiny, na níž $T$ mizí (= sjednocení všech takových $U$). Např. $\supp\delta_a=\{a\}$.
+\end{definice}
+
+\begin{definice}[D14. Násobení distribuce hladkou funkcí]
+Pro $h\in C^\infty(\Om)$ a $T\in\mathcal D'(\Om)$: $\langle hT,\varphi\rangle:=\langle T,h\varphi\rangle$. (Je to distribuce, protože $\varphi\mapsto h\varphi$ je spojité v~$\mathcal D$.)
+Např. $h\delta_a=h(a)\delta_a$.
+\end{definice}
+
+\begin{definice}[D15. Konvoluce distribucí a podmínky její definovatelnosti]
+Pro $S,T\in\mathcal D'(\R^d)$ definujeme
+\[
+  \langle S*T,\varphi\rangle:=\big\langle S_x\otimes T_y,\ \chi(x,y)\,\varphi(x+y)\big\rangle,
+\]
+kde $\chi\in C_c^\infty(\R^{2d})$ je rovno $1$ na okolí množiny $(\supp S\times\supp T)\cap\{(x,y):x+y\in\supp\varphi\}$ (kompaktní odříznutí).
+Definice je korektní (nezávisí na $\chi$), je-li sčítání $(x,y)\mapsto x+y$ \emph{vlastní} na $\supp S\times\supp T$,
+tj. pro každý kompakt $K$ je $\{(x,y)\in\supp S\times\supp T:x+y\in K\}$ kompaktní. Postačuje zejména, aby \pozor{jeden z~nosičů byl kompaktní}.
+Pro $T=\varphi$ hladkou: $(S*\varphi)(x)=\langle S,\varphi(x-\cdot)\rangle$.
+\end{definice}
+
+\begin{definice}[D16. Fundamentální řešení lineárního diferenciálního operátoru]
+Buď $L=\sum_{|\alpha|\le m}c_\alpha\partial^\alpha$ s~konstantními koeficienty. \kw{Fundamentální řešení} $L$ je distribuce $E\in\mathcal D'(\R^d)$ splňující
+\[ \vzorec{LE=\delta_0}. \]
+Příklady: $\Phi$ pro $-\Delta$ (kap.~9), $H(t)G(t,x)$ pro $\partial_t-\Delta$ (kap.~6), $\mathcal E$ pro $\partial_{tt}-\Delta$ (kap.~5).
+\end{definice}
+
+\skupina{Věty a lemmata}
+\begin{veta}[V6. Vztah klasické a distribuční derivace]
+Pro $f\in C^1(\Om)$ je distribuční derivace regulární distribuce $T_f$ rovna regulární distribuci klasické derivace: $\partial_iT_f=T_{\partial_if}$.
+(Indukcí: pro $f\in C^k$ a $|\alpha|\le k$ je $\partial^\alpha T_f=T_{\partial^\alpha f}$.)
+\end{veta}
+\begin{dukaz}
+Per partes (Fubini v~proměnné $x_i$), hraniční člen je nulový, protože $\varphi$ má kompaktní nosič v~$\Om$:
+\[
+  \langle\partial_iT_f,\varphi\rangle=-\int_\Om f\,\partial_i\varphi\dx=\int_\Om\partial_if\,\varphi\dx=\langle T_{\partial_if},\varphi\rangle .
+\]
+\end{dukaz}
+
+\begin{veta}[V7. Distribuční derivace funkce se skokem]
+Nechť $f\colon\R\to\R$ je po částech $C^1$ s~jediným skokem v~bodě $a$, existují konečné limity $f(a\pm)$ a klasická derivace $f'_{\text{klas}}$ (mimo $a$) je lokálně integrovatelná. Pak v~$\mathcal D'(\R)$
+\[ \vzorec{f'=f'_{\text{klas}}+\big(f(a+)-f(a-)\big)\delta_a .} \]
+Speciálně $H'=\delta_0$ pro Heavisideovu funkci.
+\end{veta}
+\zdroj{§A.3 (formální pravidla)}
+\begin{dukaz}
+Rozdělíme integrál a na každé půlpřímce provedeme per partes ($\varphi$ má kompaktní nosič):
+\[
+\begin{aligned}
+  \langle f',\varphi\rangle=-\int_{-\infty}^af\varphi'\dx-\int_a^\infty f\varphi'\dx
+  &=-f(a-)\varphi(a)+\int_{-\infty}^af'_{\text{klas}}\varphi\dx+f(a+)\varphi(a)+\int_a^\infty f'_{\text{klas}}\varphi\dx\\
+  &=\int_\R f'_{\text{klas}}\varphi\dx+\big(f(a+)-f(a-)\big)\varphi(a).
+\end{aligned}
+\]
+\end{dukaz}
+
+\begin{veta}[V8. Vlastnosti distribučních derivací]
+Pro $S,T\in\mathcal D'(\Om)$, $\lambda,\mu\in\R$, $h\in C^\infty(\Om)$:
+\begin{enumerate}[nosep]
+  \item linearita: $\partial^\alpha(\lambda S+\mu T)=\lambda\partial^\alpha S+\mu\partial^\alpha T$;
+  \item komutativita: $\partial_i\partial_jT=\partial_j\partial_iT$ (každá distribuce je nekonečně diferencovatelná);
+  \item spojitost: $T_n\to T$ v~$\mathcal D'$ (slabě, tj. $\langle T_n,\varphi\rangle\to\langle T,\varphi\rangle$ pro všechna $\varphi$) $\Rightarrow$ $\partial^\alpha T_n\to\partial^\alpha T$;
+  \item Leibnizovo pravidlo: $\partial_i(hT)=(\partial_ih)T+h\,\partial_iT$.
+\end{enumerate}
+\end{veta}
+\begin{dukaz}
+\pozn{důkaz doplněn, v MAT5 není}
+Každá vlastnost se přenese na testovací funkci.
+(1) Linearita $T\mapsto\langle T,\partial^\alpha\varphi\rangle$.
+(2) $\langle\partial_i\partial_jT,\varphi\rangle=\langle T,\partial_j\partial_i\varphi\rangle=\langle T,\partial_i\partial_j\varphi\rangle=\langle\partial_j\partial_iT,\varphi\rangle$ ze Schwarzovy věty pro hladkou $\varphi$.
+(3) $\langle\partial^\alpha T_n,\varphi\rangle=(-1)^{|\alpha|}\langle T_n,\partial^\alpha\varphi\rangle\to(-1)^{|\alpha|}\langle T,\partial^\alpha\varphi\rangle=\langle\partial^\alpha T,\varphi\rangle$, neboť $\partial^\alpha\varphi\in\mathcal D$.
+(4) Ze součinového pravidla $h\partial_i\varphi=\partial_i(h\varphi)-(\partial_ih)\varphi$:
+\[
+  \langle\partial_i(hT),\varphi\rangle=-\langle T,h\partial_i\varphi\rangle=-\langle T,\partial_i(h\varphi)\rangle+\langle T,(\partial_ih)\varphi\rangle
+  =\langle h\,\partial_iT,\varphi\rangle+\langle(\partial_ih)T,\varphi\rangle .
+\]
+\end{dukaz}
+
+\begin{veta}[V9. Vlastnosti konvoluce a derivování konvoluce]
+Je-li konvoluce $S*T$ definována (sčítání vlastní na $\supp S\times\supp T$, např. jeden nosič kompaktní), pak
+\[ S*T=T*S,\qquad \vzorec{\partial^\alpha(S*T)=(\partial^\alpha S)*T=S*(\partial^\alpha T)},\qquad \supp(S*T)\subset\overline{\supp S+\supp T}. \]
+\end{veta}
+\zdroj{§A.3}
+\begin{dukaz}
+\pozn{důkaz doplněn, v MAT5 jen formálně}
+\emph{Komutativita:} $\varphi(x+y)$ je symetrická v~$(x,y)$ a tenzorový součin splňuje $\langle S_x\otimes T_y,\psi(x,y)\rangle=\langle T_y\otimes S_x,\psi(x,y)\rangle$ (Fubiniho věta pro distribuce).
+
+\emph{Derivace:} $\partial_{x_i}[\varphi(x+y)]=\partial_{y_i}[\varphi(x+y)]=(\partial_i\varphi)(x+y)$. Tedy (odříznutí $\chi$ je rovno $1$ na okolí relevantní množiny, takže jeho derivace nepřispívají)
+\[
+  \langle\partial_i(S*T),\varphi\rangle=-\langle S_x\otimes T_y,(\partial_i\varphi)(x+y)\rangle=-\langle S_x\otimes T_y,\partial_{x_i}[\varphi(x+y)]\rangle=\langle(\partial_iS)*T,\varphi\rangle,
+\]
+a s~$\partial_{y_i}$ místo $\partial_{x_i}$ dostaneme $S*\partial_iT$. Indukcí pro $\partial^\alpha$.
+
+\emph{Nosič:} je-li $\supp\varphi$ disjunktní s~$\overline{\supp S+\supp T}$, je $\varphi(x+y)=0$ na okolí $\supp S\times\supp T$, tedy $\langle S*T,\varphi\rangle=0$.
+\end{dukaz}
+
+\begin{veta}[V10. Konvoluce s Diracovou distribucí]
+Pro každou $T\in\mathcal D'(\R^d)$ platí $T*\delta_0=T$ a $T*\delta_a=T(\cdot-a)$ (posunutí: $\langle T(\cdot-a),\varphi\rangle=\langle T,\varphi(\cdot+a)\rangle$).
+\end{veta}
+\begin{dukaz}
+$\delta_a$ má kompaktní nosič, takže konvoluce je definovaná, a
+\[
+  \langle T*\delta_a,\varphi\rangle=\langle T_x\otimes(\delta_a)_y,\varphi(x+y)\rangle=\langle T_x,\varphi(x+a)\rangle=\langle T(\cdot-a),\varphi\rangle .
+\]
+Pro $a=0$ je to $\langle T,\varphi\rangle$. (Formálně: $\int\delta_0(x-y)g(y)\dy=g(x)$.)
+\end{dukaz}
+
+\begin{veta}[V11. Konstrukce řešení lineární PDR s konstantními koeficienty pomocí fundamentálního řešení za vhodných předpokladů]
+Buď $L$ lineární diferenciální operátor s~konstantními koeficienty, $E$ jeho fundamentální řešení ($LE=\delta_0$) a $f\in\mathcal D'(\R^d)$ s~kompaktním nosičem
+(nebo obecněji tak, aby $E*f$ byla definována). Pak $u=E*f$ splňuje $Lu=f$ v~$\mathcal D'(\R^d)$.
+\end{veta}
+\zdroj{§A.3 (definice fundamentálního řešení)}
+\begin{dukaz}
+Podle V9 (konvoluce je definována, protože $\supp f$ je kompaktní) a V10:
+\[ L(E*f)=\sum_\alpha c_\alpha\partial^\alpha(E*f)=\Big(\sum_\alpha c_\alpha\partial^\alpha E\Big)*f=(LE)*f=\delta_0*f=f . \]
+\end{dukaz}
+\begin{vysvetleni}
+Fundamentální řešení je „odezva na jednotkový bodový zdroj``; obecný zdroj $f=\int f(y)\delta_y\dy$ je superpozice bodových, a díky linearitě a translační invarianci
+je odezva $\int f(y)E(x-y)\dy=E*f$.
+\end{vysvetleni}

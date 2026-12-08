@@ -1,0 +1,261 @@
+\clearpage
+\section{Vlnová rovnice}
+\zdroj{§3 (v~MAT5 s~rychlostí $c$; zde $c=1$ a FT bez $2\pi$)}
+
+Značení: $Q=(0,T)\times\Om$, $\Box u=u_{tt}-\Delta u$, $B_r(x)$ koule, $\partial B_r(x)$ sféra, $|S^{d-1}|$ povrch jednotkové sféry ($|S^2|=4\pi$).
+
+\skupina{Definice}
+\begin{definice}[D20. Vlnová rovnice a klasické řešení]
+\kw{Vlnová rovnice} je $u_{tt}-\Delta u=f$ v~$Q$. \kw{Klasické řešení} je $u\in C^2(Q)$ splňující rovnici v~každém bodě $Q$.
+\end{definice}
+
+\begin{definice}[D21. Cauchyova úloha a její klasické řešení]
+\kw{Cauchyova úloha} v~$\R^d$: $u_{tt}-\Delta u=f$ v~$(0,T)\times\R^d$, $u(0,x)=u_0(x)$, $u_t(0,x)=u_1(x)$.
+Klasické řešení je $u\in C^2((0,T)\times\R^d)$, pro které $u$ a $u_t$ mají spojité stopy v~$t=0$ (tj. $u\in C^1([0,T)\times\R^d)$) rovné $u_0$, $u_1$.
+\end{definice}
+
+\begin{definice}[D22. Dirichletova počátečně-okrajová úloha a její klasické řešení]
+Na $Q=(0,T)\times\Om$: $u_{tt}-\Delta u=f$ v~$Q$, $u(0)=u_0$, $u_t(0)=u_1$ v~$\Om$ a \kw{Dirichletova podmínka} $u=g$ na $(0,T)\times\pOm$.
+Klasické řešení: $u\in C^2(Q)\cap C^1([0,T)\times\Om)\cap C([0,T)\times\clOm)$, nabývá počátečních i okrajových hodnot spojitě.
+\end{definice}
+
+\begin{definice}[D23. Neumannova počátečně-okrajová úloha a její klasické řešení]
+Jako D22, ale místo hodnoty se předepisuje normálová derivace $\partial_nu=\nabla u\cdot n=g$ na $(0,T)\times\pOm$ ($n$ vnější normála).
+Klasické řešení má navíc spojitou stopu gradientu na $(0,T)\times\pOm$ (např. $u\in C^1([0,T)\times\clOm)$).
+\end{definice}
+
+\begin{definice}[D24. Sférický a objemový průměr]
+\kw{Sférický průměr} funkce $g$:
+\[ M_g(r,x)=\frac{1}{|S^{d-1}|}\int_{S^{d-1}}g(x+r\omega)\dS(\omega)=\frac{1}{|\partial B_r(x)|}\int_{\partial B_r(x)}g\dS=\avint_{\partial B_r(x)}g\dS . \]
+\kw{Objemový průměr}: $\displaystyle\frac{1}{|B_r|}\int_{B_r(x)}g(y)\dy=\avint_{B_r(x)}g\dy$.
+\end{definice}
+
+\begin{definice}[D25. Energie řešení]
+Energie řešení na oblasti $\Om$ v~čase $t$:
+\[ \vzorec{\mathcal E_n(t)=\frac12\int_\Om\big(|u_t(t,x)|^2+|\nabla u(t,x)|^2\big)\dx} \quad\text{(kinetická + potenciální).} \]
+\end{definice}
+
+\begin{definice}[D26. Oblast závislosti a oblast vlivu]
+\kw{Oblast závislosti} bodu $(t,x)$ je množina bodů počáteční plochy (a časoprostoru, pro pravou stranu), jejichž data mohou ovlivnit hodnotu $u(t,x)$;
+pro vlnovou rovnici je to $\overline{B_t(x)}\times\{0\}$ a zpětný kužel $\{(s,y):0\le s\le t,\ |y-x|\le t-s\}$.
+\kw{Oblast vlivu} množiny $A$ je množina bodů, které mohou být ovlivněny změnou dat v~$A$; pro $A\subset\{t=0\}$ je to $\{(t,x):\operatorname{dist}(x,A)\le t\}$.
+\end{definice}
+
+\begin{definice}[D27. Distribuční řešení vlnové rovnice]
+$u\in\mathcal D'(Q)$ je \kw{distribuční řešení} $u_{tt}-\Delta u=f$, jestliže
+\[ \langle u,\varphi_{tt}-\Delta\varphi\rangle=\langle f,\varphi\rangle\qquad\text{pro všechna }\varphi\in\mathcal D(Q). \]
+\end{definice}
+
+\begin{definice}[{D28. Speciální řešení $e,E$ s počátečními daty $(0,\delta_0)$ a $(\delta_0,0)$}]
+$e,E\in C^\infty(\R;\mathcal S'(\R^d))$ řeší homogenní vlnovou rovnici $\partial_{tt}e-\Delta e=0$, $\partial_{tt}E-\Delta E=0$ s~daty
+\[ e(0)=0,\ \partial_te(0)=\delta_0;\qquad E(0)=\delta_0,\ \partial_tE(0)=0 . \]
+\end{definice}
+
+\begin{definice}[D29. Retardované fundamentální řešení $\mathcal E$ časoprostorového vlnového operátoru]
+$\mathcal E\in\mathcal D'(\R^{1+d})$ splňující $(\partial_{tt}-\Delta)\mathcal E=\delta_{(0,0)}=\delta_0(t)\otimes\delta_0(x)$ a $\supp\mathcal E\subset\{t\ge0\}$.
+\end{definice}
+
+\skupina{Věty a lemmata}
+\begin{veta}[V17. Konstrukce $e$ a $E$ pomocí prostorové Fourierovy transformace]
+Pro prostorovou FT platí
+\[ \vzorec{\FT e(t,\xi)=\frac{\sin(t|\xi|)}{|\xi|}}\ \ (\FT e(t,0)=t),\qquad \vzorec{\FT E(t,\xi)=\cos(t|\xi|)}. \]
+\end{veta}
+\zdroj{§3.5 (Výpočet $e$ Fourierovou transformací)}
+\begin{dukaz}
+FT v~$x$ (V12: $\FT{\Delta e}=-|\xi|^2\FT e$, V14: $\FT{\delta_0}=1$) převede úlohu pro $e$ na ODR v~$t$ pro každé $\xi$:
+\[ \partial_{tt}\FT e+|\xi|^2\FT e=0,\qquad\FT e(0,\xi)=0,\qquad\partial_t\FT e(0,\xi)=1 . \]
+Harmonický oscilátor s~frekvencí $|\xi|$: $\FT e=A\cos(t|\xi|)+B\sin(t|\xi|)$, $A=0$, $B|\xi|=1$. Pro $E$: data $\FT E(0)=1$, $\partial_t\FT E(0)=0$ dávají $\cos(t|\xi|)$.
+
+\emph{Rigorózně:} funkce $\frac{\sin(t|\xi|)}{|\xi|}$ a $\cos(t|\xi|)$ jsou hladké v~$(t,\xi)$ (sudé v~$|\xi|$) a omezené se všemi derivacemi polynomiálně, takže jsou to
+$C^\infty(\R;\mathcal S')$; definujeme $e(t):=\mathcal F^{-1}[\sin(t|\xi|)/|\xi|]$. Pro $\psi\in\mathcal S$ je $\langle e(t),\psi\rangle=\langle\FT e(t),\mathcal F^{-1}\psi\rangle$ a derivováním pod integrálem
+$\frac{\dd^2}{\dd t^2}\langle e,\psi\rangle-\langle e,\Delta\psi\rangle=\int(\partial_{tt}\FT e+|\xi|^2\FT e)\,\mathcal F^{-1}\psi=0$; počáteční podmínky stejně. Jednoznačnost: FT je bijekce na $\mathcal S'$ a ODR má jediné řešení.
+\end{dukaz}
+\begin{priklad}[explicitní tvar]
+$d=1$: $e(t)=\tfrac12\chi_{[-t,t]}$ (protože $\int_{-t}^te^{-ix\xi}\dx=2\sin(t\xi)/\xi$). \quad
+$d=3$: $e(t)=\dfrac{\sigma_t}{4\pi t}$, kde $\langle\sigma_t,\varphi\rangle=\int_{\partial B_t}\varphi\dS$ (V21).
+\end{priklad}
+
+\begin{veta}[{V18. Vztahy $E=\partial_te$ a $\mathcal E=H(t)e$ (při nulovém prodloužení do záporných časů)}]
+Platí $\vzorec{E=\partial_te}$ a $\vzorec{\mathcal E=H(t)e}$, kde $H(t)e$ znamená $e(t)$ pro $t>0$ a $0$ pro $t<0$.
+\end{veta}
+\zdroj{§3.5 (Lemma)}
+\begin{dukaz}
+\emph{$E=\partial_te$:} $\partial_t\FT e=\cos(t|\xi|)=\FT E$ (V17), FT je prostá. (Bez FT: $\Box$ komutuje s~$\partial_t$, takže $\Box\partial_te=0$;
+$\partial_te(0)=\delta_0$ a $\partial_{tt}e(0)=\Delta e(0)=0$.)
+
+\emph{$\mathcal E=H e$:} pro $\varphi\in\mathcal D(\R^{1+d})$
+\[ \langle\Box(He),\varphi\rangle=\langle He,\varphi_{tt}-\Delta\varphi\rangle=\int_0^\infty\big(\langle e(t),\varphi_{tt}(t)\rangle-\langle e(t),\Delta\varphi(t)\rangle\big)\dt . \]
+Dvakrát per partes v~$t$ (funkce $t\mapsto\langle e(t),\varphi(t)\rangle$ jsou hladké, $\varphi$ má kompaktní nosič):
+\[ \int_0^\infty\langle e,\varphi_{tt}\rangle\dt=\big[\langle e,\varphi_t\rangle-\langle\partial_te,\varphi\rangle\big]_0^\infty+\int_0^\infty\langle\partial_{tt}e,\varphi\rangle\dt \]
+\[ =-\underbrace{\langle e(0),\varphi_t(0)\rangle}_{=0}+\underbrace{\langle\partial_te(0),\varphi(0)\rangle}_{=\varphi(0,0)}+\int_0^\infty\langle\partial_{tt}e,\varphi\rangle\dt . \]
+S~$\langle e,\Delta\varphi\rangle=\langle\Delta e,\varphi\rangle$: $\langle\Box(He),\varphi\rangle=\varphi(0,0)+\int_0^\infty\langle\underbrace{\partial_{tt}e-\Delta e}_{=0},\varphi\rangle\dt=\langle\delta_{(0,0)},\varphi\rangle$.
+Nosič je v~$t\ge0$ z~definice.
+\end{dukaz}
+
+\begin{veta}[{V19. Reprezentace obecného řešení pomocí konvoluce s $e,E,\mathcal E$}]
+Pro hladká data $u_0,u_1$ s~kompaktním nosičem a hladkou pravou stranu $f$ s~kompaktním prostorovým nosičem na každém omezeném časovém intervalu je řešením Cauchyovy úlohy
+\[ \vzorec{u(t)=E(t)*_xu_0+e(t)*_xu_1+\mathcal E*_{t,x}(Hf)},\qquad \mathcal E*_{t,x}(Hf)(t)=\int_0^te(t-s)*_xf(s)\ds . \]
+\end{veta}
+\zdroj{§3.5 (Lemma -- reprezentace řešení), §3.3}
+\begin{dukaz}
+Všechny konvoluce jsou definované (jeden činitel má kompaktní nosič). Využijeme, že $\Box$ v~$(t,x)$ komutuje s~konvolucí v~$x$ (V9).
+
+\emph{Člen $e*u_1$:} $\Box(e(t)*u_1)=(\Box e)*u_1=0$; v~$t=0$: $e(0)*u_1=0$, $\partial_t(e*u_1)(0)=\delta_0*u_1=u_1$ (V10).
+
+\emph{Člen $E*u_0$:} $\Box(E*u_0)=0$, $E(0)*u_0=u_0$, $\partial_tE(0)*u_0=0$.
+
+\emph{Člen s~$f$ (Duhamel):} $w(t,s):=e(t-s)*f(s)$ řeší pro $t>s$ homogenní rovnici s~$w(s,s)=0$, $\partial_tw(s,s)=f(s)$. Pro $v(t)=\int_0^tw(t,s)\ds$:
+\[ v_t=\underbrace{w(t,t)}_{=0}+\int_0^tw_t(t,s)\ds,\qquad v_{tt}=\underbrace{w_t(t,t)}_{=f(t)}+\int_0^tw_{tt}\ds=f(t)+\int_0^t\Delta w\ds=f(t)+\Delta v, \]
+a $v(0)=v_t(0)=0$. Ekvivalentně distribučně: $\Box(\mathcal E*(Hf))=(\Box\mathcal E)*(Hf)=\delta_{(0,0)}*(Hf)=Hf$, a protože $\supp\mathcal E,\supp Hf\subset\{t\ge0\}$,
+je konvoluce v~čase jen přes $0<s<t$.
+
+Sečtením (linearita) dostaneme tvrzení.
+\end{dukaz}
+
+\begin{veta}[V20. Odvození D'Alembertova vzorce]
+Pro $u_0\in C^2(\R)$, $u_1\in C^1(\R)$ je jediným klasickým řešením homogenní Cauchyovy úlohy $u_{tt}-u_{xx}=0$, $u(0)=u_0$, $u_t(0)=u_1$ funkce
+\[ \vzorec{u(t,x)=\frac12\big[u_0(x+t)+u_0(x-t)\big]+\frac12\int_{x-t}^{x+t}u_1(y)\dy}. \]
+\end{veta}
+\zdroj{§3.1}
+\begin{dukaz}
+\emph{Obecné řešení.} Charakteristické souřadnice $\xi=x+t$, $\eta=x-t$, $u(t,x)=w(\xi,\eta)$. Řetízkové pravidlo:
+$u_t=w_\xi-w_\eta$, $u_x=w_\xi+w_\eta$, $u_{tt}=w_{\xi\xi}-2w_{\xi\eta}+w_{\eta\eta}$, $u_{xx}=w_{\xi\xi}+2w_{\xi\eta}+w_{\eta\eta}$, tedy
+$u_{tt}-u_{xx}=-4w_{\xi\eta}=0$. Integrací: $w_\xi=F'(\xi)$, $w=F(\xi)+G(\eta)$, tj. \emph{každé} $C^2$ řešení má tvar $u=F(x+t)+G(x-t)$.
+
+\emph{Počáteční podmínky.} $F(x)+G(x)=u_0(x)$, $F'(x)-G'(x)=u_1(x)$ $\Rightarrow$ $F(x)-G(x)=\int_0^xu_1+C$. Odtud
+$F=\frac12u_0+\frac12\int_0^xu_1+\frac C2$, $G=\frac12u_0-\frac12\int_0^xu_1-\frac C2$ a dosazením vyjde vzorec (konstanta se odečte).
+
+\emph{Ověření a jednoznačnost.} Pro $u_0\in C^2$, $u_1\in C^1$ je vzorec $C^2$ a přímým dosazením řeší úlohu; jednoznačnost plyne z~toho, že každé řešení má tvar $F+G$ a $F,G$ jsou daty určeny (až na konstantu, která se vyruší).
+\end{dukaz}
+\begin{vysvetleni}
+Ekvivalentně z~V19: v~1D je $e(t)=\tfrac12\chi_{[-t,t]}$, takže $e(t)*u_1=\frac12\int_{x-t}^{x+t}u_1$ a $E(t)*u_0=\partial_t\big(\frac12\int_{x-t}^{x+t}u_0\big)=\frac12[u_0(x+t)+u_0(x-t)]$.
+\end{vysvetleni}
+
+\begin{veta}[{V21. Odvození Kirchhoffova vzorce pomocí fundamentálního řešení v $\R^3$}]
+Pro $t>0$ v~dimenzi tři je $e(t)=\dfrac{\sigma_t}{4\pi t}$, tj.
+\[ \langle e(t),\varphi\rangle=\frac{1}{4\pi t}\int_{\partial B_t}\varphi\dS . \]
+Pro $u_0\in C^3(\R^3)$, $u_1\in C^2(\R^3)$ je tedy klasické řešení homogenní Cauchyovy úlohy
+\[ \vzorec{u(t,x)=\partial_t\big(tM_{u_0}(t,x)\big)+tM_{u_1}(t,x)},\qquad M_g(t,x)=\avint_{\partial B_t(x)}g\dS . \]
+\end{veta}
+\zdroj{§3.5 (Kirchhoffův vzorec)}
+\begin{dukaz}
+\emph{FT sféry.} $\langle\FT{\sigma_R},\varphi\rangle=\langle\sigma_R,\FT\varphi\rangle=\int\varphi(x)\Big(\int_{\partial B_R}e^{-ix\cdot\xi}\dS(\xi)\Big)\dx$. Vnitřní integrál je rotačně invariantní;
+pro $x=|x|e_3$ ve sférických souřadnicích ($\dS=R^2\sin\theta\,\dd\theta\,\dd\phi$, $x\cdot\xi=R|x|\cos\theta$, $s=\cos\theta$):
+\[ \int_{\partial B_R}e^{-ix\cdot\xi}\dS=2\pi R^2\int_{-1}^1e^{-iR|x|s}\ds=2\pi R^2\frac{2\sin(R|x|)}{R|x|}=4\pi R\,\frac{\sin(R|x|)}{|x|}. \]
+\emph{Ztotožnění.} Pro $R=t$: $\FT{\sigma_t/(4\pi t)}(\xi)=\sin(t|\xi|)/|\xi|=\FT e(t,\xi)$ (V17), FT je prostá $\Rightarrow$ $e(t)=\sigma_t/(4\pi t)$.
+
+\emph{Konvoluce.} $(e(t)*g)(x)=\langle e(t),g(x-\cdot)\rangle=\frac1{4\pi t}\int_{\partial B_t(0)}g(x-y)\dS(y)=\frac{t^2}{4\pi t}\int_{S^2}g(x+t\omega)\dS(\omega)=tM_g(t,x)$
+(symetrie sféry, $|S^2|=4\pi$). Podle V19 a V18 ($E=\partial_te$): $u=\partial_t(e*u_0)+e*u_1=\partial_t(tM_{u_0})+tM_{u_1}$.
+
+\emph{Regularita:} $tM_g\in C^2$ pro $g\in C^2$ (derivace pod integrálem $\int_{S^2}g(x+t\omega)$); kvůli $\partial_t$ před prvním členem potřebujeme $u_0\in C^3$.
+Rovnici $\Box(tM_g)=0$ lze také ověřit přímo (Eulerova--Poissonova--Darbouxova rovnice pro $M_g$).
+\end{dukaz}
+
+\begin{veta}[{V22. Poissonův vzorec v $\R^2$ metodou sestupu}]
+Pro $u_0\in C^3(\R^2)$ a $u_1\in C^2(\R^2)$ je jediným klasickým řešením homogenní Cauchyovy úlohy
+\[ \vzorec{u=\partial_t(tP_{u_0})+tP_{u_1}},\qquad P_g(t,x)=\frac1{2\pi}\int_{B_1}\frac{g(x+t\omega)}{\sqrt{1-|\omega|^2}}\,\dd\omega . \]
+\end{veta}
+\zdroj{§3.5 (Poissonův vzorec -- metoda sestupu)}
+\begin{dukaz}
+\emph{Sestup.} Pro $g$ na $\R^2$ položme $\bar g(x_1,x_2,x_3)=g(x_1,x_2)$. Kirchhoffovo řešení $\bar u$ s~daty $\bar u_0,\bar u_1$ nezávisí na $x_3$
+(data jsou invariantní vůči posunu v~$x_3$ a řešení je jednoznačné, V29), takže $\bar u_{x_3x_3}=0$ a $u(t,x_1,x_2):=\bar u(t,x_1,x_2,0)$ řeší 2D úlohu.
+
+\emph{Přepis sféry na kruh.} Polosféry $\omega_3=\pm\sqrt{1-|\omega'|^2}$ nad $\omega'\in B_1\subset\R^2$ mají plošný element
+$\dS=\sqrt{1+|\nabla\omega_3|^2}\,\dd\omega'=\dd\omega'/\sqrt{1-|\omega'|^2}$. Integrand na $\omega_3$ nezávisí, obě polosféry dají totéž:
+\[ M_{\bar g}(t,x)=\frac1{4\pi}\int_{S^2}\bar g(x+t\omega)\dS=\frac{2}{4\pi}\int_{B_1}\frac{g(x+t\omega')}{\sqrt{1-|\omega'|^2}}\dd\omega'=P_g(t,x). \]
+Dosazením do V21 dostaneme vzorec. Jednoznačnost z~V29.
+\end{dukaz}
+
+\begin{veta}[V23. Duhamelův princip a nehomogenní reprezentační vzorce]
+Pro hladká data v~dimenzích $d=1,2,3$ je řešení Cauchyovy úlohy $u_{tt}-\Delta u=f$, $u(0)=u_0$, $u_t(0)=u_1$
+\[ \vzorec{u=\partial_tV_{u_0}+V_{u_1}+\int_0^tV_{f(s,\cdot)}(t-s,x)\ds}, \]
+kde $V_g(t,x)=e(t)*g$ je postupně $\displaystyle\frac12\int_{x-t}^{x+t}g$ ($d=1$), $tP_g$ ($d=2$) a $tM_g$ ($d=3$).
+\end{veta}
+\zdroj{§3.3, §3.5}
+\begin{dukaz}
+$V_g=e(t)*g$ podle V20 (vysvětlení), V22 a V21. Dosazením do V19 s~$E*u_0=\partial_t(e*u_0)=\partial_tV_{u_0}$.
+Duhamelův člen: $w(t,s)=V_{f(s)}(t-s)$ řeší homogenní rovnici s~daty $(0,f(s))$ v~čase $s$; výpočet $v_{tt}=f+\Delta v$ pro $v=\int_0^tw\ds$ viz V19.
+\end{dukaz}
+\begin{priklad}[$d=1$]
+$u(t,x)=\frac12[u_0(x+t)+u_0(x-t)]+\frac12\int_{x-t}^{x+t}u_1+\frac12\int_0^t\int_{x-(t-s)}^{x+(t-s)}f(s,y)\dy\ds$ -- integrál přes charakteristický trojúhelník.
+\end{priklad}
+
+\begin{veta}[V24. Řešení na polopřímce metodou zrcadlení]
+Úloha $u_{tt}-u_{xx}=f$ na $(0,\infty)\times(0,\infty)$, $u(0)=u_0$, $u_t(0)=u_1$ s~homogenní Dirichletovou ($u(t,0)=0$) resp. Neumannovou ($u_x(t,0)=0$) podmínkou
+má řešení $u=\tilde u|_{x>0}$, kde $\tilde u$ je d'Alembertovo řešení na $\R$ s~\emph{lichým} resp. \emph{sudým} prodloužením $u_0,u_1,f$ (v~$x$),
+pokud prodloužená data mají regularitu potřebnou pro klasické řešení (Dirichlet: $u_0(0)=u_0''(0)=u_1(0)=f(t,0)=0$; Neumann: $u_0'(0)=u_1'(0)=f_x(t,0)=0$).
+Pro Dirichlet a $x<t$:
+\[ u(t,x)=\tfrac12\big[u_0(x+t)-u_0(t-x)\big]+\tfrac12\int_{t-x}^{t+x}u_1(y)\dy\quad(f=0). \]
+\end{veta}
+\zdroj{§3.4}
+\begin{dukaz}
+Je-li $\tilde u_0,\tilde u_1,\tilde f$ lichá, je $v(t,x):=-\tilde u(t,-x)$ také řešení úlohy na $\R$ se stejnými daty (rovnice je invariantní vůči $x\mapsto-x$), z~jednoznačnosti (V20) $v=\tilde u$,
+tj. $\tilde u(t,\cdot)$ je lichá a $\tilde u(t,0)=0$. Pro sudá data stejně $\tilde u$ sudá, tedy $\tilde u_x(t,0)=0$. Na $x>0$ se data shodují se zadanými.
+Podmínky kompatibility zaručují, že lichá/sudá prodloužení jsou $C^2$ resp. $C^1$, takže $\tilde u$ je klasické. Vzorec: pro $x<t$ je $x-t<0$ a $\tilde u_0(x-t)=-u_0(t-x)$,
+integrál přes $(x-t,t-x)$ z~liché funkce je nulový.
+\end{dukaz}
+
+\begin{veta}[V25. Řešení na intervalu metodou zrcadlení]
+Na $(0,L)$ s~homogenními Dirichletovými (Neumannovými) podmínkami v~$x=0$ a $x=L$ je řešení $u=\tilde u|_{(0,L)}$, kde $\tilde u$ je d'Alembertovo řešení na $\R$
+s~daty prodlouženými \emph{liše} (\emph{sudě}) kolem $x=0$ a pak $2L$-periodicky (tj. lichý/sudý odraz kolem obou konců), za předpokladu potřebné hladkosti prodloužení.
+\end{veta}
+\zdroj{§3.4, §3.6 (metoda obrazů v~1D)}
+\begin{dukaz}
+Liché $2L$-periodické prodloužení je liché i kolem $x=L$: $\tilde g(L+y)=\tilde g(y-L)=-\tilde g(L-y)$. Podle argumentu z~V24 (jednoznačnost na $\R$ + symetrie rovnice vůči odrazům $x\mapsto-x$ a $x\mapsto2L-x$)
+je $\tilde u(t,\cdot)$ lichá kolem $0$ i kolem $L$, tedy $\tilde u(t,0)=\tilde u(t,L)=0$. Pro Neumann analogicky se sudým prodloužením ($\tilde u_x=0$ v~$0$ a $L$).
+\end{dukaz}
+
+\begin{veta}[V26. Energetická rovnost]
+Pro hladké řešení $u\in C^2(\clOm\times[0,T])$ rovnice $u_{tt}-\Delta u=f$ na omezené hladké oblasti platí
+\[ \vzorec{\mathcal E_n'(t)=\int_\Om fu_t\dx+\int_{\pOm}u_t\,\partial_nu\dS}. \]
+Při homogenních Dirichletových nebo Neumannových podmínkách a $f=0$ je energie konstantní.
+\end{veta}
+\zdroj{§3.7}
+\begin{dukaz}
+Derivace pod integrálem a Greenova formule $\int_\Om\nabla u\cdot\nabla u_t=-\int_\Om\Delta u\,u_t+\int_{\pOm}u_t\partial_nu$:
+\[ \mathcal E_n'(t)=\int_\Om\big(u_tu_{tt}+\nabla u\cdot\nabla u_t\big)\dx=\int_\Om u_t(u_{tt}-\Delta u)\dx+\int_{\pOm}u_t\partial_nu\dS=\int_\Om fu_t\dx+\int_{\pOm}u_t\partial_nu\dS. \]
+Dirichlet: $u=0$ na $\pOm$ pro všechna $t$ $\Rightarrow$ $u_t=0$ na $\pOm$; Neumann: $\partial_nu=0$. V~obou případech s~$f=0$ je $\mathcal E_n'=0$.
+\end{dukaz}
+
+\begin{veta}[V27. Jednoznačnost počátečně-okrajové úlohy]
+Dvě dostatečně hladká řešení ($C^2(\clOm\times[0,T])$) na omezené hladké oblasti se stejnými počátečními daty, pravou stranou a Dirichletovými nebo Neumannovými daty jsou totožná.
+\end{veta}
+\zdroj{§3.7}
+\begin{dukaz}
+Rozdíl $w=u-v$ řeší $w_{tt}-\Delta w=0$, $w(0)=w_t(0)=0$ a homogenní okrajovou podmínku. Podle V26 je $\mathcal E_n^w(t)=\mathcal E_n^w(0)=0$, tedy $w_t\equiv0$ a $\nabla w\equiv0$,
+$w$ je konstantní a $w(0)=0$ dává $w\equiv0$.
+\end{dukaz}
+
+\begin{veta}[V28. Jednoznačnost na zpětném kuželu]
+Nechť dvě klasická řešení mají stejná data $u_0,u_1$ na $B_T(a)$ a stejnou pravou stranu v~kuželu $K=\{(t,x):0<t<T,\ |x-a|<T-t\}$. Pak se v~$K$ shodují (a spojitostí i ve vrcholu $(T,a)$).
+\end{veta}
+\zdroj{§3.7 (energie v~kuželu)}
+\begin{dukaz}
+Rozdíl $w$ řeší homogenní rovnici s~nulovými daty na $B_T(a)$. Pro $r(t)=T-t$ a $B_t:=B_{r(t)}(a)$ definujme $e(t)=\frac12\int_{B_t}(w_t^2+|\nabla w|^2)\dx$.
+Derivace přes kouli s~proměnným poloměrem ($r'=-1$) a Greenova formule:
+\[ e'(t)=\int_{B_t}(w_tw_{tt}+\nabla w\cdot\nabla w_t)\dx-\frac12\int_{\partial B_t}(w_t^2+|\nabla w|^2)\dS=\int_{\partial B_t}\Big(w_t\partial_nw-\frac12w_t^2-\frac12|\nabla w|^2\Big)\dS\le0, \]
+neboť $|w_t\partial_nw|\le|w_t||\nabla w|\le\frac12(w_t^2+|\nabla w|^2)$. Tedy $0\le e(t)\le e(0)=0$, takže $w_t=\nabla w=0$ v~$K$ a $w=w(0)=0$ v~$K$.
+\end{dukaz}
+
+\begin{veta}[V29. Konečná rychlost šíření a jednoznačnost Cauchyovy úlohy]
+Hodnota klasického řešení v~$(t,x)$ závisí pouze na počátečních datech v~$\overline{B_t(x)}$ a na pravé straně ve zpětném kuželu $\{(s,y):0\le s\le t,\ |y-x|\le t-s\}$.
+Zejména je klasické řešení Cauchyovy úlohy jednoznačné \emph{bez růstových podmínek v~nekonečnu}.
+\end{veta}
+\zdroj{§3.2, §3.7}
+\begin{dukaz}
+Dvě řešení, jejichž data se shodují na $\overline{B_t(x)}$ a pravé strany ve zpětném kuželu, se podle V28 (s~$a=x$, $T=t$) shodují v~kuželu včetně vrcholu, tedy $u(t,x)$ je těmito daty určeno.
+Pro jednoznačnost: dvě řešení se stejnými daty na celém $\R^d$ se shodují v~každém zpětném kuželu, a každý bod $(t,x)$ je vrcholem nějakého kuželu.
+\end{dukaz}
+
+\begin{doplnujici}
+\textbf{Huygensův princip a rozdíl mezi dimenzemi 1, 2 a 3.}
+\begin{itemize}[nosep]
+  \item $d=1$: $u(t,x)$ závisí na $u_0$ v~bodech $x\pm t$ a na $u_1$ na celém intervalu $[x-t,x+t]$ -- vlna z~počáteční rychlosti zanechává „ocas`` (konstantní stopu).
+  \item $d=2$: $u(t,x)$ závisí na datech v~celém kruhu $\overline{B_t(x)}$ (Poisson, integrál přes kruh s~vahou $(1-|\omega|^2)^{-1/2}$) -- po průchodu čela vlny zůstává dozvuk
+        (vlny na vodní hladině). Silný Huygensův princip neplatí.
+  \item $d=3$: $u(t,x)$ závisí jen na datech na \emph{sféře} $\partial B_t(x)$ (Kirchhoff) -- \kw{silný Huygensův princip}: signál z~kompaktních dat projde bodem jako ostrý impuls
+        a pak je ticho ($\supp e(t)=\partial B_t$). Platí v~lichých dimenzích $d\ge3$.
+  \item Ve všech dimenzích platí konečná rychlost šíření ($\supp e(t)\subset\overline{B_t}$, V29).
+  \item Ztráta hladkosti: pro $u\in C^2$ v~$d=2,3$ potřebujeme $u_0\in C^3$, $u_1\in C^2$ -- vlnová rovnice data nezhlazuje (singularity se šíří podél charakteristik).
+\end{itemize}
+\end{doplnujici}

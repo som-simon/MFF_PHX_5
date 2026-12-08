@@ -1,0 +1,48 @@
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+
+% odkaz do studijního textu MAT5.pdf
+\newcommand{\zdroj}[1]{{\small\color{black!55}Podrobně v~\texttt{MAT5.pdf}: #1}\par}
+% hlavička skupiny (Definice / Věty a lemmata)
+\newcommand{\skupina}[1]{\par\medskip{\color{hlavni}\bfseries\large #1}\par\smallskip}
+% doplňující znalosti na konci kapitoly
+\newtcolorbox{doplnujici}{enhanced,breakable,colback=hlavni!4,colframe=hlavni!70,
+  boxrule=0.5pt,left=4pt,right=4pt,top=2pt,bottom=2pt,arc=2pt,
+  fonttitle=\bfseries\small,coltitle=white,title={Doplňující znalosti}}
+
+\title{\color{hlavni}Rovnice matematické fyziky (NOFY163)\\[2pt]\large definice a věty ke zkoušce -- znění a důkazy}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{center}
+\begin{minipage}{0.9\linewidth}\small
+Text prochází seznam \emph{NOFY163 -- úplné znění definic a vět ke zkoušce} v~jeho pořadí a číslování
+(D1--D49, V1--V69). U~každé položky je přesné znění, u~vět důkaz nebo jeho podstatné kroky,
+a odkaz do studijního textu \texttt{MAT5.pdf}, kde je téma vyloženo podrobně.
+
+\textbf{Konvence Fourierovy transformace.} Seznam používá $\FT f(\xi)=\int e^{-ix\cdot\xi}f(x)\dx$,
+studijní text \texttt{MAT5.pdf} používá $\int e^{-2\pi i x\cdot\xi}f(x)\dx$. Zde se držíme konvence seznamu;
+vzorce převedeme záměnou $\xi\leftrightarrow 2\pi\xi$.
+
+\textbf{Barvy.}
+\textcolor{defbarva}{\bfseries modře} definice,
+\textcolor{vetabarva}{\bfseries červeně} věty a lemmata,
+\textcolor{vzorbarva}{\bfseries oranžově} klíčové vzorce,
+\textcolor{vysvbarva}{\bfseries fialově} vysvětlení a komentáře.
+\end{minipage}
+\end{center}
+\tableofcontents
+\newpage
+
+\input{vety/01_prvni_rad}
+\input{vety/02_klasifikace}
+\input{vety/03_distribuce}
+\input{vety/04_fourier}
+\input{vety/05_vlnova}
+\input{vety/06_teplo}
+\input{vety/07_fourierova_metoda}
+\input{vety/08_harmonicke}
+\input{vety/09_laplace_konstrukce}
+
+\end{document}

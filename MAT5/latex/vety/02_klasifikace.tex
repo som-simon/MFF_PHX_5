@@ -1,0 +1,81 @@
+\clearpage
+\section{Klasifikace PDR druhého řádu}
+\zdroj{§1.4}
+
+\skupina{Definice}
+\begin{definice}[D6. Lineární PDR druhého řádu a její hlavní část]
+\kw{Lineární PDR druhého řádu} v~$\Om\subset\R^d$ má tvar
+\[
+  \sum_{i,j=1}^d a_{ij}(x)\,\partial_i\partial_ju+\sum_{i=1}^d b_i(x)\,\partial_iu+c(x)u=f(x).
+\]
+Pro $u\in C^2$ je $\partial_i\partial_ju=\partial_j\partial_iu$, proto lze předpokládat $A=(a_{ij})=A^T$ (nahradíme $a_{ij}$ hodnotou $\tfrac12(a_{ij}+a_{ji})$).
+První suma $\sum_{i,j}a_{ij}\partial_i\partial_ju$ je \kw{hlavní část} rovnice.
+\end{definice}
+
+\begin{definice}[D7. Eliptická, parabolická a hyperbolická PDR]
+Typ v~bodě $x$ určují znaménka vlastních čísel symetrické matice $A(x)$:
+\begin{itemize}[nosep]
+  \item \kw{eliptická}: $A$ je definitní (všechna vlastní čísla stejného nenulového znaménka) -- prototyp $-\Delta u=f$;
+  \item \kw{hyperbolická}: signatura $(1,d-1)$ nebo $(d-1,1)$, tj. jedno vlastní číslo jednoho znaménka, ostatní opačného, žádné nulové -- prototyp $u_{tt}-\Delta u=f$;
+  \item \kw{parabolická}: $A$ degenerovaná semidefinitní (jedno vlastní číslo nulové, ostatní stejného znaménka) -- prototyp $u_t-\Delta u=f$.
+\end{itemize}
+Pro $d=2$, $a_{11}u_{xx}+2a_{12}u_{xy}+a_{22}u_{yy}+\dots$: $\det A=a_{11}a_{22}-a_{12}^2>0$ eliptická, $<0$ hyperbolická,
+$=0$ (při $A\neq0$) parabolická.
+\pozor{Pozor:} signatura sama nezaručuje evoluční parabolicitu -- u~rovnice vedení tepla je podstatné i to, že v~degenerovaném směru $t$ je člen prvního řádu $u_t$
+se správným znaménkem.
+\end{definice}
+
+\begin{definice}[D8. Kanonický tvar]
+\kw{Kanonický tvar} hlavní části je diagonální tvar
+$\sum_{i=1}^{p}\partial_{y_i}^2v-\sum_{i=p+1}^{p+q}\partial_{y_i}^2v$ (koeficienty $+1$, $-1$, $0$, bez smíšených derivací),
+získaný regulární lineární změnou souřadnic $y=Bx$.
+\end{definice}
+
+\skupina{Věty a lemmata}
+\begin{veta}[V4. Transformace PDR při lineární změně nezávislých proměnných]
+Buď $B\in\R^{d\times d}$ regulární, $y=Bx$ a $u(x)=v(Bx)$. Pak
+\[
+  \sum_{i,j}a_{ij}\partial_{x_i}\partial_{x_j}u+\sum_ib_i\partial_{x_i}u+cu=\sum_{k,l}\tilde a_{kl}\partial_{y_k}\partial_{y_l}v+\sum_k\tilde b_k\partial_{y_k}v+cv,
+  \qquad \vzorec{\tilde A=BAB^T,\quad \tilde b=Bb.}
+\]
+\end{veta}
+\zdroj{§1.4 (odvození pro $B=Q^T$)}
+\begin{dukaz}
+Řetízkové pravidlo: $y_k=\sum_iB_{ki}x_i$, tedy $\partial_{y_k}/\partial x_i=B_{ki}$ a
+\[
+  \partial_{x_i}u=\sum_kB_{ki}\,\partial_{y_k}v,\qquad \partial_{x_i}\partial_{x_j}u=\sum_{k,l}B_{ki}B_{lj}\,\partial_{y_k}\partial_{y_l}v .
+\]
+Dosazením
+\[
+  \sum_{i,j}a_{ij}\partial_{x_i}\partial_{x_j}u=\sum_{k,l}\Big(\sum_{i,j}B_{ki}a_{ij}B_{lj}\Big)\partial_{y_k}\partial_{y_l}v=\sum_{k,l}(BAB^T)_{kl}\partial_{y_k}\partial_{y_l}v,
+\]
+\[
+  \sum_ib_i\partial_{x_i}u=\sum_k\Big(\sum_iB_{ki}b_i\Big)\partial_{y_k}v=\sum_k(Bb)_k\partial_{y_k}v .
+\]
+Člen $cu$ a pravá strana se jen přepíšou do proměnné $y$. (Koeficienty konstantní nebo vyčíslené v~$x=B^{-1}y$.)
+\end{dukaz}
+
+\begin{veta}[V5. Převedení PDR s konstantními koeficienty na kanonický tvar]
+Každou reálnou symetrickou konstantní matici $A$ lze kongruencí $A\mapsto BAB^T$ ($B$ regulární) převést na diagonální matici s~prvky $+1$, $-1$, $0$.
+Počty kladných, záporných a nulových prvků (signatura) nezávisí na volbě $B$ (Sylvestrův zákon setrvačnosti).
+Proto má rovnice s~konstantními koeficienty po lineární změně proměnných hlavní část v~kanonickém tvaru; v~dimenzi dvě je to (až na celkové znaménko)
+\[
+  v_{11}+v_{22}\ \text{(eliptická)},\qquad v_{11}\ \text{(parabolická)},\qquad v_{11}-v_{22}\ \text{(hyperbolická)}.
+\]
+\end{veta}
+\zdroj{§1.4}
+\begin{dukaz}
+\emph{Existence.} Spektrální věta: $A=QDQ^T$, $Q$ ortogonální, $D=\operatorname{diag}(d_1,\dots,d_d)$. Položme $S=\operatorname{diag}(s_i)$, $s_i=|d_i|^{-1/2}$ pro $d_i\ne0$, $s_i=1$ pro $d_i=0$,
+a $B=SQ^T$. Pak $BAB^T=SQ^TQDQ^TQS=SDS=\operatorname{diag}(\sgn d_i)$. Podle V4 má v~proměnných $y=Bx$ hlavní část tvar $\sum_i\sgn(d_i)\,\partial_{y_i}^2v$.
+
+\emph{Invariance (Sylvestr).} Hodnost $BAB^T$ je rovna hodnosti $A$, takže počet nul je invariantní. Nechť $BAB^T$ má $p$ kladných a $B'A B'^T$ jen $p'<p$ kladných prvků.
+Kvadratická forma $q(x)=x^TAx$ je pak kladně definitní na podprostoru $P$ dimenze $p$ (obraz kladných souřadnicových směrů přes $B^T$)
+a $q\le0$ na podprostoru $N$ dimenze $d-p'$ (obraz souřadnicových směrů s~koeficientem $-1$ nebo $0$ přes $B'^T$).Protože $p+(d-p')>d$, existuje $0\ne x\in P\cap N$ s~$q(x)>0$ a $q(x)\le0$ -- spor.
+Stejně pro záporné prvky.
+
+\emph{Dimenze 2.} Možné signatury nenulové matice: $(2,0)/(0,2)$, $(1,0)/(0,1)$ s~jednou nulou, $(1,1)$; dávají uvedené tři tvary.
+\end{dukaz}
+\begin{vysvetleni}
+Pro proměnné koeficienty lze bodovou lineární transformací diagonalizovat jen v~jednom bodě; typ (signatura) je ale invariantní i vůči nelineárním regulárním transformacím,
+protože hlavní část se transformuje s~Jacobiho maticí jako $BAB^T$.
+\end{vysvetleni}

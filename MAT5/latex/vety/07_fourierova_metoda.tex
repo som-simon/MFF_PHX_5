@@ -1,0 +1,66 @@
+\clearpage
+\section{Fourierova metoda}
+\zdroj{§3.6 (rozklad do vlastních funkcí), §4.9}
+
+\skupina{Definice}
+\begin{definice}[D38. Vlastní číslo a vlastní funkce Laplaceova operátoru s Dirichletovou nebo Neumannovou podmínkou]
+Buď $\Om$ omezená oblast. Číslo $\lambda$ je \kw{vlastní číslo} operátoru $-\Delta$ s~danou homogenní okrajovou podmínkou, jestliže existuje nenulová
+\kw{vlastní funkce} $\phi\in C^2(\Om)\cap C^1(\clOm)$ splňující
+\[ -\Delta\phi=\lambda\phi\ \text{v }\Om,\qquad \phi=0\ \text{(Dirichlet)}\quad\text{resp.}\quad\partial_n\phi=0\ \text{(Neumann) na }\pOm . \]
+Z~Greenovy formule $\lambda\int\phi^2=\int|\nabla\phi|^2$, tedy $\lambda>0$ (Dirichlet), resp. $\lambda\ge0$ s~$\lambda_0=0$, $\phi_0=$ konst. (Neumann).
+\end{definice}
+
+\begin{definice}[D39. Fourierovy koeficienty a Fourierova řada vzhledem k vlastním funkcím]
+Pro ortonormální systém $(\phi_k)$ v~$L^2(\Om)$ a $g\in L^2(\Om)$ jsou \kw{Fourierovy koeficienty}
+\[ g_k=(g,\phi_k)=\int_\Om g\,\phi_k\dx \]
+a \kw{Fourierova řada} je $\sum_kg_k\phi_k$. Pro úplný systém (vlastní funkce $-\Delta$) konverguje v~$L^2$ ke $g$ a platí Parsevalova rovnost $\|g\|^2=\sum g_k^2$.
+\end{definice}
+
+\skupina{Věty a lemmata}
+\begin{veta}[V48. Ortogonalita vlastních funkcí příslušných různým vlastním číslům]
+Vlastní funkce $\phi,\psi$ operátoru $-\Delta$ na omezené hladké oblasti se stejnou homogenní Dirichletovou nebo Neumannovou podmínkou příslušné vlastním číslům $\lambda\ne\mu$ jsou ortogonální v~$L^2(\Om)$.
+\end{veta}
+\begin{dukaz}
+\pozn{důkaz doplněn, v MAT5 není}
+Druhá Greenova identita:
+\[ (\lambda-\mu)\int_\Om\phi\psi\dx=\int_\Om\big(-\Delta\phi\,\psi+\phi\,\Delta\psi\big)\dx=\int_{\pOm}\big(\phi\,\partial_n\psi-\psi\,\partial_n\phi\big)\dS=0, \]
+neboť na $\pOm$ je $\phi=\psi=0$ (Dirichlet), resp. $\partial_n\phi=\partial_n\psi=0$ (Neumann). Protože $\lambda\ne\mu$, je $\int_\Om\phi\psi=0$.
+\end{dukaz}
+
+\begin{veta}[V49. Reprezentace řešení vlnové rovnice na intervalu Fourierovou metodou]
+Na $(0,L)$ s~nulovými Dirichletovými daty jsou vlastní funkce a čísla
+\[ \phi_k(x)=\sqrt{2/L}\,\sin(k\pi x/L),\qquad\lambda_k=(k\pi/L)^2,\qquad k\ge1 . \]
+Pro hladká data $u_0,u_1$ s~kompaktním nosičem uvnitř intervalu je řešení homogenní vlnové rovnice
+\[ \vzorec{u(t,x)=\sum_{k\ge1}\Big(a_k\cos(\sqrt{\lambda_k}\,t)+\frac{b_k}{\sqrt{\lambda_k}}\sin(\sqrt{\lambda_k}\,t)\Big)\phi_k(x)},\qquad a_k=(u_0,\phi_k),\ b_k=(u_1,\phi_k). \]
+Pro Neumannova data použijeme $\phi_0=1/\sqrt L$, $\phi_k=\sqrt{2/L}\cos(k\pi x/L)$ a nulový mód $a_0+tb_0$ (např. pro hladká data konstantní poblíž konců).
+\end{veta}
+\zdroj{§3.6 (Interval $(0,1)$ -- vlastní funkce; vzorce separace proměnných)}
+\begin{dukaz}
+\emph{Vlastní funkce.} $-\phi''=\lambda\phi$, $\phi(0)=\phi(L)=0$. Pro $\lambda\le0$ jen $\phi=0$ (D38). Pro $\lambda=\omega^2>0$: $\phi=A\cos\omega x+B\sin\omega x$, $\phi(0)=0\Rightarrow A=0$,
+$\sin\omega L=0\Rightarrow\omega=k\pi/L$. Normalizace: $\int_0^L\sin^2(k\pi x/L)\dx=L/2$. Ortogonalita: V48.
+
+\emph{Separace / projekce.} Hledáme $u=\sum_kc_k(t)\phi_k(x)$. Projekcí rovnice na $\phi_k$ a Greenovou formulí (hraniční členy vymizí díky $u=\phi_k=0$ na koncích)
+$(u_{xx},\phi_k)=(u,\phi_k'')=-\lambda_kc_k$, tedy
+\[ c_k''+\lambda_kc_k=0,\qquad c_k(0)=a_k,\quad c_k'(0)=b_k\ \Rightarrow\ c_k=a_k\cos(\sqrt{\lambda_k}t)+\frac{b_k}{\sqrt{\lambda_k}}\sin(\sqrt{\lambda_k}t). \]
+\emph{Konvergence.} Pro hladká data s~kompaktním nosičem uvnitř intervalu jsou liché $2L$-periodické prodloužení hladké, per partes ($\phi_k''=-\lambda_k\phi_k$, hraniční členy nulové)
+$a_k=-\lambda_k^{-1}(u_0'',\phi_k)=\dots=O(k^{-m})$ pro každé $m$; stejně $b_k$. Řada i se všemi derivacemi konverguje stejnoměrně, lze derivovat člen po členu a $u$ je klasické řešení
+(totožné se zrcadlovým řešením V25 díky jednoznačnosti V27).
+
+\emph{Neumann:} $\phi_k''=-\lambda_k\phi_k$, $\phi_k'(0)=\phi_k'(L)=0$ dává kosiny a $\lambda_0=0$ s~$\phi_0$ konstantní; rovnice pro nulový mód je $c_0''=0$, tedy $c_0=a_0+tb_0$.
+\end{dukaz}
+
+\begin{veta}[V50. Reprezentace řešení rovnice vedení tepla na intervalu Fourierovou metodou]
+Za stejných prostorových předpokladů jako ve V49 je řešení homogenní rovnice vedení tepla na $(0,L)$
+\[ \vzorec{u(t,x)=\sum_ka_ke^{-\lambda_kt}\phi_k(x)},\qquad a_k=(u_0,\phi_k); \]
+pro Neumannovu podmínku zahrnujeme konstantní vlastní funkci s~$\lambda_0=0$ (člen $a_0\phi_0$ = průměr $u_0$, ke kterému řešení konverguje).
+\end{veta}
+\zdroj{§4.9 (Interval $(0,1)$ -- vlastní funkce)}
+\begin{dukaz}
+Projekce jako ve V49: $c_k'=-\lambda_kc_k$, $c_k(0)=a_k$ $\Rightarrow$ $c_k=a_ke^{-\lambda_kt}$. Pro $t\ge t_0>0$ tlumí $e^{-\lambda_kt}$ jakoukoli polynomiální mocninu $\lambda_k$,
+takže řada se všemi derivacemi konverguje stejnoměrně a $u$ je hladké klasické řešení; v~$t=0$ dává rychlý pokles $a_k$ (hladká data) stejnoměrnou konvergenci k~$u_0$.
+Okrajové podmínky splňuje každý člen. Jednoznačnost: V44. Pro Neumann $c_0'=0$, $c_0=a_0$ a $u\to a_0\phi_0=\frac1L\int_0^Lu_0$ pro $t\to\infty$.
+\end{dukaz}
+\begin{vysvetleni}
+Rozklad do vlastních funkcí je „Fourierova transformace na $\Om$``: $e^{ix\cdot\xi}\leftrightarrow\phi_k$, $|\xi|^2\leftrightarrow\lambda_k$. Vlna: $\FT e=\sin(t|\xi|)/|\xi|\leftrightarrow\sin(\sqrt{\lambda_k}t)/\sqrt{\lambda_k}$;
+teplo: $e^{-t|\xi|^2}\leftrightarrow e^{-\lambda_kt}$.
+\end{vysvetleni}

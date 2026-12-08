@@ -1,0 +1,213 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[czech]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage[skins,breakable]{tcolorbox}
+\usepackage{tikz}
+
+\definecolor{defbarva}{RGB}{0,110,60}
+\definecolor{vetabarva}{RGB}{0,70,150}
+\definecolor{hlavni}{RGB}{0,70,150}
+
+\newcommand{\R}{\mathbb R}
+
+% jeden nedělitelný box na položku: nadpis + linkovaný prostor; #1 barva, #2 nadpis, #3 výška
+\newcommand{\polozka}[3]{%
+  \par\medskip\noindent
+  \begin{tcolorbox}[enhanced,colback=white,colframe=#1,colbacktitle=#1!10,coltitle=#1!80!black,
+    boxrule=0.5pt,arc=1mm,fonttitle=\bfseries,title={#2},
+    height=#3,valign=top,
+    underlay={\begin{tcbclipinterior}
+      \foreach \y in {0.8,1.6,...,40}{\draw[black!9] ([yshift=-\y cm]interior.north west) -- ([yshift=-\y cm]interior.north east);}
+    \end{tcbclipinterior}}]
+  \end{tcolorbox}}
+\newcommand{\definice}[2]{\polozka{defbarva}{#1}{#2}}
+\newcommand{\veta}[2]{\polozka{vetabarva}{#1}{#2}}
+\newcommand{\tema}[1]{\clearpage\section{#1}}
+\newcommand{\skupina}[1]{\par\smallskip{\color{hlavni}\bfseries\large #1}\par}
+\newcommand{\D}{4cm}    % definice
+\newcommand{\V}{6.5cm}  % věta bez delšího důkazu
+\newcommand{\VD}{10cm}  % věta + důkaz
+
+\usepackage[hidelinks]{hyperref}
+
+\title{\color{hlavni}Rovnice matematické fyziky (NOFY163)\\[2pt]\large pracovní list -- definice a věty ke zkoušce}
+\date{}
+
+\begin{document}
+\maketitle
+\noindent Ke každé definici doplň přesné znění, ke každé větě předpoklady $\Rightarrow$ tvrzení a důkaz.
+Číslování a názvy odpovídají seznamu \emph{NOFY163 -- úplné znění definic a vět ke zkoušce};
+vypracované znění je v~\texttt{MAT5\_vety.pdf}.
+\tableofcontents
+
+%=====================================================================
+\tema{PDR prvního řádu}
+\skupina{Definice}
+\definice{D1. Lineární, semilineární, kvazilineární a nelineární PDR prvního řádu}{\D}
+\definice{D2. Klasické řešení PDR prvního řádu}{\D}
+\definice{D3. Cauchyova úloha}{\D}
+\definice{D4. Charakteristický systém a charakteristické křivky}{\D}
+\definice{D5. Charakteristická a necharakteristická počáteční nadplocha}{\D}
+\skupina{Věty a lemmata}
+\veta{V1. Vztah řešení lineární PDR a charakteristického systému}{\VD}
+\veta{V2. Vztah řešení kvazilineární PDR a charakteristického systému}{\VD}
+\veta{V3. Lokální existence a jednoznačnost řešení Cauchyovy úlohy pro kvazilineární PDR}{\VD}
+
+%=====================================================================
+\tema{Klasifikace PDR druhého řádu}
+\skupina{Definice}
+\definice{D6. Lineární PDR druhého řádu a její hlavní část}{\D}
+\definice{D7. Eliptická, parabolická a hyperbolická PDR}{\D}
+\definice{D8. Kanonický tvar}{\D}
+\skupina{Věty a lemmata}
+\veta{V4. Transformace PDR při lineární změně nezávislých proměnných}{\VD}
+\veta{V5. Převedení PDR s konstantními koeficienty na kanonický tvar}{\VD}
+
+%=====================================================================
+\tema{Distribuce}
+\skupina{Definice}
+\definice{D9. Prostor testovacích funkcí a konvergence v něm}{\D}
+\definice{D10. Distribuce a regulární distribuce}{\D}
+\definice{D11. Diracova distribuce}{\D}
+\definice{D12. Distribuční derivace}{\D}
+\definice{D13. Nosič distribuce}{\D}
+\definice{D14. Násobení distribuce hladkou funkcí}{\D}
+\definice{D15. Konvoluce distribucí a podmínky její definovatelnosti}{\D}
+\definice{D16. Fundamentální řešení lineárního diferenciálního operátoru}{\D}
+\skupina{Věty a lemmata}
+\veta{V6. Vztah klasické a distribuční derivace}{\V}
+\veta{V7. Distribuční derivace funkce se skokem}{\V}
+\veta{V8. Vlastnosti distribučních derivací}{\VD}
+\veta{V9. Vlastnosti konvoluce a derivování konvoluce}{\VD}
+\veta{V10. Konvoluce s Diracovou distribucí}{\V}
+\veta{V11. Konstrukce řešení lineární PDR s konstantními koeficienty pomocí fundamentálního řešení za vhodných předpokladů}{\V}
+
+%=====================================================================
+\tema{Fourierova transformace}
+\skupina{Definice}
+\definice{D17. Schwartzův prostor}{\D}
+\definice{D18. Temperované distribuce}{\D}
+\definice{D19. Fourierova transformace a inverzní Fourierova transformace funkcí a temperovaných distribucí}{\V}
+\skupina{Věty a lemmata}
+\veta{V12. Fourierova transformace derivace a násobení souřadnicí}{\VD}
+\veta{V13. Fourierova transformace konvoluce za vhodných předpokladů}{\VD}
+\veta{V14. Fourierova transformace Diracovy distribuce a konstantní funkce}{\V}
+\veta{V15. Fourierova transformace Gaussovy funkce}{\VD}
+\veta{V16. Inverzní formule ve vhodné třídě funkcí}{\VD}
+
+%=====================================================================
+\tema{Vlnová rovnice}
+\skupina{Definice}
+\definice{D20. Vlnová rovnice a klasické řešení}{\D}
+\definice{D21. Cauchyova úloha a její klasické řešení}{\D}
+\definice{D22. Dirichletova počátečně-okrajová úloha a její klasické řešení}{\D}
+\definice{D23. Neumannova počátečně-okrajová úloha a její klasické řešení}{\D}
+\definice{D24. Sférický a objemový průměr}{\D}
+\definice{D25. Energie řešení}{\D}
+\definice{D26. Oblast závislosti a oblast vlivu}{\D}
+\definice{D27. Distribuční řešení vlnové rovnice}{\D}
+\definice{D28. Speciální řešení $e,E$ s počátečními daty $(0,\delta_0)$ a $(\delta_0,0)$}{\D}
+\definice{D29. Retardované fundamentální řešení $\mathcal E$ časoprostorového vlnového operátoru}{\D}
+\skupina{Věty a lemmata}
+\veta{V17. Konstrukce $e$ a $E$ pomocí prostorové Fourierovy transformace}{\VD}
+\veta{V18. Vztahy $E=\partial_te$ a $\mathcal E=H(t)e$ (při nulovém prodloužení do záporných časů)}{\VD}
+\veta{V19. Reprezentace obecného řešení pomocí konvoluce s $e,E,\mathcal E$}{\VD}
+\veta{V20. Odvození D'Alembertova vzorce}{\VD}
+\veta{V21. Odvození Kirchhoffova vzorce pomocí fundamentálního řešení v $\R^3$}{\VD}
+\veta{V22. Poissonův vzorec v $\R^2$ metodou sestupu}{\VD}
+\veta{V23. Duhamelův princip a nehomogenní reprezentační vzorce}{\VD}
+\veta{V24. Řešení na polopřímce metodou zrcadlení}{\VD}
+\veta{V25. Řešení na intervalu metodou zrcadlení}{\VD}
+\veta{V26. Energetická rovnost}{\VD}
+\veta{V27. Jednoznačnost počátečně-okrajové úlohy}{\VD}
+\veta{V28. Jednoznačnost na zpětném kuželu}{\VD}
+\veta{V29. Konečná rychlost šíření a jednoznačnost Cauchyovy úlohy}{\VD}
+\veta{Doplňující znalosti: Huygensův princip a rozdíl mezi dimenzemi 1, 2 a 3}{\V}
+
+%=====================================================================
+\tema{Rovnice vedení tepla}
+\skupina{Definice}
+\definice{D30. Rovnice vedení tepla a její klasické řešení}{\D}
+\definice{D31. Cauchyova úloha a její klasické řešení}{\D}
+\definice{D32. Dirichletova počátečně-okrajová úloha a její klasické řešení}{\D}
+\definice{D33. Neumannova počátečně-okrajová úloha a její klasické řešení}{\D}
+\definice{D34. Parabolická hranice}{\D}
+\definice{D35. Tepelné jádro}{\D}
+\definice{D36. Klasické subřešení a nadřešení}{\D}
+\definice{D37. Distribuční řešení a retardované fundamentální řešení tepelného operátoru}{\D}
+\skupina{Věty a lemmata}
+\veta{V30. Konstrukce tepelného jádra pomocí Fourierovy transformace}{\VD}
+\veta{V31. Distribuční identita pro retardované fundamentální řešení}{\VD}
+\veta{V32. Vlastnosti tepelného jádra}{\VD}
+\veta{V33. Konstrukce klasického řešení homogenní rovnice pomocí tepelného jádra}{\VD}
+\veta{V34. Nabývání počáteční podmínky}{\VD}
+\veta{V35. Hladkost řešení pro kladné časy}{\VD}
+\veta{V36. Duhamelův princip}{\VD}
+\veta{V37. Konstrukce klasického řešení nehomogenní rovnice}{\VD}
+\veta{V38. Slabý princip maxima a minima na omezené oblasti}{\VD}
+\veta{V39. Princip porovnání}{\VD}
+\veta{V40. Jednoznačnost Dirichletovy úlohy}{\V}
+\veta{V41. Princip maxima na celém prostoru ve vhodné třídě funkcí}{\VD}
+\veta{V42. Jednoznačnost Cauchyovy úlohy ve třídě omezených funkcí}{\V}
+\veta{V43. Energetická rovnost}{\VD}
+\veta{V44. Jednoznačnost Neumannovy úlohy}{\V}
+\veta{V45. Řešení na polopřímce metodou zrcadlení}{\VD}
+\veta{V46. Řešení na intervalu metodou zrcadlení}{\VD}
+\veta{V47. Konvergence k počátečním datům v $L^p$ pro $1\le p<\infty$}{\VD}
+\veta{Doplňující znalosti: nekonečná rychlost šíření, vyhlazovací efekt a význam růstových předpokladů pro jednoznačnost}{\V}
+
+%=====================================================================
+\tema{Fourierova metoda}
+\skupina{Definice}
+\definice{D38. Vlastní číslo a vlastní funkce Laplaceova operátoru s Dirichletovou nebo Neumannovou podmínkou}{\D}
+\definice{D39. Fourierovy koeficienty a Fourierova řada vzhledem k vlastním funkcím}{\D}
+\skupina{Věty a lemmata}
+\veta{V48. Ortogonalita vlastních funkcí příslušných různým vlastním číslům}{\VD}
+\veta{V49. Reprezentace řešení vlnové rovnice na intervalu Fourierovou metodou}{\VD}
+\veta{V50. Reprezentace řešení rovnice vedení tepla na intervalu Fourierovou metodou}{\VD}
+
+%=====================================================================
+\tema{Laplaceova a Poissonova rovnice -- harmonické funkce}
+\skupina{Definice}
+\definice{D40. Laplaceova a Poissonova rovnice a jejich klasická řešení}{\D}
+\definice{D41. Harmonická, subharmonická a superharmonická funkce}{\D}
+\definice{D42. Dirichletova úloha a její klasické řešení}{\D}
+\definice{D43. Neumannova úloha a její klasické řešení}{\D}
+\definice{D44. Vyhlazovací jádro a vyhlazování konvolucí}{\D}
+\skupina{Věty a lemmata}
+\veta{V51. Věta o střední hodnotě -- sférické průměry}{\VD}
+\veta{V52. Věta o střední hodnotě -- objemové průměry}{\V}
+\veta{V53. Obrácená věta o střední hodnotě}{\VD}
+\veta{V54. Hladkost harmonických funkcí}{\VD}
+\veta{V55. Silný princip maxima a minima}{\VD}
+\veta{V56. Liouvilleova věta}{\VD}
+\veta{V57. Slabý princip maxima pro subharmonické funkce a minima pro superharmonické funkce}{\VD}
+\veta{V58. Princip porovnání}{\V}
+\veta{V59. Jednoznačnost Dirichletovy úlohy}{\V}
+\veta{V60. Nutná podmínka řešitelnosti Neumannovy úlohy}{\V}
+\veta{V61. Jednoznačnost Neumannovy úlohy až na aditivní konstantu}{\V}
+
+%=====================================================================
+\tema{Konstrukce řešení Laplaceovy a Poissonovy rovnice}
+\skupina{Definice}
+\definice{D45. Fundamentální řešení Laplaceova operátoru}{\D}
+\definice{D46. Newtonův a logaritmický potenciál}{\D}
+\definice{D47. Greenova funkce pro Dirichletovu úlohu}{\D}
+\definice{D48. Poissonovo jádro na kouli}{\D}
+\definice{D49. Distribuční řešení Poissonovy rovnice}{\D}
+\skupina{Věty a lemmata}
+\veta{V62. Odvození fundamentálního řešení v dimenzích $d=2$ a $d\ge3$}{\VD}
+\veta{V63. Distribuční identita $-\Delta\Phi=\delta_0$}{\VD}
+\veta{V64. Konstrukce řešení konvolucí s fundamentálním řešením}{\V}
+\veta{V65. Podmínky, za nichž je získané řešení klasické}{\VD}
+\veta{V66. Greenův reprezentační vzorec}{\VD}
+\veta{V67. Reprezentace řešení Dirichletovy úlohy pomocí Greenovy funkce}{\VD}
+\veta{V68. Řešení Dirichletovy úlohy na kouli pomocí Poissonova jádra}{\VD}
+\veta{V69. Weylovo lemma (pokud bylo probráno)}{\VD}
+
+\end{document}

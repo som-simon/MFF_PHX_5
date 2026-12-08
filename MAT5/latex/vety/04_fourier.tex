@@ -1,0 +1,124 @@
+\clearpage
+\section{Fourierova transformace}
+\zdroj{§A.2 (pozor: tam konvence s~$2\pi$ v~exponentu)}
+
+\skupina{Definice}
+\begin{definice}[D17. Schwartzův prostor]
+\[
+  \mathcal S(\R^d)=\Big\{\varphi\in C^\infty(\R^d):\ \|\varphi\|_{\alpha,\beta}:=\sup_{x\in\R^d}|x^\alpha\partial^\beta\varphi(x)|<\infty\ \text{pro všechny multiindexy }\alpha,\beta\Big\}
+\]
+-- hladké funkce, které spolu se všemi derivacemi klesají rychleji než každá mocnina $|x|^{-1}$. Topologie je dána seminormami $\|\cdot\|_{\alpha,\beta}$:
+$\varphi_n\to\varphi$ v~$\mathcal S$, jestliže $\|\varphi_n-\varphi\|_{\alpha,\beta}\to0$ pro všechna $\alpha,\beta$. Platí $\mathcal D\subset\mathcal S$, $e^{-|x|^2}\in\mathcal S$.
+\end{definice}
+
+\begin{definice}[D18. Temperované distribuce]
+\kw{Temperovaná distribuce} je spojitý lineární funkcionál na $\mathcal S(\R^d)$ (vzhledem k~topologii seminorem), tj. existují $C,N$ s~
+$|\langle T,\varphi\rangle|\le C\sum_{|\alpha|,|\beta|\le N}\|\varphi\|_{\alpha,\beta}$. Prostor $\mathcal S'(\R^d)\subset\mathcal D'(\R^d)$.
+Příklady: $\delta_a$, distribuce s~kompaktním nosičem, $L^p$ funkce, polynomy, funkce s~nejvýše polynomiálním růstem; \emph{ne} $e^{|x|}$.
+\end{definice}
+
+\begin{definice}[D19. Fourierova transformace a inverzní Fourierova transformace funkcí a temperovaných distribucí]
+Pro $f\in L^1(\R^d)$:
+\[
+  \vzorec{\FT f(\xi)=\mathcal Ff(\xi)=\int_{\R^d}e^{-ix\cdot\xi}f(x)\dx},\qquad
+  \mathcal F^{-1}g(x)=(2\pi)^{-d}\int_{\R^d}e^{ix\cdot\xi}g(\xi)\dxi .
+\]
+Pro $T\in\mathcal S'$ se transformace definuje dualitou
+\[ \langle\FT T,\varphi\rangle:=\langle T,\FT\varphi\rangle,\qquad \langle\mathcal F^{-1}T,\varphi\rangle:=\langle T,\mathcal F^{-1}\varphi\rangle,\qquad\varphi\in\mathcal S . \]
+Motivace: pro $f,\varphi\in L^1$ je $\int\FT f\varphi=\int f\FT\varphi$ (Fubini) -- pro regulární distribuce se definice shoduje s~klasickou.
+\end{definice}
+
+\skupina{Věty a lemmata}
+\begin{veta}[V12. Fourierova transformace derivace a násobení souřadnicí]
+Pro $T\in\mathcal S'(\R^d)$ (a speciálně pro $f\in\mathcal S$) platí
+\[ \vzorec{\FT{\partial_jT}=i\xi_j\FT T},\qquad \vzorec{\FT{x_jT}=i\,\partial_{\xi_j}\FT T}. \]
+Tedy $\FT{\Delta T}=-|\xi|^2\FT T$.
+\end{veta}
+\zdroj{§A.2}
+\begin{dukaz}
+\emph{Pro $f\in\mathcal S$.} Per partes (hraniční členy vymizí díky rychlému klesání):
+\[
+  \FT{\partial_jf}(\xi)=\int e^{-ix\cdot\xi}\partial_jf\dx=-\int\partial_{x_j}\big(e^{-ix\cdot\xi}\big)f\dx=i\xi_j\FT f(\xi).
+\]
+Derivace pod integrálem (majoranta $|x_jf|\in L^1$): $\partial_{\xi_j}\FT f=\int(-ix_j)e^{-ix\cdot\xi}f\dx=-i\FT{x_jf}$, tj. $\FT{x_jf}=i\partial_{\xi_j}\FT f$.
+
+\emph{Pro $T\in\mathcal S'$} dualitou, s~použitím vzorců pro $\varphi\in\mathcal S$ (v~proměnné $\xi$ místo $x$):
+\[
+  \langle\FT{\partial_jT},\varphi\rangle=-\langle T,\partial_j\FT\varphi\rangle=-\langle T,\FT{(-ix_j\varphi)}\rangle=\langle\FT T,i\xi_j\varphi\rangle=\langle i\xi_j\FT T,\varphi\rangle,
+\]
+\[
+  \langle\FT{x_jT},\varphi\rangle=\langle T,x_j\FT\varphi\rangle=\langle T,-i\,\FT{\partial_j\varphi}\rangle=-i\langle\FT T,\partial_j\varphi\rangle=\langle i\partial_j\FT T,\varphi\rangle,
+\]
+kde jsme užili $\partial_{x_j}\FT\varphi=\FT{(-i\xi_j\varphi)}$ a $x_j\FT\varphi=-i\FT{\partial_j\varphi}$ (předchozí krok).
+\end{dukaz}
+
+\begin{veta}[V13. Fourierova transformace konvoluce za vhodných předpokladů]
+Pro $f,g\in L^1(\R^d)$ je $f*g\in L^1$ a
+\[ \vzorec{\FT{f*g}=\FT f\,\FT g}. \]
+Totéž platí pro $S\in\mathcal S'$ a $T\in\mathcal S'$ s~kompaktním nosičem: $\FT T$ je pak hladká funkce s~nejvýše polynomiálním růstem (všech derivací),
+tedy násobitel na $\mathcal S'$, a $\FT{S*T}=\FT T\,\FT S$.
+\end{veta}
+\zdroj{§A.2}
+\begin{dukaz}
+Pro $L^1$: Fubini (integrovatelnost $\int\!\!\int|f(x-y)||g(y)|=\|f\|_1\|g\|_1$) a substituce $z=x-y$:
+\[
+  \FT{f*g}(\xi)=\int\!\!\int e^{-ix\cdot\xi}f(x-y)g(y)\dy\dx=\int e^{-iy\cdot\xi}g(y)\int e^{-iz\cdot\xi}f(z)\dz\dy=\FT f(\xi)\FT g(\xi).
+\]
+\pozn{distribuční verze doplněna} Pro $T$ s~kompaktním nosičem je $\FT T(\xi)=\langle T_x,\chi(x)e^{-ix\cdot\xi}\rangle$ ($\chi=1$ na okolí $\supp T$),
+hladká s~polynomiálním růstem. Pro $\varphi\in\mathcal S$ (záměna $T$ s~integrálem je oprávněná díky kompaktnímu nosiči $T$):
+\[
+  \langle T_y,\FT\varphi(x+y)\rangle=\Big\langle T_y,\int e^{-i(x+y)\cdot\xi}\varphi(\xi)\dxi\Big\rangle=\int e^{-ix\cdot\xi}\FT T(\xi)\varphi(\xi)\dxi=\mathcal F\big(\FT T\varphi\big)(x),
+\]
+a proto
+$\langle\FT{S*T},\varphi\rangle=\langle S*T,\FT\varphi\rangle=\big\langle S_x,\langle T_y,\FT\varphi(x+y)\rangle\big\rangle=\langle S,\mathcal F(\FT T\varphi)\rangle=\langle\FT S,\FT T\varphi\rangle=\langle\FT T\,\FT S,\varphi\rangle$.
+\end{dukaz}
+
+\begin{veta}[V14. Fourierova transformace Diracovy distribuce a konstantní funkce]
+V~konvenci $\FT f=\int e^{-ix\cdot\xi}f$ platí
+\[ \vzorec{\FT{\delta_0}=1},\qquad \vzorec{\FT 1=(2\pi)^d\delta_0}. \]
+Obecněji $\FT{\delta_a}=e^{-ia\cdot\xi}$.
+\end{veta}
+\begin{dukaz}
+$\langle\FT{\delta_0},\varphi\rangle=\langle\delta_0,\FT\varphi\rangle=\FT\varphi(0)=\int\varphi(x)\dx=\langle1,\varphi\rangle$.
+
+$\langle\FT1,\varphi\rangle=\int\FT\varphi(\xi)\dxi=(2\pi)^d\,\mathcal F^{-1}[\FT\varphi](0)=(2\pi)^d\varphi(0)$ podle inverzní formule V16.
+\end{dukaz}
+
+\begin{veta}[V15. Fourierova transformace Gaussovy funkce]
+Pro $a>0$:
+\[ \vzorec{\mathcal F\big(e^{-a|x|^2}\big)(\xi)=\Big(\frac\pi a\Big)^{d/2}e^{-|\xi|^2/(4a)}}. \]
+\end{veta}
+\zdroj{§A.2 (v~konvenci s~$2\pi$)}
+\begin{dukaz}
+$e^{-a|x|^2}=\prod_je^{-ax_j^2}$ a $e^{-ix\cdot\xi}=\prod_je^{-ix_j\xi_j}$, takže stačí $d=1$. Buď $g(\xi)=\int_\R e^{-ax^2}e^{-ix\xi}\dx$.
+Derivace pod integrálem a per partes:
+\[
+  g'(\xi)=\int(-ix)e^{-ax^2}e^{-ix\xi}\dx=\frac{i}{2a}\int\big(e^{-ax^2}\big)'e^{-ix\xi}\dx=-\frac{i}{2a}\int e^{-ax^2}(-i\xi)e^{-ix\xi}\dx=-\frac{\xi}{2a}g(\xi).
+\]
+Tedy $g(\xi)=g(0)e^{-\xi^2/(4a)}$ a $g(0)=\int_\R e^{-ax^2}\dx=\sqrt{\pi/a}$, protože
+\[ \Big(\int_\R e^{-ax^2}\dx\Big)^2=\int_{\R^2}e^{-a|x|^2}\dx=\int_0^\infty2\pi re^{-ar^2}\dr=\frac\pi a . \]
+\end{dukaz}
+
+\begin{veta}[V16. Inverzní formule ve vhodné třídě funkcí]
+$\mathcal F\colon\mathcal S\to\mathcal S$ i $\mathcal F\colon\mathcal S'\to\mathcal S'$ jsou spojité bijekce (automorfismy) a $\mathcal F^{-1}$ je inverze:
+\[ f(x)=(2\pi)^{-d}\int_{\R^d}e^{ix\cdot\xi}\FT f(\xi)\dxi . \]
+Pro $f\in L^1$ s~$\FT f\in L^1$ platí inverzní formule skoro všude a v~každém bodě spojitosti $f$.
+\end{veta}
+\zdroj{§A.2}
+\begin{dukaz}
+\pozn{důkaz doplněn, v MAT5 není}
+\emph{$\mathcal F(\mathcal S)\subset\mathcal S$:} podle V12 je $\xi^\alpha\partial_\xi^\beta\FT f=\FT{\,(\text{konst.})\,\partial^\alpha(x^\beta f)\,}$ a $\partial^\alpha(x^\beta f)\in\mathcal S\subset L^1$, takže
+$\|\FT f\|_{\alpha,\beta}\le C\|\partial^\alpha(x^\beta f)\|_{L^1}<\infty$ (což dává i spojitost).
+
+\emph{Inverze na $\mathcal S$} (regularizace gaussovkou): pro $\eps>0$ podle Fubiniho
+\[
+  (2\pi)^{-d}\int e^{ix\cdot\xi}e^{-\eps|\xi|^2}\FT f(\xi)\dxi=\int f(y)\,(2\pi)^{-d}\!\int e^{i(x-y)\cdot\xi}e^{-\eps|\xi|^2}\dxi\dy=\int f(y)\,G_\eps(x-y)\dy,
+\]
+kde podle V15 $G_\eps(z)=(4\pi\eps)^{-d/2}e^{-|z|^2/(4\eps)}$ -- tepelné jádro (kladné, s~integrálem $1$, koncentruje se v~$0$).
+Pro $\eps\to0$ jde levá strana (dominovaná konvergence, $\FT f\in L^1$) k~$(2\pi)^{-d}\int e^{ix\cdot\xi}\FT f\dxi$ a pravá $(G_\eps*f)(x)\to f(x)$ v~každém bodě spojitosti
+(aproximace jednotky, viz V34). Tedy $\mathcal F^{-1}\mathcal Ff=f$; stejně $\mathcal F\mathcal F^{-1}f=f$.
+
+\emph{Na $\mathcal S'$}: $\langle\mathcal F^{-1}\FT T,\varphi\rangle=\langle T,\mathcal F\mathcal F^{-1}\varphi\rangle=\langle T,\varphi\rangle$, a podobně opačně.
+
+\emph{$L^1$ s~$\FT f\in L^1$:} tentýž výpočet; $G_\eps*f\to f$ v~$L^1$ (tedy pro podposloupnost s.v.) a v~každém bodě spojitosti.
+\end{dukaz}

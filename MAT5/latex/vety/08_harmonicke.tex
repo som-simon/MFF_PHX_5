@@ -1,0 +1,137 @@
+\clearpage
+\section{Laplaceova a Poissonova rovnice -- harmonické funkce}
+\zdroj{§5.2, §5.4}
+
+Značení: $|S^{d-1}|$ povrch jednotkové sféry ($=d\,\alpha(d)$ v~MAT5, $\alpha(d)=|B_1|$), $\avint$ průměr, $\Om\subset\R^d$ otevřená.
+
+\skupina{Definice}
+\begin{definice}[D40. Laplaceova a Poissonova rovnice a jejich klasická řešení]
+\kw{Laplaceova rovnice} je $-\Delta u=0$, \kw{Poissonova rovnice} $-\Delta u=f$ v~$\Om$. \kw{Klasické řešení} je $u\in C^2(\Om)$ splňující rovnici v~každém bodě.
+\end{definice}
+
+\begin{definice}[D41. Harmonická, subharmonická a superharmonická funkce]
+$u\in C^2(\Om)$ je \kw{harmonická}, \kw{subharmonická}, resp. \kw{superharmonická}, jestliže $\Delta u=0$, $\Delta u\ge0$, resp. $\Delta u\le0$ v~$\Om$.
+\end{definice}
+
+\begin{definice}[D42. Dirichletova úloha a její klasické řešení]
+$-\Delta u=f$ v~$\Om$, $u=g$ na $\pOm$. Klasické řešení: $u\in C^2(\Om)\cap C(\clOm)$.
+\end{definice}
+
+\begin{definice}[D43. Neumannova úloha a její klasické řešení]
+$-\Delta u=f$ v~$\Om$, $\partial_nu=\nabla u\cdot n=g$ na $\pOm$ ($n$ vnější normála). Klasické řešení: $u\in C^2(\Om)\cap C^1(\clOm)$ (spojitý gradient až k~hladké hranici).
+\end{definice}
+
+\begin{definice}[D44. Vyhlazovací jádro a vyhlazování konvolucí]
+\kw{Vyhlazovací jádro} (mollifier) je $\rho\in C_c^\infty(B_1)$, $\rho\ge0$, $\int\rho=1$ (typicky radiální, např. $\rho(x)=c\,e^{1/(|x|^2-1)}$ pro $|x|<1$). Pro $\eps>0$:
+\[ \rho_\eps(x)=\eps^{-d}\rho(x/\eps),\qquad \supp\rho_\eps\subset\overline{B_\eps},\ \int\rho_\eps=1 . \]
+\kw{Vyhlazení} $u_\eps=\rho_\eps*u$, $u_\eps(x)=\int_{B_\eps}\rho_\eps(y)u(x-y)\dy$, je definováno na $\Om_\eps=\{x\in\Om:\operatorname{dist}(x,\pOm)>\eps\}$ a je tam $C^\infty$.
+\end{definice}
+
+\skupina{Věty a lemmata}
+\begin{veta}[{V51. Věta o střední hodnotě -- sférické průměry}]
+Je-li $u$ harmonická v~$\Om$, pak pro každou kouli $\overline{B_r(x)}\subset\Om$ platí
+\[ \vzorec{u(x)=\frac{1}{|\partial B_r|}\int_{\partial B_r(x)}u\dS}. \]
+\end{veta}
+\zdroj{§5.2 (vzorce o~střední hodnotě)}
+\begin{dukaz}
+Buď $\phi(r)=\avint_{\partial B_r(x)}u\dS=\avint_{\partial B_1(0)}u(x+r\omega)\dS(\omega)$. Derivace pod integrálem a Gaussova věta:
+\[ \phi'(r)=\avint_{\partial B_1}\nabla u(x+r\omega)\cdot\omega\dS(\omega)=\avint_{\partial B_r(x)}\partial_nu\dS=\frac{1}{|\partial B_r|}\int_{B_r(x)}\Delta u\dy=\frac rd\avint_{B_r(x)}\Delta u\dy=0 . \]
+Tedy $\phi$ je konstantní a $\phi(r)=\lim_{s\to0}\phi(s)=u(x)$ (spojitost $u$).
+\end{dukaz}
+
+\begin{veta}[{V52. Věta o střední hodnotě -- objemové průměry}]
+Za stejných předpokladů $\displaystyle u(x)=\frac{1}{|B_r|}\int_{B_r(x)}u\dy$.
+\end{veta}
+\zdroj{§5.2}
+\begin{dukaz}
+Integrace přes sféry (polární souřadnice) a V51:
+\[ \int_{B_r(x)}u\dy=\int_0^r\int_{\partial B_s(x)}u\dS\ds=\int_0^r|\partial B_s|u(x)\ds=|B_r|u(x). \]
+\end{dukaz}
+
+\begin{veta}[V53. Obrácená věta o střední hodnotě]
+Splňuje-li $u\in C^2(\Om)$ sférickou nebo objemovou vlastnost střední hodnoty pro všechny dostatečně malé koule kolem každého bodu, pak je harmonická.
+\end{veta}
+\zdroj{§5.2}
+\begin{dukaz}
+\emph{Objemová $\Rightarrow$ sférická:} z~$|B_r|u(x)=\int_0^r\int_{\partial B_s(x)}u\dS\ds$ derivací podle $r$ plyne
+$|\partial B_r|u(x)=\int_{\partial B_r(x)}u\dS$.
+
+\emph{Sférická $\Rightarrow$ harmonická:} $\phi(r)=\avint_{\partial B_r(x)}u$ je konstantní, tedy podle výpočtu ve V51 $0=\phi'(r)=\frac rd\avint_{B_r(x)}\Delta u$ pro malá $r$.
+Kdyby $\Delta u(x)>0$, bylo by ze spojitosti $\Delta u>0$ na malé kouli a $\phi'(r)>0$ -- spor. Stejně pro $<0$. Tedy $\Delta u\equiv0$.
+\end{dukaz}
+
+\begin{veta}[V54. Hladkost harmonických funkcí]
+Každá harmonická funkce třídy $C^2(\Om)$ je ve skutečnosti třídy $C^\infty(\Om)$.
+\end{veta}
+\zdroj{§5.2 (Hladkost)}
+\begin{dukaz}
+Buď $\rho$ \emph{radiální} vyhlazovací jádro, $\rho_\eps(y)=\tilde\rho_\eps(|y|)$. Pro $x\in\Om_\eps$ polárními souřadnicemi a V51:
+\[ u_\eps(x)=\int_{B_\eps}\rho_\eps(y)u(x-y)\dy=\int_0^\eps\tilde\rho_\eps(r)\int_{\partial B_r(x)}u\dS\dr=u(x)\int_0^\eps\tilde\rho_\eps(r)|\partial B_r|\dr=u(x)\int\rho_\eps=u(x). \]
+Tedy $u=u_\eps\in C^\infty(\Om_\eps)$ pro každé $\eps>0$ a $\Om=\bigcup_\eps\Om_\eps$. (Stačí dokonce $u\in C(\Om)$ s~vlastností střední hodnoty.)
+\end{dukaz}
+
+\begin{veta}[V55. Silný princip maxima a minima]
+Harmonická funkce na souvislé otevřené množině $\Om$, která nabývá svého globálního maxima nebo minima uvnitř $\Om$, je konstantní.
+\end{veta}
+\zdroj{§5.2 (Principy maxima)}
+\begin{dukaz}
+Buď $M=\max_\Om u=u(x_0)$, $A=\{x\in\Om:u(x)=M\}\ni x_0$. $A$ je relativně uzavřená (spojitost). $A$ je otevřená: pro $x\in A$ a $\overline{B_r(x)}\subset\Om$ podle V52
+$M=u(x)=\avint_{B_r(x)}u\le M$, a rovnost pro spojitou $u\le M$ nastane jen pro $u\equiv M$ na $B_r(x)$. Ze souvislosti $A=\Om$. Minimum: aplikujeme na $-u$.
+\end{dukaz}
+
+\begin{veta}[V56. Liouvilleova věta]
+Harmonická funkce na $\R^d$, která je omezená shora nebo zdola, je konstantní.
+\end{veta}
+\zdroj{§5.2 (Liouvilleova věta -- tam pro omezenou $u$ přes odhady derivací)}
+\begin{dukaz}
+\pozn{jednostranná verze doplněna}
+Je-li $u\ge m$ (resp. $u\le M$), uvažujeme $v=u-m\ge0$ (resp. $v=M-u\ge0$), harmonickou. Pro $x,y\in\R^d$, $s=|x-y|$, je $B_R(x)\subset B_{R+s}(y)$ a podle V52 a $v\ge0$:
+\[ v(x)=\frac{1}{|B_R|}\int_{B_R(x)}v\le\frac{1}{|B_R|}\int_{B_{R+s}(y)}v=\Big(\frac{R+s}{R}\Big)^dv(y)\xrightarrow{R\to\infty}v(y). \]
+Tedy $v(x)\le v(y)$ a záměnou $x,y$ rovnost: $v$, a tedy $u$, je konstantní.
+\end{dukaz}
+
+\begin{veta}[V57. Slabý princip maxima pro subharmonické funkce a minima pro superharmonické funkce]
+Je-li $\Om$ omezená a $u\in C^2(\Om)\cap C(\clOm)$ subharmonická, pak $\displaystyle\vzorec{\max_{\clOm}u=\max_{\pOm}u}$; pro superharmonickou funkci analogicky $\min_{\clOm}u=\min_{\pOm}u$.
+\end{veta}
+\zdroj{§5.2 (Principy maxima)}
+\begin{dukaz}
+\emph{Ostrá nerovnost:} má-li $v$ s~$\Delta v>0$ maximum v~bodě $x_0\in\Om$, je $\nabla^2v(x_0)$ negativně semidefinitní, tedy $\Delta v(x_0)\le0$ -- spor.
+\emph{Perturbace:} $v=u+\eps|x|^2$ má $\Delta v=\Delta u+2d\eps>0$, proto $\max_{\clOm}u\le\max_{\clOm}v=\max_{\pOm}v\le\max_{\pOm}u+\eps R^2$ ($\Om\subset B_R$). Limita $\eps\to0$.
+Superharmonická: aplikujeme na $-u$.
+\end{dukaz}
+
+\begin{veta}[V58. Princip porovnání]
+Jsou-li $u,v\in C^2(\Om)\cap C(\clOm)$ na omezené oblasti, $-\Delta u\le-\Delta v$ v~$\Om$ a $u\le v$ na $\pOm$, pak $u\le v$ v~$\Om$.
+\end{veta}
+\begin{dukaz}
+$w=u-v$ splňuje $\Delta w\ge0$ (subharmonická) a $w\le0$ na $\pOm$; podle V57 $\max_{\clOm}w=\max_{\pOm}w\le0$.
+\end{dukaz}
+
+\begin{veta}[V59. Jednoznačnost Dirichletovy úlohy]
+Dirichletova úloha na omezené oblasti má nejvýše jedno klasické řešení.
+\end{veta}
+\zdroj{§5.4 (jednoznačnost Dirichletovy úlohy)}
+\begin{dukaz}
+Pro dvě řešení $u,v$ je $-\Delta u=-\Delta v$ a $u=v$ na $\pOm$; V58 pro dvojice $(u,v)$ a $(v,u)$ dává $u\le v$ a $v\le u$.
+\end{dukaz}
+
+\begin{veta}[V60. Nutná podmínka řešitelnosti Neumannovy úlohy]
+Existuje-li dostatečně hladké řešení ($u\in C^2(\clOm)$) Neumannovy úlohy $-\Delta u=f$, $\partial_nu=g$ na omezené hladké oblasti, nutně
+\[ \vzorec{\int_\Om f\dx+\int_{\pOm}g\dS=0}. \]
+\end{veta}
+\zdroj{§5.4 (Neumannova a Newtonova úloha)}
+\begin{dukaz}
+Gaussova věta: $\int_\Om f=-\int_\Om\Delta u=-\int_\Om\div\nabla u=-\int_{\pOm}\partial_nu\dS=-\int_{\pOm}g\dS$.
+\end{dukaz}
+\begin{vysvetleni}
+Ve stacionárním stavu musí zdroje uvnitř ($f$) a tok přes hranici ($-\partial_nu$ je tok \emph{ven}, tj. $g$ je přítok) být v~rovnováze.
+\end{vysvetleni}
+
+\begin{veta}[V61. Jednoznačnost Neumannovy úlohy až na aditivní konstantu]
+Na omezené souvislé hladké oblasti se dvě dostatečně hladká řešení Neumannovy úlohy se stejnými daty liší pouze o~konstantu.
+\end{veta}
+\zdroj{§5.4}
+\begin{dukaz}
+Rozdíl $w$ splňuje $\Delta w=0$, $\partial_nw=0$. Greenova formule:
+$\int_\Om|\nabla w|^2=-\int_\Om w\Delta w+\int_{\pOm}w\,\partial_nw=0$, tedy $\nabla w\equiv0$ a ze souvislosti je $w$ konstantní. (Konstanta řešení skutečně je, takže víc tvrdit nelze.)
+\end{dukaz}

@@ -1,0 +1,258 @@
+\clearpage
+\section{Rovnice vedení tepla}
+\zdroj{§4}
+
+Značení: $Q=(0,T)\times\Om$, $C^{1,2}(Q)$ = funkce se spojitými $u_t$, $\partial_iu$, $\partial_i\partial_ju$ v~$Q$; $C_b$ = spojité omezené funkce.
+
+\skupina{Definice}
+\begin{definice}[D30. Rovnice vedení tepla a její klasické řešení]
+\kw{Rovnice vedení tepla} je $u_t-\Delta u=f$ v~$Q$. \kw{Klasické řešení} je $u\in C^{1,2}(Q)$ splňující rovnici v~každém bodě.
+\end{definice}
+
+\begin{definice}[D31. Cauchyova úloha a její klasické řešení]
+\kw{Cauchyova úloha}: $u_t-\Delta u=f$ v~$(0,T)\times\R^d$, $u(0,x)=u_0(x)$. Klasické řešení je $u\in C^{1,2}((0,T)\times\R^d)\cap C([0,T)\times\R^d)$ splňující rovnici pro $t>0$ a $u(0)=u_0$.
+\end{definice}
+
+\begin{definice}[D32. Dirichletova počátečně-okrajová úloha a její klasické řešení]
+$u_t-\Delta u=f$ v~$Q$, $u(0)=u_0$ v~$\Om$, $u=g$ na boční hranici $(0,T)\times\pOm$. Klasické řešení: $u\in C^{1,2}(Q)\cap C([0,T)\times\clOm)$ (data nabývá spojitě).
+\end{definice}
+
+\begin{definice}[D33. Neumannova počátečně-okrajová úloha a její klasické řešení]
+$u_t-\Delta u=f$ v~$Q$, $u(0)=u_0$ a $\partial_nu=g$ na $(0,T)\times\pOm$. Klasické řešení: $u\in C^{1,2}(Q)\cap C([0,T)\times\clOm)$ se spojitou stopou $\nabla u$ na $(0,T)\times\pOm$.
+\end{definice}
+
+\begin{definice}[D34. Parabolická hranice]
+\kw{Parabolická hranice} válce $Q=(0,T)\times\Om$ je
+\[ \vzorec{\partial_pQ=\big(\{0\}\times\clOm\big)\cup\big([0,T]\times\pOm\big)} \]
+-- dno a plášť válce, \emph{bez} horního víka $\{T\}\times\Om$.
+\end{definice}
+
+\begin{definice}[D35. Tepelné jádro]
+\[ \vzorec{G(t,x)=(4\pi t)^{-d/2}\exp\Big(-\frac{|x|^2}{4t}\Big)},\qquad t>0,\ x\in\R^d . \]
+\end{definice}
+
+\begin{definice}[D36. Klasické subřešení a nadřešení]
+$u\in C^{1,2}(Q)$ je \kw{subřešení} (podřešení), jestliže $u_t-\Delta u\le f$ v~$Q$; \kw{nadřešení}, jestliže $u_t-\Delta u\ge f$.
+\end{definice}
+
+\begin{definice}[D37. Distribuční řešení a retardované fundamentální řešení tepelného operátoru]
+$u\in\mathcal D'(Q)$ je \kw{distribuční řešení} $u_t-\Delta u=f$, jestliže $\langle u,-\varphi_t-\Delta\varphi\rangle=\langle f,\varphi\rangle$ pro všechna $\varphi\in\mathcal D(Q)$.
+\kw{Retardované fundamentální řešení} je $K\in\mathcal D'(\R^{1+d})$ s~$(\partial_t-\Delta)K=\delta_{(0,0)}$ a $K=0$ pro $t<0$.
+\end{definice}
+
+\skupina{Věty a lemmata}
+\begin{veta}[V30. Konstrukce tepelného jádra pomocí Fourierovy transformace]
+Řešení úlohy $G_t-\Delta G=0$, $G(0)=\delta_0$ má prostorovou FT $\FT G(t,\xi)=e^{-t|\xi|^2}$ a inverzní transformací
+\[ G(t,x)=(4\pi t)^{-d/2}e^{-|x|^2/(4t)} . \]
+\end{veta}
+\zdroj{§4.2}
+\begin{dukaz}
+FT v~$x$ (V12, V14): $\partial_t\FT G=-|\xi|^2\FT G$, $\FT G(0,\xi)=1$ $\Rightarrow$ $\FT G(t,\xi)=e^{-t|\xi|^2}$ (lineární ODR pro každé $\xi$).
+Inverze: $G(t,x)=(2\pi)^{-d}\int e^{ix\cdot\xi}e^{-t|\xi|^2}\dxi=(2\pi)^{-d}\,\mathcal F\big(e^{-t|\cdot|^2}\big)(-x)$ a podle V15 s~$a=t$:
+\[ G(t,x)=(2\pi)^{-d}\Big(\frac\pi t\Big)^{d/2}e^{-|x|^2/(4t)}=(4\pi t)^{-d/2}e^{-|x|^2/(4t)} . \]
+\end{dukaz}
+
+\begin{veta}[V31. Distribuční identita pro retardované fundamentální řešení]
+Pro $K=H(t)G(t,x)$ (nula pro $t\le0$) platí $(\partial_t-\Delta)K=\delta_{(0,0)}$ v~$\mathcal D'(\R^{1+d})$.
+\end{veta}
+\zdroj{§4.2 (Fundamentální řešení operátoru vedení tepla)}
+\begin{dukaz}
+$K\in L^1_{loc}(\R^{1+d})$ ($\int G(t,x)\dx=1$). Pro $\varphi\in\mathcal D(\R^{1+d})$ (dominovaná konvergence, $\eps\to0^+$):
+\[ \langle(\partial_t-\Delta)K,\varphi\rangle=\int_0^\infty\!\!\int G(-\varphi_t-\Delta\varphi)\dx\dt=\lim_{\eps\to0}\int_\eps^\infty\!\!\int G(-\varphi_t-\Delta\varphi)\dx\dt . \]
+Per partes v~$t$ (od $\eps$) a dvakrát v~$x$:
+\[ \int_\eps^\infty\!\!\int G(-\varphi_t-\Delta\varphi)=\int G(\eps,x)\varphi(\eps,x)\dx+\int_\eps^\infty\!\!\int\underbrace{(G_t-\Delta G)}_{=0}\varphi
+   =\int G(\eps,x)\varphi(\eps,x)\dx\xrightarrow{\eps\to0}\varphi(0,0), \]
+neboť $\int G(\eps,x)\varphi(\eps,x)\dx=\int G(\eps,x)\varphi(0,x)\dx+O(\eps)$ a $G(\eps)*$ je aproximace jednotky (V34).
+\end{dukaz}
+
+\begin{veta}[V32. Vlastnosti tepelného jádra]
+$G>0$, $G\in C^\infty((0,\infty)\times\R^d)$ a
+\[ G_t=\Delta G,\qquad \int_{\R^d}G(t,x)\dx=1,\qquad G(t)*G(s)=G(t+s), \]
+\[ \int_{|x|>\eps}G(t,x)\dx\to0\ \ \text{pro }t\downarrow0\ \text{a každé }\eps>0 . \]
+\end{veta}
+\zdroj{§4.2 (Vlastnosti Gaussova jádra)}
+\begin{dukaz}
+Kladnost a hladkost jsou zřejmé. \emph{Rovnice:} $\ln G=-\frac d2\ln(4\pi t)-\frac{|x|^2}{4t}$, tedy
+$G_t=G\big(-\frac d{2t}+\frac{|x|^2}{4t^2}\big)$, $\nabla G=-\frac{x}{2t}G$, $\Delta G=\div(-\frac x{2t}G)=-\frac d{2t}G+\frac{|x|^2}{4t^2}G=G_t$.
+\emph{Integrál:} substituce $x=2\sqrt t\,z$: $\int G=\pi^{-d/2}\int e^{-|z|^2}\dz=1$ (nebo $\FT G(t,0)=1$).
+\emph{Semigrupa:} $\FT{G(t)*G(s)}=e^{-t|\xi|^2}e^{-s|\xi|^2}=\FT{G(t+s)}$ (V13) a FT je prostá.
+\emph{Koncentrace:} $\int_{|x|>\eps}G(t,x)\dx=\pi^{-d/2}\int_{|z|>\eps/(2\sqrt t)}e^{-|z|^2}\dz\to0$ (chvost konvergentního integrálu).
+\end{dukaz}
+
+\begin{veta}[V33. Konstrukce klasického řešení homogenní rovnice pomocí tepelného jádra]
+Pro $u_0\in C_b(\R^d)$ je
+\[ \vzorec{u(t,x)=\int_{\R^d}G(t,x-y)u_0(y)\dy} \]
+omezené klasické řešení homogenní Cauchyovy úlohy ($u(0):=u_0$), a $\|u(t)\|_\infty\le\|u_0\|_\infty$.
+\end{veta}
+\zdroj{§4.3 (Řešení homogenní úlohy v~$\R^d$)}
+\begin{dukaz}
+\emph{Hladkost a rovnice:} pro $t\ge t_0>0$ jsou všechny derivace $D^\alpha_{t,x}G(t,x-y)$ omezeny integrovatelnou majorantou v~$y$ (polynom $\times e^{-|x-y|^2/(4T)}$, lokálně stejnoměrně v~$(t,x)$),
+takže lze derivovat pod integrálem: $u\in C^\infty$ a $u_t-\Delta u=\int(G_t-\Delta G)(t,x-y)u_0(y)\dy=0$ (V32).
+\emph{Omezenost:} $|u|\le\int G|u_0|\le\|u_0\|_\infty$ ($G>0$, $\int G=1$).
+\emph{Spojitost v~$t=0$:} V34.
+\end{dukaz}
+
+\begin{veta}[V34. Nabývání počáteční podmínky]
+Pro $u_0\in C_b(\R^d)$ konverguje $G(t)*u_0\to u_0$ lokálně stejnoměrně pro $t\downarrow0$; je-li $u_0$ navíc stejnoměrně spojitá, pak stejnoměrně na celém $\R^d$.
+\end{veta}
+\zdroj{§4.3 (bod (iii))}
+\begin{dukaz}
+Díky $\int G=1$:
+\[ |u(t,x)-u_0(x)|\le\int G(t,z)\,|u_0(x-z)-u_0(x)|\dz \]
+\[ \le\underbrace{\sup_{|z|<\delta}|u_0(x-z)-u_0(x)|}_{\text{(a)}}+\underbrace{2\|u_0\|_\infty\int_{|z|\ge\delta}G(t,z)\dz}_{\text{(b)}} . \]
+Buď $K$ kompakt a $\eta>0$. $u_0$ je stejnoměrně spojitá na kompaktu $K+\overline{B_1}$, zvolme $\delta<1$ tak, aby (a)$<\eta$ pro $x\in K$. Pro toto $\delta$ je (b)$<\eta$ pro malá $t$ (V32).
+Pro stejnoměrně spojitou $u_0$ lze $\delta$ volit nezávisle na $x\in\R^d$.
+\end{dukaz}
+
+\begin{veta}[V35. Hladkost řešení pro kladné časy]
+Pro $u_0\in L^p(\R^d)$, $1\le p\le\infty$, je $u=G(t)*u_0$ hladká v~$(0,\infty)\times\R^d$ a $D^\alpha_{t,x}u=(D^\alpha_{t,x}G)(t)*u_0$; zejména $u_t-\Delta u=0$.
+Navíc $\|\partial_x^\alpha u(t)\|_{L^p}\le C_\alpha t^{-|\alpha|/2}\|u_0\|_{L^p}$.
+\end{veta}
+\zdroj{§4.3 (Zhlazující vlastnost)}
+\begin{dukaz}
+Pro $t\in[t_0,T]$, $t_0>0$, je $|D^\alpha_{t,x}G(t,x-y)|\le P(|x-y|)e^{-|x-y|^2/(4T)}=:g(x-y)$ s~polynomem $P$; $g\in L^{p'}(\R^d)$ pro všechna $p'$.
+Pro $|x-x_0|\le1$ je $g(x-y)\le\tilde g(x_0-y)\in L^{p'}$, a podle Hölderovy nerovnosti $\int\tilde g|u_0|\le\|\tilde g\|_{p'}\|u_0\|_p<\infty$ -- integrovatelná majoranta,
+derivování pod integrálem je oprávněné. Odhad: škálováním $\|\partial^\alpha G(t)\|_{L^1}=t^{-|\alpha|/2}\|\partial^\alpha G(1)\|_{L^1}$ a Youngova nerovnost $\|g*u_0\|_p\le\|g\|_1\|u_0\|_p$.
+\end{dukaz}
+
+\begin{veta}[V36. Duhamelův princip]
+Je-li $v(t,x;s)$ (pro $t\ge s$) dostatečně hladké řešení homogenní rovnice $v_t-\Delta v=0$ s~$v(s,x;s)=f(s,x)$, pak
+\[ \vzorec{u(t,x)=\int_0^tv(t,x;s)\ds} \]
+řeší $u_t-\Delta u=f$ s~nulovými počátečními daty.
+\end{veta}
+\zdroj{§4.4}
+\begin{dukaz}
+$u(0)=0$. Derivace integrálu s~proměnnou mezí:
+\[ u_t(t,x)=v(t,x;t)+\int_0^tv_t(t,x;s)\ds=f(t,x)+\int_0^t\Delta v(t,x;s)\ds=f(t,x)+\Delta u(t,x). \]
+(„dostatečně hladké`` = $v,v_t,\nabla^2v$ spojité na $\{0\le s\le t\le T\}$, aby šlo derivovat pod integrálem.)
+\end{dukaz}
+
+\begin{veta}[V37. Konstrukce klasického řešení nehomogenní rovnice]
+Pro $u_0\in C_b(\R^d)$ a $f$ spojitou a omezenou na $[0,T]\times\R^d$ se spojitými omezenými prostorovými derivacemi do řádu dva je
+\[ \vzorec{u(t)=G(t)*u_0+\int_0^tG(t-s)*f(s)\ds} \]
+klasickým řešením Cauchyovy úlohy $u_t-\Delta u=f$, $u(0)=u_0$.
+\end{veta}
+\zdroj{§4.4 (Duhamelův princip)}
+\begin{dukaz}
+První člen: V33. Druhý člen $w(t)=\int_0^tv(t;s)\ds$, $v(t;s)=G(t-s)*f(s)$: podle V33 řeší $v(\cdot;s)$ homogenní rovnici pro $t>s$ a $v(t;s)\to f(s)$ pro $t\downarrow s$ (V34).
+Protože $f$ má omezené spojité derivace do řádu 2, je $\Delta v(t;s)=G(t-s)*\Delta f(s)$ a $v_t(t;s)=G(t-s)*\Delta f(s)$ \emph{omezené až k~$t=s$}
+(derivace přesuneme z~jádra na $f$; bez toho by $\|\Delta G(t-s)\|_{L^1}\sim(t-s)^{-1}$ nebylo integrovatelné). Odtud
+\[ w_t=v(t;t)+\int_0^tv_t(t;s)\ds=f(t)+\int_0^tG(t-s)*\Delta f(s)\ds=f(t)+\Delta w(t), \]
+$w$ je spojité a $|w(t)|\le t\|f\|_\infty\to0$, tedy $w(0)=0$. Součet obou členů je klasické řešení.
+\end{dukaz}
+
+\begin{veta}[V38. Slabý princip maxima a minima na omezené oblasti]
+Buď $\Om$ omezená, $u\in C^{1,2}(Q)\cap C(\overline Q)$ a $u_t-\Delta u\le0$ v~$Q$. Pak
+\[ \vzorec{\max_{\overline Q}u=\max_{\partial_pQ}u}. \]
+Pro $u_t-\Delta u\ge0$ analogicky $\min_{\overline Q}u=\min_{\partial_pQ}u$.
+\end{veta}
+\zdroj{§4.7 (Slabý princip maxima a minima -- alternativní důkaz)}
+\begin{dukaz}
+\emph{Ostrá nerovnost.} Nechť $v_t-\Delta v<0$ v~$Q$ a $v$ nabývá maxima na $\overline{Q_\tau}$, $Q_\tau=(0,\tau)\times\Om$, $\tau<T$, v~bodě $(t_0,x_0)\notin\partial_pQ$.
+Pak $x_0\in\Om$, $0<t_0\le\tau$; v~prostorovém maximu je $\nabla^2v$ negativně semidefinitní, tedy $\Delta v\le0$; v~čase $v_t(t_0,x_0)=0$ (vnitřek) nebo $\ge0$ ($t_0=\tau$, horní víko).
+Tedy $v_t-\Delta v\ge0$ -- spor.
+
+\emph{Perturbace.} Pro $\eps>0$ je $v=u-\eps t$ ostré podřešení ($v_t-\Delta v\le-\eps$), takže $\max_{\overline{Q_\tau}}u\le\max_{\overline{Q_\tau}}v+\eps\tau=\max_{\partial_pQ_\tau}v+\eps\tau\le\max_{\partial_pQ}u+\eps T$.
+Limity $\eps\to0$ a $\tau\to T$ (spojitost $u$ na $\overline Q$) dávají tvrzení. Minimum: aplikujeme na $-u$.
+\end{dukaz}
+\begin{vysvetleni}
+Ve vnitřním maximu je $u$ „kopeček`` ($\Delta u\le0$), rovnice dává $u_t\le0$: horké místo může jen chladnout. Horní víko do $\partial_pQ$ nepatří -- hodnoty v~koncovém čase jsou výsledek, ne data.
+\end{vysvetleni}
+
+\begin{veta}[V39. Princip porovnání]
+Jsou-li $u,v\in C^{1,2}(Q)\cap C(\overline Q)$, $\Om$ omezená, $u_t-\Delta u\le v_t-\Delta v$ v~$Q$ a $u\le v$ na $\partial_pQ$, pak $u\le v$ v~$\overline Q$.
+\end{veta}
+\zdroj{§4.7 (Porovnávací princip)}
+\begin{dukaz}
+$w=u-v$ splňuje $w_t-\Delta w\le0$ a $w\le0$ na $\partial_pQ$. Podle V38 $\max_{\overline Q}w=\max_{\partial_pQ}w\le0$.
+\end{dukaz}
+
+\begin{veta}[V40. Jednoznačnost Dirichletovy úlohy]
+Klasická řešení (spojitá na $\overline Q$) Dirichletovy počátečně-okrajové úlohy na omezené oblasti se stejnými daty $f,u_0,g$ jsou totožná.
+\end{veta}
+\begin{dukaz}
+Rozdíl $w$ řeší $w_t-\Delta w=0$ a $w=0$ na $\partial_pQ$. Podle V38 pro $w$ i $-w$: $\max w\le0$ a $\min w\ge0$, tedy $w\equiv0$. (Alternativně energií jako ve V44.)
+\end{dukaz}
+
+\begin{veta}[V41. Princip maxima na celém prostoru ve vhodné třídě funkcí]
+Je-li $u$ omezená shora, spojitá na $[0,T]\times\R^d$, klasická pro $t>0$ a $u_t-\Delta u\le0$, pak $u(t,x)\le\sup_yu(0,y)$ pro všechna $(t,x)$.
+\end{veta}
+\zdroj{§4.4 (jednoznačnost v~$\mathcal S'$), §4.7}
+\begin{dukaz}
+\pozn{důkaz doplněn, v MAT5 není}
+Buď $M_0=\sup u(0,\cdot)$, $u\le M$ a $\eps>0$. Položme $v(t,x)=u(t,x)-\eps\big(|x|^2+2dt\big)$. Pak $v_t-\Delta v=u_t-\Delta u-2d\eps+2d\eps\le0$.
+Na válci $(0,T)\times B_R$: na dně $v\le M_0$, na plášti $|x|=R$ je $v\le M-\eps R^2\le M_0$ pro $R$ dost velké. Podle V38 je $v\le M_0$ v~celém válci.
+Pro pevné $(t,x)$ a $R\to\infty$: $u(t,x)\le M_0+\eps(|x|^2+2dt)$, a $\eps\to0$ dává $u(t,x)\le M_0$.
+\end{dukaz}
+
+\begin{veta}[V42. Jednoznačnost Cauchyovy úlohy ve třídě omezených funkcí]
+Ve třídě omezených klasických řešení spojitých až k~počáteční ploše je Cauchyova úloha jednoznačná.
+\end{veta}
+\begin{dukaz}
+Rozdíl $w$ dvou řešení je omezený, $w_t-\Delta w=0$, $w(0)=0$. V41 pro $w$ a $-w$: $w\le0$ a $-w\le0$, tedy $w\equiv0$.
+\end{dukaz}
+
+\begin{veta}[V43. Energetická rovnost]
+Pro hladké řešení ($u\in C^{1,2}$ až k~hranici) rovnice $u_t-\Delta u=f$ na omezené hladké oblasti platí
+\[ \vzorec{\frac12\frac{\dd}{\dd t}\int_\Om u^2\dx+\int_\Om|\nabla u|^2\dx=\int_\Om fu\dx+\int_{\pOm}u\,\partial_nu\dS}. \]
+\end{veta}
+\zdroj{§4.6}
+\begin{dukaz}
+Vynásobíme rovnici $u$ a integrujeme; $\int_\Om uu_t=\frac12\frac{\dd}{\dd t}\int u^2$ a Greenova formule $-\int_\Om u\Delta u=\int_\Om|\nabla u|^2-\int_{\pOm}u\partial_nu$.
+\end{dukaz}
+
+\begin{veta}[V44. Jednoznačnost Neumannovy úlohy]
+Dvě dostatečně hladká řešení Neumannovy počátečně-okrajové úlohy na omezené hladké oblasti se stejnými daty jsou totožná.
+\end{veta}
+\zdroj{§4.6 (Jednoznačnost řešení na omezené oblasti)}
+\begin{dukaz}
+Rozdíl $w$ splňuje $w_t-\Delta w=0$, $\partial_nw=0$ na $\pOm$, $w(0)=0$. Podle V43 $\frac12\frac{\dd}{\dd t}\int w^2=-\int|\nabla w|^2\le0$, tedy $\int_\Om w(t)^2\le\int_\Om w(0)^2=0$ a $w\equiv0$.
+(Stejně pro Dirichlet, kde $w=0$ na $\pOm$.)
+\end{dukaz}
+
+\begin{veta}[V45. Řešení na polopřímce metodou zrcadlení]
+Na $(0,\infty)$ s~nulovou Dirichletovou nebo Neumannovou podmínkou v~$x=0$ je řešení omezením celoprostorového řešení s~\emph{lichým}, resp. \emph{sudým} prodloužením dat:
+\[ u(t,x)=\int_0^\infty\big[G(t,x-y)\mp G(t,x+y)\big]u_0(y)\dy \quad(\text{$-$ Dirichlet, $+$ Neumann}). \]
+Pro hladká kompatibilní data (Dirichlet: $u_0(0)=0$) je klasické.
+\end{veta}
+\zdroj{§4.8 (Metoda zrcadlení na polopřímce)}
+\begin{dukaz}
+Buď $\tilde u_0$ liché prodloužení (omezené, spojité díky $u_0(0)=0$) a $\tilde u=G(t)*\tilde u_0$. Funkce $-\tilde u(t,-x)$ řeší tutéž úlohu (rovnice je invariantní vůči $x\mapsto-x$)
+a je omezená, z~V42 je $\tilde u(t,-x)=-\tilde u(t,x)$, tedy $\tilde u(t,0)=0$. Rozepsáním konvoluce přes $y<0$ a $y>0$ dostaneme vzorec.
+Pro Neumann sudé prodloužení: $\tilde u$ sudá v~$x$, tedy $\tilde u_x(t,0)=0$. Spojitost v~rohu $(0,0)$ vyžaduje kompatibilitu dat.
+\end{dukaz}
+
+\begin{veta}[V46. Řešení na intervalu metodou zrcadlení]
+Na $(0,L)$ s~nulovými Dirichletovými nebo Neumannovými podmínkami je řešení omezením celoprostorového řešení s~\emph{lichým}, resp. \emph{sudým} $2L$-periodickým prodloužením dat:
+\[ u(t,x)=\int_0^L\sum_{n\in\Z}\big[G(t,x-y-2nL)\mp G(t,x+y-2nL)\big]u_0(y)\dy . \]
+Pro hladká kompatibilní data je klasické.
+\end{veta}
+\zdroj{§4.8, §4.9}
+\begin{dukaz}
+Liché $2L$-periodické prodloužení $\tilde u_0$ je omezené a liché vůči $0$ i vůči $L$ ($\tilde u_0(L+y)=-\tilde u_0(L-y)$). Řešení $G(t)*\tilde u_0$ je omezené a z~jednoznačnosti (V42) zdědí obě symetrie
+(rovnice je invariantní vůči odrazům $x\mapsto-x$, $x\mapsto2L-x$), proto $\tilde u(t,0)=\tilde u(t,L)=0$. Periodicita: posun o~$2L$ zachovává data, tedy i řešení. Neumann: sudé prodloužení, $\tilde u_x=0$ v~$0$ a $L$.
+\end{dukaz}
+
+\begin{veta}[{V47. Konvergence k počátečním datům v $L^p$ pro $1\le p<\infty$}]
+Pro $u_0\in L^p(\R^d)$, $1\le p<\infty$, platí $\|G(t)*u_0-u_0\|_{L^p}\to0$ při $t\downarrow0$.
+\end{veta}
+\zdroj{§4.3 (bod (ii))}
+\begin{dukaz}
+Díky $\int G=1$ a Jensenově nerovnosti (míra $G(t,z)\dz$ je pravděpodobnostní):
+\[ \int|u(t,x)-u_0(x)|^p\dx\le\int\!\!\int G(t,z)|u_0(x-z)-u_0(x)|^p\dz\dx \]
+\[ \overset{z=2\sqrt t w}{=}\int\pi^{-d/2}e^{-|w|^2}\,\big\|u_0(\cdot-2\sqrt t\,w)-u_0\big\|_{L^p}^p\,\dd w . \]
+Pro každé $w$ jde vnitřní norma k~$0$ (spojitost posunu v~$L^p$, $p<\infty$) a je omezená $2^p\|u_0\|_p^p$; dominovaná konvergence dává tvrzení.
+(Pro $p=\infty$ neplatí -- např. skoková $u_0$.)
+\end{dukaz}
+
+\begin{doplnujici}
+\begin{itemize}[nosep]
+  \item \kw{Nekonečná rychlost šíření:} je-li $u_0\ge0$, $u_0\not\equiv0$ s~kompaktním nosičem, pak $u(t,x)=\int G(t,x-y)u_0(y)\dy>0$ pro \emph{všechna} $t>0$, $x\in\R^d$, protože $G>0$ všude.
+        Kontrast s~vlnovou rovnicí (V29).
+  \item \kw{Vyhlazovací efekt:} pro $u_0\in L^p$ (dokonce $\mathcal S'$) je $u(t)\in C^\infty$ pro každé $t>0$ (V35), s~odhady $\|\partial^\alpha u(t)\|_p\le Ct^{-|\alpha|/2}\|u_0\|_p$.
+        Rovnice je nevratná: zpětná úloha (z~$u(T)$ určit $u_0$) je špatně podmíněná.
+  \item \kw{Růstové předpoklady pro jednoznačnost:} Cauchyova úloha je jednoznačná v~třídě omezených funkcí (V42), obecněji pro $|u|\le Ae^{a|x|^2}$, a v~$\mathcal S'$.
+        Bez růstové podmínky jednoznačnost \emph{neplatí}: \kw{Tichonovův protipříklad} je nenulové hladké řešení na $\R\times\R$ s~$u(0,\cdot)=0$
+        ($u=\sum_kg^{(k)}(t)x^{2k}/(2k)!$, $g(t)=e^{-1/t^2}$), které roste rychleji než $e^{a|x|^2}$.
+\end{itemize}
+\end{doplnujici}

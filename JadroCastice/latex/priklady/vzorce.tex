@@ -1,0 +1,135 @@
+% ======================================================================
+% Všechny vzorce na jednom místě
+% ======================================================================
+\section{Všechny vzorce a rozvoje na jednom místě}\label{sec:vzorce}
+{\small
+\setlength{\columnsep}{18pt}\setlength{\columnseprule}{0.3pt}
+\renewcommand{\columnseprulecolor}{\color{black!25}}
+% nadpis skupiny
+\newcommand{\vh}[1]{\par\medskip\noindent\colorbox{hlavni!12}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{hlavni}\textbf{#1}}}\par\smallskip\nopagebreak}
+% jeden vzorec: šedý popisek, pod ním vzorec ve výrazné velikosti
+\newcommand{\fv}[2]{\par\if\relax\detokenize{#1}\relax\else\noindent{\footnotesize\color{black!60}#1}\par\nopagebreak[4]\fi%
+  \noindent\hspace*{0.8em}$\displaystyle #2$\par\vspace{4pt}}
+\raggedcolumns
+\begin{multicols}{2}\raggedright
+
+\vh{Jedna částice ($c=1$; na konci $m\to mc^2$, $p\to pc$)}
+\fv{energie, hybnost, rychlost}{E=\gamma m,\quad p=\gamma\beta m,\quad E=m+T}
+\fv{}{E^2=p^2+m^2,\qquad p=\sqrt{T(T+2m)}}
+\fv{}{\beta=\frac pE,\qquad \gamma=\frac Em,\qquad \beta\gamma=\frac pm}
+\fv{energie reakce (rozpad jen pro $Q\ge0$)}{Q=\sum m_{\text{poč}}-\sum m_{\text{kon}}}
+\fv{dilatace a dolet; přežití na dráze $\ell$: $e^{-\ell/L}$}{\tau_{\mathrm{lab}}=\gamma\tau,\qquad L=\beta\gamma c\tau=\frac pm\,c\tau,\qquad \ell_{1/2}=L\ln2}
+
+\vh{Čtyřhybnost a invarianty}
+\fv{$P=(E,\vec p)$, $P^2=m^2$}{P_1\cdot P_2=E_1E_2-p_1p_2\cos\vartheta_{12}}
+\fv{invariantní hmota dvojice}{(P_1+P_2)^2=m_1^2+m_2^2+2(E_1E_2-p_1p_2\cos\vartheta_{12})}
+\fv{dvě nehmotné částice}{(P_1+P_2)^2=2E_1E_2(1-\cos\vartheta_{12})}
+\fv{pevný terč $b$}{s=m_a^2+m_b^2+2E_am_b}
+\fv{čelní srážka}{s=m_a^2+m_b^2+2(E_aE_b+p_ap_b)}
+\fv{vstřícné svazky se stejnou $E$}{s=4E^2}
+\fv{foton čelně na částici $(E,p)$}{s=m^2+2E_\gamma(E+p)}
+\fv{energie $a$ v~klidové soustavě $b$}{E_a^{(b)}=\frac{P_a\cdot P_b}{m_b},\qquad \gamma_{\mathrm{rel}}=\frac{P_a\cdot P_b}{m_am_b}}
+
+\vh{Lorentzova transformace, CMS}
+\fv{soustava letí rychlostí $\beta$ podél $x$}{E'=\gamma(E-\beta p_x),\quad p_x'=\gamma(p_x-\beta E),\quad p_\perp'=p_\perp}
+\fv{z~klidové soustavy (hvězdička) do laboratoře}{E=\gamma(E^*+\beta p^*\cos\vartheta^*)}
+\fv{}{p_\parallel=\gamma(p^*\cos\vartheta^*+\beta E^*),\qquad p_\perp=p^*\sin\vartheta^*}
+\fv{rychlost těžišťové soustavy}{\vec\beta_{\mathrm{cm}}=\frac{\sum\vec p}{\sum E},\qquad \gamma_{\mathrm{cm}}=\frac{\sum E}{\sqrt s}}
+
+\vh{Dvoučásticový rozpad $a\to b+c$ (př.\,5)}
+\fv{energie a hybnost v~klidové soustavě $a$}{E_b^*=\frac{m_a^2+m_b^2-m_c^2}{2m_a},\qquad p^*=\frac{\sqrt{\lk(m_a^2,m_b^2,m_c^2)}}{2m_a}}
+\fv{Källénova funkce}{\lk(x,y,z)=x^2+y^2+z^2-2xy-2xz-2yz}
+\fv{}{\lk(x,y,0)=(x-y)^2}
+\fv{jedna nehmotná ($m_c=0$); $T_b$ = zpětný ráz}{E_c=p^*=\frac{m_a^2-m_b^2}{2m_a},\qquad T_b=\frac{(m_a-m_b)^2}{2m_a}\approx\frac{Q^2}{2m_a}}
+\fv{dvě stejné ($m_b=m_c=m$)}{E^*=\frac{m_a}2,\qquad \beta^*=\sqrt{1-\frac{4m^2}{m_a^2}}}
+\fv{relativní rychlost produktů}{\beta_{\mathrm r}=\frac{\sqrt{\lk(m_a^2,m_b^2,m_c^2)}}{m_a^2-m_b^2-m_c^2}}
+\fv{dvě částice letící proti sobě}{\beta_{\mathrm r}=\frac{\beta_a+\beta_b}{1+\beta_a\beta_b}}
+\fv{rozpad za letu: max./min. energie $b$}{E_b^{\max/\min}=\gamma\,(E_b^*\pm\beta p^*),\qquad E_c^{\max}=E_a-E_b^{\min}}
+\fv{koncový stav reakce v~CMS ($m_a\to\sqrt s$)}{E_c^*=\frac{s+m_c^2-m_d^2}{2\sqrt s}}
+\fv{tříčásticový rozpad: max. $E_b$, když $c,d$ letí spolu}{m_c\to m_c+m_d}
+
+\vh{Rozpad za letu, fotony, invariantní hmota}
+\fv{nehmotný produkt pod úhlem $\vartheta$ (druhý produkt $m_2$)}{E_1=\frac{m_a^2-m_2^2}{2(E_a-p_a\cos\vartheta)}}
+\fv{$\pi^0\to\gamma\gamma$: nejmenší úhel mezi fotony je $2\alpha$}{\sin\alpha=\frac mE=\frac1\gamma}
+\fv{fotony se stejnou energií $E_\gamma=E/2$, úhel $2\alpha$}{\cos2\alpha=1-\frac{m^2}{2E_\gamma^2}}
+\fv{Doppler: foton dopředu ($+$) / dozadu ($-$)}{E_\gamma=\frac m2\sqrt{\frac{1\pm\beta}{1\mp\beta}}}
+\fv{rychlost z~energie $E$ fotonu letícího dozadu}{\beta=\frac{m^2-4E^2}{m^2+4E^2}}
+\fv{invariantní hmota ze dvou produktů}{m_X=\sqrt{m_1^2+m_2^2+2(E_1E_2-p_1p_2\cos\vartheta_{12})}}
+\fv{mateřská částice}{E=\sum E_i,\qquad \vec p=\sum\vec p_i,\qquad \beta=\frac pE}
+
+\vh{Práh, reakce, pružný rozptyl}
+\fv{práh: produkty v~CMS v~klidu}{s=M^2,\qquad M=\sum m_{\text{kon}}}
+\fv{pevný terč $b$}{E_a^{\mathrm{th}}=\frac{M^2-m_a^2-m_b^2}{2m_b},\qquad T_a^{\mathrm{th}}=\frac{M^2-(m_a+m_b)^2}{2m_b}}
+\fv{nerelativisticky (malé $|Q|$)}{T^{\mathrm{th}}\approx-Q\,\frac{m_a+m_b}{m_b}}
+\fv{páry $e^+e^-$ v~poli jádra $m_X$}{E_\gamma^{\mathrm{th}}=2m_e\Big(1+\frac{m_e}{m_X}\Big)}
+\fv{vstřícné svazky; foton čelně na rychlou částici $m$}{E^{\mathrm{th}}=\frac M2;\qquad E^{\mathrm{th}}\approx\frac{M^2-m^2}{4E_\gamma}}
+\fv{nejtěžší vyrobitelná částice}{m_X^{\max}=\sqrt s-\sum m_{\text{ostatní}}}
+\fv{Compton}{E_\gamma'=\frac{E_0}{1+\frac{E_0}{m_e}(1-\cos\vartheta)},\qquad T_e^{\max}=\frac{2E_0^2}{m_e+2E_0}}
+\fv{pružně na klidném $b$ (maximum = čelní odraz)}{p_b^{\max}=\frac{2pm_b(E+m_b)}{s},\qquad T_b^{\max}=\frac{2m_bp^2}{s}}
+\fv{nerelativisticky}{T_b^{\max}=\frac{4m_am_b}{(m_a+m_b)^2}\,T_a}
+\fv{stejné hmoty, symetrický rozptyl}{T'=2m\Big(\sqrt{1+\frac{T_a}{2m}}-1\Big)}
+
+\vh{Ostatní kinematika}
+\fv{magnetické pole (pro $E\gg m$: $R=E[\mathrm{eV}]/(cB)$)}{p=qBR,\qquad p\,[\mathrm{GeV}]=0{,}3\,Z\,B[\mathrm T]\,R[\mathrm m]}
+\fv{Čerenkov: podmínka, úhel, práh}{\beta>\frac1n,\qquad \cos\vartheta_C=\frac1{n\beta},\qquad \gamma_{\mathrm{th}}=\frac1{\sqrt{1-1/n^2}}}
+\fv{neutrino: doba letu}{t\approx\frac Lc\Big(1+\frac{m^2}{2E^2}\Big)}
+\fv{hmotnost z~rozptylu dob $\Delta t$}{m_\nu=E_{\min}E_{\max}\sqrt{\frac{2c\,\Delta t}{L(E_{\max}^2-E_{\min}^2)}}}
+\fv{rapidita}{y=\frac12\ln\frac{E+p_\parallel}{E-p_\parallel},\qquad E=m_\perp\cosh y,\qquad p_\parallel=m_\perp\sinh y}
+\fv{pseudorapidita}{\eta=-\ln\tan\frac\vartheta2}
+
+\vh{Radioaktivita}
+\fv{rozpadový zákon}{N=N_0e^{-\lambda t}=N_0\,2^{-t/T_{1/2}},\qquad \lambda=\frac{\ln2}{T_{1/2}}=\frac1\tau}
+\fv{aktivita}{A=\lambda N,\qquad A(t)=A_0e^{-\lambda t}}
+\fv{počet jader z~hmotnosti ($k$ atomů v~molekule)}{N=k\,\frac mM\,N_A,\qquad a=\frac Am=\frac{\lambda N_A}{M}}
+\fv{radiouhlík ($f=1{,}3\cdot10^{-12}$)}{a_0\approx250\,\mathrm{Bq/kg}\ \text{uhlíku}}
+\fv{pokles $q$-krát; stáří}{t=\frac{\ln q}{\lambda},\qquad t=\frac{T_{1/2}}{\ln2}\ln\frac{a_0}{a}}
+\fv{pravděpodobnost rozpadu do $t$; v~intervalu $(t_1,t_2)$}{1-e^{-\lambda t};\qquad e^{-\lambda t_1}-e^{-\lambda t_2}}
+\fv{počet rozpadů, teplo, výkon, dávka [Gy = J/kg]}{\Delta N=N_0(1-e^{-\lambda t}),\quad Q=\Delta N E,\quad P=AE,\quad D=\frac{E_{\mathrm{abs}}}m}
+\fv{elektrárna ($Q\approx200\,$MeV na štěpení)}{\dot N=\frac PQ,\qquad m=\frac PQ\,t\cdot235\,m_N}
+\fv{dva nuklidy se stejným $N_0$: čas, kdy $A_2/A_1=q$}{t=\frac{T_1T_2}{(T_2-T_1)\ln2}\ln\frac{qT_2}{T_1}}
+\fv{binomické rozdělení, $p=1-e^{-\lambda t}$}{P_M=\binom{N_0}{M}p^M(1-p)^{N_0-M}}
+\fv{}{\langle M\rangle=N_0p,\qquad \sigma^2=N_0p(1-p)}
+\fv{Poissonovo rozdělení, $\mu=At$}{P_k=\frac{\mu^k}{k!}e^{-\mu},\qquad \langle k\rangle=\sigma^2=\mu}
+\fv{řada $a\to b$ (větvení $r$)}{N_b=rN_{a0}\frac{\lambda_a}{\lambda_b-\lambda_a}\big(e^{-\lambda_at}-e^{-\lambda_bt}\big)+N_{b0}e^{-\lambda_bt}}
+\fv{stejné $\lambda$}{N_b=(N_{b0}+r\lambda tN_{a0})\,e^{-\lambda t}}
+\fv{maximum dceřiné ($N_{b0}=0$); v~něm $A_b=rA_a$}{t_{\max}=\frac{\ln(\lambda_b/\lambda_a)}{\lambda_b-\lambda_a}}
+\fv{přechodná rovnováha ($\lambda_a<\lambda_b$)}{\frac{A_b}{A_a}\to\frac{r\lambda_b}{\lambda_b-\lambda_a}}
+\fv{sekulární rovnováha ($\lambda_a\ll\lambda_b$)}{A_b=A_a,\qquad \frac{N_b}{N_a}=\frac{T_b}{T_a}}
+\fv{konstantní produkce $P$ za sekundu}{N_b=\frac P{\lambda_b}\big(1-e^{-\lambda_bt}\big)+N_{b0}e^{-\lambda_bt},\qquad A_b(\infty)=P}
+\fv{rozpad za letu; nerelativisticky}{L=\frac pm\,c\tau;\qquad v=c\sqrt{\frac{2T}{mc^2}},\quad P\approx\frac{\ell}{v\tau}}
+
+\vh{Účinný průřez}
+\fv{hustota terčových částic ($k$ na molekulu)}{n=k\,\frac{\rho N_A}{M}}
+\fv{útlum, pravděpodobnost interakce}{I=I_0e^{-\sigma nx},\qquad P_{\mathrm{int}}=1-e^{-\sigma nx}}
+\fv{volná dráha, polotloušťka}{\ell=\frac1{\sigma n},\qquad x_{1/2}=\ell\ln2}
+\fv{tloušťka, aby zainteragoval podíl $f$}{d=\frac{-\ln(1-f)}{\sigma n}}
+\fv{tenký terč ($\sigma nd\ll1$): četnost}{R=I_0\sigma nd=j\sigma N_T,\qquad N_T=k\,\frac mM\,N_A}
+\fv{izotropní zdroj ve vzdálenosti $r$}{j=\frac{\dot N}{4\pi r^2}}
+\fv{jádro}{R=r_0A^{1/3},\quad n_N=\frac3{4\pi r_0^3}\approx1{,}4\cdot10^{44}\,\mathrm m^{-3}}
+\fv{náhodná procházka (únik z~koule $R$)}{N=\frac{R^2}{2\ell^2},\qquad L=\frac{R^2}{2\ell},\qquad t=\frac Lc}
+\fv{Poisson na dráze $L$}{P_k=\frac{(L/\ell)^k}{k!}e^{-L/\ell}}
+\fv{proměnná hustota $n(x)$}{I=I_0\exp\Big(-\sigma\int_0^xn\,\mathrm dx'\Big)}
+\fv{Rutherford}{\frac{\mathrm d\sigma}{\mathrm d\Omega}=\Big(\frac{Z_1Z_2\alpha\hbar c}{4T}\Big)^2\frac1{\sin^4(\vartheta/2)}}
+\fv{rozptyl o~více než $\vartheta_0$}{\sigma=\pi\Big(\frac{Z_1Z_2\alpha\hbar c}{2T}\Big)^2\cot^2\frac{\vartheta_0}2}
+\fv{záměrná vzdálenost; nejmenší vzdálenost (čelně)}{b=\frac{Z_1Z_2\alpha\hbar c}{2T}\cot\frac\vartheta2,\qquad r_{\min}=\frac{Z_1Z_2\alpha\hbar c}{T}}
+\fv{počet rozptýlených ($nd$ = plošná hustota)}{N=N_0\,nd\,\sigma,\qquad \mathrm d\Omega=2\pi\sin\vartheta\,\mathrm d\vartheta}
+\fv{formfaktor; přenos hybnosti $q=2p\sin\frac\vartheta2$}{F(q)=\frac{4\pi}{Ze}\int_0^\infty\frac{\hbar}{qr}\sin\frac{qr}\hbar\,\rho(r)\,r^2\,\mathrm dr}
+\fv{malé $q$}{F(q)\approx1-\frac{q^2\langle r^2\rangle}{6\hbar^2}}
+\fv{homogenní koule, $x=qR/\hbar$, $\langle r^2\rangle=\frac35R^2$}{F=3\,\frac{\sin x-x\cos x}{x^3}}
+
+\vh{Rozvoje a aproximace (pro $x\ll1$)}
+\fv{exponenciála (tenký terč, $\lambda t\ll1$: $\Delta N\approx A_0t$)}{e^x\approx1+x+\frac{x^2}2,\qquad 1-e^{-x}\approx x}
+\fv{mocniny}{(1+x)^n\approx1+nx,\qquad \frac1{1+x}\approx1-x}
+\fv{odmocniny}{\sqrt{1+x}\approx1+\frac x2-\frac{x^2}8,\qquad \frac1{\sqrt{1-x}}\approx1+\frac x2}
+\fv{logaritmus}{\ln(1+x)\approx x-\frac{x^2}2}
+\fv{goniometrické}{\sin x\approx x-\frac{x^3}6,\quad \cos x\approx1-\frac{x^2}2,\quad \tan x\approx x}
+\fv{}{\frac{\sin x}x\approx1-\frac{x^2}6,\qquad \sin x-x\cos x\approx\frac{x^3}3-\frac{x^5}{30}}
+\fv{nerelativisticky ($p\ll m$)}{E\approx m+\frac{p^2}{2m}-\frac{p^4}{8m^3},\qquad \gamma\approx1+\frac{\beta^2}2}
+\fv{ultrarelativisticky ($E\gg m$)}{p\approx E-\frac{m^2}{2E},\qquad \beta\approx1-\frac{m^2}{2E^2}=1-\frac1{2\gamma^2}}
+\fv{}{\frac1\beta\approx1+\frac{m^2}{2E^2}}
+\fv{binomické $\to$ Poisson ($N_0\to\infty$, $p\to0$, $\mu=N_0p$); malé $\mu$}{P_k\approx\frac{\mu^k}{k!}}
+\fv{Stirling; hyperbolické}{\ln k!\approx k\ln k-k,\qquad \cosh y\approx1+\frac{y^2}2,\quad \sinh y\approx y}
+\fv{čísla}{\ln2\approx0{,}693,\qquad \ln10\approx2{,}303}
+\end{multicols}
+}
+\clearpage

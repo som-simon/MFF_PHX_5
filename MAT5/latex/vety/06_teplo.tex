@@ -18,7 +18,7 @@ $u_t-\Delta u=f$ v~$Q$, $u(0)=u_0$ v~$\Om$, $u=g$ na boční hranici $(0,T)\time
 \end{definice}
 
 \begin{definice}[D33. Neumannova počátečně-okrajová úloha a její klasické řešení]
-$u_t-\Delta u=f$ v~$Q$, $u(0)=u_0$ a $\partial_nu=g$ na $(0,T)\times\pOm$. Klasické řešení: $u\in C^{1,2}(Q)\cap C([0,T)\times\clOm)$ se spojitou stopou $\nabla u$ na $(0,T)\times\pOm$.
+$u_t-\Delta u=f$ v~$Q$, $u(0)=u_0$ a $\nabla u\cdot n=g$ na $(0,T)\times\pOm$. Klasické řešení: $u\in C^{1,2}(Q)\cap C([0,T)\times\clOm)$ se spojitou stopou $\nabla u$ na $(0,T)\times\pOm$.
 \end{definice}
 
 \begin{definice}[D34. Parabolická hranice]
@@ -37,7 +37,7 @@ $u\in C^{1,2}(Q)$ je \kw{subřešení} (podřešení), jestliže $u_t-\Delta u\l
 
 \begin{definice}[D37. Distribuční řešení a retardované fundamentální řešení tepelného operátoru]
 $u\in\mathcal D'(Q)$ je \kw{distribuční řešení} $u_t-\Delta u=f$, jestliže $\langle u,-\varphi_t-\Delta\varphi\rangle=\langle f,\varphi\rangle$ pro všechna $\varphi\in\mathcal D(Q)$.
-\kw{Retardované fundamentální řešení} je $K\in\mathcal D'(\R^{1+d})$ s~$(\partial_t-\Delta)K=\delta_{(0,0)}$ a $K=0$ pro $t<0$.
+\kw{Retardované fundamentální řešení} je $\mathcal G\in\mathcal D'(\R^{1+d})$ s~$(\partial_t-\Delta)\mathcal G=\delta_{(0,0)}$ a $\mathcal G=0$ pro $t<0$.
 \end{definice}
 
 \skupina{Věty a lemmata}
@@ -53,12 +53,12 @@ Inverze: $G(t,x)=\int e^{2\pi ix\cdot\xi}e^{-4\pi^2t|\xi|^2}\dxi=\mathcal F\big(
 \end{dukaz}
 
 \begin{veta}[V31. Distribuční identita pro retardované fundamentální řešení]
-Pro $K=H(t)G(t,x)$ (nula pro $t\le0$) platí $(\partial_t-\Delta)K=\delta_{(0,0)}$ v~$\mathcal D'(\R^{1+d})$.
+Pro $\mathcal G=H(t)G(t,x)$ (nula pro $t\le0$) platí $(\partial_t-\Delta)\mathcal G=\delta_{(0,0)}$ v~$\mathcal D'(\R^{1+d})$.
 \end{veta}
 \zdroj{§4.2 (Fundamentální řešení operátoru vedení tepla)}
 \begin{dukaz}
-$K\in L^1_{loc}(\R^{1+d})$ ($\int G(t,x)\dx=1$). Pro $\varphi\in\mathcal D(\R^{1+d})$ (dominovaná konvergence, $\eps\to0^+$):
-\[ \langle(\partial_t-\Delta)K,\varphi\rangle=\int_0^\infty\!\!\int G(-\varphi_t-\Delta\varphi)\dx\dt=\lim_{\eps\to0}\int_\eps^\infty\!\!\int G(-\varphi_t-\Delta\varphi)\dx\dt . \]
+$\mathcal G\in L^1_{loc}(\R^{1+d})$ ($\int G(t,x)\dx=1$). Pro $\varphi\in\mathcal D(\R^{1+d})$ (dominovaná konvergence, $\eps\to0^+$):
+\[ \langle(\partial_t-\Delta)\mathcal G,\varphi\rangle=\int_0^\infty\!\!\int G(-\varphi_t-\Delta\varphi)\dx\dt=\lim_{\eps\to0}\int_\eps^\infty\!\!\int G(-\varphi_t-\Delta\varphi)\dx\dt . \]
 Per partes v~$t$ (od $\eps$) a dvakrát v~$x$:
 \[ \int_\eps^\infty\!\!\int G(-\varphi_t-\Delta\varphi)=\int G(\eps,x)\varphi(\eps,x)\dx+\int_\eps^\infty\!\!\int\underbrace{(G_t-\Delta G)}_{=0}\varphi
    =\int G(\eps,x)\varphi(\eps,x)\dx\xrightarrow{\eps\to0}\varphi(0,0), \]
@@ -203,11 +203,11 @@ Rozdíl $w$ dvou řešení je omezený, $w_t-\Delta w=0$, $w(0)=0$. V41 pro $w$ 
 
 \begin{veta}[V43. Energetická rovnost]
 Pro hladké řešení ($u\in C^{1,2}$ až k~hranici) rovnice $u_t-\Delta u=f$ na omezené hladké oblasti platí
-\[ \vzorec{\frac12\frac{\dd}{\dd t}\int_\Om u^2\dx+\int_\Om|\nabla u|^2\dx=\int_\Om fu\dx+\int_{\pOm}u\,\partial_nu\dS}. \]
+\[ \vzorec{\frac12\frac{\dd}{\dd t}\int_\Om u^2\dx+\int_\Om|\nabla u|^2\dx=\int_\Om fu\dx+\int_{\pOm}u\,\nabla u\cdot n\dS}. \]
 \end{veta}
 \zdroj{§4.6}
 \begin{dukaz}
-Vynásobíme rovnici $u$ a integrujeme; $\int_\Om uu_t=\frac12\frac{\dd}{\dd t}\int u^2$ a Greenova formule $-\int_\Om u\Delta u=\int_\Om|\nabla u|^2-\int_{\pOm}u\partial_nu$.
+Vynásobíme rovnici $u$ a integrujeme; $\int_\Om uu_t=\frac12\frac{\dd}{\dd t}\int u^2$ a Greenova formule $-\int_\Om u\Delta u=\int_\Om|\nabla u|^2-\int_{\pOm}u\nabla u\cdot n$.
 \end{dukaz}
 
 \begin{veta}[V44. Jednoznačnost Neumannovy úlohy]
@@ -215,7 +215,7 @@ Dvě dostatečně hladká řešení Neumannovy počátečně-okrajové úlohy na
 \end{veta}
 \zdroj{§4.6 (Jednoznačnost řešení na omezené oblasti)}
 \begin{dukaz}
-Rozdíl $w$ splňuje $w_t-\Delta w=0$, $\partial_nw=0$ na $\pOm$, $w(0)=0$. Podle V43 $\frac12\frac{\dd}{\dd t}\int w^2=-\int|\nabla w|^2\le0$, tedy $\int_\Om w(t)^2\le\int_\Om w(0)^2=0$ a $w\equiv0$.
+Rozdíl $w$ splňuje $w_t-\Delta w=0$, $\nabla w\cdot n=0$ na $\pOm$, $w(0)=0$. Podle V43 $\frac12\frac{\dd}{\dd t}\int w^2=-\int|\nabla w|^2\le0$, tedy $\int_\Om w(t)^2\le\int_\Om w(0)^2=0$ a $w\equiv0$.
 (Stejně pro Dirichlet, kde $w=0$ na $\pOm$.)
 \end{dukaz}
 

@@ -18,7 +18,7 @@ $-\Delta u=f$ v~$\Om$, $u=g$ na $\pOm$. Klasické řešení: $u\in C^2(\Om)\cap 
 \end{definice}
 
 \begin{definice}[D43. Neumannova úloha a její klasické řešení]
-$-\Delta u=f$ v~$\Om$, $\partial_nu=\nabla u\cdot n=g$ na $\pOm$ ($n$ vnější normála). Klasické řešení: $u\in C^2(\Om)\cap C^1(\clOm)$ (spojitý gradient až k~hladké hranici).
+$-\Delta u=f$ v~$\Om$, $\nabla u\cdot n=g$ na $\pOm$ ($n$ vnější normála). Klasické řešení: $u\in C^2(\Om)\cap C^1(\clOm)$ (spojitý gradient až k~hladké hranici).
 \end{definice}
 
 \begin{definice}[D44. Vyhlazovací jádro a vyhlazování konvolucí]
@@ -35,7 +35,7 @@ Je-li $u$ harmonická v~$\Om$, pak pro každou kouli $\overline{B_r(x)}\subset\O
 \zdroj{§5.2 (vzorce o~střední hodnotě)}
 \begin{dukaz}
 Buď $\phi(r)=\avint_{\partial B_r(x)}u\dS=\avint_{\partial B_1(0)}u(x+r\omega)\dS(\omega)$. Derivace pod integrálem a Gaussova věta:
-\[ \phi'(r)=\avint_{\partial B_1}\nabla u(x+r\omega)\cdot\omega\dS(\omega)=\avint_{\partial B_r(x)}\partial_nu\dS=\frac{1}{|\partial B_r|}\int_{B_r(x)}\Delta u\dy=\frac rd\avint_{B_r(x)}\Delta u\dy=0 . \]
+\[ \phi'(r)=\avint_{\partial B_1}\nabla u(x+r\omega)\cdot\omega\dS(\omega)=\avint_{\partial B_r(x)}\nabla u\cdot n\dS=\frac{1}{|\partial B_r|}\int_{B_r(x)}\Delta u\dy=\frac rd\avint_{B_r(x)}\Delta u\dy=0 . \]
 Tedy $\phi$ je konstantní a $\phi(r)=\lim_{s\to0}\phi(s)=u(x)$ (spojitost $u$).
 \end{dukaz}
 
@@ -116,15 +116,15 @@ Pro dvě řešení $u,v$ je $-\Delta u=-\Delta v$ a $u=v$ na $\pOm$; V58 pro dvo
 \end{dukaz}
 
 \begin{veta}[V60. Nutná podmínka řešitelnosti Neumannovy úlohy]
-Existuje-li dostatečně hladké řešení ($u\in C^2(\clOm)$) Neumannovy úlohy $-\Delta u=f$, $\partial_nu=g$ na omezené hladké oblasti, nutně
+Existuje-li dostatečně hladké řešení ($u\in C^2(\clOm)$) Neumannovy úlohy $-\Delta u=f$, $\nabla u\cdot n=g$ na omezené hladké oblasti, nutně
 \[ \vzorec{\int_\Om f\dx+\int_{\pOm}g\dS=0}. \]
 \end{veta}
 \zdroj{§5.4 (Neumannova a Newtonova úloha)}
 \begin{dukaz}
-Gaussova věta: $\int_\Om f=-\int_\Om\Delta u=-\int_\Om\div\nabla u=-\int_{\pOm}\partial_nu\dS=-\int_{\pOm}g\dS$.
+Gaussova věta: $\int_\Om f=-\int_\Om\Delta u=-\int_\Om\div\nabla u=-\int_{\pOm}\nabla u\cdot n\dS=-\int_{\pOm}g\dS$.
 \end{dukaz}
 \begin{vysvetleni}
-Ve stacionárním stavu musí zdroje uvnitř ($f$) a tok přes hranici ($-\partial_nu$ je tok \emph{ven}, tj. $g$ je přítok) být v~rovnováze.
+Ve stacionárním stavu musí zdroje uvnitř ($f$) a tok přes hranici ($-\nabla u\cdot n$ je tok \emph{ven}, tj. $g$ je přítok) být v~rovnováze.
 \end{vysvetleni}
 
 \begin{veta}[V61. Jednoznačnost Neumannovy úlohy až na aditivní konstantu]
@@ -132,6 +132,6 @@ Na omezené souvislé hladké oblasti se dvě dostatečně hladká řešení Neu
 \end{veta}
 \zdroj{§5.4}
 \begin{dukaz}
-Rozdíl $w$ splňuje $\Delta w=0$, $\partial_nw=0$. Greenova formule:
-$\int_\Om|\nabla w|^2=-\int_\Om w\Delta w+\int_{\pOm}w\,\partial_nw=0$, tedy $\nabla w\equiv0$ a ze souvislosti je $w$ konstantní. (Konstanta řešení skutečně je, takže víc tvrdit nelze.)
+Rozdíl $w$ splňuje $\Delta w=0$, $\nabla w\cdot n=0$. Greenova formule:
+$\int_\Om|\nabla w|^2=-\int_\Om w\Delta w+\int_{\pOm}w\,\nabla w\cdot n=0$, tedy $\nabla w\equiv0$ a ze souvislosti je $w$ konstantní. (Konstanta řešení skutečně je, takže víc tvrdit nelze.)
 \end{dukaz}

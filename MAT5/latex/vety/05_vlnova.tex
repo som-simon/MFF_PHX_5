@@ -20,7 +20,7 @@ Klasické řešení: $u\in C^2(Q)\cap C^1([0,T)\times\Om)\cap C([0,T)\times\clOm
 \end{definice}
 
 \begin{definice}[D23. Neumannova počátečně-okrajová úloha a její klasické řešení]
-Jako D22, ale místo hodnoty se předepisuje normálová derivace $\partial_nu=\nabla u\cdot n=g$ na $(0,T)\times\pOm$ ($n$ vnější normála).
+Jako D22, ale místo hodnoty se předepisuje normálová derivace $\nabla u\cdot n=g$ na $(0,T)\times\pOm$ ($n$ vnější normála).
 Klasické řešení má navíc spojitou stopu gradientu na $(0,T)\times\pOm$ (např. $u\in C^1([0,T)\times\clOm)$).
 \end{definice}
 
@@ -207,14 +207,14 @@ je $\tilde u(t,\cdot)$ lichá kolem $0$ i kolem $L$, tedy $\tilde u(t,0)=\tilde 
 
 \begin{veta}[V26. Energetická rovnost]
 Pro hladké řešení $u\in C^2(\clOm\times[0,T])$ rovnice $u_{tt}-\Delta u=f$ na omezené hladké oblasti platí
-\[ \vzorec{\mathcal E_n'(t)=\int_\Om fu_t\dx+\int_{\pOm}u_t\,\partial_nu\dS}. \]
+\[ \vzorec{\mathcal E_n'(t)=\int_\Om fu_t\dx+\int_{\pOm}u_t\,\nabla u\cdot n\dS}. \]
 Při homogenních Dirichletových nebo Neumannových podmínkách a $f=0$ je energie konstantní.
 \end{veta}
 \zdroj{§3.7}
 \begin{dukaz}
-Derivace pod integrálem a Greenova formule $\int_\Om\nabla u\cdot\nabla u_t=-\int_\Om\Delta u\,u_t+\int_{\pOm}u_t\partial_nu$:
-\[ \mathcal E_n'(t)=\int_\Om\big(u_tu_{tt}+\nabla u\cdot\nabla u_t\big)\dx=\int_\Om u_t(u_{tt}-\Delta u)\dx+\int_{\pOm}u_t\partial_nu\dS=\int_\Om fu_t\dx+\int_{\pOm}u_t\partial_nu\dS. \]
-Dirichlet: $u=0$ na $\pOm$ pro všechna $t$ $\Rightarrow$ $u_t=0$ na $\pOm$; Neumann: $\partial_nu=0$. V~obou případech s~$f=0$ je $\mathcal E_n'=0$.
+Derivace pod integrálem a Greenova formule $\int_\Om\nabla u\cdot\nabla u_t=-\int_\Om\Delta u\,u_t+\int_{\pOm}u_t\nabla u\cdot n$:
+\[ \mathcal E_n'(t)=\int_\Om\big(u_tu_{tt}+\nabla u\cdot\nabla u_t\big)\dx=\int_\Om u_t(u_{tt}-\Delta u)\dx+\int_{\pOm}u_t\nabla u\cdot n\dS=\int_\Om fu_t\dx+\int_{\pOm}u_t\nabla u\cdot n\dS. \]
+Dirichlet: $u=0$ na $\pOm$ pro všechna $t$ $\Rightarrow$ $u_t=0$ na $\pOm$; Neumann: $\nabla u\cdot n=0$. V~obou případech s~$f=0$ je $\mathcal E_n'=0$.
 \end{dukaz}
 
 \begin{veta}[V27. Jednoznačnost počátečně-okrajové úlohy]
@@ -233,8 +233,8 @@ Nechť dvě klasická řešení mají stejná data $u_0,u_1$ na $B_T(a)$ a stejn
 \begin{dukaz}
 Rozdíl $w$ řeší homogenní rovnici s~nulovými daty na $B_T(a)$. Pro $r(t)=T-t$ a $B_t:=B_{r(t)}(a)$ definujme $e(t)=\frac12\int_{B_t}(w_t^2+|\nabla w|^2)\dx$.
 Derivace přes kouli s~proměnným poloměrem ($r'=-1$) a Greenova formule:
-\[ e'(t)=\int_{B_t}(w_tw_{tt}+\nabla w\cdot\nabla w_t)\dx-\frac12\int_{\partial B_t}(w_t^2+|\nabla w|^2)\dS=\int_{\partial B_t}\Big(w_t\partial_nw-\frac12w_t^2-\frac12|\nabla w|^2\Big)\dS\le0, \]
-neboť $|w_t\partial_nw|\le|w_t||\nabla w|\le\frac12(w_t^2+|\nabla w|^2)$. Tedy $0\le e(t)\le e(0)=0$, takže $w_t=\nabla w=0$ v~$K$ a $w=w(0)=0$ v~$K$.
+\[ e'(t)=\int_{B_t}(w_tw_{tt}+\nabla w\cdot\nabla w_t)\dx-\frac12\int_{\partial B_t}(w_t^2+|\nabla w|^2)\dS=\int_{\partial B_t}\Big(w_t\nabla w\cdot n-\frac12w_t^2-\frac12|\nabla w|^2\Big)\dS\le0, \]
+neboť $|w_t\nabla w\cdot n|\le|w_t||\nabla w|\le\frac12(w_t^2+|\nabla w|^2)$. Tedy $0\le e(t)\le e(0)=0$, takže $w_t=\nabla w=0$ v~$K$ a $w=w(0)=0$ v~$K$.
 \end{dukaz}
 
 \begin{veta}[V29. Konečná rychlost šíření a jednoznačnost Cauchyovy úlohy]

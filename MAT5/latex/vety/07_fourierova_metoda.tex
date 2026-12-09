@@ -6,7 +6,7 @@
 \begin{definice}[D38. Vlastní číslo a vlastní funkce Laplaceova operátoru s Dirichletovou nebo Neumannovou podmínkou]
 Buď $\Om$ omezená oblast. Číslo $\lambda$ je \kw{vlastní číslo} operátoru $-\Delta$ s~danou homogenní okrajovou podmínkou, jestliže existuje nenulová
 \kw{vlastní funkce} $\phi\in C^2(\Om)\cap C^1(\clOm)$ splňující
-\[ -\Delta\phi=\lambda\phi\ \text{v }\Om,\qquad \phi=0\ \text{(Dirichlet)}\quad\text{resp.}\quad\partial_n\phi=0\ \text{(Neumann) na }\pOm . \]
+\[ -\Delta\phi=\lambda\phi\ \text{v }\Om,\qquad \phi=0\ \text{(Dirichlet)}\quad\text{resp.}\quad\nabla\phi\cdot n=0\ \text{(Neumann) na }\pOm . \]
 Z~Greenovy formule $\lambda\int\phi^2=\int|\nabla\phi|^2$, tedy $\lambda>0$ (Dirichlet), resp. $\lambda\ge0$ s~$\lambda_0=0$, $\phi_0=$ konst. (Neumann).
 \end{definice}
 
@@ -23,8 +23,8 @@ Vlastní funkce $\phi,\psi$ operátoru $-\Delta$ na omezené hladké oblasti se 
 \begin{dukaz}
 \pozn{důkaz doplněn, v MAT5 není}
 Druhá Greenova identita:
-\[ (\lambda-\mu)\int_\Om\phi\psi\dx=\int_\Om\big(-\Delta\phi\,\psi+\phi\,\Delta\psi\big)\dx=\int_{\pOm}\big(\phi\,\partial_n\psi-\psi\,\partial_n\phi\big)\dS=0, \]
-neboť na $\pOm$ je $\phi=\psi=0$ (Dirichlet), resp. $\partial_n\phi=\partial_n\psi=0$ (Neumann). Protože $\lambda\ne\mu$, je $\int_\Om\phi\psi=0$.
+\[ (\lambda-\mu)\int_\Om\phi\psi\dx=\int_\Om\big(-\Delta\phi\,\psi+\phi\,\Delta\psi\big)\dx=\int_{\pOm}\big(\phi\,\nabla\psi\cdot n-\psi\,\nabla\phi\cdot n\big)\dS=0, \]
+neboť na $\pOm$ je $\phi=\psi=0$ (Dirichlet), resp. $\nabla\phi\cdot n=\nabla\psi\cdot n=0$ (Neumann). Protože $\lambda\ne\mu$, je $\int_\Om\phi\psi=0$.
 \end{dukaz}
 
 \begin{veta}[V49. Reprezentace řešení vlnové rovnice na intervalu Fourierovou metodou]

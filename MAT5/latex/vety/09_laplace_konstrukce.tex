@@ -17,8 +17,8 @@ kde $\Phi$ je radiální fundamentální řešení z~V62.
 
 \begin{definice}[D47. Greenova funkce pro Dirichletovu úlohu]
 \kw{Dirichletova Greenova funkce} oblasti $\Om$ je
-\[ \vzorec{G_\Om(x,y)=\Phi(y-x)-h_x(y)},\qquad x,y\in\Om,\ x\ne y, \]
-kde \kw{korektor} $h_x$ je harmonický v~$\Om$ (v~proměnné $y$) a na hranici nabývá hodnot $h_x(y)=\Phi(y-x)$, $y\in\pOm$. Tedy $-\Delta_yG_\Om(x,\cdot)=\delta_x$ a $G_\Om(x,\cdot)=0$ na $\pOm$.
+\[ \vzorec{G_\Om(x,y)=\Phi(y-x)-\phi^x(y)},\qquad x,y\in\Om,\ x\ne y, \]
+kde \kw{korektor} $\phi^x$ je harmonický v~$\Om$ (v~proměnné $y$) a na hranici nabývá hodnot $\phi^x(y)=\Phi(y-x)$, $y\in\pOm$. Tedy $-\Delta_yG_\Om(x,\cdot)=\delta_x$ a $G_\Om(x,\cdot)=0$ na $\pOm$.
 \end{definice}
 
 \begin{definice}[D48. Poissonovo jádro na kouli]
@@ -34,18 +34,18 @@ $u\in\mathcal D'(\Om)$ je \kw{distribuční řešení} Poissonovy rovnice, jestl
 \begin{veta}[{V62. Odvození fundamentálního řešení v dimenzích $d=2$ a $d\ge3$}]
 Radiální fundamentální řešení $-\Delta$ je
 \[ \vzorec{\Phi(x)=-\frac1{2\pi}\log|x|\ \ (d=2),\qquad \Phi(x)=\frac{|x|^{2-d}}{(d-2)|S^{d-1}|}\ \ (d\ge3).} \]
-Je harmonické mimo počátek a má jednotkový tok: $\displaystyle-\int_{\partial B_r}\partial_n\Phi\dS=1$ pro každé $r>0$.
+Je harmonické mimo počátek a má jednotkový tok: $\displaystyle-\int_{\partial B_r}\nabla\Phi\cdot n\dS=1$ pro každé $r>0$.
 \end{veta}
 \zdroj{§5.1 (Odvození fundamentálního řešení)}
 \begin{dukaz}
 Laplace je invariantní vůči rotacím, hledáme $\Phi(x)=v(r)$, $r=|x|$. Z~$\partial_ir=x_i/r$:
 $\Delta v(|x|)=v''+\frac{d-1}rv'$. Rovnice $v''+\frac{d-1}{r}v'=0$ pro $r>0$ dává $(r^{d-1}v')'=0$, tj. $v'=Cr^{1-d}$ a
 \[ v=C\log r\ (d=2),\qquad v=\frac{C}{2-d}r^{2-d}\ (d\ge3) \]
-(aditivní konstantu volíme nulovou). \emph{Normalizace tokem:} na $\partial B_r$ je $\partial_n\Phi=v'(r)=Cr^{1-d}$ a
-$-\int_{\partial B_r}\partial_n\Phi\dS=-Cr^{1-d}|S^{d-1}|r^{d-1}=-C|S^{d-1}|\overset!=1$, tedy $C=-1/|S^{d-1}|$. Pro $d=2$: $\Phi=-\frac1{2\pi}\log r$; pro $d\ge3$: $\Phi=\frac{r^{2-d}}{(d-2)|S^{d-1}|}$.
+(aditivní konstantu volíme nulovou). \emph{Normalizace tokem:} na $\partial B_r$ je $\nabla\Phi\cdot n=v'(r)=Cr^{1-d}$ a
+$-\int_{\partial B_r}\nabla\Phi\cdot n\dS=-Cr^{1-d}|S^{d-1}|r^{d-1}=-C|S^{d-1}|\overset!=1$, tedy $C=-1/|S^{d-1}|$. Pro $d=2$: $\Phi=-\frac1{2\pi}\log r$; pro $d\ge3$: $\Phi=\frac{r^{2-d}}{(d-2)|S^{d-1}|}$.
 \end{dukaz}
 \begin{vysvetleni}
-Proč tok $=1$: formálně $\int_{B_r}(-\Delta\Phi)=-\int_{\partial B_r}\partial_n\Phi$ a chceme $\int_{B_r}\delta_0=1$. Ve 3D je $\Phi=\frac1{4\pi|x|}$ -- coulombický potenciál jednotkového náboje.
+Proč tok $=1$: formálně $\int_{B_r}(-\Delta\Phi)=-\int_{\partial B_r}\nabla\Phi\cdot n$ a chceme $\int_{B_r}\delta_0=1$. Ve 3D je $\Phi=\frac1{4\pi|x|}$ -- coulombický potenciál jednotkového náboje.
 \end{vysvetleni}
 
 \begin{veta}[{V63. Distribuční identita $-\Delta\Phi=\delta_0$}]
@@ -84,31 +84,31 @@ obě strany jsou spojité funkce, tedy rovnost platí bodově.
 
 \begin{veta}[V66. Greenův reprezentační vzorec]
 Pro $u\in C^2(\clOm)$ na omezené hladké oblasti a $x\in\Om$ platí
-\[ \vzorec{u(x)=\int_\Om\Phi(y-x)\big(-\Delta u(y)\big)\dy+\int_{\pOm}\Big(\Phi(y-x)\,\partial_nu(y)-u(y)\,\partial_{n_y}\Phi(y-x)\Big)\dS_y}. \]
+\[ \vzorec{u(x)=\int_\Om\Phi(y-x)\big(-\Delta u(y)\big)\dy+\int_{\pOm}\Big(\Phi(y-x)\,\nabla u(y)\cdot n-u(y)\,\nabla_y\Phi(y-x)\cdot n\Big)\dS_y}. \]
 \end{veta}
 \zdroj{§5.3 (Věta o~třech potenciálech)}
 \begin{dukaz}
 Druhá Greenova identita pro $u$ a $\Phi(\cdot-x)$ na $V_\eps=\Om\setminus\overline{B_\eps(x)}$ (kde $\Delta_y\Phi(y-x)=0$):
-\[ \int_{V_\eps}\Phi(y-x)(-\Delta u)\dy=\int_{\partial V_\eps}\big(u\,\partial_n\Phi-\Phi\,\partial_nu\big)\dS . \]
+\[ \int_{V_\eps}\Phi(y-x)(-\Delta u)\dy=\int_{\partial V_\eps}\big(u\,\nabla\Phi\cdot n-\Phi\,\nabla u\cdot n\big)\dS . \]
 $\partial V_\eps=\pOm\cup\partial B_\eps(x)$, na $\partial B_\eps(x)$ míří vnější normála $V_\eps$ do $x$. Stejně jako ve V63:
-$\int_{\partial B_\eps(x)}u\,\partial_n\Phi\to u(x)$ a $\int_{\partial B_\eps(x)}\Phi\,\partial_nu\to0$. Levá strana jde k~$\int_\Om\Phi(y-x)(-\Delta u)$ ($\Phi\in L^1_{loc}$). Tedy
-\[ \int_\Om\Phi(y-x)(-\Delta u)\dy=\int_{\pOm}\big(u\,\partial_n\Phi-\Phi\,\partial_nu\big)\dS+u(x), \]
+$\int_{\partial B_\eps(x)}u\,\nabla\Phi\cdot n\to u(x)$ a $\int_{\partial B_\eps(x)}\Phi\,\nabla u\cdot n\to0$. Levá strana jde k~$\int_\Om\Phi(y-x)(-\Delta u)$ ($\Phi\in L^1_{loc}$). Tedy
+\[ \int_\Om\Phi(y-x)(-\Delta u)\dy=\int_{\pOm}\big(u\,\nabla\Phi\cdot n-\Phi\,\nabla u\cdot n\big)\dS+u(x), \]
 což je po přeuspořádání tvrzení.
 \end{dukaz}
 \begin{vysvetleni}
-Tři potenciály: objemový ($\Phi*(-\Delta u)$), jednoduchá vrstva (hustota $\partial_nu$) a dvojvrstva (hustota $u$). Na hranici ale nemůžeme předepsat $u$ i $\partial_nu$ zároveň -- proto Greenova funkce.
+Tři potenciály: objemový ($\Phi*(-\Delta u)$), jednoduchá vrstva (hustota $\nabla u\cdot n$) a dvojvrstva (hustota $u$). Na hranici ale nemůžeme předepsat $u$ i $\nabla u\cdot n$ zároveň -- proto Greenova funkce.
 \end{vysvetleni}
 
 \begin{veta}[V67. Reprezentace řešení Dirichletovy úlohy pomocí Greenovy funkce]
-Existuje-li Greenova funkce s~potřebnou regularitou až k~hranici ($h_x\in C^2(\clOm)$), pak pro řešení $u\in C^2(\clOm)$ Dirichletovy úlohy $-\Delta u=f$, $u=g$ na $\pOm$ platí
-\[ \vzorec{u(x)=\int_\Om G_\Om(x,y)f(y)\dy-\int_{\pOm}g(y)\,\partial_{n_y}G_\Om(x,y)\dS_y}. \]
+Existuje-li Greenova funkce s~potřebnou regularitou až k~hranici ($\phi^x\in C^2(\clOm)$), pak pro řešení $u\in C^2(\clOm)$ Dirichletovy úlohy $-\Delta u=f$, $u=g$ na $\pOm$ platí
+\[ \vzorec{u(x)=\int_\Om G_\Om(x,y)f(y)\dy-\int_{\pOm}g(y)\,\nabla_yG_\Om(x,y)\cdot n\dS_y}. \]
 \end{veta}
 \zdroj{§5.3 (reprezentace Greenovou funkcí)}
 \begin{dukaz}
-Druhá Greenova identita pro $u$ a harmonickou $h_x$ (bez singularity): $\int_\Om h_x(-\Delta u)\dy=\int_{\pOm}\big(u\,\partial_nh_x-h_x\,\partial_nu\big)\dS$.
-Odečteme od V66 a použijeme $\Phi(y-x)-h_x(y)=G_\Om(x,y)=0$ na $\pOm$:
-\[ u(x)=\int_\Om G_\Om(x,y)(-\Delta u)\dy+\int_{\pOm}\underbrace{G_\Om\,\partial_nu}_{=0}\dS-\int_{\pOm}u\,\partial_{n_y}G_\Om\dS . \]
-Dosadíme $-\Delta u=f$ a $u=g$ na $\pOm$. (Neznámé $\partial_nu$ z~vzorce vypadlo -- to je účel korektoru.)
+Druhá Greenova identita pro $u$ a harmonickou $\phi^x$ (bez singularity): $\int_\Om \phi^x(-\Delta u)\dy=\int_{\pOm}\big(u\,\nabla\phi^x\cdot n-\phi^x\,\nabla u\cdot n\big)\dS$.
+Odečteme od V66 a použijeme $\Phi(y-x)-\phi^x(y)=G_\Om(x,y)=0$ na $\pOm$:
+\[ u(x)=\int_\Om G_\Om(x,y)(-\Delta u)\dy+\int_{\pOm}\underbrace{G_\Om\,\nabla u\cdot n}_{=0}\dS-\int_{\pOm}u\,\nabla_yG_\Om\cdot n\dS . \]
+Dosadíme $-\Delta u=f$ a $u=g$ na $\pOm$. (Neznámé $\nabla u\cdot n$ z~vzorce vypadlo -- to je účel korektoru.)
 \end{dukaz}
 
 \begin{veta}[V68. Řešení Dirichletovy úlohy na kouli pomocí Poissonova jádra]
@@ -120,9 +120,9 @@ jediné harmonické řešení spojité na uzavřené kouli s~hraniční hodnotou
 \begin{dukaz}
 BÚNO $a=0$. \emph{Greenova funkce koule} (inverze vůči sféře $x\mapsto\tilde x=R^2x/|x|^2$): $G(x,y)=\Phi(y-x)-\Phi\big(\tfrac{|x|}{R}(y-\tilde x)\big)$;
 korektor je harmonický v~$y\in B_R$ ($\tilde x\notin\overline{B_R}$) a pro $|y|=R$ platí $\frac{|x|}R|y-\tilde x|=|y-x|$, tedy $G=0$ na hranici.
-Výpočtem $-\partial_{n_y}G(x,y)=\dfrac{R^2-|x|^2}{|S^{d-1}|R|x-y|^d}=P(x,y)$, takže V67 motivuje vzorec. Dokážeme, že funguje:
+Výpočtem $-\nabla_yG(x,y)\cdot n=\dfrac{R^2-|x|^2}{|S^{d-1}|R|x-y|^d}=P(x,y)$, takže V67 motivuje vzorec. Dokážeme, že funguje:
 \begin{enumerate}[nosep]
-  \item $P(\cdot,y)$ je harmonická v~$B_R$ (jako $-\partial_nG$, $G$ harmonická v~$x$ díky symetrii $G(x,y)=G(y,x)$, nebo přímým výpočtem), tedy $u\in C^\infty(B_R)$ harmonická (derivace pod integrálem).
+  \item $P(\cdot,y)$ je harmonická v~$B_R$ (jako $-\nabla_yG\cdot n$, $G$ harmonická v~$x$ díky symetrii $G(x,y)=G(y,x)$, nebo přímým výpočtem), tedy $u\in C^\infty(B_R)$ harmonická (derivace pod integrálem).
   \item $P>0$ a $\int_{\partial B_R}P(x,y)\dS_y=1$ (V67 pro $u\equiv1$).
   \item Pro $x_0\in\partial B_R$ a $\delta>0$: $\sup_{|y-x_0|\ge\delta}P(x,y)\to0$ pro $x\to x_0$ (čitatel $R^2-|x|^2\to0$, jmenovatel $\ge(\delta/2)^d$).
 \end{enumerate}

@@ -1,0 +1,344 @@
+\documentclass[10pt,a4paper]{article}
+\input{preamble}
+\usepackage{multicol}
+\newgeometry{margin=1.3cm,top=1.2cm,bottom=1.5cm}
+\pagestyle{plain}
+
+% ----------------------------------------------------------------------
+% Formát: nadpis skupiny, vzorec s popiskem "k čemu"
+% ----------------------------------------------------------------------
+\definecolor{popis}{RGB}{90,90,90}
+\newcommand{\lk}{\lambda_{\mathrm K}}
+% nadpis tématu (přes celý sloupec)
+\newcommand{\tema}[1]{\par\medskip\noindent\colorbox{hlavni}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{white}\bfseries #1}}\par\smallskip\nopagebreak}
+% podnadpis
+\newcommand{\vh}[1]{\par\smallskip\noindent{\color{hlavni}\bfseries\small #1}\par\nopagebreak[4]\vspace{1pt}}
+% \f{k čemu}{vzorec}: popisek (šedě, kurzívou) a pod ním vzorec
+\newsavebox{\fbx}
+\newcommand{\f}[2]{\par\if\relax\detokenize{#1}\relax\else\noindent{\footnotesize\color{popis}$\triangleright$\,\textit{#1}}\par\nopagebreak[4]\fi%
+  \sbox{\fbx}{$\displaystyle #2$}%
+  \ifdim\wd\fbx>\dimexpr\linewidth-0.7em\relax\typeout{SIROKY: \the\wd\fbx\space\detokenize{#2}}\fi
+  \noindent\hspace*{0.7em}\resizebox{\ifdim\wd\fbx>\dimexpr\linewidth-0.7em\relax\dimexpr\linewidth-0.7em\relax\else\wd\fbx\fi}{!}{\usebox{\fbx}}\par\vspace{3.5pt}}
+% \fn: jen poznámka bez vzorce
+\newcommand{\fn}[1]{\par\noindent{\footnotesize\color{popis}#1}\par\vspace{3pt}}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{hlavni}Jaderná a částicová fyzika -- všechny vzorce k~písemce}\\[2pt]
+{\small Nad každým vzorcem je \textit{$\triangleright$ k~čemu se používá}. Kinematika v~$c=1$: hmotnost, hybnost i energie v~MeV/GeV;
+na konci $m\to mc^2$, $p\to pc$, $v=\beta c$.}
+\end{center}
+\vspace{-4pt}
+
+\raggedcolumns
+\setlength{\columnsep}{16pt}\setlength{\columnseprule}{0.3pt}
+\renewcommand{\columnseprulecolor}{\color{black!25}}
+\begin{multicols}{2}\raggedright\small
+
+% ======================================================================
+\tema{0 \ Konstanty, jednotky, převody}
+
+\f{základní konstanty}{c=2{,}998\cdot10^8\,\mathrm{m/s},\qquad N_A=6{,}022\cdot10^{23}\,\mathrm{mol^{-1}}}
+\f{elementární náboj}{e=1{,}602\cdot10^{-19}\,\mathrm C}
+\f{převod MeV $\leftrightarrow$ fm (délky, průřezy, Coulomb)}{\hbar c=197{,}3\,\mathrm{MeV\,fm},\qquad \alpha\hbar c=1{,}44\,\mathrm{MeV\,fm}}
+\f{konstanta jemné struktury (Coulomb: $\frac{e^2}{4\pi\varepsilon_0}=\alpha\hbar c$)}{\alpha=\frac{e^2}{4\pi\varepsilon_0\hbar c}\approx\frac1{137}}
+\f{převod energie $\leftrightarrow$ čas; teplota $\leftrightarrow$ energie}{\hbar=6{,}582\cdot10^{-22}\,\mathrm{MeV\,s},\qquad k_B=8{,}617\cdot10^{-5}\,\mathrm{eV/K}}
+\f{jednotka energie}{1\,\mathrm{eV}=1{,}602\cdot10^{-19}\,\mathrm J}
+\f{výkon (elektrárna, Slunce, ohřev vzorku)}{1\,\mathrm W=6{,}24\cdot10^{18}\,\mathrm{eV/s}=6{,}24\cdot10^{12}\,\mathrm{MeV/s}}
+\f{hybnost v~SI (magnetické pole, Larmorův poloměr)}{1\,\mathrm{GeV}/c=5{,}34\cdot10^{-19}\,\mathrm{kg\,m\,s^{-1}}}
+\f{účinný průřez (barn)}{1\,\mathrm b=10^{-28}\,\mathrm m^2=100\,\mathrm{fm^2},\qquad 1\,\mathrm{mb}=10^{-31}\,\mathrm m^2}
+\f{}{1\,\mathrm{fm^2}=10^{-30}\,\mathrm m^2}
+\f{čas a vzdálenosti}{1\,\mathrm y=3{,}156\cdot10^7\,\mathrm s,\quad 1\,\mathrm d=86\,400\,\mathrm s,\quad 1\,\mathrm{ly}=9{,}46\cdot10^{15}\,\mathrm m}
+\f{aktivita (sbírka: $1\,\mathrm{Ci}=3{,}66\cdot10^{10}\,$Bq)}{1\,\mathrm{Bq}=1\,\mathrm{s^{-1}},\qquad 1\,\mathrm{Ci}=3{,}7\cdot10^{10}\,\mathrm{Bq}}
+\f{dávka (pro $\gamma$ a $e$ je $1\,\mathrm{Sv}=1\,\mathrm{Gy}$)}{1\,\mathrm{Gy}=1\,\mathrm{J/kg}}
+\f{molární hmotnost: kg/kmol = g/mol}{M=12\,\mathrm{kg/kmol}=0{,}012\,\mathrm{kg/mol}}
+\f{klidové energie [MeV] (pokud nejsou v~zadání)}{m_e=0{,}511,\quad m_\mu=105{,}7,\quad m_{\pi^\pm}=139{,}6}
+\f{}{m_{\pi^0}=135{,}0,\quad m_p=938{,}3,\quad m_n=939{,}6}
+\f{nukleon}{m_N\approx939\,\mathrm{MeV}\approx1\,\mathrm{GeV},\qquad m_N=1{,}67\cdot10^{-27}\,\mathrm{kg}}
+\f{hmotnost jádra (vazebnou energii zanedbat)}{m_{\text{jádro}}\approx A\,m_N}
+
+\vh{Přirozené jednotky ($\hbar=c=k_B=1$) -- „převeď do eV“}
+\f{délka (z~$\hbar c=1$)}{1\,\mathrm m=5{,}068\cdot10^6\,\mathrm{eV^{-1}},\qquad 1\,\mathrm{fm}=5{,}068\,\mathrm{GeV^{-1}}}
+\f{}{1\,\mathrm{GeV^{-1}}=0{,}197\,\mathrm{fm}}
+\f{čas (z~$\hbar=1$)}{1\,\mathrm s=1{,}519\cdot10^{15}\,\mathrm{eV^{-1}},\qquad 1\,\mathrm{GeV^{-1}}=6{,}58\cdot10^{-25}\,\mathrm s}
+\f{hmotnost (z~$E=mc^2$)}{1\,\mathrm{kg}=5{,}610\cdot10^{26}\,\mathrm{GeV}}
+\f{teplota (z~$E=k_BT$)}{1\,\mathrm K=8{,}617\cdot10^{-5}\,\mathrm{eV},\qquad 1\,\mathrm{eV}=11\,600\,\mathrm K}
+\fn{Náboj v~eV vyjádřit nelze -- je bezrozměrný, v~násobcích $e$ ($e^2/4\pi\varepsilon_0\hbar c=\alpha$).}
+
+\vh{Planckovy jednotky ($c=\hbar=k_B=G=\frac1{4\pi\varepsilon_0}=1$)}
+\f{hmotnost -- jediná kombinace s~rozměrem kg; z~ní ostatní}{m_P=\sqrt{\frac{\hbar c}G}=2{,}18\cdot10^{-8}\,\mathrm{kg}=1{,}22\cdot10^{19}\,\mathrm{GeV}}
+\f{délka (Comptonova vlnová délka $m_P$)}{l_P=\frac\hbar{m_Pc}=\sqrt{\frac{\hbar G}{c^3}}=1{,}62\cdot10^{-35}\,\mathrm m}
+\f{čas (doba průletu světla přes $l_P$)}{t_P=\frac{l_P}c=\sqrt{\frac{\hbar G}{c^5}}=5{,}39\cdot10^{-44}\,\mathrm s}
+\f{teplota (z~$E=k_BT$)}{T_P=\frac{m_Pc^2}{k_B}=1{,}42\cdot10^{32}\,\mathrm K}
+\f{náboj (z~$\frac{q^2}{4\pi\varepsilon_0}=\hbar c$)}{q_P=\sqrt{4\pi\varepsilon_0\hbar c}=1{,}88\cdot10^{-18}\,\mathrm C,\qquad e=0{,}085\,q_P}
+
+% ======================================================================
+\tema{1 \ Jedna částice}
+
+\f{energie, hybnost, kinetická energie}{E=\gamma m,\qquad p=\gamma\beta m,\qquad E=m+T}
+\f{dopočítat chybějící veličinu}{E^2=p^2+m^2,\qquad p=\sqrt{E^2-m^2}=\sqrt{T(T+2m)}}
+\f{rychlost a Lorentzův faktor -- vždy takto}{\beta=\frac pE,\qquad \gamma=\frac Em=\frac1{\sqrt{1-\beta^2}},\qquad \beta\gamma=\frac pm}
+\f{nehmotná částice (foton, neutrino)}{E=p,\qquad \beta=1}
+\f{nerelativisticky ($T\ll m$)}{T=\frac{p^2}{2m},\qquad v=c\sqrt{\frac{2T}{mc^2}}}
+\f{ultrarelativisticky ($E\gg m$)}{p\approx E,\qquad \beta\approx1-\frac1{2\gamma^2}=1-\frac{m^2}{2E^2}}
+\f{energie reakce / rozpadu (rozpad možný jen pro $Q\ge0$)}{Q=\sum m_{\text{poč}}-\sum m_{\text{kon}}=\sum T_{\text{kon}}-\sum T_{\text{poč}}}
+
+\vh{Dilatace času a dolet}
+\f{doba života v~laboratoři ($\tau$ = vlastní)}{\tau_{\mathrm{lab}}=\gamma\tau}
+\f{střední dolet -- stačí poměr $p/m$}{L=\beta\gamma c\tau=\frac pm\,c\tau}
+\f{podíl rozpadlých na dráze $\ell$; přeživší}{P_\ell=1-e^{-\ell/L},\qquad 1-P_\ell=e^{-\ell/L}}
+\f{vzdálenost, kde se rozpadne polovina („doletí většina?“: $\ell_{1/2}>d$)}{\ell_{1/2}=L\ln2}
+\f{pomalá částice, krátká dráha ($\ell\ll L$; tepelné neutrony)}{P_\ell\approx\frac{\ell}{v\tau}}
+\f{ionizační ztráty mionu v~atmosféře ($\approx10\,$m vody)}{\frac{\mathrm dE}{\mathrm dx}\approx2\,\mathrm{MeV/cm}\ \Rightarrow\ \Delta E\approx2\,\mathrm{GeV}}
+
+% ======================================================================
+\tema{2 \ Čtyřhybnost a invarianty}
+
+\f{čtyřhybnost; její kvadrát je hmotnost}{P=(E,\vec p),\qquad P^2=E^2-p^2=m^2}
+\f{skalární součin (úhel $\vartheta_{12}$ mezi hybnostmi)}{P_1\cdot P_2=E_1E_2-p_1p_2\cos\vartheta_{12}}
+\f{invariantní hmota dvojice; neznámou částici nech samotnou a umocni}{(P_1+P_2)^2=m_1^2+m_2^2+2(E_1E_2-p_1p_2\cos\vartheta_{12})}
+\f{rozdíl (částice ubírá): $(P_a-P_b)^2=P_c^2$}{(P_1-P_2)^2=m_1^2+m_2^2-2(E_1E_2-p_1p_2\cos\vartheta_{12})}
+\f{dvě nehmotné částice}{(P_1+P_2)^2=2E_1E_2(1-\cos\vartheta_{12})}
+\f{energie v~těžišťové soustavě (CMS); invariant}{s=\Big(\sum P_i\Big)^2=\Big(\sum E_i\Big)^2-\Big(\sum\vec p_i\Big)^2,\qquad E_{\mathrm{cm}}=\sqrt s}
+\f{$s$ pro pevný terč $b$ (stojí v~laboratoři)}{s=m_a^2+m_b^2+2E_am_b}
+\f{$s$ pro stejné částice, pevný terč}{s=2m(E+m)}
+\f{$s$ pro čelní srážku}{s=m_a^2+m_b^2+2(E_aE_b+p_ap_b)}
+\f{$s$ pro vstřícné svazky se stejnou energií $E$}{s=4E^2}
+\f{$s$ pro foton čelně na částici $(E,p)$; na klidný terč}{s=m^2+2E_\gamma(E+p);\qquad s=m_X^2+2E_\gamma m_X}
+\f{energie $a$ v~klidové soustavě $b$ („jak to vidí $b$“)}{E_a^{(b)}=\frac{P_a\cdot P_b}{m_b},\qquad \text{čelně: }E_a^{(b)}=\frac{E_aE_b+p_ap_b}{m_b}}
+\f{relativní Lorentzův faktor dvou částic}{\gamma_{\mathrm{rel}}=\frac{P_a\cdot P_b}{m_am_b}}
+\f{relativní rychlost dvou částic letících proti sobě}{\beta_{\mathrm r}=\frac{\beta_a+\beta_b}{1+\beta_a\beta_b}}
+
+% ======================================================================
+\tema{3 \ Lorentzova transformace a těžišťová soustava}
+
+\f{do soustavy letící rychlostí $\beta$ podél $x$ (lab $\to$ CMS): minus}{E'=\gamma(E-\beta p_x),\qquad p_x'=\gamma(p_x-\beta E),\qquad p_\perp'=p_\perp}
+\f{zpět (CMS / klidová $\to$ lab): plus}{E=\gamma(E'+\beta p_x'),\qquad p_x=\gamma(p_x'+\beta E')}
+\f{obecný směr $\vec\beta$ (sbírka 1.15, 1.16)}{E'=\gamma(E-\vec\beta\cdot\vec p),\quad \vec p\,'=\vec p+(\gamma-1)\frac{\vec\beta\cdot\vec p}{\beta^2}\vec\beta-\gamma E\vec\beta}
+\f{z~klidové soustavy (hvězdička, úhel $\vartheta^*$ od směru letu) do lab.}{E=\gamma(E^*+\beta p^*\cos\vartheta^*)}
+\f{}{p_\parallel=\gamma(p^*\cos\vartheta^*+\beta E^*),\qquad p_\perp=p^*\sin\vartheta^*}
+\f{rychlost a $\gamma$ soustavy, kde systém stojí (CMS; pro 1 částici $\sqrt s=m$)}{\beta=\frac{\sum p}{\sum E},\qquad \gamma=\frac{\sum E}{\sqrt s},\qquad \beta\gamma=\frac{\sum p}{\sqrt s}}
+\f{laboratorní úhel produktu z~úhlu v~CMS}{\tan\vartheta=\frac{p^*\sin\vartheta^*}{\gamma(p^*\cos\vartheta^*+\beta E^*)}}
+\f{laboratorní úhel fotonu z~úhlu v~klidové soustavě (aberace)}{\cos\vartheta=\frac{\cos\vartheta^*+\beta}{1+\beta\cos\vartheta^*}}
+\f{max. lab. úhel produktu; existuje jen pro $\beta>\beta^*=p^*/E^*$ (pak vše letí dopředu)}{\sin\vartheta_{\max}=\frac{p^*}{m\beta\gamma}=\frac{\beta^*\gamma^*}{\beta\gamma}}
+\f{Doppler: energie fotonu v~lab. pod úhlem $\vartheta$}{E_\gamma=\frac{E^*}{\gamma(1-\beta\cos\vartheta)}}
+\f{pružný rozptyl stejných hmot na klidném terči: úhly obou částic}{\tan\vartheta_1\tan\vartheta_2=\frac1{\gamma_{\mathrm{cm}}^2}=\frac{2m}{E+m}}
+\f{rapidita (aditivní při boostu podél osy)}{y=\frac12\ln\frac{E+p_\parallel}{E-p_\parallel},\qquad E=m_\perp\cosh y,\qquad p_\parallel=m_\perp\sinh y}
+\f{příčná hmota; pseudorapidita ($E\gg m$)}{m_\perp^2=m^2+p_\perp^2,\qquad \eta=-\ln\tan\frac\vartheta2=\frac12\ln\frac{1+\cos\vartheta}{1-\cos\vartheta}}
+
+% ======================================================================
+\tema{4 \ Rozpad v~klidu $a\to b+c$ (př.\,5)}
+
+\f{energie produktů v~klidové soustavě $a$ (z~$(P_a-P_b)^2=m_c^2$)}{E_b^*=\frac{m_a^2+m_b^2-m_c^2}{2m_a},\qquad E_c^*=\frac{m_a^2+m_c^2-m_b^2}{2m_a}}
+\f{společná hybnost (letí proti sobě)}{p^*=\frac{\sqrt{\lk(m_a^2,m_b^2,m_c^2)}}{2m_a}}
+\f{Källénova funkce}{\lk(x,y,z)=x^2+y^2+z^2-2xy-2xz-2yz}
+\f{její speciální případy (nehmotný produkt; dva stejné)}{\lk(x,y,0)=(x-y)^2,\qquad \lk(x,y,y)=x^2-4xy}
+\f{rychlost a kinetická energie produktu}{\beta_b=\frac{p^*}{E_b^*},\qquad T_b=\frac{(m_a-m_b)^2-m_c^2}{2m_a}}
+\f{podmínka rozpadu}{m_a\ge m_b+m_c}
+\f{jedna nehmotná ($m_c=0$): K-záchyt, $\pi\to\mu\nu$}{E_c=p^*=\frac{m_a^2-m_b^2}{2m_a},\qquad E_b=\frac{m_a^2+m_b^2}{2m_a}}
+\f{rychlost hmotného produktu při $m_c=0$}{\beta_b=\frac{m_a^2-m_b^2}{m_a^2+m_b^2}}
+\f{zpětný ráz jádra ($Q\ll m$)}{T_{\text{ráz}}=\frac{(m_a-m_b)^2}{2m_a}\approx\frac{Q^2}{2m_{\text{jádra}}},\qquad p=E_\nu\approx Q}
+\f{dvě stejné ($m_b=m_c=m$): $J/\psi\to e^+e^-$, $\mathrm H\to\gamma\gamma$}{E^*=\frac{m_a}2,\qquad p^*=\sqrt{\frac{m_a^2}4-m^2},\qquad \beta^*=\sqrt{1-\frac{4m^2}{m_a^2}}}
+\f{relativní rychlost produktů}{\beta_{\mathrm r}=\frac{\sqrt{\lk(m_a^2,m_b^2,m_c^2)}}{m_a^2-m_b^2-m_c^2}\qquad(=1\text{ pro nehmotný})}
+\f{tříčásticový rozpad: max. energie $b$ (zbylé dvě letí spolu)}{m_c\to m_c+m_d\quad\text{ve vzorci pro }E_b^*}
+\f{max. energie protonu v~$\beta$-rozpadu neutronu}{E_p^{\max}=\frac{m_n^2+m_p^2-m_e^2}{2m_n}}
+\f{dvoučásticový koncový stav reakce v~CMS ($m_a\to\sqrt s$)}{E_c^*=\frac{s+m_c^2-m_d^2}{2\sqrt s},\qquad p^*=\frac{\sqrt{\lk(s,m_c^2,m_d^2)}}{2\sqrt s}}
+
+% ======================================================================
+\tema{5 \ Rozpad za letu, fotony, invariantní hmota}
+
+\f{parametry mateřské částice $a$ v~lab. (boost do lab.)}{\gamma=\frac{E_a}{m_a},\qquad \beta=\frac{p_a}{E_a},\qquad p_a=\sqrt{E_a^2-m_a^2}}
+\f{max./min. energie produktu (+: letí v~klid. soustavě dopředu)}{E_b^{\max/\min}=\gamma(E_b^*\pm\beta p^*)=\frac{E_b^*E_a\pm p^*p_a}{m_a}}
+\f{druhý produkt dopočítej ze zachování energie}{E_c^{\max}=E_a-E_b^{\min},\qquad E_c^{\min}=E_a-E_b^{\max}}
+\f{rozložení energie produktu (izotropní rozpad): rovnoměrné na intervalu}{E_b\in\big\langle\gamma(E_b^*-\beta p^*),\ \gamma(E_b^*+\beta p^*)\big\rangle}
+\f{nehmotný produkt pod lab. úhlem $\vartheta$ (druhý produkt $m_2$)}{E_1=\frac{m_a^2-m_2^2}{2(E_a-p_a\cos\vartheta)}}
+\f{úhel ze známé energie nehmotného produktu}{\cos\vartheta=\frac{2E_aE_1-(m_a^2-m_2^2)}{2p_aE_1}}
+\f{$\pi^0\to\gamma\gamma$: energie fotonu pod lab. úhlem $\vartheta$}{E_\gamma=\frac{m_\pi^2}{2(E_\pi-p_\pi\cos\vartheta)}}
+\f{$\pi^0\to\gamma\gamma$: rozsah energií fotonů}{E_\gamma^{\max/\min}=\frac{E_\pi\pm p_\pi}2=\frac{m_\pi}2\sqrt{\frac{1\pm\beta}{1\mp\beta}}}
+\f{rychlost $\pi^0$ z~energie fotonu letícího dozadu}{\beta=\frac{m^2-4E_\gamma^2}{m^2+4E_\gamma^2}}
+\f{nejmenší úhel mezi dvěma fotony $2\alpha$ (symetrický rozpad)}{\sin\alpha=\frac m{E}=\frac1\gamma}
+\f{fotony se stejnou energií $E_\gamma=E/2$, úhel mezi nimi $2\alpha$}{\cos2\alpha=1-\frac{m^2}{2E_\gamma^2}}
+\f{$\pi^0\to\gamma\gamma$ se stejnými energiemi fotonů a úhlem $90^\circ$ mezi nimi}{E_\pi=\sqrt2\,m_\pi,\qquad E_\gamma=\frac{m_\pi}{\sqrt2},\qquad \beta_\pi=\frac1{\sqrt2}}
+\f{invariantní hmota neznámé částice ze dvou produktů ($E_i=\sqrt{p_i^2+m_i^2}$)}{m_X=\sqrt{m_1^2+m_2^2+2(E_1E_2-p_1p_2\cos\vartheta_{12})}}
+\f{dva fotony: hmota mateřské částice}{m_X=\sqrt{2E_1E_2(1-\cos\vartheta_{12})}}
+\f{pohyb mateřské částice ze součtu produktů}{E=\sum E_i,\qquad \vec p=\sum\vec p_i,\qquad \beta=\frac pE,\qquad \gamma=\frac E{m_X}}
+\f{test „pochází z~rozpadu $X$?“: spočti $m_X$ a porovnej; úhel mezi fotony}{\cos\vartheta_{12}=1-\frac{m_X^2}{2E_1E_2}\quad(\text{musí být }|\cdot|\le1)}
+
+% ======================================================================
+\tema{6 \ Prahová energie, reakce, nemožné procesy}
+
+\f{práh: produkty v~CMS v~klidu}{s_{\mathrm{th}}=M^2,\qquad M=\sum m_{\text{kon}}}
+\f{prahová energie na pevném terči $b$}{E_a^{\mathrm{th}}=\frac{M^2-m_a^2-m_b^2}{2m_b},\qquad T_a^{\mathrm{th}}=\frac{M^2-(m_a+m_b)^2}{2m_b}}
+\f{totéž nerelativisticky (malé $|Q|$, $Q<0$)}{T^{\mathrm{th}}\approx-Q\,\frac{m_a+m_b}{m_b}}
+\f{vstřícné svazky se stejnou energií}{E^{\mathrm{th}}=\frac M2\quad\text{(na svazek)}}
+\f{antiproton $pp\to ppp\bar p$: pevný terč / vstřícně}{E^{\mathrm{th}}=7m_p\ (T=6m_p);\qquad E^{\mathrm{th}}=2m_p\ (T=m_p)}
+\f{$pp\to pp+X$ na pevném terči ($J/\psi$)}{E_p^{\mathrm{th}}=m_p+2m_X+\frac{m_X^2}{2m_p}}
+\f{pár $e^+e^-$ fotonem v~poli jádra $m_X$}{E_\gamma^{\mathrm{th}}=2m_e\Big(1+\frac{m_e}{m_X}\Big)}
+\f{foton (reliktní, $E_\gamma$) čelně na rychlou částici $m$, $E\gg m$ (GZK)}{E^{\mathrm{th}}\approx\frac{M^2-m^2}{4E_\gamma},\qquad p\gamma\to p\pi^0:\ E_p\approx\frac{m_\pi(2m_p+m_\pi)}{4E_\gamma}}
+\f{reakce $\nu+A\to B+e$ na klidném jádře (práh detekce)}{E_\nu^{\mathrm{th}}=\frac{(m_B+m_e)^2-m_A^2}{2m_A}}
+\f{nejtěžší vyrobitelná částice (ostatní produkty v~CMS stojí)}{m_X^{\max}=\sqrt s-\sum m_{\text{ostatní}}}
+\f{neznámá částice $Y$ z~reakce: dopočti $E_Y$, $\vec p_Y$ ze zachování}{m_Y=\sqrt{E_Y^2-p_Y^2}}
+\f{nemožné procesy: porovnej $s$ před a po (volné částice, bez třetího tělesa)}{\gamma\to e^+e^-:\ s=0<4m_e^2;\qquad e^+e^-\to\gamma:\ s\ge4m_e^2\ne0}
+\f{volný elektron nemůže pohltit ani vyzářit foton}{e\to e\gamma,\ \ \gamma e\to e:\quad (P_e\pm P_\gamma)^2=m_e^2\ \Rightarrow\ E_\gamma=0}
+
+% ======================================================================
+\tema{7 \ Pružný rozptyl a Comptonův jev}
+
+\f{Compton: energie rozptýleného fotonu (elektron v~klidu)}{E_\gamma=\frac{E_0}{1+\frac{E_0}{m_e}(1-\cos\vartheta)}=\frac{E_0}{1+\frac{2E_0}{m_e}\sin^2\frac\vartheta2}}
+\f{Compton: vlnová délka}{\lambda'-\lambda=\frac{h}{m_ec}(1-\cos\vartheta),\qquad \frac h{m_ec}=2{,}43\,\mathrm{pm}}
+\f{Compton: kinetická energie elektronu}{T_e=E_0-E_\gamma=\frac{\frac{E_0^2}{m_e}(1-\cos\vartheta)}{1+\frac{E_0}{m_e}(1-\cos\vartheta)}}
+\f{Compton: hybnost elektronu}{p_e=\sqrt{T_e(T_e+2m_e)}}
+\f{Compton: zpětný rozptyl $\vartheta=\pi$ (Comptonova hrana)}{E_\gamma^{\min}=\frac{E_0}{1+2E_0/m_e},\qquad T_e^{\max}=\frac{2E_0^2}{m_e+2E_0}}
+\f{Compton: úhel odraženého elektronu $\varphi$}{\cot\varphi=\Big(1+\frac{E_0}{m_e}\Big)\tan\frac\vartheta2}
+\f{pružně $a$ na klidném $b$: max. předaná hybnost/energie (čelní odraz)}{p_b^{\max}=\frac{2p\,m_b(E+m_b)}{s},\qquad T_b^{\max}=\frac{2m_bp^2}{s}}
+\f{}{s=m_a^2+m_b^2+2Em_b,\qquad p,E\text{ projektilu}}
+\f{totéž nerelativisticky}{T_b^{\max}=\frac{4m_am_b}{(m_a+m_b)^2}\,T_a}
+\f{stejné hmoty, symetrický rozptyl: energie a hybnost každé částice}{T'=2m\Big(\sqrt{1+\frac{T_a}{2m}}-1\Big),\qquad p'=\sqrt{\frac{mT_a}2}}
+\f{stejné hmoty, symetrický rozptyl: rychlost CMS}{\beta_{\mathrm{cm}}=\sqrt{\frac{T_a}{T_a+2m}}}
+\fn{V~CMS pružný rozptyl jen otočí hybnosti ($|p^*|$ i $E^*$ se nemění). Max. přenos = rozptyl o~$180^\circ$ v~CMS.}
+
+% ======================================================================
+\tema{8 \ Magnetické pole, Čerenkov, neutrina}
+
+\f{kruhová dráha (jen složka $p$ kolmá na $\vec B$)}{p=qBR}
+\f{prakticky (náboj $Ze$); urychlovač, Larmorův poloměr}{p\,[\mathrm{GeV}]=0{,}3\,Z\,B[\mathrm T]\,R[\mathrm m],\qquad E\gg m:\ R=\frac{E}{0{,}3ZB}}
+\f{Čerenkovovo záření: podmínka (jen nabité), úhel kužele}{\beta>\frac1n,\qquad \cos\vartheta_C=\frac1{n\beta}}
+\f{Čerenkov: prahová $\gamma$ a energie}{\gamma_{\mathrm{th}}=\frac1{\sqrt{1-1/n^2}},\qquad E_{\mathrm{th}}=\gamma_{\mathrm{th}}m}
+\f{doba letu lehké částice ($m\ll E$) na vzdálenost $L$}{t\approx\frac Lc\Big(1+\frac{m^2}{2E^2}\Big)}
+\f{zpoždění pomalejšího neutrina}{\Delta t=\frac{Lm^2}{2c}\Big(\frac1{E_{\min}^2}-\frac1{E_{\max}^2}\Big)}
+\f{hmotnost neutrina z~rozptylu dob příletu}{m_\nu=E_{\min}E_{\max}\sqrt{\frac{2c\,\Delta t}{L(E_{\max}^2-E_{\min}^2)}}}
+\f{emise trvala $t_0$: dolní / horní odhad}{\Delta t\to\Delta t-t_0\ \ /\ \ \Delta t+t_0}
+
+% ======================================================================
+\tema{9 \ Radioaktivita}
+
+\vh{Rozpadový zákon}
+\f{počet jader v~čase}{N=N_0e^{-\lambda t}=N_0\,2^{-t/T_{1/2}}}
+\f{rozpadová konstanta, poločas, střední doba života}{\lambda=\frac{\ln2}{T_{1/2}}=\frac1\tau,\qquad T_{1/2}=\tau\ln2}
+\f{aktivita (vždy $\lambda N$; $=-\dot N$ jen když jádra nepřibývají)}{A=\lambda N=-\frac{\mathrm dN}{\mathrm dt},\qquad A(t)=A_0e^{-\lambda t}}
+\f{pravděpodobnost rozpadu do $t$; v~intervalu $(t_1,t_2)$}{p=1-e^{-\lambda t};\qquad e^{-\lambda t_1}-e^{-\lambda t_2}}
+\f{čas poklesu $q$-krát (pokles $2^k$-krát trvá $kT_{1/2}$)}{t=\frac{\ln q}{\lambda}=\frac{T_{1/2}}{\ln2}\ln\frac{A_0}{A}}
+
+\vh{Aktivita z~hmotnosti}
+\f{počet jader ($k$ = atomů izotopu v~molekule)}{N=k\,\frac mM\,N_A}
+\f{měrná aktivita čisté látky; jednotka curie ($1\,$g $^{226}$Ra)}{a=\frac Am=\frac{\lambda N_A}M,\qquad A=\frac{\ln2}{T_{1/2}}\frac mMN_A}
+\f{měrná aktivita směsi izotopů (koncentrace $c_i$)}{a=\frac{N_A\ln2}{\bar M}\sum_i\frac{c_i}{T_i}}
+\f{dva nuklidy se stejným $N_0$ ($T_1<T_2$): kdy $A_2/A_1=q$}{t=\frac{T_1T_2}{(T_2-T_1)\ln2}\ln\Big(q\frac{T_2}{T_1}\Big)}
+\f{$n\to p$ ze stejných počtů $N_0$: poměr; kdy vzroste $k$-krát}{\frac{N_p}{N_n}=2e^{\lambda t}-1,\qquad t=\frac1\lambda\ln\frac{k+1}2}
+\f{velmi dlouhý poločas ($\lambda t\ll1$, rozpad protonu): potřebný počet jader}{N=A\tau,\qquad V_{\mathrm{H_2O}}=\frac N2\frac M{\rho N_A}}
+
+\vh{Radiouhlík}
+\f{měrná aktivita živého uhlíku ($f=1{,}3\cdot10^{-12}$, $T=5730\,$y)}{a_0=\frac{fN_A\ln2}{M_CT_{1/2}}\approx250\,\mathrm{Bq/kg}\ \text{uhlíku}}
+\f{stáří vzorku}{t=\frac{T_{1/2}}{\ln2}\ln\frac{a_0}{a},\qquad a=\frac A{m_C}}
+
+\vh{Počet rozpadů, energie, výkon}
+\f{počet rozpadů za $t$ (\textbf{ne} $A_0t$, to jen pro $t\ll T_{1/2}$)}{\Delta N=N_0(1-e^{-\lambda t})=\frac{A_0-A(t)}\lambda}
+\f{všechny rozpady až do $\infty$}{N_0=\frac{A_0}\lambda=A_0\tau}
+\f{zpětně z~množství produktu (He z~$\alpha$)}{\Delta N=\frac mMN_A,\qquad A_0=\frac{\lambda\Delta N}{1-e^{-\lambda t}}}
+\f{uvolněná energie, výkon}{E=\Delta N\,E_1,\qquad P=A\,E_1}
+\f{dávka; ekvivalentní dávka ($w_R=1$ pro $\gamma,e$)}{D=\frac{E_{\mathrm{abs}}}m\ [\mathrm{Gy}],\qquad H=w_RD\ [\mathrm{Sv}]}
+\f{elektrárna ($Q\approx200\,$MeV/štěpení; $P_{\mathrm{tep}}=P_{\mathrm{el}}/\eta$)}{\dot N=\frac{P_{\mathrm{tep}}}Q,\qquad m_U=\dot N\,t\cdot235\,m_N,\qquad \dot N_{\bar\nu}=6\dot N}
+\f{Slunce: $4p\to\alpha+2\nu_e$, $Q=26{,}7\,$MeV}{\dot N_{\text{cyk}}=\frac{P_\odot}Q,\qquad j_\nu=\frac{2P_\odot}{Q\,4\pi D^2}}
+\f{stáří / životnost Slunce z~úbytku vodíku}{t=\frac{\Delta m_H}{4m_p}\cdot\frac Q{P_\odot}}
+
+\vh{Statistika rozpadů}
+\f{binomické: $M$ rozpadů z~$N_0$ jader za $t$}{P_M=\binom{N_0}Mp^M(1-p)^{N_0-M},\qquad p=1-e^{-\lambda t}}
+\f{}{\langle M\rangle=N_0p,\qquad \sigma_M^2=\sigma_N^2=N_0p(1-p)}
+\f{Poissonovo ($N_0$ velké, $t$ krátké; $\mu=At=N_0\lambda t$)}{P_k=\frac{\mu^k}{k!}e^{-\mu},\qquad \langle k\rangle=\sigma^2=\mu,\qquad P_0=e^{-\mu}}
+\f{kaskáda se stejnými $\lambda$: právě po $k$-tém rozpadu v~čase $T$}{P_k(T)=\frac{(\lambda T)^k}{k!}e^{-\lambda T}}
+\f{vzbuzený stav $\to$ mezistav $\to$ základní, stejné $\lambda$}{P_{\mathrm{zákl}}=1-e^{-\lambda T}-\lambda Te^{-\lambda T}}
+
+\vh{Rozpadová řada $a\to b\to c$ (větvení $r$)}
+\f{počet dceřiných jader ($\lambda_a\ne\lambda_b$)}{N_b=rN_{a0}\frac{\lambda_a}{\lambda_b-\lambda_a}\big(e^{-\lambda_at}-e^{-\lambda_bt}\big)+N_{b0}e^{-\lambda_bt}}
+\f{aktivita dceřiných jader}{A_b=rA_{a0}\frac{\lambda_b}{\lambda_b-\lambda_a}\big(e^{-\lambda_at}-e^{-\lambda_bt}\big)+A_{b0}e^{-\lambda_bt}}
+\f{stejné $\lambda$}{N_b=(N_{b0}+r\lambda tN_{a0})e^{-\lambda t}}
+\f{stabilní konečná jádra ($r=1$)}{N_c=N_{c0}+(N_{a0}-N_a)+(N_{b0}-N_b)}
+\f{čas maxima $A_b$ i $N_b$ ($N_{b0}=0$); v~něm $A_b=rA_a$}{t_{\max}=\frac{\ln(\lambda_b/\lambda_a)}{\lambda_b-\lambda_a}=\frac{T_aT_b}{(T_a-T_b)\ln2}\ln\frac{T_a}{T_b}}
+\f{max. poměr aktivity dcery k~počáteční aktivitě matky}{\frac{A_b(t_{\max})}{A_a(0)}=r\,e^{-\lambda_at_{\max}}}
+\f{maximum, když $N_{b0}\ne0$ (existuje jen pro $A_{a0}>A_{b0}$)}{t_{\max}=\frac{-1}{\lambda_a-\lambda_b}\ln\Big(\frac{(\lambda_a-\lambda_b)A_{b0}}{\lambda_aA_{a0}}+\frac{\lambda_b}{\lambda_a}\Big)}
+\f{totéž pro $\lambda_a=\lambda_b$}{t_{\max}=\frac{A_{a0}-A_{b0}}{\lambda A_{a0}}}
+\f{přechodná rovnováha ($\lambda_a<\lambda_b$, $t\gg t_{\max}$)}{\frac{A_b}{A_a}\to\frac{r\lambda_b}{\lambda_b-\lambda_a}}
+\f{sekulární rovnováha ($\lambda_a\ll\lambda_b$)}{A_b=rA_a,\qquad \frac{N_b}{N_a}=\frac{T_b}{T_a}}
+\f{$\lambda_a>\lambda_b$: žádná rovnováha, nakonec zbude jen $b$}{N_b\to\Big(rN_{a0}\frac{\lambda_a}{\lambda_a-\lambda_b}+N_{b0}\Big)e^{-\lambda_bt}}
+
+\vh{Konstantní produkce $P$ jader za sekundu (aktivace)}
+\f{počet produkovaných jader}{N_b=\frac P{\lambda_b}(1-e^{-\lambda_bt})+N_{b0}e^{-\lambda_bt}}
+\f{jejich aktivita (roste monotónně, maximum až v~$\infty$)}{A_b=P(1-e^{-\lambda_bt})+A_{b0}e^{-\lambda_bt}}
+\f{rovnováha ($t\to\infty$)}{N_b(\infty)=P\tau_b,\qquad A_b(\infty)=P}
+\f{vyprodukováno celkem; kolik se už rozpadlo na stabilní $c$ ($N_{b0}=0$)}{N_{\mathrm{celk}}=Pt,\qquad N_c=Pt-N_b}
+\f{produkce reakcí na terči (svazek $I$ nebo tok $j$)}{P=I\sigma nd=j\sigma N_T}
+
+% ======================================================================
+\tema{10 \ Účinný průřez a průchod látkou}
+
+\vh{Terč a svazek}
+\f{hustota terčových center ($k$ = kolik jich je v~molekule)}{n=k\,\frac{\rho N_A}M}
+\fn{$k$: H$_2$ -- 2 protony; H$_2$O -- 2 volné protony, 18 nukleonů; C$_3$H$_8$ -- 44 nukleonů; nukleonová látka $M=1\,$kg/kmol;
+neutronů v~jádře $A-Z$.}
+\f{počet terčových částic (stačí hmotnost terče)}{N_T=nV=k\,\frac mM\,N_A}
+\f{intenzita z~hustoty toku}{I_0=j\,S}
+\f{plošná hustota terče (fólie tloušťky $d$)}{n_S=nd=k\frac{\rho d}MN_A}
+\f{bodový izotropní zdroj ve vzdálenosti $r$}{j=\frac{\dot N}{4\pi r^2}}
+
+\vh{Útlum svazku}
+\f{zeslabení svazku, pravděpodobnost interakce na dráze $x$}{I=I_0e^{-\sigma nx},\qquad P_{\mathrm{int}}=1-e^{-\sigma nx}}
+\f{střední volná dráha, polotloušťka}{\ell=\frac1{\sigma n},\qquad x_{1/2}=\frac{\ln2}{\sigma n}=\ell\ln2}
+\f{tloušťka, aby zainteroval podíl $f$ (např. 99\,\%)}{d=\frac{-\ln(1-f)}{\sigma n}}
+\f{více procesů (celkový průřez)}{\sigma_{\mathrm{tot}}=\sum_i\sigma_i,\qquad \frac1\ell=\sum_i\sigma_in_i}
+
+\vh{Tenký terč ($\sigma nd\ll1$; neutrina vždy)}
+\f{pravděpodobnost interakce jedné částice}{P_{\mathrm{int}}\approx\sigma nd}
+\f{četnost interakcí}{R=I_0\sigma nd=j\,\sigma\,N_T}
+\f{počet interakcí za čas $t$; proměnný tok}{N=Rt,\qquad N=\sigma N_T\int j\,\mathrm dt}
+\f{potřebný tok / počet částic pro $N$ interakcí}{j=\frac{N}{\sigma N_Tt},\qquad N_0=\frac N{\sigma nd}}
+\f{průlet Zemí (max. dráha $2R_Z$)}{P=1-e^{-\sigma n\,2R_Z}\approx\sigma n\,2R_Z}
+
+\vh{Poisson, proměnná hustota, jádro}
+\f{právě $k$ interakcí na dráze $L$}{P_k(L)=\frac{(L/\ell)^k}{k!}e^{-L/\ell}}
+\f{proměnná hustota $n(x)$}{I=I_0e^{-\sigma\mu(x)},\qquad \mu(x)=\int_0^xn\,\mathrm dx'}
+\f{polotloušťka a střední hloubka vniknutí při $n(x)$}{\sigma\mu(x_{1/2})=\ln2,\qquad \bar x=\int_0^dx\,\sigma n(x)e^{-\sigma\mu(x)}\mathrm dx}
+\f{poloměr jádra}{R=r_0A^{1/3},\qquad r_0=1{,}2\,\mathrm{fm}}
+\f{hustota jaderné hmoty (nezávisí na $A$)}{n_N=\frac3{4\pi r_0^3}\approx1{,}4\cdot10^{44}\,\mathrm m^{-3},\qquad \rho_N\approx2{,}3\cdot10^{17}\,\mathrm{kg/m^3}}
+\f{geometrický průřez jádra}{\sigma\approx\pi R^2=\pi r_0^2A^{2/3}}
+\f{náhodná procházka: únik z~koule $R$ (počet kroků, dráha, čas)}{N=\frac{R^2}{2\ell^2},\qquad L=N\ell=\frac{R^2}{2\ell},\qquad t=\frac Lc}
+
+\vh{Rutherfordův rozptyl (bodové jádro, nerel.)}
+\f{diferenciální průřez}{\frac{\mathrm d\sigma}{\mathrm d\Omega}=\Big(\frac{Z_1Z_2\alpha\hbar c}{4T}\Big)^2\frac1{\sin^4(\vartheta/2)}}
+\f{prostorový úhel}{\mathrm d\Omega=2\pi\sin\vartheta\,\mathrm d\vartheta}
+\f{záměrná vzdálenost pro úhel $\vartheta$}{b=\frac{Z_1Z_2\alpha\hbar c}{2T}\cot\frac\vartheta2}
+\f{rozptyl o~více než $\vartheta_0$}{\sigma(\vartheta>\vartheta_0)=\pi b(\vartheta_0)^2=\pi\Big(\frac{Z_1Z_2\alpha\hbar c}{2T}\Big)^2\cot^2\frac{\vartheta_0}2}
+\f{rozptyl do intervalu $(\vartheta_1,\vartheta_2)$}{\sigma=4\pi\Big(\frac{Z_1Z_2\alpha\hbar c}{4T}\Big)^2\Big(\frac1{\sin^2\frac{\vartheta_1}2}-\frac1{\sin^2\frac{\vartheta_2}2}\Big)}
+\f{integrální průřez}{\sigma_{\mathrm{tot}}=\infty\quad(\text{dalekodosahová síla})}
+\f{počet rozptýlených; podíl rozptýlených do úhlů $<\vartheta_x$}{\Delta N=N_0\,n_S\,\sigma,\qquad 1-n_S\,\sigma(\vartheta>\vartheta_x)}
+\f{poměr dvou fólií téže tloušťky (urči $Z$)}{\frac{N_1}{N_2}=\frac{n_1Z_1^2}{n_2Z_2^2},\qquad n_i=\frac{\rho_iN_A}{M_i}}
+\f{nejmenší vzdálenost při čelní srážce}{r_{\min}=\frac{Z_1Z_2\alpha\hbar c}T}
+\f{nejmenší vzdálenost obecně ($d=r_{\min}$ čelně)}{r=\frac d2\Big(1+\frac1{\sin(\vartheta/2)}\Big)}
+\f{energie potřebná k~dosažení povrchu jádra}{T=\frac{Z_1Z_2\alpha\hbar c}{R_1+R_2},\qquad R_i=r_0A_i^{1/3}}
+\f{konstanta ze sbírky}{\frac K{2\pi}=\Big(\frac{\alpha\hbar cZ_1Z_2}{4T}\Big)^2=0{,}13\Big(\frac{Z_1Z_2}{T}\Big)^2\,\mathrm{MeV^2fm^2}}
+
+\vh{Formfaktor}
+\f{průřez rozšířeného náboje}{\frac{\mathrm d\sigma}{\mathrm d\Omega}=\Big(\frac{\mathrm d\sigma}{\mathrm d\Omega}\Big)_{\mathrm R}|F(q)|^2}
+\f{přenesená hybnost (pružně)}{q=2p\sin\frac\vartheta2}
+\f{definice (Fourierova transformace hustoty náboje)}{F(q)=\frac1{Ze}\int\rho(\vec r)e^{i\vec q\cdot\vec r/\hbar}\,\mathrm dV}
+\f{sféricky symetrická hustota}{F(q)=\frac{4\pi}{Ze}\int_0^\infty\frac{\hbar}{qr}\sin\frac{qr}\hbar\,\rho(r)\,r^2\,\mathrm dr}
+\f{malé $q$: měření poloměru}{F(q)\approx1-\frac{q^2\langle r^2\rangle}{6\hbar^2},\qquad \langle r^2\rangle=\frac{4\pi}{Ze}\int\rho\,r^4\mathrm dr}
+\f{homogenní koule poloměru $R$, $x=qR/\hbar$}{F=3\,\frac{\sin x-x\cos x}{x^3},\qquad \langle r^2\rangle=\frac35R^2}
+\f{první minimum (nula) homogenní koule}{\tan x=x\ \Rightarrow\ x\approx4{,}49}
+
+% ======================================================================
+\tema{11 \ Rozvoje a aproximace ($x\ll1$)}
+
+\f{exponenciála (tenký terč, krátký čas: $\Delta N\approx A_0t$)}{e^x\approx1+x+\frac{x^2}2,\qquad 1-e^{-x}\approx x}
+\f{mocniny}{(1+x)^n\approx1+nx,\qquad \frac1{1\pm x}\approx1\mp x}
+\f{odmocniny}{\sqrt{1+x}\approx1+\frac x2-\frac{x^2}8,\qquad \frac1{\sqrt{1-x}}\approx1+\frac x2}
+\f{logaritmus}{\ln(1+x)\approx x-\frac{x^2}2}
+\f{goniometrické}{\sin x\approx x-\frac{x^3}6,\quad \cos x\approx1-\frac{x^2}2,\quad \tan x\approx x}
+\f{formfaktor pro malé $q$}{\frac{\sin x}x\approx1-\frac{x^2}6,\qquad \sin x-x\cos x\approx\frac{x^3}3-\frac{x^5}{30}}
+\f{nerelativisticky ($p\ll m$)}{E\approx m+\frac{p^2}{2m}-\frac{p^4}{8m^3},\qquad \gamma\approx1+\frac{\beta^2}2}
+\f{ultrarelativisticky ($E\gg m$; doba letu neutrin)}{p\approx E-\frac{m^2}{2E},\qquad \beta\approx1-\frac{m^2}{2E^2},\qquad \frac1\beta\approx1+\frac{m^2}{2E^2}}
+\f{binomické $\to$ Poissonovo ($N_0\to\infty$, $p\to0$, $\mu=N_0p$)}{P_k\to\frac{\mu^k}{k!}e^{-\mu}}
+\f{Stirling; hyperbolické funkce}{\ln k!\approx k\ln k-k,\qquad \cosh y\approx1+\frac{y^2}2,\quad \sinh y\approx y}
+\f{čísla}{\ln2=0{,}693,\quad \ln10=2{,}303,\quad \sqrt2=1{,}414,\quad e=2{,}718}
+
+\end{multicols}
+\end{document}

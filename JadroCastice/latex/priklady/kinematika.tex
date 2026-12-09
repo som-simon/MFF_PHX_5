@@ -45,8 +45,19 @@ Soustava $S'$ letí rychlostí $\beta$ podél osy $x$:
 \[
 E'=\gamma(E-\beta p_x),\qquad p_x'=\gamma(p_x-\beta E),\qquad p_\perp'=p_\perp .
 \]
-Z~klidové soustavy mateřské částice (veličiny s~hvězdičkou) do laboratoře:
-\ $\vzorec{E=\gamma\,(E^*+\beta p^*\cos\vartheta^*)}$, \ $p_\parallel=\gamma(p^*\cos\vartheta^*+\beta E^*)$, \ $p_\perp=p^*\sin\vartheta^*$.\\[2pt]
+Obecný směr $\vec\beta$ (vzorce (1.15), (1.16) ze sbírky):
+\[
+E'=\gamma\,(E-\vec\beta\cdot\vec p),\qquad
+\vec p\,'=\vec p+(\gamma-1)\frac{\vec\beta\cdot\vec p}{\beta^2}\,\vec\beta-\gamma E\,\vec\beta .
+\]
+Totéž jako rozklad $\vec p=p_\parallel\hat\beta+\vec p_\perp$: \ $p_\parallel'=\gamma(p_\parallel-\beta E)$, \ $\vec p_\perp{}'=\vec p_\perp$
+(člen $\frac{\vec\beta\cdot\vec p}{\beta^2}\vec\beta$ je právě $p_\parallel\hat\beta$). Prakticky: osu polož do $\vec\beta$ a počítej jednorozměrně.
+
+\noindent Z~klidové soustavy mateřské částice (veličiny s~hvězdičkou) do laboratoře:
+\[
+\vzorec{E=\gamma\,(E^*+\beta p^*\cos\vartheta^*)},\qquad p_\parallel=\gamma(p^*\cos\vartheta^*+\beta E^*),\qquad p_\perp=p^*\sin\vartheta^* .
+\]
+
 \textbf{Rychlost těžišťové soustavy:} $\vec\beta_{\mathrm{cm}}=\dfrac{\sum\vec p_i}{\sum E_i}$, \quad $\gamma_{\mathrm{cm}}=\dfrac{\sum E_i}{\sqrt s}$.\\[2pt]
 \textbf{Dilatace:} $\tau_{\mathrm{lab}}=\gamma\tau$; střední dolet $\vzorec{L=\beta\gamma c\tau=\frac pm\,c\tau}$;
 přežití na dráze $\ell$: $e^{-\ell/L}$, rozpad na dráze $\ell$: $1-e^{-\ell/L}$.
@@ -71,6 +82,212 @@ přežití na dráze $\ell$: $e^{-\ell/L}$, rozpad na dráze $\ell$: $1-e^{-\ell
     v~limitě $m\to0$ nebo $\beta\to0$ dostaneš známý výsledek.
 \end{enumerate}
 \end{postup}
+
+% ----------------------------------------------------------------------
+\subsection{Lorentzova transformace: jak přecházet mezi soustavami}
+{\small\color{black!60}\textit{Kdy se vyplatí přejít do jiné soustavy, jak dostat $\beta,\gamma$ té soustavy, kterým znaménkem transformovat
+a jak se transformují úhly. Použití: rozpad za letu (K3), reakce v~CMS (K5, K6), pružný rozptyl (K7), „jak to vidí částice $b$“.}}
+
+\begin{postup}[Přechod do jiné soustavy krok za krokem ($c=1$)]
+\begin{enumerate}
+  \item \textbf{Vyber soustavu, ve které je úloha triviální.}
+    \begin{itemize}
+      \item \emph{Klidová soustava rozpadající se částice}: produkty letí proti sobě, $E^*$ a $p^*$ jsou pevná čísla z~př.\,5a,
+        úhel $\vartheta^*$ je jediná volnost.
+      \item \emph{Těžišťová soustava (CMS)} reakce: celková hybnost je nulová; na prahu všechny produkty stojí; při pružném
+        rozptylu se velikost hybnosti každé částice nemění, jen se otočí její směr.
+      \item \emph{Klidová soustava částice $b$}: když se ptají „jakou energii/rychlost má $a$ z~pohledu $b$“.
+      \item \emph{Laboratoř}: tam jsou zadané a měřené veličiny, výsledek do ní obvykle musíš vrátit.
+    \end{itemize}
+  \item \textbf{Parametry soustavy} (nikdy ne skládáním rychlostí): pro soustavu, ve které systém s~celkovou čtyřhybností
+    $(E_{\mathrm{tot}},\vec p_{\mathrm{tot}})$ stojí,
+    \[
+    \vzorec{\beta=\frac{p_{\mathrm{tot}}}{E_{\mathrm{tot}}},\qquad \gamma=\frac{E_{\mathrm{tot}}}{\sqrt s},\qquad \beta\gamma=\frac{p_{\mathrm{tot}}}{\sqrt s}},
+    \qquad \sqrt s=\sqrt{E_{\mathrm{tot}}^2-p_{\mathrm{tot}}^2}.
+    \]
+    Pro jednu částici je $\sqrt s=m$, tj. $\gamma=E/m$, $\beta\gamma=p/m$. Pro vstřícné svazky se stejnou energií $\beta_{\mathrm{cm}}=0$.
+  \item \textbf{Rozlož hybnost} na složku podél směru pohybu soustavy $p_\parallel$ a kolmou $p_\perp$. Úhel měř od směru pohybu soustavy.
+    Kolmá složka se \textbf{nemění}: $p_\perp'=p_\perp$.
+  \item \textbf{Znaménko.} Do soustavy, která se vůči tobě pohybuje rychlostí $\beta$ (laboratoř $\to$ CMS, laboratoř $\to$ klidová
+    soustava): \emph{minus}. Zpět (CMS $\to$ laboratoř): \emph{plus}.
+    \[
+    \text{tam: }\ E'=\gamma(E-\beta p_\parallel),\ \ p_\parallel'=\gamma(p_\parallel-\beta E);\qquad
+    \text{zpět: }\ E=\gamma(E'+\beta p_\parallel'),\ \ p_\parallel=\gamma(p_\parallel'+\beta E').
+    \]
+    \emph{Kontrola znaménka:} částice stojící v~pohybující se soustavě ($E'=m$, $p'=0$) musí mít v~laboratoři $E=\gamma m$, $p_\parallel=\beta\gamma m>0$.
+  \item \textbf{Úhly.} Z~$p_\perp$ a $p_\parallel$ v~nové soustavě: $\tan\vartheta=p_\perp/p_\parallel$. Z~klidové (CMS) soustavy do laboratoře
+    \[
+    \vzorec{\tan\vartheta=\frac{p^*\sin\vartheta^*}{\gamma\,(p^*\cos\vartheta^*+\beta E^*)}},\qquad
+    \text{pro foton: }\ \cos\vartheta=\frac{\cos\vartheta^*+\beta}{1+\beta\cos\vartheta^*}.
+    \]
+    Je-li soustava rychlejší než produkt v~ní ($\beta>\beta^*=p^*/E^*$), letí v~laboratoři \emph{všechny} produkty dopředu, do kužele
+    $\sin\vartheta_{\max}=\dfrac{p^*}{m\,\beta\gamma}$ ($=\beta^*\gamma^*/(\beta\gamma)$).
+  \item \textbf{Energie podle úhlu.} V~úhlu z~klidové soustavy: $E=\gamma(E^*+\beta p^*\cos\vartheta^*)$, rozsah $\gamma(E^*\pm\beta p^*)$,
+    rozložení v~$E$ je rovnoměrné (izotropní rozpad). V~laboratorním úhlu pro foton (Doppler):
+    $\vzorec{E_\gamma=\dfrac{E^*}{\gamma(1-\beta\cos\vartheta)}}$.
+  \item \textbf{Kdy transformaci vůbec nepsat.} Potřebuješ-li jen \emph{jedno číslo} -- energii v~CMS, energii $a$ v~klidové
+    soustavě $b$, relativní rychlost -- použij invariant: $\sqrt s$, $E_a^{(b)}=\dfrac{P_a\cdot P_b}{m_b}$, $\gamma_{\mathrm{rel}}=\dfrac{P_a\cdot P_b}{m_am_b}$.
+    Explicitní transformaci piš, když potřebuješ \emph{směr}, úhel nebo rozsah (max./min.).
+  \item \textbf{Kontrola:} $E'^2-p'^2=m^2$ (hmotnost se nezmění), $p_\perp'=p_\perp$, $E'\ge m$; součet energií všech částic v~CMS je $\sqrt s$
+    a součet hybností nula; pro $\beta\to0$ dostaneš Galileiho výsledek.
+\end{enumerate}
+\end{postup}
+
+\begin{priklad}[Vzor: laboratoř $\to$ CMS $\to$ laboratoř (pružný rozptyl $p+p$)]
+\zadani Proton o~kinetické energii $T=2\,$GeV se pružně rozptýlí na protonu v~klidu ($m=0{,}938\,$GeV) tak, že v~CMS
+letí produkty kolmo ke svazku ($\vartheta^*=90^\circ$). Jaké mají v~laboratoři energie a úhly a jaký úhel svírají?
+
+\reseni \textbf{1. Laboratoř.} $E=T+m=2{,}938\,$GeV, $p=\sqrt{E^2-m^2}=2{,}784\,$GeV; terč $(m,0)$.
+Celkem $E_{\mathrm{tot}}=3{,}876\,$GeV, $p_{\mathrm{tot}}=2{,}784\,$GeV.
+
+\textbf{2. Parametry CMS.} $s=E_{\mathrm{tot}}^2-p_{\mathrm{tot}}^2=2m(E+m)=7{,}27\,\mathrm{GeV^2}$, $\sqrt s=2{,}697\,$GeV,
+\[
+\beta=\frac{2{,}784}{3{,}876}=0{,}718,\qquad\gamma=\frac{3{,}876}{2{,}697}=1{,}437,\qquad\beta\gamma=\frac{2{,}784}{2{,}697}=1{,}032 .
+\]
+\textbf{3. Do CMS} (znaménko minus). Terč: $E'=\gamma m=1{,}349\,$GeV, $p'_\parallel=\gamma(0-\beta m)=-0{,}969\,$GeV. Kontrola:
+druhý proton má $+0{,}969\,$GeV, součet energií $2\cdot1{,}349=2{,}697=\sqrt s$. \checkmark\ 
+Tedy $E^*=\sqrt s/2=1{,}349\,$GeV, $p^*=0{,}969\,$GeV.
+
+\textbf{4. Fyzika v~CMS.} Pružný rozptyl jen otočí hybnosti: po srážce $p^*_\parallel=0$, $p^*_\perp=\pm0{,}969\,$GeV, $E^*=1{,}349\,$GeV.
+
+\textbf{5. Zpět do laboratoře} (znaménko plus):
+\[
+E=\gamma(E^*+\beta\cdot0)=1{,}938\,\mathrm{GeV},\qquad p_\parallel=\gamma(0+\beta E^*)=\beta\gamma E^*=1{,}392\,\mathrm{GeV},\qquad p_\perp=\pm0{,}969\,\mathrm{GeV}.
+\]
+Každý proton má $T=E-m=\mathbf{1{,}00\,GeV}$ (součet $2\,$GeV \checkmark) a letí pod úhlem
+\[
+\tan\vartheta=\frac{p_\perp}{p_\parallel}=\frac{0{,}969}{1{,}392}=0{,}696\ \Rightarrow\ \vartheta=\mathbf{34{,}8^\circ}
+\]
+na každou stranu, takže úhel mezi protony je $\mathbf{69{,}7^\circ}$. Nerelativisticky by to bylo $90^\circ$; obecně pro stejné hmotnosti
+$\tan\vartheta_1\tan\vartheta_2=1/\gamma_{\mathrm{cm}}^2$ ($0{,}696^2=0{,}484=1/1{,}437^2$ \checkmark).
+
+\smallskip
+\textbf{Použití:} stejný postup (laboratoř $\to$ CMS, fyzika v~CMS, zpět) funguje pro každou reakci, kde se ptají na úhly nebo energie
+produktů v~laboratoři; u~rozpadu za letu odpadá krok 3, protože klidová soustava je dána rovnou ($\gamma=E/m$).
+\end{priklad}
+
+% ----------------------------------------------------------------------
+\subsection{Příklad 1: přirozené (Planckovy) jednotky a převody do eV}
+{\small\color{black!60}\textit{Převody $\hbar c$, $\hbar$, $k_B$ do eV potřebuješ v~každé úloze, kde se z~MeV/GeV přechází na metry,
+sekundy nebo kelviny (dolet, doba života, teplota). Planckovy jednotky samotné jsou typická „rozcvička“ na začátku písemky.}}
+
+\begin{priklad}[Příklad 1 ze sbírky -- Planckova soustava jednotek]
+\zadani Uvažuj přirozenou soustavu jednotek, kde $c=\hbar=k_B=\frac1{4\pi\varepsilon_0}=G=1$ (Planckova soustava).
+Pozn.: pro zjednodušení lze uvažovat jen $c=\hbar=k_B=1$ a řešit pouze c).
+\begin{enumerate}[label=\alph*)]
+  \item Vyjádři základní jednotky délky, hmotnosti, času, náboje a teploty této soustavy pomocí uvedených konstant.
+  \item Vyjádři velikost jednotek SI (m, kg, s, C, K) v~jednotkách Planckovy soustavy, příp. obráceně Planckovy jednotky v~SI.
+  \item Vyjádři jednotky SI (m, kg, s, C, K), příp. Planckovy jednotky, pomocí jednotky energie eV.
+\end{enumerate}
+\end{priklad}
+
+\begin{postup}[Jak na to]
+\begin{enumerate}
+  \item \textbf{Myšlenka.} Položit konstantu rovnu 1 znamená prohlásit její kombinaci jednotek za bezrozměrnou jedničku.
+    Jednotka délky (hmotnosti, \dots) nové soustavy je proto ta jediná kombinace $\hbar^\alpha G^\beta c^\gamma\cdots$,
+    která má rozměr délky (hmotnosti, \dots).
+  \item \textbf{Rozměry konstant} (vypiš si je jako první):
+    \[
+    [c]=\frac{\mathrm m}{\mathrm s},\quad [\hbar]=\frac{\mathrm{kg\,m^2}}{\mathrm s},\quad [G]=\frac{\mathrm{m^3}}{\mathrm{kg\,s^2}},\quad
+    \Big[\frac1{4\pi\varepsilon_0}\Big]=\frac{\mathrm{kg\,m^3}}{\mathrm{s^2\,C^2}},\quad [k_B]=\frac{\mathrm J}{\mathrm K}=\frac{\mathrm{kg\,m^2}}{\mathrm{s^2\,K}}.
+    \]
+  \item \textbf{Nejrychlejší cesta je řetězem} (místo soustavy pěti rovnic): nejdřív hmotnost (jen $\hbar c/G$ má rozměr $\mathrm{kg}^2$),
+    pak délku z~Comptonovy vlnové délky $\hbar/(mc)$, čas jako délka$/c$, teplotu z~$E=k_BT$ a náboj z~Coulombovy energie
+    $\frac{q^2}{4\pi\varepsilon_0 r}\sim\frac{\hbar c}{r}$.
+  \item \textbf{Převody do eV:} stačí si pamatovat tři čísla -- $\hbar c\doteq197{,}3\,\mathrm{MeV\,fm}$, $\hbar\doteq6{,}582\cdot10^{-16}\,\mathrm{eV\,s}$,
+    $k_B\doteq8{,}617\cdot10^{-5}\,\mathrm{eV/K}$ -- a $1\,\mathrm{eV}=1{,}602\cdot10^{-19}\,$J. Danou konstantu položíš rovnou 1 a vyjádříš jednotku SI.
+\end{enumerate}
+\end{postup}
+
+\begin{priklad}[Příklad 1a -- Planckovy jednotky]
+\textbf{Hmotnost.} Hledáme $m_P=\hbar^\alpha c^\gamma G^\beta$ s~rozměrem kg. Porovnání exponentů u~kg, m, s:
+\[
+\text{kg: }\alpha-\beta=1,\qquad \text{m: }2\alpha+\gamma+3\beta=0,\qquad \text{s: }-\alpha-\gamma-2\beta=0 .
+\]
+Sečtením posledních dvou $\alpha+\beta=0$, tedy $\alpha=\frac12$, $\beta=-\frac12$ a $\gamma=-\alpha-2\beta=\frac12$:
+\[
+\vzorec{m_P=\sqrt{\frac{\hbar c}{G}}} .
+\]
+\textbf{Délka a čas.} Comptonova vlnová délka hmotnosti $m_P$ a doba, za kterou ji světlo proletí:
+\[
+\vzorec{l_P=\frac{\hbar}{m_Pc}=\sqrt{\frac{\hbar G}{c^3}}},\qquad \vzorec{t_P=\frac{l_P}{c}=\sqrt{\frac{\hbar G}{c^5}}} .
+\]
+\textbf{Teplota.} Klidová energie $m_Pc^2$ převedená přes $E=k_BT$:
+\[
+\vzorec{T_P=\frac{m_Pc^2}{k_B}=\sqrt{\frac{\hbar c^5}{Gk_B^2}}} .
+\]
+\textbf{Náboj.} Coulombova energie dvou nábojů $q_P$ na vzdálenost $r$ má být $\hbar c/r$, tj. $\frac{q_P^2}{4\pi\varepsilon_0}=\hbar c$:
+\[
+\vzorec{q_P=\sqrt{4\pi\varepsilon_0\,\hbar c}} .
+\]
+\textbf{Kontrola rozměru} (např. $l_P$): $\frac{\hbar G}{c^3}=\frac{\mathrm{kg\,m^2}}{\mathrm s}\cdot\frac{\mathrm{m^3}}{\mathrm{kg\,s^2}}\cdot\frac{\mathrm{s^3}}{\mathrm{m^3}}=\mathrm{m^2}$. \checkmark
+\end{priklad}
+
+\begin{priklad}[Příklad 1b -- číselné hodnoty]
+Dosadíme $c=2{,}998\cdot10^8\,\mathrm{m/s}$, $\hbar=1{,}055\cdot10^{-34}\,\mathrm{J\,s}$, $G=6{,}674\cdot10^{-11}\,\mathrm{m^3kg^{-1}s^{-2}}$,
+$\frac1{4\pi\varepsilon_0}=8{,}988\cdot10^9\,\mathrm{N\,m^2C^{-2}}$, $k_B=1{,}381\cdot10^{-23}\,\mathrm{J/K}$.
+Obrácené hodnoty jsou jen převrácená čísla:
+
+\smallskip
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}
+\hline
+veličina & Planckova jednotka v~SI & jednotka SI v~Planckových \\
+\hline
+délka & $l_P\doteq1{,}616\cdot10^{-35}\,$m & $1\,\mathrm m\doteq6{,}187\cdot10^{34}\,l_P$ \\
+hmotnost & $m_P\doteq2{,}176\cdot10^{-8}\,$kg & $1\,\mathrm{kg}\doteq4{,}595\cdot10^{7}\,m_P$ \\
+čas & $t_P\doteq5{,}391\cdot10^{-44}\,$s & $1\,\mathrm s\doteq1{,}855\cdot10^{43}\,t_P$ \\
+náboj & $q_P\doteq1{,}876\cdot10^{-18}\,$C & $1\,\mathrm C\doteq5{,}332\cdot10^{17}\,q_P$ \\
+teplota & $T_P\doteq1{,}417\cdot10^{32}\,$K & $1\,\mathrm K\doteq7{,}058\cdot10^{-33}\,T_P$ \\
+\hline
+\end{tabular}
+\end{center}
+Postup výpočtu: nejdřív $m_P=\sqrt{\hbar c/G}$, ostatní z~něj: $l_P=\hbar/(m_Pc)$, $t_P=l_P/c$, $T_P=m_Pc^2/k_B$.
+Elementární náboj je $e\doteq0{,}0854\,q_P$, tj. $e^2/q_P^2=\alpha\doteq1/137$ (konstanta jemné struktury).
+\end{priklad}
+
+\begin{priklad}[Příklad 1c -- jednotky SI v~eV ($c=\hbar=k_B=1$)]
+\textbf{Hmotnost} ($c=1$, $E=mc^2$): $1\,\mathrm{kg}\cdot c^2=8{,}988\cdot10^{16}\,\mathrm J$, po vydělení $1{,}602\cdot10^{-19}\,$J/eV:
+\[
+\vzorec{1\,\mathrm{kg}\doteq5{,}610\cdot10^{35}\,\mathrm{eV}=5{,}610\cdot10^{26}\,\mathrm{GeV}} .
+\]
+\textbf{Délka} ($\hbar=c=1$, tedy i $\hbar c=1$): $\hbar c=3{,}162\cdot10^{-26}\,\mathrm{J\,m}=1{,}973\cdot10^{-7}\,\mathrm{eV\,m}$.
+Položíme $\hbar c=1$, tj. $1{,}973\cdot10^{-7}\,\mathrm{eV\,m}=1$, a vydělíme:
+\[
+\vzorec{1\,\mathrm m=\frac{1}{1{,}973\cdot10^{-7}\,\mathrm{eV}}\doteq5{,}068\cdot10^{6}\,\mathrm{eV^{-1}}},\qquad
+1\,\mathrm{fm}\doteq5{,}068\,\mathrm{GeV^{-1}}\quad(\hbar c=197{,}3\,\mathrm{MeV\,fm}).
+\]
+\textbf{Čas} ($\hbar=1$): $\hbar=1{,}055\cdot10^{-34}\,\mathrm{J\,s}=6{,}582\cdot10^{-16}\,\mathrm{eV\,s}$, tedy
+\[
+\vzorec{1\,\mathrm s=\frac{1}{6{,}582\cdot10^{-16}\,\mathrm{eV}}\doteq1{,}519\cdot10^{15}\,\mathrm{eV^{-1}}} .
+\]
+\textbf{Teplota} ($k_B=1$, $E=k_BT$): $k_B\cdot1\,\mathrm K=1{,}381\cdot10^{-23}\,\mathrm J$, tedy
+\[
+\vzorec{1\,\mathrm K\doteq8{,}617\cdot10^{-5}\,\mathrm{eV}}\qquad(\text{naopak }1\,\mathrm{eV}\doteq11\,600\,\mathrm K).
+\]
+\textbf{Náboj} v~eV vyjádřit nelze: v~soustavě $c=\hbar=1$ je náboj bezrozměrný ($\frac{e^2}{4\pi\varepsilon_0\hbar c}=\alpha$) a měří se
+v~násobcích $e$; $1\,\mathrm C=6{,}242\cdot10^{18}\,e$.
+
+\smallskip
+\textbf{Planckovy jednotky v~eV:} $m_P\doteq1{,}221\cdot10^{19}\,$GeV, \ $l_P=t_P=1/m_P\doteq8{,}19\cdot10^{-20}\,\mathrm{GeV^{-1}}$,
+\ $T_P=m_P\doteq1{,}221\cdot10^{19}\,$GeV.
+
+\smallskip
+\textbf{Pozor:} oficiální řešení uvádí $1\,\mathrm K\doteq8{,}621\cdot10^{-5}\,$eV (resp. $8{,}620$); správně je
+$1{,}381\cdot10^{-23}/1{,}602\cdot10^{-19}\doteq8{,}617\cdot10^{-5}\,$eV.
+\end{priklad}
+
+\begin{vzorce}[převody, které se hodí v~každé úloze]
+\[
+\vzorec{\hbar c\doteq197{,}3\,\mathrm{MeV\,fm}},\quad \hbar\doteq6{,}582\cdot10^{-22}\,\mathrm{MeV\,s},\quad
+k_B\doteq8{,}617\cdot10^{-5}\,\mathrm{eV/K},
+\]
+\[
+1\,\mathrm{GeV}^{-1}\doteq0{,}197\,\mathrm{fm},\quad
+1\,\mathrm{GeV}^{-1}\doteq6{,}58\cdot10^{-25}\,\mathrm s .
+\]
+\end{vzorce}
 
 % ----------------------------------------------------------------------
 \subsection{Příklad 5: obecný dvoučásticový rozpad -- vzor pro celou kinematiku}

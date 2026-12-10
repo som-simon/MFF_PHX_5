@@ -19,6 +19,8 @@
   \sbox{\fbx}{$\displaystyle #2$}%
   \ifdim\wd\fbx>\dimexpr\linewidth-0.7em\relax\typeout{SIROKY: \the\wd\fbx\space\detokenize{#2}}\fi
   \noindent\hspace*{0.7em}\resizebox{\ifdim\wd\fbx>\dimexpr\linewidth-0.7em\relax\dimexpr\linewidth-0.7em\relax\else\wd\fbx\fi}{!}{\usebox{\fbx}}\par\vspace{3.5pt}}
+% \kdy{text}: kdy se rozdělení používá (drobně pod vzorcem)
+\newcommand{\kdy}[1]{{\par\leftskip=0.7em\noindent\scriptsize\color{popis}\textit{Kdy:} #1\par}\vspace{3.5pt}}
 % \fn: jen poznámka bez vzorce
 \newcommand{\fn}[1]{\par\noindent{\footnotesize\color{popis}#1}\par\vspace{3pt}}
 
@@ -217,6 +219,8 @@ na konci $m\to mc^2$, $p\to pc$, $v=\beta c$.}
 \f{rozpadová konstanta, poločas, střední doba života}{\lambda=\frac{\ln2}{T_{1/2}}=\frac1\tau,\qquad T_{1/2}=\tau\ln2}
 \f{aktivita (vždy $\lambda N$; $=-\dot N$ jen když jádra nepřibývají)}{A=\lambda N=-\frac{\mathrm dN}{\mathrm dt},\qquad A(t)=A_0e^{-\lambda t}}
 \f{pravděpodobnost rozpadu do $t$; v~intervalu $(t_1,t_2)$}{p=1-e^{-\lambda t};\qquad e^{-\lambda t_1}-e^{-\lambda t_2}}
+\f{doba do rozpadu jednoho jádra: exponenciální rozdělení}{f(t)=\lambda e^{-\lambda t},\qquad \langle t\rangle=\tau,\qquad \sigma_t=\tau}
+\kdy{otázka na jedno konkrétní jádro či částici -- kdy se rozpadne, zda přežije do~$t$, zda se rozpadne v~intervalu $(t_1,t_2)$. Bez paměti: už přežité jádro má dál stejné $\tau$.}
 \f{čas poklesu $q$-krát (pokles $2^k$-krát trvá $kT_{1/2}$)}{t=\frac{\ln q}{\lambda}=\frac{T_{1/2}}{\ln2}\ln\frac{A_0}{A}}
 
 \vh{Aktivita z~hmotnosti}
@@ -243,9 +247,13 @@ na konci $m\to mc^2$, $p\to pc$, $v=\beta c$.}
 
 \vh{Statistika rozpadů}
 \f{binomické: $M$ rozpadů z~$N_0$ jader za $t$}{P_M=\binom{N_0}Mp^M(1-p)^{N_0-M},\qquad p=1-e^{-\lambda t}}
-\f{}{\langle M\rangle=N_0p,\qquad \sigma_M^2=\sigma_N^2=N_0p(1-p)}
-\f{Poissonovo ($N_0$ velké, $t$ krátké; $\mu=At=N_0\lambda t$)}{P_k=\frac{\mu^k}{k!}e^{-\mu},\qquad \langle k\rangle=\sigma^2=\mu,\qquad P_0=e^{-\mu}}
-\f{kaskáda se stejnými $\lambda$: právě po $k$-tém rozpadu v~čase $T$}{P_k(T)=\frac{(\lambda T)^k}{k!}e^{-\lambda T}}
+\f{}{\langle M\rangle=N_0p,\qquad \sigma_M=\sigma_N=\sqrt{N_0p(1-p)}}
+\kdy{přesný vzorec; nutný, když je jader málo (jednotky, desítky) nebo je $t$ srovnatelné s~$T_{1/2}$, takže $p$ není malé. Počet přeživších $N=N_0-M$ má stejné $\sigma$.}
+\f{Poissonovo: $M$ rozpadlých jader za $t$ ($N_0$ velké, $t\ll T_{1/2}$; $A_0=\lambda N_0$)}{P_M(t)=\frac{(A_0t)^M}{M!}e^{-A_0t},\qquad P_0=e^{-A_0t}}
+\f{}{\langle M\rangle=A_0t,\qquad \sigma_M=\sqrt{A_0t}}
+\kdy{mnoho jader a krátká doba, aktivita se během $t$ nezmění -- počet impulzů v~detektoru, „kolik rozpadů napočítáme za $t$“. Relativní fluktuace $\sigma_M/\langle M\rangle=1/\sqrt{A_0t}$.}
+\f{kaskáda se stejnými $\lambda$: právě po $k$-tém rozpadu v~čase $T$}{P_k(T)=\frac{(\lambda T)^k}{k!}e^{-\lambda T},\qquad \langle k\rangle=\lambda T,\qquad \sigma_k=\sqrt{\lambda T}}
+\kdy{jedno jádro prochází řetězcem $a\to b\to c\to\dots$, každý krok se stejným $\lambda$; „je právě v~$k$-tém stavu“ = proběhlo právě $k$ rozpadů. Platí, dokud řada nedojde ke stabilnímu konci (pak viz další řádek).}
 \f{vzbuzený stav $\to$ mezistav $\to$ základní, stejné $\lambda$}{P_{\mathrm{zákl}}=1-e^{-\lambda T}-\lambda Te^{-\lambda T}}
 
 \vh{Rozpadová řada $a\to b\to c$ (větvení $r$)}
@@ -283,6 +291,8 @@ neutronů v~jádře $A-Z$.}
 \vh{Útlum svazku}
 \f{zeslabení svazku, pravděpodobnost interakce na dráze $x$}{I=I_0e^{-\sigma nx},\qquad P_{\mathrm{int}}=1-e^{-\sigma nx}}
 \f{střední volná dráha, polotloušťka}{\ell=\frac1{\sigma n},\qquad x_{1/2}=\frac{\ln2}{\sigma n}=\ell\ln2}
+\f{hloubka první interakce: exponenciální rozdělení}{f(x)=\frac1\ell e^{-x/\ell},\qquad \langle x\rangle=\ell,\qquad \sigma_x=\ell}
+\kdy{kde (v~jaké hloubce) částice poprvé zainteraguje; střední hloubka vniknutí do tlustého terče ($d\gg\ell$), pro proměnné $n(x)$ viz $\bar x$ níže.}
 \f{tloušťka, aby zainteroval podíl $f$ (např. 99\,\%)}{d=\frac{-\ln(1-f)}{\sigma n}}
 \f{více procesů (celkový průřez)}{\sigma_{\mathrm{tot}}=\sum_i\sigma_i,\qquad \frac1\ell=\sum_i\sigma_in_i}
 
@@ -294,7 +304,8 @@ neutronů v~jádře $A-Z$.}
 \f{průlet Zemí (max. dráha $2R_Z$)}{P=1-e^{-\sigma n\,2R_Z}\approx\sigma n\,2R_Z}
 
 \vh{Poisson, proměnná hustota, jádro}
-\f{právě $k$ interakcí na dráze $L$}{P_k(L)=\frac{(L/\ell)^k}{k!}e^{-L/\ell}}
+\f{právě $k$ interakcí na dráze $L$}{P_k(L)=\frac{(L/\ell)^k}{k!}e^{-L/\ell},\qquad \langle k\rangle=\frac L\ell,\qquad \sigma_k=\sqrt{\frac L\ell}}
+\kdy{počet srážek jedné částice na dráze $L$, když srážky jsou nezávislé a dráhu nemění (rozptyl na malé úhly); $k=0$ je útlum $e^{-L/\ell}$.}
 \f{proměnná hustota $n(x)$}{I=I_0e^{-\sigma\mu(x)},\qquad \mu(x)=\int_0^xn\,\mathrm dx'}
 \f{polotloušťka a střední hloubka vniknutí při $n(x)$}{\sigma\mu(x_{1/2})=\ln2,\qquad \bar x=\int_0^dx\,\sigma n(x)e^{-\sigma\mu(x)}\mathrm dx}
 \f{poloměr jádra}{R=r_0A^{1/3},\qquad r_0=1{,}2\,\mathrm{fm}}
@@ -336,7 +347,10 @@ neutronů v~jádře $A-Z$.}
 \f{formfaktor pro malé $q$}{\frac{\sin x}x\approx1-\frac{x^2}6,\qquad \sin x-x\cos x\approx\frac{x^3}3-\frac{x^5}{30}}
 \f{nerelativisticky ($p\ll m$)}{E\approx m+\frac{p^2}{2m}-\frac{p^4}{8m^3},\qquad \gamma\approx1+\frac{\beta^2}2}
 \f{ultrarelativisticky ($E\gg m$; doba letu neutrin)}{p\approx E-\frac{m^2}{2E},\qquad \beta\approx1-\frac{m^2}{2E^2},\qquad \frac1\beta\approx1+\frac{m^2}{2E^2}}
-\f{binomické $\to$ Poissonovo ($N_0\to\infty$, $p\to0$, $\mu=N_0p$)}{P_k\to\frac{\mu^k}{k!}e^{-\mu}}
+\f{binomické $\to$ Poissonovo ($N_0\to\infty$, $p\to0$, $\mu=N_0p$)}{P_k\to\frac{\mu^k}{k!}e^{-\mu},\qquad \langle k\rangle=\mu,\qquad \sigma_k=\sqrt\mu}
+\kdy{binomické nahraď Poissonem, když je $N_0$ velké a $p\ll1$ (jader hodně, $t\ll T_{1/2}$).}
+\f{Poissonovo $\to$ Gaussovo (velké $\mu$, zhruba $\mu\gtrsim20$)}{P_k\approx\frac1{\sqrt{2\pi\mu}}\,e^{-(k-\mu)^2/(2\mu)},\qquad \sigma=\sqrt\mu}
+\kdy{velké počty (impulzy, rozpady): výsledek $\mu\pm\sqrt\mu$, v~intervalu $\pm\sigma$ je 68\,\%, v~$\pm2\sigma$ 95\,\%.}
 \f{Stirling; hyperbolické funkce}{\ln k!\approx k\ln k-k,\qquad \cosh y\approx1+\frac{y^2}2,\quad \sinh y\approx y}
 \f{čísla}{\ln2=0{,}693,\quad \ln10=2{,}303,\quad \sqrt2=1{,}414,\quad e=2{,}718}
 

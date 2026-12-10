@@ -1,0 +1,424 @@
+\documentclass[10pt,a4paper]{article}
+\input{preamble}
+\newgeometry{margin=1.6cm,top=1.4cm,bottom=1.6cm}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt}
+
+% ----------------------------------------------------------------------
+% Prostředí: jeden příklad = zadání + řešení
+% ----------------------------------------------------------------------
+\newtcolorbox{uloha}[1]{enhanced,breakable,colback=white,colframe=prbarva,
+  boxrule=0.6pt,left=5pt,right=5pt,top=3pt,bottom=3pt,arc=2pt,
+  fonttitle=\bfseries,coltitle=white,title={#1}}
+\newcommand{\zadani}{\noindent{\color{prbarva}\bfseries Zadání.}\ }
+\newcommand{\reseni}{\par\smallskip\noindent{\color{prbarva}\bfseries Řešení.}\ }
+\newcommand{\proc}[1]{{\color{black!60}\small\itshape (#1)}}
+\newcommand{\vysl}[1]{\par\smallskip\noindent\colorbox{vzorbarva!12}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{Výsledek:} #1}}}
+\newcommand{\lk}{\lambda_{\mathrm K}}
+
+\title{\color{hlavni}Jaderná a částicová fyzika -- řešené příklady ze sbírky\\[2pt]
+\large příklady 1, 2, 3, 5, 8, 10, 11, 12 (kinematika), 25, 26, 27, 29, 31, 32, 33 (radioaktivita),\\ 45--54 (účinný průřez)}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.1cm}
+\noindent Každé řešení obsahuje důležité kroky a krátké vysvětlení, \emph{proč} se dělají; jednoduchá algebra je vynechaná.
+V~kinematice klademe $c=1$ (hmotnosti, energie a hybnosti v~MeV/GeV), na konci $m\to mc^2$, $p\to pc$.
+Hlavní triky: zachování čtyřhybnosti a \textbf{umocnění} (invariant $P^2=m^2$), částici, o~kterou nejde, nechat samotnou na
+jedné straně; v~radioaktivitě $A=\lambda N$ a $N=\frac mMN_A$; v~účinném průřezu $n=k\frac{\rho N_A}M$ a $I=I_0e^{-\sigma nx}$.
+
+\tableofcontents
+
+% ======================================================================
+\section{Relativistická kinematika}
+% ======================================================================
+
+\begin{uloha}{Příklad 1 -- Planckova soustava jednotek}
+\zadani Uvažuj přirozenou soustavu jednotek, kde $c=\hbar=k_B=\frac1{4\pi\varepsilon_0}=G=1$.
+a) Vyjádři základní jednotky délky, hmotnosti, času, náboje a teploty této soustavy pomocí uvedených konstant.
+b) Vyjádři jednotky SI (m, kg, s, C, K) v~Planckových jednotkách a obráceně.
+c) Vyjádři jednotky SI pomocí jednotky energie eV (stačí $c=\hbar=k_B=1$).
+
+\reseni \textbf{Myšlenka:} položit konstantu rovnu 1 znamená prohlásit její kombinaci jednotek za bezrozměrnou. Jednotka
+hmotnosti nové soustavy je tedy ta kombinace $\hbar^\alpha c^\gamma G^\beta$, která má rozměr kg.
+
+\textbf{a)} Rozměry: $[\hbar]=\mathrm{kg\,m^2s^{-1}}$, $[c]=\mathrm{m\,s^{-1}}$, $[G]=\mathrm{m^3kg^{-1}s^{-2}}$. Porovnání exponentů u~kg, m, s:
+$\alpha-\beta=1$, $2\alpha+\gamma+3\beta=0$, $-\alpha-\gamma-2\beta=0$ $\Rightarrow$ $\alpha=\gamma=\frac12$, $\beta=-\frac12$.
+Ostatní jednotky už odvodíme fyzikálně z~$m_P$ \proc{rychlejší než řešit pět soustav}:
+\[
+m_P=\sqrt{\frac{\hbar c}G},\quad l_P=\frac{\hbar}{m_Pc}=\sqrt{\frac{\hbar G}{c^3}},\quad t_P=\frac{l_P}c=\sqrt{\frac{\hbar G}{c^5}},\quad
+T_P=\frac{m_Pc^2}{k_B}=\sqrt{\frac{\hbar c^5}{Gk_B^2}},\quad q_P=\sqrt{4\pi\varepsilon_0\hbar c}.
+\]
+\proc{délka = Comptonova vlnová délka $m_P$; čas = průlet světla přes $l_P$; teplota z~$E=k_BT$; náboj z~$\frac{q^2}{4\pi\varepsilon_0}=\hbar c$}
+
+\textbf{b)} Dosazení SI hodnot konstant:
+$l_P=1{,}616\cdot10^{-35}\,$m, $m_P=2{,}176\cdot10^{-8}\,$kg, $t_P=5{,}391\cdot10^{-44}\,$s, $q_P=1{,}876\cdot10^{-18}\,$C, $T_P=1{,}417\cdot10^{32}\,$K.
+Obráceně převrácené hodnoty: $1\,\mathrm m=6{,}19\cdot10^{34}l_P$, $1\,\mathrm{kg}=4{,}59\cdot10^7m_P$, $1\,\mathrm s=1{,}85\cdot10^{43}t_P$,
+$1\,\mathrm C=5{,}33\cdot10^{17}q_P$, $1\,\mathrm K=7{,}06\cdot10^{-33}T_P$.
+
+\textbf{c)} Každou jednotku převedeme přes konstantu, která ji spojuje s~energií, a tu položíme rovnu 1:
+\begin{itemize}
+  \item délka: $\hbar c=1{,}973\cdot10^{-7}\,\mathrm{eV\,m}=1$ $\Rightarrow$ $1\,\mathrm m=5{,}07\cdot10^6\,\mathrm{eV^{-1}}$, $1\,\mathrm{fm}=5{,}07\,\mathrm{GeV^{-1}}$;
+  \item čas: $\hbar=6{,}582\cdot10^{-16}\,\mathrm{eV\,s}=1$ $\Rightarrow$ $1\,\mathrm s=1{,}52\cdot10^{15}\,\mathrm{eV^{-1}}$;
+  \item hmotnost: $E=mc^2$, $1\,\mathrm{kg}\cdot c^2=8{,}99\cdot10^{16}\,\mathrm J$ $\Rightarrow$ $1\,\mathrm{kg}=5{,}61\cdot10^{35}\,\mathrm{eV}$;
+  \item teplota: $E=k_BT$ $\Rightarrow$ $1\,\mathrm K=8{,}617\cdot10^{-5}\,\mathrm{eV}$ \proc{sbírka uvádí 8,621 -- překlep};
+  \item náboj v~eV nelze: při $\hbar=c=1$ je bezrozměrný ($e^2/4\pi\varepsilon_0\hbar c=\alpha$), měří se v~násobcích $e=0{,}0854\,q_P$.
+\end{itemize}
+\end{uloha}
+
+\begin{uloha}{Příklad 2 -- nemožné procesy s~fotonem}
+\zadani Výpočtem dokažte, zdali může a) volný elektron absorbovat nebo vyzářit $\gamma$-kvantum; b) volné $\gamma$-kvantum
+vytvořit elektron-pozitronový pár; c) elektron-pozitronový pár anihilovat za vzniku jednoho $\gamma$-kvanta.
+
+\reseni \textbf{Postup:} porovnat invariant $P^2$ před a po. Je-li proces možný, musí se rovnat v~každé soustavě; nejjednodušší je
+klidová soustava elektronu, resp. těžišťová soustava páru.
+
+\textbf{a) Absorpce} $\gamma+e\to e$: v~klidové soustavě počátečního elektronu
+$(P_\gamma+P_{e0})^2=\underbrace{P_\gamma^2}_0+2E_\gamma m_e+m_e^2$ a to se má rovnat $P_e^2=m_e^2$ $\Rightarrow$ $E_\gamma=0$.
+\textbf{Emise} $e\to e+\gamma$: nechme koncový elektron samotný, $(P_{e0}-P_\gamma)^2=m_e^2-2E_\gamma m_e=m_e^2$ $\Rightarrow$ $E_\gamma=0$.
+Foton s~nulovou energií neexistuje $\Rightarrow$ \textbf{nemůže}.
+\proc{Fyzikálně: elektron nemůže zároveň zachovat energii i hybnost. V~blízkosti jádra to jde, jádro převezme hybnost (brzdné záření).}
+
+\textbf{b)} $\gamma\to e^+e^-$: vlevo $P_\gamma^2=0$, vpravo $(P_++P_-)^2=s\ge(2m_e)^2>0$ $\Rightarrow$ \textbf{nemůže}
+\proc{pro foton neexistuje CMS, pro pár ano}. V~poli jádra ano -- viz příklad 11.
+
+\textbf{c)} $e^+e^-\to\gamma$: obrácený proces, $s\ge4m_e^2\ne0=P_\gamma^2$ $\Rightarrow$ \textbf{nemůže}; anihilace vyžaduje aspoň dva fotony
+\proc{v~CMS mají fotony opačné hybnosti, celková je nulová}.
+\end{uloha}
+
+\begin{uloha}{Příklad 3 -- Comptonův rozptyl}
+\zadani Kvantum $\gamma$ o~energii $E_0$ se rozptyluje na elektronu v~klidu pod úhlem $\vartheta$. Určete závislost kinetické energie
+a velikosti hybnosti vyletujícího kvanta $\gamma$ a odraženého elektronu na úhlu rozptylu kvanta $\gamma$. Diskutujte extremální případy.
+
+\reseni \textbf{Volba rovnice:} zajímá nás foton pod úhlem $\vartheta$, elektron po srážce ne $\Rightarrow$ nechme ho samotného a umocněme:
+$(P_0+P_{e0}-P_\gamma)^2=P_e^2=m_e^2$. Rozepsáním (fotony mají $P^2=0$, $P_0\cdot P_\gamma=E_0E_\gamma(1-\cos\vartheta)$):
+\[
+2m_e(E_0-E_\gamma)-2E_0E_\gamma(1-\cos\vartheta)=0\ \Rightarrow\
+\vzorec{E_\gamma=p_\gamma=\frac{E_0}{1+\frac{E_0}{m_e}(1-\cos\vartheta)}}
+\]
+(ekvivalentně $\lambda'-\lambda=\frac h{m_ec}(1-\cos\vartheta)$). Elektron ze zachování energie a z~$p^2=T(T+2m)$:
+\[
+T_e=E_0-E_\gamma=\frac{\frac{E_0^2}{m_e}(1-\cos\vartheta)}{1+\frac{E_0}{m_e}(1-\cos\vartheta)},\qquad p_e=\sqrt{T_e(T_e+2m_e)} .
+\]
+\textbf{Extrémy:} $\vartheta=0$: $E_\gamma=E_0$, $T_e=0$ (žádný rozptyl). $\vartheta=\pi$ (zpětný rozptyl): $E_\gamma^{\min}=\frac{E_0}{1+2E_0/m_e}$,
+$T_e^{\max}=\frac{2E_0^2}{m_e+2E_0}$ (Comptonova hrana).
+\textbf{Limity:} $E_0\ll m_e$: $E_\gamma\approx E_0$, elektron téměř nic nedostane (odraz od těžké stěny, $p_e\approx2E_0\sin\frac\vartheta2$);
+$E_0\gg m_e$: při velkých úhlech převezme elektron skoro všechnu energii.
+\end{uloha}
+
+\begin{uloha}{Příklad 5 -- obecný dvoučásticový rozpad $a\to b+c$}
+\zadani Uvažujme částice $a,b,c$ o~klidových energiích $m_a,m_b,m_c$. a) Částice $a$ v~klidu se rozpadá na $b$ a $c$. Určete energie a
+velikosti hybností produktů; diskutujte případ jedné nehmotné částice a dvou totožných. b) Jaká je relativní rychlost $b$ a $c$?
+c) Částice $a$ o~celkové energii $E_a''$ se rozpadá za letu. Jaké jsou maximální energie $b$ a $c$ v~soustavě, kde rozpad pozorujeme?
+
+\reseni \textbf{a)} V~klidové soustavě $a$: $\vec p_b=-\vec p_c$, tedy $p_b=p_c\equiv p^*$ \proc{produkty letí proti sobě}.
+O~$c$ se nestaráme: $(P_a-P_b)^2=m_c^2$ $\Rightarrow$ $m_a^2-2m_aE_b+m_b^2=m_c^2$:
+\[
+\vzorec{E_b=\frac{m_a^2+m_b^2-m_c^2}{2m_a}},\quad E_c=\frac{m_a^2+m_c^2-m_b^2}{2m_a},\quad
+\vzorec{p^*=\frac{\sqrt{\lk(m_a^2,m_b^2,m_c^2)}}{2m_a}},
+\]
+kde $\lk(x,y,z)=x^2+y^2+z^2-2xy-2xz-2yz$ \proc{z~$p^{*2}=E_b^2-m_b^2$}.
+Podmínka $m_a\ge m_b+m_c$. \textbf{Nehmotná $c$:} $E_c=p^*=\frac{m_a^2-m_b^2}{2m_a}$, $E_b=\frac{m_a^2+m_b^2}{2m_a}$, $T_b=\frac{(m_a-m_b)^2}{2m_a}$.
+\textbf{Totožné:} $E_b=E_c=\frac{m_a}2$, $p^*=\sqrt{\frac{m_a^2}4-m^2}$.
+
+\textbf{b)} Relativní rychlost = rychlost $c$ v~klidové soustavě $b$. Přes invariant \proc{nemusíme psát transformaci}:
+$E_c^{(b)}=\frac{P_b\cdot P_c}{m_b}$, kde $P_b\cdot P_c=E_bE_c+p^{*2}=\frac12(m_a^2-m_b^2-m_c^2)$ \proc{z~$(P_b+P_c)^2=m_a^2$}.
+Hybnost $c$ v~soustavě $b$: $p_c^{(b)}=\frac{p^*m_a}{m_b}$. Tedy
+\[
+\vzorec{\beta_{\mathrm r}=\frac{p_c^{(b)}}{E_c^{(b)}}=\frac{\sqrt{\lk(m_a^2,m_b^2,m_c^2)}}{m_a^2-m_b^2-m_c^2}}\qquad(=1\text{ pro nehmotnou }c).
+\]
+\textbf{c)} Boost z~klidové soustavy $a$ do laboratoře; parametry \emph{mateřské} částice: $\gamma=\frac{E_a''}{m_a}$, $\beta=\frac{p_a''}{E_a''}$,
+$p_a''=\sqrt{E_a''^2-m_a^2}$. Energie $b$ pod úhlem $\vartheta^*$ (v~klidové soustavě, vůči směru letu): $E_b''=\gamma(E_b+\beta p^*\cos\vartheta^*)$.
+Maximum pro $\cos\vartheta^*=1$ \proc{$b$ letí dopředu}:
+\[
+\vzorec{E_b''^{\max}=\gamma(E_b+\beta p^*)=\frac{E_bE_a''+p^*p_a''}{m_a}},\qquad E_c''^{\max}=\gamma(E_c+\beta p^*)=E_a''-E_b''^{\min}.
+\]
+\proc{Obě maxima nenastanou současně: když $b$ letí dopředu, $c$ letí dozadu a má minimum.}
+\end{uloha}
+
+\begin{uloha}{Příklad 8 -- Higgsův boson na FCC-ee ($e^-e^+\to\mathrm Z\,\mathrm H$)}
+\zadani Vstřícné svazky $e^-e^+$ se stejnou energií. $m_Z=91\,$GeV, $m_\mu=105\,$MeV, $m_e=0{,}5\,$MeV.
+a) Minimální energie elektronů pro $e^-e^+\to\mathrm{ZH}$, $m_H=125\,$GeV? b) $\mathrm Z\to\mu^-\mu^+$; úhel mezi miony v~laboratoři,
+mají-li energie $60\,$GeV a $45\,$GeV? c) Rychlost $\beta_Z$ Z-bosonu v~laboratoři pro tytéž energie mionů.
+
+\reseni \textbf{a)} Práh = produkty v~CMS v~klidu, $s=(m_Z+m_H)^2$. Pro vstřícné svazky se stejnou energií je celková hybnost nulová,
+$s=(2E_e)^2$ \proc{laboratoř je CMS}:
+\[
+E_e=\frac{m_Z+m_H}2=\mathbf{108\,GeV}.
+\]
+\textbf{b)} Invariantní hmota páru je $m_Z$: $(P_-+P_+)^2=2m_\mu^2+2(E_1E_2-p_1p_2\cos\alpha)=m_Z^2$:
+\[
+\cos\alpha=\frac{m_\mu^2+E_1E_2-m_Z^2/2}{p_1p_2}=\frac{0{,}011+2700-4140{,}5}{2700}=-0{,}534\ \Rightarrow\ \alpha=\mathbf{122^\circ}
+\]
+\proc{$m_\mu\ll E$, takže $p_i\approx E_i$}.
+\textbf{c)} Z~zachování: $E_Z=E_1+E_2=105\,$GeV, $\beta_Z=\frac{p_Z}{E_Z}=\sqrt{1-\frac{m_Z^2}{E_Z^2}}=\mathbf{0{,}50}$.
+\end{uloha}
+
+\begin{uloha}{Příklad 10 -- práh produkce antiprotonu $p+p\to p+p+p+\bar p$}
+\zadani Určete počáteční energie protonů pro prahový proces a) ve vstřícných svazcích, b) na pevném terči (fixed target).
+
+\reseni Na prahu produkty v~CMS stojí: $s=(4m_p)^2=16m_p^2$ \proc{$\bar p$ má stejnou hmotnost jako $p$}.
+
+\textbf{a)} Vstřícné svazky: $\sum\vec p=0$, $s=(2E)^2$ $\Rightarrow$ $E=2m_p$, $\mathbf{T=m_p\approx938\,MeV}$ na proton.
+
+\textbf{b)} Pevný terč: $s=(E+m_p)^2-p^2=2m_p(E+m_p)=16m_p^2$ $\Rightarrow$ $E=7m_p$, $\mathbf{T=6m_p\approx5{,}6\,GeV}$.
+
+\proc{Na pevném terči jde většina energie do pohybu těžiště, ne do tvorby částic -- proto jsou vstřícné svazky výhodnější.}
+\end{uloha}
+
+\begin{uloha}{Příklad 11 -- práh tvorby páru $e^+e^-$ v~poli jádra}
+\zadani Jaká je prahová energie $\gamma$-kvanta pro $\gamma+X\to e^-+e^++X$ na jádře $X$ ($m_X$) v~klidu? $m_e=0{,}511\,$MeV.
+Srovnejte pro proton ($938{,}3\,$MeV) a deuteron ($1875{,}6\,$MeV).
+
+\reseni Jádro je nutné kvůli hybnosti (př.\,2b). Před: $s=(E_\gamma+m_X)^2-E_\gamma^2=m_X^2+2E_\gamma m_X$. Na prahu po:
+$s=(2m_e+m_X)^2$ \proc{vše v~CMS stojí}. Porovnáním
+\[
+\vzorec{E_\gamma^{\mathrm{th}}=2m_e\Big(1+\frac{m_e}{m_X}\Big)}:\qquad
+E^{(p)}=\mathbf{1{,}0226\,MeV},\qquad E^{(d)}=\mathbf{1{,}0223\,MeV}.
+\]
+\proc{Čím těžší jádro, tím méně energie si vezme na zpětný ráz; pro $m_X\to\infty$ je práh přesně $2m_e$.}
+\end{uloha}
+
+\begin{uloha}{Příklad 12 -- objev $J/\psi$}
+\zadani $m_p=0{,}94\,$GeV, $m_{J/\psi}=3{,}1\,$GeV, $m_e=0{,}51\,$MeV, $m_\mu=0{,}11\,$GeV.
+a) Prahová energie protonu pro $p+p\to p+p+J/\psi$ na stojícím terči? b) Poměr $E_{e^-}/E_{\mu^-}$ a $p_{e^-}/p_{\mu^-}$ v~rozpadech
+$J/\psi\to e^-e^+$ a $\to\mu^-\mu^+$ v~klidové soustavě $J/\psi$. c) $J/\psi$ má v~laboratoři $E=4\,$GeV a rozpadá se na $e^-e^+$;
+maximální energie elektronu?
+
+\reseni \textbf{a)} Práh: $s=(2m_p+m_J)^2$, pevný terč $s=2m_p^2+2E_pm_p$:
+\[
+E_p=m_p+2m_J+\frac{m_J^2}{2m_p}=\mathbf{12{,}25\,GeV}.
+\]
+\textbf{b)} Dva stejné produkty si dělí energii napůl: $E_e=E_\mu=\frac{m_J}2$ $\Rightarrow$ $E_e/E_\mu=\mathbf1$.
+Hybnosti $p=\sqrt{E^2-m^2}$: $\frac{p_e}{p_\mu}=\frac{\sqrt{1{,}55^2-0{,}00051^2}}{\sqrt{1{,}55^2-0{,}11^2}}=\mathbf{1{,}003}$
+\proc{mion je těžší, má trochu menší hybnost}.
+
+\textbf{c)} Boost s~parametry $J/\psi$: $p_J=\sqrt{4^2-3{,}1^2}=2{,}53\,$GeV, $\gamma=\frac4{3{,}1}=1{,}29$, $\beta=\frac{p_J}{E_J}=0{,}632$.
+V~klidové soustavě $E^*=1{,}55\,$GeV, $p^*\approx1{,}55\,$GeV. Maximum, když elektron letí ve směru $J/\psi$:
+\[
+E_e^{\max}=\gamma(E^*+\beta p^*)=1{,}29\,(1{,}55+0{,}632\cdot1{,}55)\,\mathrm{GeV}=\mathbf{3{,}26\,GeV}.
+\]
+\end{uloha}
+
+% ======================================================================
+\section{Radioaktivita}
+% ======================================================================
+
+\begin{uloha}{Příklad 25 -- rozpad neutronů na protony}
+\zadani Systém obsahuje na počátku stejně neinteragujících neutronů a protonů ($N_0$). Neutrony se rozpadají $n\to p+e^-+\bar\nu_e$ s~konstantou
+$\lambda_n$. Jaký bude poměr počtu protonů a neutronů za dobu $t$? Za jakou dobu se poměr zvětší $k$-krát?
+
+\reseni Neutrony podle rozpadového zákona $N_n=N_0e^{-\lambda_nt}$. Každý rozpad dá \emph{jeden} proton, takže protonů přibude tolik,
+kolik neutronů ubylo: $N_p=N_0+(N_0-N_n)=N_0(2-e^{-\lambda_nt})$. Poměr
+\[
+\vzorec{\frac{N_p}{N_n}=2e^{\lambda_nt}-1}.
+\]
+Na počátku je poměr 1, má se zvětšit na $k$: $2e^{\lambda_nt}-1=k$ $\Rightarrow$
+\[
+t_k=\frac1{\lambda_n}\ln\frac{k+1}2=T_{1/2}\Big(\frac{\ln(k+1)}{\ln2}-1\Big).
+\]
+\proc{Kontrola: $k=1$ $\Rightarrow$ $t=0$; $k=3$ $\Rightarrow$ $t=T_{1/2}$, kdy je $N_n=N_0/2$, $N_p=3N_0/2$.}
+\end{uloha}
+
+\begin{uloha}{Příklad 26 -- pokles aktivity $q$-krát}
+\zadani Za jak dlouho klesne aktivita vzorku o~poločasu $T_{1/2}$ právě $q$-krát?
+
+\reseni $A(t)=A_0e^{-\lambda t}$, $\frac{A_0}{A}=q=e^{\lambda t}$ $\Rightarrow$
+\[
+\vzorec{t=\frac{\ln q}\lambda=T_{1/2}\frac{\ln q}{\ln2}}.
+\]
+Pro $q=2^p$ je $t=pT_{1/2}$ \proc{dvakrát za jeden poločas, čtyřikrát za dva, \dots}.
+\end{uloha}
+
+\begin{uloha}{Příklad 27 -- jednotka curie}
+\zadani 1 Ci je aktivita $m=1\,$g $^{226}$Ra; $T_{1/2}=1600\,$let, $M=226\,$kg/kmol. Kolik je 1 Ci v~Bq?
+
+\reseni \textbf{Jednotky nejdřív:} $m=10^{-3}\,$kg, $M=0{,}226\,$kg/mol, $T_{1/2}=1600\cdot3{,}156\cdot10^7\,\mathrm s=5{,}05\cdot10^{10}\,$s
+\proc{poločas v~sekundách, jinak aktivita nevyjde v~Bq}. Počet jader $N=\frac mMN_A$, aktivita $A=\lambda N$:
+\[
+A=\frac{\ln2}{T_{1/2}}\frac mMN_A=\frac{0{,}693}{5{,}05\cdot10^{10}}\cdot\frac{10^{-3}}{0{,}226}\cdot6{,}022\cdot10^{23}\,\mathrm{s^{-1}}=\mathbf{3{,}66\cdot10^{10}\,Bq}
+\]
+\proc{definice dnes: přesně $3{,}7\cdot10^{10}\,$Bq; rozdíl je z~nepřesného poločasu}.
+\end{uloha}
+
+\begin{uloha}{Příklad 29 -- rozpad protonu ve vodě}
+\zadani Jaký objem vody je třeba pozorovat, aby se zaregistroval jeden rozpad protonu za týden, je-li $\tau_p\approx10^{31}\,$let?
+$\rho=10^3\,\mathrm{kg/m^3}$, $M=18\,$kg/kmol.
+
+\reseni \textbf{Velmi dlouhý poločas:} za týden se rozpadne zanedbatelně málo, $N_p$ je konstantní a $A=\lambda N_p=N_p/\tau_p$.
+Požadovaná aktivita $A=1/\text{týden}=1{,}65\cdot10^{-6}\,\mathrm{s^{-1}}$, $\tau_p=3{,}16\cdot10^{38}\,$s $\Rightarrow$
+$N_p=A\tau_p=5{,}2\cdot10^{32}$.
+\textbf{Volné protony:} v~H$_2$O jsou dvě jádra vodíku na molekulu \proc{protony vázané v~kyslíku se nepočítají}, $N_p=2\frac{\rho VN_A}M$:
+\[
+V=\frac{A\tau_pM}{2\rho N_A}=\frac{5{,}2\cdot10^{32}\cdot0{,}018}{2\cdot10^3\cdot6{,}022\cdot10^{23}}\,\mathrm{m^3}=\mathbf{7{,}8\cdot10^3\,m^3}
+\]
+\proc{koule o~poloměru $12{,}3\,$m}.
+\end{uloha}
+
+\begin{uloha}{Příklad 31 -- měrná aktivita živého uhlíku}
+\zadani Relativní zastoupení $^{14}$C v~uhlíku živých organismů je $f=1{,}3\cdot10^{-12}$, $T_{1/2}=5730\,$let, $M_C=12{,}01\,$kg/kmol.
+Stanovte měrnou aktivitu uhlíku v~živém organismu.
+
+\reseni $^{14}$C se v~živém organismu stále doplňuje, takže jeho podíl je konstantní $f$. V~$m_C$ uhlíku je $N_C=\frac{m_C}{M_C}N_A$ atomů,
+z~toho $fN_C$ jader $^{14}$C. Měrná aktivita $a=\frac{\lambda fN_C}{m_C}$:
+\[
+\vzorec{a_0=\frac{\ln2}{T_{1/2}}\,f\,\frac{N_A}{M_C}}=\frac{0{,}693}{1{,}81\cdot10^{11}\,\mathrm s}\cdot1{,}3\cdot10^{-12}\cdot\frac{6{,}022\cdot10^{23}}{0{,}01201\,\mathrm{kg}}=\mathbf{250\,Bq/kg}
+\]
+\proc{sbírka 249,1 -- rozdíl jen v~zaokrouhlení roku}.
+\end{uloha}
+
+\begin{uloha}{Příklad 32 -- stáří vzorku uhlíku}
+\zadani Vzorek s~$m_C=10\,$g uhlíku má aktivitu 30 rozpadů za minutu. Určete jeho stáří ($f$, $T_{1/2}$, $M_C$ jako v~př.\,31).
+
+\reseni Po smrti se $^{14}$C nedoplňuje a měrná aktivita klesá z~$a_0$ (př.\,31): $a=a_0e^{-\lambda t}$.
+Dnešní měrná aktivita $a=\frac{A}{m_C}=\frac{0{,}5\,\mathrm{s^{-1}}}{0{,}01\,\mathrm{kg}}=50\,\mathrm{Bq/kg}$:
+\[
+t=\frac{T_{1/2}}{\ln2}\ln\frac{a_0}a=\frac{5730\,\mathrm y}{0{,}693}\ln\frac{250}{50}=\mathbf{1{,}33\cdot10^4\,let}.
+\]
+\proc{Poločas lze nechat v~letech -- jde jen o~poměr aktivit.}
+\end{uloha}
+
+\begin{uloha}{Příklad 33 -- stáří dřeva}
+\zadani Měrná aktivita $^{14}$C dřevěných předmětů je $3/5$ měrné aktivity právě pokáceného dřeva. Stáří? $T_{1/2}=5730\,$let.
+
+\reseni Stejně jako př.\,32, jen poměr je dán přímo: $\frac{a}{a_0}=\frac35$,
+\[
+t=\frac{T_{1/2}}{\ln2}\ln\frac53=\mathbf{4\,220\,let}.
+\]
+\end{uloha}
+
+% ======================================================================
+\section{Účinný průřez}
+% ======================================================================
+
+\begin{uloha}{Příklad 45 -- právě $k$ interakcí na dráze $L$}
+\zadani Jaká je pravděpodobnost, že při pružném rozptylu na malé úhly v~homogenním médiu s~hustotou $n$ terčových center
+interaguje částice na dráze $L$ právě $k$-krát? Účinný průřez je $\sigma$.
+
+\reseni Rozptyl na malé úhly $\Rightarrow$ dráha je prakticky přímka délky $L$ a rozptyl ji nezastaví, částice může interagovat
+opakovaně. Na úseku $\mathrm dx$ interaguje s~pravděpodobností $\sigma n\,\mathrm dx$ nezávisle na minulosti -- je to stejná situace
+jako kaskáda rozpadů se stejnou $\lambda$ (záměna $t\to x$, $\lambda\to\sigma n$).
+\begin{itemize}
+  \item Žádná interakce: $P_0(x)=e^{-\sigma nx}$ (útlum svazku).
+  \item $P_k$ se mění jen přechodem z~$k-1$ (přírůstek) a do $k+1$ (úbytek): $\frac{\mathrm dP_k}{\mathrm dx}=\sigma n\,(P_{k-1}-P_k)$.
+  \item Indukcí (nebo přímo: $k$ bodů interakce na $\langle0,L\rangle$, mezi nimi bez interakce, integrál přes uspořádané polohy dá $\frac{L^k}{k!}$):
+\end{itemize}
+\[
+\vzorec{P_k(L)=\frac{(\sigma nL)^k}{k!}e^{-\sigma nL}=\frac{(L/\ell)^k}{k!}e^{-L/\ell}},\qquad \ell=\frac1{\sigma n}.
+\]
+Poissonovo rozdělení se střední hodnotou $\langle k\rangle=L/\ell$ = délka dráhy ve volných drahách.
+\end{uloha}
+
+\begin{uloha}{Příklad 46 -- pružné srážky v~bublinové komoře}
+\zadani $\sigma_{pp}=0{,}7\,\mathrm{fm^2}$, kapalný vodík $\rho=63\,\mathrm{kg/m^3}$, $M_{\mathrm H_2}=2{,}016\,$kg/kmol. Střední vzdálenost mezi
+dvěma pružnými srážkami? Pravděpodobnost, že v~komoře délky $L=1\,$m jsou na dráze právě dvě pružné srážky (malé úhly)?
+
+\reseni \textbf{Hustota protonů:} 2 protony na molekulu H$_2$: $n_p=2\frac{\rho N_A}M=2\cdot\frac{63\cdot6{,}022\cdot10^{23}}{2{,}016\cdot10^{-3}}=3{,}76\cdot10^{28}\,\mathrm{m^{-3}}$.
+\textbf{Střední vzdálenost} = střední volná dráha: $\ell=\frac1{\sigma n_p}=\frac1{7\cdot10^{-31}\cdot3{,}76\cdot10^{28}}\,\mathrm m=\mathbf{38\,m}$.
+\textbf{Právě dvě srážky} -- Poisson z~př.\,45 s~$L/\ell=0{,}026$:
+\[
+P_2=\frac{(L/\ell)^2}{2}e^{-L/\ell}=\mathbf{3{,}4\cdot10^{-4}}\ (0{,}034\,\%).
+\]
+\end{uloha}
+
+\begin{uloha}{Příklad 47 -- kolik protonů pro 5 interakcí; železná stěna}
+\zadani Kolik protonů je třeba vpustit do vodíkové komory délky $L=1\,$m, aby se pozorovalo 5 nepružných interakcí
+($\sigma_{pp}=3{,}2\,\mathrm{fm^2}$, $\rho=63\,\mathrm{kg/m^3}$, $M=2{,}016\,$kg/kmol)? Kolik protonů ze stejného svazku by nepružně
+interagovalo v~železné stěně $^{56}$Fe tlusté $5\,$cm ($\sigma_{p\mathrm{Fe}}=50\,\mathrm{fm^2}$, $\rho=7800\,\mathrm{kg/m^3}$, $M=56\,$kg/kmol)?
+
+\reseni Počet interakcí = počet částic, které ze svazku ubyly: $N_{\mathrm{int}}=N_0(1-e^{-\sigma nL})$.
+\textbf{Vodík:} $n_p=3{,}76\cdot10^{28}\,\mathrm{m^{-3}}$ (př.\,46), $\sigma n_pL=0{,}120$ \proc{není úplně tenký terč, použijeme exponenciálu}:
+\[
+N_0=\frac{N_{\mathrm{int}}}{1-e^{-\sigma n_pL}}=\frac5{1-e^{-0{,}120}}=\mathbf{44\ protonů}.
+\]
+\textbf{Železo:} terčová centra jsou celá jádra Fe \proc{$\sigma_{p\mathrm{Fe}}$ je průřez na jádro}, $n_{\mathrm{Fe}}=\frac{\rho N_A}M=8{,}4\cdot10^{28}\,\mathrm{m^{-3}}$,
+$\sigma nL=0{,}21$:
+\[
+N_{\mathrm{Fe}}=44\,(1-e^{-0{,}21})=\mathbf{8{,}3}\approx8\ \text{protonů}.
+\]
+\end{uloha}
+
+\begin{uloha}{Příklad 48 -- neutrino skrz Zemi}
+\zadani Maximální pravděpodobnost interakce neutrina ($E\simeq10\,$GeV, $\sigma=10^{-42}\,\mathrm{m^2}$ na nukleon) při průletu Zemí?
+$\rho=5500\,\mathrm{kg/m^3}$, $R_Z=6378\,$km, nukleonová látka $M=1\,$kg/kmol.
+
+\reseni \textbf{Maximum} = nejdelší dráha, průměr Země $2R_Z$. \textbf{Hustota nukleonů:} $M=1\,$kg/kmol znamená, že počítáme nukleony
+\proc{jeden nukleon $\approx1\,$g/mol}: $n=\frac{\rho N_A}{10^{-3}\,\mathrm{kg/mol}}=3{,}3\cdot10^{30}\,\mathrm{m^{-3}}$.
+\[
+P=1-e^{-\sigma n\,2R_Z}\approx\sigma n\,2R_Z=10^{-42}\cdot3{,}3\cdot10^{30}\cdot1{,}28\cdot10^7=\mathbf{4{,}2\cdot10^{-5}}.
+\]
+\proc{Země je pro neutrina téměř průhledná.}
+\end{uloha}
+
+\begin{uloha}{Příklad 49 -- potřebný tok neutrin}
+\zadani Odhadněte hustotu toku neutrin ($E\approx1\,$GeV) potřebnou k~pozorování jedné interakce za hodinu v~detektoru o~hmotnosti
+$m=10\,$t; $\sigma=4\cdot10^{-43}\,\mathrm{m^2}$ na nukleon, $M=1\,$kg/kmol.
+
+\reseni Detektor je pro neutrina tenký terč, takže četnost je $R=I_0\sigma nd=j\sigma\,(nSd)=j\sigma N_T$
+\proc{stačí počet terčových nukleonů, tvar detektoru nehraje roli}.
+$N_T=\frac mMN_A=\frac{10^4}{10^{-3}}\cdot6{,}022\cdot10^{23}=6{,}0\cdot10^{30}$ nukleonů, $R=\frac1{3600\,\mathrm s}$:
+\[
+j=\frac R{\sigma N_T}=\frac{2{,}78\cdot10^{-4}}{4\cdot10^{-43}\cdot6{,}0\cdot10^{30}}\,\mathrm{m^{-2}s^{-1}}=\mathbf{1{,}2\cdot10^8\,m^{-2}s^{-1}}.
+\]
+\end{uloha}
+
+\begin{uloha}{Příklad 50 -- atmosférická neutrina}
+\zadani Tok atmosférických neutrin $j\approx10^5\,\mathrm{m^{-2}s^{-1}}$, $E\approx1\,$GeV, $\sigma=4\cdot10^{-43}\,\mathrm{m^2}$, detektor $m=1\,$t,
+$M=1\,$kg/kmol. Kolik událostí za rok?
+
+\reseni Stejný vztah jako v~př.\,49, tentokrát hledáme počet: $N_T=6{,}0\cdot10^{29}$ nukleonů,
+\[
+N=j\sigma N_Tt=10^5\cdot4\cdot10^{-43}\cdot6{,}0\cdot10^{29}\cdot3{,}16\cdot10^7=\mathbf{0{,}76\ události/rok}.
+\]
+\end{uloha}
+
+\begin{uloha}{Příklad 51 -- fotony z~$\pi^-p\to\pi^0n$}
+\zadani Terčem z~kapalného vodíku ($V=10^{-4}\,\mathrm{m^3}$, $\rho=63\,\mathrm{kg/m^3}$, $M=2{,}016\,$kg/kmol) prochází široký svazek $\pi^-$
+o~hustotě toku $j=10^7\,\mathrm{m^{-2}s^{-1}}$. Reakce $\pi^-+p\to\pi^0+n$ má $\sigma=45\,$mb. Četnost $\gamma$-kvant z~$\pi^0\to2\gamma$?
+
+\reseni \textbf{Tenký terč?} Charakteristický rozměr $\sim\sqrt[3]V=4{,}6\,$cm, $\sigma n_pd\approx8\cdot10^{-3}\ll1$ $\Rightarrow$ ano.
+Široký svazek pokrývá celý terč: $R_\pi=I_0\sigma n_pd=j\sigma n_p\,(Sd)=j\sigma n_pV$. Každé $\pi^0$ dá \textbf{dva} fotony:
+\[
+R_\gamma=2j\sigma n_pV=2\cdot10^7\cdot4{,}5\cdot10^{-30}\cdot3{,}76\cdot10^{28}\cdot10^{-4}\,\mathrm{s^{-1}}=\mathbf{3{,}4\cdot10^2\,s^{-1}}.
+\]
+\end{uloha}
+
+\begin{uloha}{Příklad 52 -- bórové stínění}
+\zadani $^{10}$B: $\rho=2500\,\mathrm{kg/m^3}$, $M=10{,}811\,$kg/kmol, průřez záchytu tepelných neutronů $\sigma=4\cdot10^{-26}\,\mathrm{m^2}$. Jak tlustá
+vrstva pohltí 99\,\% neutronů?
+
+\reseni Prošlý podíl $e^{-\sigma nd}=1-f=0{,}01$ $\Rightarrow$ $d=\frac{-\ln(1-f)}{\sigma n}=\frac{\ln100}{\sigma n}$.
+$n=\frac{\rho N_A}M=1{,}39\cdot10^{29}\,\mathrm{m^{-3}}$:
+\[
+d=\frac{4{,}61}{4\cdot10^{-26}\cdot1{,}39\cdot10^{29}}\,\mathrm m=\mathbf{0{,}83\,mm}.
+\]
+\proc{Velký průřez (40 b) -- proto se bór používá ve stínění a regulačních tyčích.}
+\end{uloha}
+
+\begin{uloha}{Příklad 53 -- rozptyl ve vodíkovém terči}
+\zadani $\sigma_{pp}=40\,$mb, kapalný vodík tloušťky $d=0{,}3\,$m ($\rho=63\,\mathrm{kg/m^3}$, $M=2{,}016\,$kg/kmol). Jaká část protonů se rozptýlí?
+
+\reseni $f=1-e^{-\sigma n_pd}$, $n_p=3{,}76\cdot10^{28}\,\mathrm{m^{-3}}$, $\sigma n_pd=4\cdot10^{-30}\cdot3{,}76\cdot10^{28}\cdot0{,}3=0{,}045$:
+\[
+f=1-e^{-0{,}045}=\mathbf{4{,}4\,\%}\qquad(\approx\sigma n_pd,\ \text{tenký terč}).
+\]
+\end{uloha}
+
+\begin{uloha}{Příklad 54 -- neutrina v~propanové bublinové komoře}
+\zadani Komora: příčný průřez $S=1\,\mathrm{m^2}$, $m=100\,$kg propanu C$_3$H$_8$ ($\rho=300\,\mathrm{kg/m^3}$, $M=44\,$kg/kmol). Shluky $\nu_\mu$
+($10\,$GeV, $\sigma_{\nu N}=7\cdot10^{-42}\,\mathrm{m^2}$) dopadají kolmo. Kolik neutrin musí být ve shluku pro jednu interakci na 100 expanzí?
+Střední volná dráha neutrin v~komoře?
+
+\reseni \textbf{Hustota nukleonů:} C$_3$H$_8$ má $3\cdot12+8=44$ nukleonů \proc{neutrino interaguje s~nukleony, i vázanými v~uhlíku}:
+$n_N=44\frac{\rho N_A}M=1{,}81\cdot10^{29}\,\mathrm{m^{-3}}$.
+\textbf{Hloubka komory:} $d=\frac V S=\frac m{\rho S}=0{,}33\,$m.
+\textbf{Počet ve shluku:} na jeden shluk má připadnout $0{,}01$ interakce, tenký terč: $N_{\mathrm{int}}=N_\nu\sigma n_Nd$:
+\[
+N_\nu=\frac{0{,}01}{\sigma n_Nd}=\frac{0{,}01}{7\cdot10^{-42}\cdot1{,}81\cdot10^{29}\cdot0{,}33}=\mathbf{2{,}4\cdot10^{10}}\ \text{neutrin ve shluku},
+\]
+\[
+\ell=\frac1{\sigma n_N}=\mathbf{7{,}9\cdot10^{11}\,m}\quad(\text{asi pětkrát vzdálenost Země--Slunce}).
+\]
+\end{uloha}
+
+\end{document}
